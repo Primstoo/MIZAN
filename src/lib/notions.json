@@ -1022,6 +1022,22 @@
     "t": "TP 1 corrigé (César, Vigenère, fréquences)"
    },
    {
+    "id": "td2",
+    "t": "TD 2 corrigé · LFSR, modes opératoires, Feistel, MiniDES"
+   },
+   {
+    "id": "td3",
+    "t": "TD 3 corrigé · Corps GF(2ⁿ) et MiniAES"
+   },
+   {
+    "id": "td4",
+    "t": "TD 4 corrigé · Diffie-Hellman, ElGamal, RSA"
+   },
+   {
+    "id": "tp2",
+    "t": "TP 2 corrigé · DES et AES avec OpenSSL, ECB contre CBC"
+   },
+   {
     "id": "entrainement",
     "t": "Bilan : failles, quiz, examen blanc"
    }
@@ -1092,6 +1108,30 @@
     "t": "TD1",
     "imp": 3,
     "g": "td1"
+   },
+   {
+    "id": "td2",
+    "t": "TD2 · LFSR, modes, Feistel, MiniDES",
+    "imp": 5,
+    "g": "td2"
+   },
+   {
+    "id": "td3",
+    "t": "TD3 · GF(2ⁿ) et MiniAES",
+    "imp": 5,
+    "g": "td3"
+   },
+   {
+    "id": "td4",
+    "t": "TD4 · Diffie-Hellman, ElGamal, RSA",
+    "imp": 5,
+    "g": "td4"
+   },
+   {
+    "id": "tp2",
+    "t": "TP2 · DES et AES avec OpenSSL",
+    "imp": 4,
+    "g": "tp2"
    }
   ]
  },

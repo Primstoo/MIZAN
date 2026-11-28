@@ -287,6 +287,50 @@
  ],
  "crypto": [
   {
+   "n": "td2",
+   "q": "Le polynôme X⁴ + X + 1 donne un LFSR à combien de bascules ?",
+   "o": [
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1,
+   "e": "Le degré donne le nombre de bascules."
+  },
+  {
+   "n": "td3",
+   "q": "Dans GF(2), que vaut x³ + x³ ?",
+   "o": [
+    "2x³",
+    "0",
+    "x⁶"
+   ],
+   "a": 1,
+   "e": "1 + 1 = 0."
+  },
+  {
+   "n": "td4",
+   "q": "En Diffie-Hellman, que transmet Alice à Bob ?",
+   "o": [
+    "son secret a",
+    "A = gᵃ mod p",
+    "la clé K"
+   ],
+   "a": 1,
+   "e": "Seule la valeur publique A circule."
+  },
+  {
+   "n": "tp2",
+   "q": "Avec OpenSSL 3, pourquoi openssl enc -des-ecb peut-il échouer ?",
+   "o": [
+    "DES n'existe plus dans OpenSSL",
+    "DES est dans le fournisseur legacy, non chargé par défaut",
+    "Il faut être administrateur"
+   ],
+   "a": 1,
+   "e": "Ajouter -provider legacy -provider default."
+  },
+  {
    "n": "bases",
    "q": "Oscar récupère un message chiffré et retrouve le message clair sans connaître la clé. Il a :",
    "o": [
@@ -333,54 +377,6 @@
    ],
    "a": 1,
    "e": "À droite au chiffrement, à gauche au déchiffrement."
-  },
-  {
-   "n": "trans",
-   "q": "Après une transposition, les fréquences des lettres :",
-   "o": [
-    "sont totalement brouillées",
-    "sont identiques à celles du clair",
-    "deviennent uniformes",
-    "dépendent de la clé"
-   ],
-   "a": 1,
-   "e": "On ne change que l'ordre des lettres, pas les lettres elles-mêmes."
-  },
-  {
-   "n": "crypta",
-   "q": "Une attaque passive menace surtout :",
-   "o": [
-    "la confidentialité",
-    "l'intégrité",
-    "la disponibilité",
-    "la non-répudiation"
-   ],
-   "a": 0,
-   "e": "Écouter permet de lire, pas de modifier."
-  },
-  {
-   "n": "arith",
-   "q": "Multiplier p × q est facile, mais retrouver p et q à partir de N est difficile. C'est :",
-   "o": [
-    "une fonction à sens unique",
-    "une permutation",
-    "un générateur",
-    "un LFSR"
-   ],
-   "a": 0,
-   "e": "La factorisation est difficile, principe de RSA."
-  },
-  {
-   "n": "lfsr",
-   "q": "Un chiffrement par flot est synchrone si la suite chiffrante dépend :",
-   "o": [
-    "seulement de l'état interne du GPA",
-    "du message",
-    "de la clé publique",
-    "du dernier bit chiffré"
-   ],
-   "a": 0,
-   "e": "Asynchrone = dépend aussi de t symboles du message."
   }
  ],
  "uml": [

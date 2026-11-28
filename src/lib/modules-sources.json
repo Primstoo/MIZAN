@@ -599,12 +599,12 @@
   },
   {
     "slug": "crypto",
-    "titre": "Cryptographie (partie 1 + TD1)",
+    "titre": "Cryptographie (partie 1, TD 1 à 4, TP 1 et 2)",
     "prof": "Pr A. Farchane",
     "semestre": "S5",
     "etablissement": "FSABM",
     "fichier": "crypto-farchane.html",
-    "resume": "Chiffres classiques, arithmétique modulaire, LFSR, modes, DES, TD1 et TP1 corrigés.",
+    "resume": "Chiffres classiques, arithmétique modulaire, LFSR, modes, DES, puis les TD 1 à 4 (LFSR, modes, Feistel, MiniDES, GF(2ⁿ), MiniAES, Diffie-Hellman, ElGamal, RSA) et les TP 1 et 2 corrigés.",
     "cles": [
       "cryptoPR",
       "cryptoPlus",
@@ -614,7 +614,7 @@
     ],
     "cle": "cryptoPR",
     "format": "pc",
-    "chapitres": 13,
+    "chapitres": 17,
     "annexes": [
       "crypto-farchane-outils.html"
     ]
