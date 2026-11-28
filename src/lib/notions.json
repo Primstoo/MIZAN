@@ -1495,9 +1495,33 @@
     "g": "cours"
    },
    {
+    "id": "heritage-java",
+    "t": "L'héritage en Java · extends, super, redéfinition, polymorphisme",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "abstraites-interfaces",
+    "t": "Classes abstraites et interfaces",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "paquetages-collections",
+    "t": "Paquetages, tableaux d'objets, enum et ArrayList",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
     "id": "td-corriges",
     "t": "TD 2 et TD 3 corrigés, exécutés et commentés",
     "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "td3-suite",
+    "t": "TD 3 corrigé (suite) · UtilTab et inscriptions au congrès",
+    "imp": 4,
     "g": "cours"
    },
    {

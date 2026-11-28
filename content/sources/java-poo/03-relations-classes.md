@@ -185,7 +185,7 @@ false
 
 Lis les deux dernières lignes : une Étudiante **est une** Personne (`true`), mais une Personne n'est pas forcément un Étudiant (`false`). L'opérateur `instanceof` teste si un objet a été créé à partir d'une classe.
 
-> [!attention] Ce programme est un **ajout de ToumaiLearn** pour montrer les deux mécanismes en vrai. Le cours n'a donné que la syntaxe `extends` et les définitions. Les mots `super`, `protected` et `@Override` n'ont pas encore été expliqués en séance : ne t'y attarde pas pour l'instant.
+> [!attention] Ce programme est un **ajout de ToumaiLearn** pour montrer les deux mécanismes en vrai. Le cours n'a donné que la syntaxe `extends` et les définitions. Les mots `super`, `protected` et `@Override` sont expliqués au chapitre « L'héritage en Java ».
 
 ## S'exercer
 

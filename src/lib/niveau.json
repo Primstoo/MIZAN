@@ -815,26 +815,27 @@
    "e": "this est l'objet sur lequel la méthode est appelée."
   },
   {
-   "n": "td-corriges",
-   "q": "Facture : prix unitaire 0,6 DH, ancien index 100, nouvel index 200, taxe 10 %. Total à payer ?",
+   "n": "heritage-java",
+   "q": "Quel mot-clé indique qu'une classe hérite d'une autre en Java ?",
    "o": [
-    "60 DH",
-    "66 DH",
-    "72 DH"
+    "implements",
+    "extends",
+    "inherits",
+    "super"
    ],
    "a": 1,
-   "e": "100 kWh × 0,6 = 60 DH, plus 10 % = 66 DH."
+   "e": "class Etudiant extends Personne. implements sert aux interfaces."
   },
   {
-   "n": "paradigmes",
-   "q": "Qu'est-ce qu'un paradigme de programmation ?",
+   "n": "abstraites-interfaces",
+   "q": "Que se passe-t-il avec new Animal() si Animal est abstraite ?",
    "o": [
-    "Un langage de programmation particulier",
-    "Une manière de programmer basée sur un ensemble de principes ou une théorie",
-    "Un logiciel qui traduit le code en binaire"
+    "Un objet Animal vide est créé",
+    "Erreur de compilation",
+    "Erreur à l'exécution"
    ],
    "a": 1,
-   "e": "C, Java ou HTML sont des langages ; le paradigme est la façon de penser le programme."
+   "e": "Une classe abstraite ne s'instancie pas."
   }
  ],
  "dessin-industriel": [

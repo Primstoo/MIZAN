@@ -143,7 +143,7 @@ Héritage : d'où vient cette classe ? :: D'une classe existante, qu'on enrichit
 Polymorphisme : à qui je parle ? :: À une Forme, sans savoir si c'est un Cercle ou un Carré. Chacun répond à sa façon.
 ```
 
-> [!attention] Les relations entre classes (association, agrégation, composition) et le détail surcharge / redéfinition sont dans le chapitre suivant. Le code Java de l'héritage n'a pas encore été vu en séance.
+> [!attention] Les relations entre classes (association, agrégation, composition) et le détail surcharge / redéfinition sont dans le chapitre suivant. Le code Java de l'héritage (`extends`, `super`) est au chapitre « L'héritage en Java ».
 
 ## S'exercer
 

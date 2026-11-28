@@ -89,7 +89,7 @@ public class Point {
 6. La classe de test :: Une autre classe avec `public static void main(String[] args)`, qui fait les `new` et appelle les méthodes.
 ```
 
-> [!attention] Aucune annale ni barème d'examen de ce module n'a été fourni : le format réel de l'épreuve n'est pas connu. L'examen blanc ci-dessous est construit par ToumaiLearn à partir des séances 1 à 5 et des TD 1 à 3. La suite du programme (héritage en Java, classes abstraites, interfaces, exceptions) n'est pas encore couverte.
+> [!attention] Aucune annale ni barème d'examen de ce module n'a été fourni : le format réel de l'épreuve n'est pas connu. L'examen blanc ci-dessous est construit par ToumaiLearn à partir des séances 1 à 5 et des TD 1 à 3. L'héritage en Java, les classes abstraites, les interfaces, les enum et ArrayList ont chacun leur chapitre avec son QCM ; les exceptions ne sont pas encore au programme.
 
 ```flux Ton plan des trois derniers jours
 J-3 : QCM des chapitres 1 à 3 + flashcards -> J-2 : QCM des chapitres 4 à 8, refaire les TD 2 et 3 sur papier -> J-1 : examen blanc sans rien regarder
