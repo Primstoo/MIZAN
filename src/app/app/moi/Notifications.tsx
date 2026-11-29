@@ -38,7 +38,23 @@ export default function Notifications({ bandeau = false }: { bandeau?: boolean }
       if (perm !== "granted") { setEtat(perm === "denied" ? "refuse" : "inactif"); return; }
       const reg = await navigator.serviceWorker.register("/sw.js");
       await navigator.serviceWorker.ready;
-      const abo = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: versBytes(cle) }));
+      const options = { userVisibleOnly: true, applicationServerKey: versBytes(cle) };
+      let abo = await reg.pushManager.getSubscription();
+      if (!abo) {
+        try { abo = await reg.pushManager.subscribe(options); }
+        catch {
+          // Un ancien abonnement coincé fait parfois échouer l'inscription : on repart de zéro une fois.
+          await (await reg.pushManager.getSubscription())?.unsubscribe().catch(() => {});
+          try { abo = await reg.pushManager.subscribe(options); }
+          catch {
+            const brave = !!(navigator as unknown as { brave?: unknown }).brave;
+            setMsg(brave
+              ? "Brave bloque les notifications. Va dans Réglages › Confidentialité et active « Utiliser les services Google pour la messagerie push », puis réessaie."
+              : "Ton navigateur refuse les notifications. Ouvre ToumaiLearn dans Chrome (ou Firefox) et réessaie.");
+            return;
+          }
+        }
+      }
       const j = abo.toJSON();
       const err = await sabonner({ endpoint: abo.endpoint, p256dh: j.keys?.p256dh ?? "", auth: j.keys?.auth ?? "" }, navigator.userAgent);
       if (err) { setMsg(err); return; }
