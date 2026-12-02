@@ -210,3 +210,12 @@ Chaque élève relie son compte depuis « Moi » (lien t.me/<bot>?start=<jeton> 
 **Alternative écartée pour les tests :** tests de bout en bout dans un navigateur (Playwright) : utiles, mais ils demandent une base de test séparée ; à faire quand il y aura un projet Supabase de préproduction.
 **Inscription libre (`INSCRIPTION_LIBRE=1`) :** la page d'accueil propose « Créer mon compte », mais sans code d'invitation l'élève restait bloqué sur l'écran de la bêta privée. Avec la variable, tout compte connecté devient membre. Laissée à 0 par défaut : l'ouvrir expose le quota gratuit du tuteur, à décider avec `OFFRES_ACTIVES`. Limite connue : en inscription libre, le code d'invitation n'est plus demandé, donc l'essai de 7 jours par parrainage ne se déclenche pas.
 
+
+## D34. Une maîtrise qui mesure la compétence, pas la mémoire des réponses (02/12/2026)
+**Constat :** contrôle de Réseaux raté alors que l'appli affichait les notions maîtrisées. Options des QCM jamais mélangées (Réseaux : bonne réponse en 2e position dans 62 % des QCM à 4 options, en dernière dans 2,6 %) ; flashcards « Je savais » et exercices « J'avais juste » comptés comme des réussites ; une même question réussie en boucle remplissait la règle des 3 essais.
+**Fait (gabarit commun, tous les modules reconstruits) :**
+- options et questions des QCM mélangées à chaque ouverture ; « Toutes », « Aucune »… restent à la fin ;
+- seules les réponses vérifiées par la page (QCM, réponses saisies) comptent ; les auto-évaluations sont rangées à part (`auto`) ;
+- une question déjà réussie ne recompte qu'après 3 jours (`vus`) ; une erreur compte toujours ;
+- examen blanc de la plateforme : options mélangées, copie renvoyée avec les indices d'origine (correction serveur inchangée).
+**Limite :** les essais enregistrés avant ce changement restent ; ils sortent de la fenêtre des 5 derniers au fil des nouvelles réponses. L'examen blanc tire encore dans les QCM déjà vus : réglé par la chaîne de production v2 (questions générées, niveaux « appliquer » et « produire »).

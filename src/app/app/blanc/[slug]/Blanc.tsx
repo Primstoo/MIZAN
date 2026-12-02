@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { enregistrerBlanc } from "../../actions";
 
-type Q = { id: number; n: string; q: string; o: string[]; a: number; e: string };
+type Q = { id: number; n: string; q: string; o: string[]; a: number; e: string; ordre?: number[] };
 type Win = Window & { renderMathInElement?: (el: Element, o: object) => void };
 
 function maths(el: HTMLElement | null) {
@@ -44,7 +44,7 @@ export default function Blanc({ slug, titre, questions, minutes }: { slug: strin
     if (rendue.current) return; // chrono et bouton au même instant : une seule copie
     rendue.current = true;
     setPhase("fin");
-    await enregistrerBlanc(slug, questions.map((q, k) => ({ id: q.id, c: repRef.current[k] })), (Date.now() - debut.current) / 1000);
+    await enregistrerBlanc(slug, questions.map((q, k) => { const c = repRef.current[k]; return { id: q.id, c: c === null || !q.ordre ? c : q.ordre[c] }; }), (Date.now() - debut.current) / 1000);
   }
 
   const bons = questions.filter((q, k) => rep[k] === q.a).length;

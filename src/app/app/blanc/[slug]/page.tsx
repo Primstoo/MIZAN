@@ -12,7 +12,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return { title: `Examen blanc · ${getModule(params.slug)?.titre ?? ""}` };
 }
 
-type Q = { id: number; n: string; q: string; o: string[]; a: number; e: string };
+type Q = { id: number; n: string; q: string; o: string[]; a: number; e: string; ordre?: number[] };
 const melanger = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 // Sujet tiré au hasard : une question par notion, les notions importantes d'abord, puis complété au hasard.
@@ -25,7 +25,16 @@ function sujet(slug: string, nb: number): Q[] {
   const out: Q[] = notions.slice(0, nb).map((n) => parNotion.get(n)![0]);
   const reste = melanger(banque.filter((q) => !out.includes(q)));
   while (out.length < nb && reste.length) out.push(reste.pop()!);
-  return melanger(out);
+  return melanger(out).map(melangerOptions);
+}
+
+// Options mélangées (la position de la bonne réponse ne s'apprend plus). « Toutes », « Aucune »… restent à la fin.
+// `ordre[j]` = indice d'origine de l'option affichée en j : la copie est renvoyée avec les indices d'origine.
+const FIXE = /^(toutes|aucune|les deux|a et b|ni l|les trois|tout cela|ce qui pr[ée]c[èe]de)|ci-dessus|pr[ée]c[ée]dentes?\b/i;
+function melangerOptions(q: Q): Q {
+  const idx = q.o.map((_, i) => i), fixes = idx.filter((i) => FIXE.test(q.o[i].trim()));
+  const ordre = [...melanger(idx.filter((i) => !fixes.includes(i))), ...fixes];
+  return { ...q, o: ordre.map((i) => q.o[i]), a: ordre.indexOf(q.a), ordre };
 }
 
 export default async function Page({ params }: { params: { slug: string } }) {

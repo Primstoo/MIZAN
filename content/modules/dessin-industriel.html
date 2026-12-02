@@ -134,7 +134,35 @@ const OUTILS=[];
 const lireJ = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } };
 const ecrireJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const etat = () => { const S = lireJ(MODULE.cleEtat); S.attempts = S.attempts || {}; S.cards = S.cards || {}; return S; };
-function noter(n, ok) { const S = etat(); (S.attempts[n] = S.attempts[n] || []).push(ok ? 1 : 0); if (S.attempts[n].length > 30) S.attempts[n].shift(); ecrireJ(MODULE.cleEtat, S); }
+// Seules les réponses VÉRIFIÉES par la page comptent pour la maîtrise (QCM, réponses saisies).
+// Les auto-évaluations (flashcards « Je savais », exercices « J'avais juste ») sont gardées à part : elles n'entrent pas dans le calcul.
+// Une même question réussie à nouveau moins de 3 jours après compte pour rien (on mesurerait la mémoire de la réponse, pas la notion).
+// Une erreur compte toujours.
+const ECART_REPRISE = 3;
+function noter(n, ok, o) {
+  o = o || {}; const S = etat();
+  if (o.auto) { S.auto = S.auto || {}; (S.auto[n] = S.auto[n] || []).push(ok ? 1 : 0); if (S.auto[n].length > 30) S.auto[n].shift(); ecrireJ(MODULE.cleEtat, S); return; }
+  if (o.cle && ok) {
+    S.vus = S.vus || {}; const d = S.vus[o.cle];
+    if (d && numJour(jour()) - numJour(d) < ECART_REPRISE) { ecrireJ(MODULE.cleEtat, S); return; }
+    S.vus[o.cle] = jour();
+  }
+  (S.attempts[n] = S.attempts[n] || []).push(ok ? 1 : 0); if (S.attempts[n].length > 30) S.attempts[n].shift(); ecrireJ(MODULE.cleEtat, S);
+}
+// Options et questions mélangées à chaque ouverture : la position de la bonne réponse ne s'apprend plus.
+// Les options qui renvoient aux autres (« Toutes les réponses », « Aucune », « les deux »…) restent à la fin.
+const FIXE = /^(toutes|aucune|les deux|a et b|ni l|les trois|tout cela|ce qui pr[ée]c[èe]de)|ci-dessus|pr[ée]c[ée]dentes?\b/i;
+const melange = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function melangerQCM() {
+  main.querySelectorAll("section.qcm").forEach((sec) => {
+    melange([...sec.querySelectorAll(":scope > .qq")]).forEach((q) => sec.appendChild(q));
+    sec.querySelectorAll(".qq").forEach((qq) => {
+      const ops = [...qq.querySelectorAll(":scope > .opt")], fin = qq.querySelector(".qq-e");
+      const fixes = ops.filter((b) => FIXE.test(b.textContent.trim())), libres = melange(ops.filter((b) => !fixes.includes(b)));
+      [...libres, ...fixes].forEach((b) => qq.insertBefore(b, fin));
+    });
+  });
+}
 // Maîtrisé = au moins 3 essais et 80 % de réussite sur les 5 derniers (règle commune à la plateforme).
 function statut(n) {
   if (MODULE.format === "score10") { const v = lireJ(MODULE.cle)[n]; if (v !== undefined) return [v >= 8 ? "ok" : "fragile", v / 10]; }
@@ -181,7 +209,7 @@ function vueBord() {
   <div class="barre"><i style="width:${NOTIONS.length ? (100 * okN) / NOTIONS.length : 0}%"></i></div>
   ${fr.length ? `<h2>À consolider en priorité</h2><ul class="liste-n">${fr.sort((a, b) => b.imp - a.imp || a.s[1] - b.s[1]).slice(0, 10).map(li).join("")}</ul>` : ""}
   ${jam.length ? `<h2>Pas encore travaillé (les plus importants d'abord)</h2><ul class="liste-n">${jam.sort((a, b) => b.imp - a.imp).slice(0, 10).map(li).join("")}</ul>` : ""}
-  <p style="color:var(--mute);font-size:14px">Une ${MODULE.format === "essais" ? "notion" : "partie"} est maîtrisée après au moins 3 essais (QCM, exercices, flashcards) avec 80 % de réussite sur les 5 derniers.</p>`;
+  <p style="color:var(--mute);font-size:14px">Une ${MODULE.format === "essais" ? "notion" : "partie"} est maîtrisée après au moins 3 réponses vérifiées (QCM, réponses saisies) avec 80 % de réussite sur les 5 dernières. Les flashcards et les exercices que tu notes toi-même t'aident à réviser, mais ne comptent pas. Une question déjà réussie ne recompte qu'après 3 jours.</p>`;
 }
 function vueCartes() {
   if (!file.length) { file = aRevoir(); montre = false; }
@@ -256,7 +284,7 @@ function aller(i) {
   else {
     const c = CHAPS[i], n = nEval(c);
     main.innerHTML = `${c.seance ? `<div class="seance">${c.seance}</div>` : ""}<h1 class="t">${c.t}</h1>${c.html}${n ? `<div class="bilan" id="bilan">Évaluation du chapitre : 0/${n} répondu(s)</div>` : ""}<div class="nx">${i > 0 || MODULE.intro ? `<button class="b" data-go="${i > 0 ? i - 1 : VUES.intro}">← Précédent</button>` : "<span></span>"}${i < CHAPS.length - 1 ? `<button class="b p" data-go="${i + 1}">Chapitre suivant →</button>` : ""}</div>`;
-    lancerOutils();
+    melangerQCM(); lancerOutils();
   }
   scrollTo(0, 0); dessinerNav(); typeset();
 }
@@ -269,7 +297,7 @@ document.addEventListener("click", (e) => {
     if (fc.dataset.fc === "voir") { montre = true; main.innerHTML = vueCartes(); typeset(); return; }
     const i = file.shift(), ok = fc.dataset.fc === "1", S = etat(), k = CARTES[i].k, st = S.cards[k] || { [CHAMP]: CFG_C.depart ?? 0 };
     st[CHAMP] = ok ? Math.min(INTV.length - 1, Math.max(0, st[CHAMP] + 1)) : CFG_C.echec; st.due = dansJours(ok ? INTV[st[CHAMP]] : 1); S.cards[k] = st; ecrireJ(MODULE.cleEtat, S);
-    noter(CARTES[i].n, ok); montre = false; main.innerHTML = vueCartes(); dessinerNav(); typeset(); return;
+    noter(CARTES[i].n, ok, { auto: true }); montre = false; main.innerHTML = vueCartes(); dessinerNav(); typeset(); return;
   }
   const xb = e.target.closest("[data-ex]");
   if (xb) {
@@ -279,21 +307,21 @@ document.addEventListener("click", (e) => {
       const k = Number(ex.dataset.x), it = CHAPS[cur].ex[k], inp = ex.querySelector("input");
       if (!inp.value.trim() || ("x" + k) in rep) return;
       const ok = it.tol !== null ? Math.abs(parseFloat(norm(inp.value)) - parseFloat(it.rep[0])) <= it.tol : it.rep.some((r) => norm(r) === norm(inp.value));
-      rep["x" + k] = ok ? 1 : 0; noter(it.n, ok); inp.disabled = true; xb.disabled = true;
+      rep["x" + k] = ok ? 1 : 0; noter(it.n, ok, { cle: CHAPS[cur].id + ":x" + k }); inp.disabled = true; xb.disabled = true;
       inp.style.borderColor = ok ? "var(--ok)" : "var(--ko)";
       const c = ex.querySelector(".ex-c"); c.hidden = false; c.insertAdjacentHTML("afterbegin", `<p>${ok ? "✔ Bonne réponse." : "✘ Raté."}</p>`);
       bilanChap();
     }
     else if (v === "c") ex.querySelector(".ex-c").hidden = false;
-    else if (!ex.classList.contains("fait")) { ex.classList.add("fait"); noter(CHAPS[cur].ex[Number(ex.dataset.x)].n, v === "1"); xb.parentNode.innerHTML = v === "1" ? "✔ Noté : réussi." : "✘ Noté : à retravailler."; dessinerNav(); }
+    else if (!ex.classList.contains("fait")) { ex.classList.add("fait"); noter(CHAPS[cur].ex[Number(ex.dataset.x)].n, v === "1", { auto: true }); xb.parentNode.innerHTML = v === "1" ? "✔ Noté : réussi." : "✘ Noté : à retravailler."; dessinerNav(); }
     return;
   }
   const o = e.target.closest(".opt"); if (!o) return;
   const qq = o.closest(".qq"), k = Number(qq.dataset.k), c = CHAPS[cur], q = c.qcm[k];
   if (("q" + k) in rep) return;
   rep["q" + k] = Number(o.dataset.o) === q.a ? 1 : 0;
-  noter(q.n, rep["q" + k] === 1);
-  qq.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("bon"); else if (b === o) b.classList.add("faux"); });
+  noter(q.n, rep["q" + k] === 1, { cle: c.id + ":q" + k });
+  qq.querySelectorAll(".opt").forEach((b) => { b.disabled = true; if (Number(b.dataset.o) === q.a) b.classList.add("bon"); else if (b === o) b.classList.add("faux"); });
   const ex = qq.querySelector(".qq-e"); ex.innerHTML = (rep["q" + k] ? "✔ Bonne réponse. " : "✘ Raté. ") + q.e; ex.hidden = false;
   bilanChap();
 });
