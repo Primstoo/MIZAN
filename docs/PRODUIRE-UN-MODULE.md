@@ -131,3 +131,29 @@ Viser **10 à 12 QCM par chapitre**, avec au moins 3 options : ils alimentent au
 | `uml` | `content/sources/uml` (migré) | 7 chapitres + exercices/TD/TP/méthode/examen, 55 diagrammes figés en SVG, 68 QCM, 43 flashcards, 16 questions de cours ; ancienne page dans `uml-outils.html` |
 
 Tous les modules passent désormais par le générateur : `scripts/extraire-notions.cjs` (ancien système) a été supprimé.
+
+## Chaîne v2 : un module qui prépare vraiment à l'examen (D34, 02/12/2026)
+
+Contrôle obligatoire avant publication : `node scripts/controler-module.mjs <slug>` (tableau global : `--tous`). Il refuse un module dont une notion d'importance 5 a moins de 8 items vérifiés ou moins de 2 items « appliquer ».
+
+**Ce qui compte pour la maîtrise** : QCM, exercices avec `reponse:` et générateurs (bloc `outil` qui appelle `noter("<notion>", ok)` avec des valeurs nouvelles à chaque tirage). Les flashcards et les exercices auto-notés aident à réviser mais ne comptent pas.
+
+**Minimum par notion** (items vérifiés / dont « appliquer ») : importance 5 → 8 / 2 ; 4 → 6 / 1 ; 3 → 4 ; 2 → 3 ; 1 → 2.
+
+**Profil d'examen** dans `module.json` :
+
+```json
+"examen": {
+  "source": "annales 2023-2025 + contrôle du 02/12/2026",
+  "duree": "1 h 30",
+  "documents": "non autorisés",
+  "repartition": { "qcm": 30, "cours": 20, "exercices": 50 },
+  "types": ["calcul de sous-réseaux", "en-tête IP à décoder", "configuration NAT Cisco"],
+  "pieges": ["le routeur compte parmi les postes"],
+  "calibre": true
+}
+```
+
+`calibre: false` tant qu'aucun vrai sujet du prof n'a été vu (format déduit des TD).
+
+**Journal des contrôles** `content/sources/<slug>/controles.md` : une ligne par question tombée, `date | question | notion | couverte (oui/partiel/non) | niveau entraîné | action`. Chaque contrôle remonté par un étudiant met à jour le profil d'examen et le module.
