@@ -91,6 +91,10 @@
     "t": "TP 3 · Routage statique (Packet Tracer)"
    },
    {
+    "id": "tp4",
+    "t": "TP 4 · Routage dynamique : RIPv2 et OSPF (Packet Tracer)"
+   },
+   {
     "id": "entrainement",
     "t": "Entraînement : calculs, rédaction, TD inédit"
    }
