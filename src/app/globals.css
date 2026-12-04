@@ -403,3 +403,6 @@ a.cx-google{text-decoration:none}
 .rappel-bandeau { display: grid; gap: .5rem; margin: .75rem 0; }
 .rappel-bandeau p { margin: 0; }
 .rappel-bandeau .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Infos de la fac : filtres */
+a.chip{text-decoration:none}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
