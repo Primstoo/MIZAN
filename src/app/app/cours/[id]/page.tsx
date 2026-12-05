@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { admin, estAdmin } from "@/lib/acces";
+import { admin, estAdmin, estMembre } from "@/lib/acces";
 import { contenuValide } from "@/lib/fac";
 import { partagerCours } from "../../fac/actions";
 import Attente from "./Attente";
@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function Cours({ params }: { params: { id: string } }) {
   if (!/^[0-9a-f-]{36}$/.test(params.id)) notFound();
   const { data: { user } } = await createClient().auth.getUser();
+  if (!(await estMembre(user))) notFound();
   const db = admin();
   const { data: d } = await db.from("documents")
     .select("id, user_id, module_libre, type, semestre, analyse, analyse_note, contenu, partage, etablissement_id, nom_fichier").eq("id", params.id).maybeSingle();
