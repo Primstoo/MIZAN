@@ -15,7 +15,7 @@ const jourAn = (d: string) => new Date(d).toLocaleDateString("fr-FR", { timeZone
 const PAGE = 40;
 
 export default async function Infos({ searchParams }: { searchParams: { q?: string; type?: string; n?: string } }) {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const db = admin();
   const { data: p } = await db.from("profiles").select("etablissement_id, etablissement, semestre").eq("user_id", user!.id).maybeSingle();
   const complet = (await rangEffectif(user!.id, estAdmin(user))) >= 2;

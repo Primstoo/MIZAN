@@ -8,7 +8,8 @@ import { estAdmin } from "@/lib/acces";
 import { rangEffectif } from "@/lib/offres";
 
 export const dynamic = "force-dynamic";
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   return { title: `Examen blanc · ${getModule(params.slug)?.titre ?? ""}` };
 }
 
@@ -40,7 +41,7 @@ function melangerOptions(q: Q): Q {
 export default async function Page({ params }: { params: { slug: string } }) {
   const m = getModule(params.slug);
   if (!m) notFound();
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if ((await rangEffectif(user!.id, estAdmin(user))) < 3) return (
     <main className="page">
       <p className="eyebrow">Examen blanc</p>

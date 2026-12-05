@@ -5,7 +5,8 @@ import { MODULES } from "@/lib/modules";
 import { verrouillerAnnales } from "@/lib/annales";
 
 // Module en mode visiteur : même fichier que pour les membres, sans le pont (ni tuteur, ni synchronisation).
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   // Page du module ou l'une de ses annexes (outils intégrés dans les chapitres).
   const m = MODULES.find((x) => x.fichier === params.file || (x.annexes ?? []).includes(params.file));
   if (!m) return new NextResponse("Module introuvable", { status: 404 });

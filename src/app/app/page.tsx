@@ -12,7 +12,7 @@ import { estMascotte } from "@/components/Mascotte";
 export const metadata = { title: "Aujourd’hui" };
 
 export default async function Aujourdhui() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return <Visiteur />;
   const [p, maitrise] = await Promise.all([chargerParcours(user!), chargerMaitrise(user!)]);
   if (!p.profil) redirect("/app/bienvenue");

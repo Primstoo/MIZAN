@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Cours({ params }: { params: { id: string } }) {
   if (!/^[0-9a-f-]{36}$/.test(params.id)) notFound();
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!(await estMembre(user))) notFound();
   const db = admin();
   const { data: d } = await db.from("documents")

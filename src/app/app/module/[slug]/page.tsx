@@ -8,14 +8,15 @@ import Embleme from "@/components/Embleme";
 // Page d'un cours : sa promesse, ses chiffres et le chemin de ses chapitres.
 // Le contenu s'ouvre encore dans le module d'origine (/app/m/[slug]) en attendant les leçons natives.
 export const dynamic = "force-dynamic";
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   return { title: getModule(params.slug)?.titre.split(" (")[0] ?? "Cours" };
 }
 
 export default async function PageCours({ params }: { params: { slug: string } }) {
   const m = getModule(params.slug);
   if (!m) notFound();
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const [p, maitrise] = await Promise.all([chargerParcours(user!), chargerMaitrise(user!)]);
   const mc = maitrise[m.slug];
   const exam = p.examens.find((e) => e.module_slug === m.slug);

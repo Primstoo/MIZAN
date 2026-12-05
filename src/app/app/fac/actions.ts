@@ -6,7 +6,7 @@ import { estSemestre, importActif, norm, quotaImport, resoudreEtab } from "@/lib
 import { pousserAdmins } from "@/lib/push";
 
 async function moi() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   // Membre obligatoire, comme dans ../actions.ts : un compte sans invitation ne peut ni créer d'établissement ni importer.
   if (!user || !(await estMembre(user))) throw new Error("Accès refusé");
   return user;

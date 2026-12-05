@@ -10,7 +10,7 @@ import { estMascotte } from "@/components/Mascotte";
 export const metadata = { title: "Bienvenue" };
 
 export default async function Bienvenue() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const { profil, examens } = await chargerParcours(user!);
   const db = admin();
   const { data: communes } = await db.from("module_dates").select("module_slug, etablissement_id, exam_date, officielle");

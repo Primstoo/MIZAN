@@ -11,7 +11,7 @@ import Notifications from "./Notifications";
 export const metadata = { title: "Mon compte" };
 
 export default async function Moi() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const p = await chargerParcours(user!);
   const offre = await offreDe(user!.id);
 

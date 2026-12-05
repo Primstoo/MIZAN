@@ -11,7 +11,7 @@ export const metadata = { title: "Ma progression" };
 
 // Maîtrise par module et par chapitre, puis les points faibles à retravailler.
 export default async function Progres() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const db = admin();
   const [maitrise, p, { data: blancs }, { data: reelles }] = await Promise.all([
     chargerMaitrise(user!), chargerParcours(user!),

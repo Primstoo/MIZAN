@@ -12,12 +12,13 @@ import { verrouillerAnnales } from "@/lib/annales";
 // par sécurité, puis on injecte le pont (mizan-bridge.js) en tête de page.
 export const dynamic = "force-dynamic";
 
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   // Un module peut avoir des fichiers annexes (ex. anciens outils interactifs conservés) : même contrôle d'accès.
   const m = MODULES.find((x) => x.fichier === params.file || x.annexes?.includes(params.file));
   if (!m) return new NextResponse("Module introuvable", { status: 404 });
 
-  const supabase = createClient();
+  const supabase = (await createClient());
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return new NextResponse("Connexion requise", { status: 401 });
   if (!(await estMembre(user))) return new NextResponse("Invitation requise", { status: 403 });

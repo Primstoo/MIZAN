@@ -10,7 +10,7 @@ export const metadata = { title: "Infos de la fac · validation" };
 export const dynamic = "force-dynamic";
 
 export default async function InfosAdmin() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!estAdmin(user)) notFound();
   const db = admin();
   const { data: infos, error } = await db.from("fac_infos").select("id, etablissement_id, semestre, type, texte_fr, texte_original, date_evenement, statut, created_at")

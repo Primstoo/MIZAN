@@ -10,7 +10,7 @@ const STATUT: Record<string, string> = { recu: "En cours de vérification", acce
 const TYPE: Record<string, string> = { cours: "Cours", td: "TD", annale: "Annale", autre: "Autre" };
 
 export default async function Contribuer() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const { data: docs } = await admin().from("documents").select("id, nom_fichier, type, module_slug, module_libre, statut, note, created_at")
     .eq("user_id", user!.id).order("created_at", { ascending: false });
   return (

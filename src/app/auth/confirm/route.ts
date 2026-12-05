@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const brut = searchParams.get("type") as EmailOtpType | null;
   const type: EmailOtpType = brut && TYPES.includes(brut) ? brut : "email";
   if (token_hash) {
-    const supabase = createClient();
+    const supabase = (await createClient());
     const { error } = await supabase.auth.verifyOtp({ token_hash, type });
     if (!error) return NextResponse.redirect(`${origin}/app`);
   }

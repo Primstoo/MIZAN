@@ -7,7 +7,7 @@ import { reserverLive, annulerReservation, declarerPaiement } from "../actions";
 export const metadata = { title: "Séances live" };
 
 export default async function Live() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const db = admin();
   const depuis = new Date(Date.now() - 3 * 3600e3).toISOString();
   const [{ data: sessions }, { data: resas }] = await Promise.all([
