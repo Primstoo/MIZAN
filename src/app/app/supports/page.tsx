@@ -15,8 +15,9 @@ type Doc = { id: string; user_id: string; module_libre: string | null; type: str
 const TYPE: Record<string, string> = { cours: "Cours", td: "TD/TP", annale: "Examen", autre: "Autre" };
 const ETAT: Record<string, [string, string]> = { en_cours: ["En traitement", "amber"], incoherent: ["Non reconnu", "bad"], erreur: ["À relancer", "bad"], aucune: ["Reçu", "amber"] };
 
-export default async function Supports({ searchParams }: { searchParams: { s?: string } }) {
-  const supabase = createClient();
+export default async function Supports(props: { searchParams: Promise<{ s?: string }> }) {
+  const searchParams = await props.searchParams;
+  const supabase = (await createClient());
   const { data: { user } } = await supabase.auth.getUser();
   const db = admin();
   const { data: profil } = await db.from("profiles").select("etablissement_id, semestre").eq("user_id", user!.id).maybeSingle();

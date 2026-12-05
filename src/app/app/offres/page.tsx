@@ -9,7 +9,7 @@ export const metadata = { title: "Mon offre" };
 const prix = (v: string | undefined, d: string) => v || d;
 
 export default async function Offres() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   const o = await offreDe(user!.id);
   const chef = estAdmin(user);
   const offres: { id: "free" | "essentiel" | "premium"; nom: string; prix: string; points: string[] }[] = [

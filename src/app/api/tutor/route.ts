@@ -97,7 +97,7 @@ async function* groqFlux(model: string, system: string, msgs: { role: string; te
 }
 
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = (await createClient());
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return err("unauthorized", "Connecte-toi pour utiliser le tuteur", 401);
   if (!(await estMembre(user))) return err("forbidden", "Invitation requise", 403);

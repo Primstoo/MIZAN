@@ -11,7 +11,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 // Valider (après relecture, texte modifiable), rejeter, ou saisir une annonce à la main.
 export async function traiterInfo(form: FormData): Promise<void> {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!estAdmin(user)) throw new Error("Réservé à l'admin");
   const db = admin();
   const id = String(form.get("id") || "");

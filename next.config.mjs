@@ -30,8 +30,10 @@ const nextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "mizan-five-iota.vercel.app" }], destination: "https://toumailearn.app/:path*", permanent: true },
     ];
   },
-  experimental: {
-    outputFileTracingIncludes: { "/app/modules/[file]": ["./content/modules/**/*"] },
+  // La version visiteur lit les mêmes fichiers.
+  outputFileTracingIncludes: {
+    "/app/modules/[file]": ["./content/modules/**/*"],
+    "/decouvrir/fichier/[file]": ["./content/modules/**/*"],
   },
 };
 

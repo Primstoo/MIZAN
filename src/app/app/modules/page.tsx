@@ -11,8 +11,9 @@ export const dynamic = "force-dynamic";
 
 const court = (t: string) => t.split(" (")[0];
 
-export default async function Cours({ searchParams }: { searchParams: { vue?: string } }) {
-  const supabase = createClient();
+export default async function Cours(props: { searchParams: Promise<{ vue?: string }> }) {
+  const searchParams = await props.searchParams;
+  const supabase = (await createClient());
   const { data: { user } } = await supabase.auth.getUser();
   const [{ data: prog }, p, maitrise] = await Promise.all([
     supabase.from("progress").select("module_slug, updated_at").order("updated_at", { ascending: false }),

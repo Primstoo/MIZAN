@@ -4,11 +4,13 @@ import ModuleFrame from "@/components/ModuleFrame";
 
 // Le module d'origine (HTML autonome) est affiché en plein écran.
 // ModuleFrame synchronise sa progression ; le pont (public/mizan-bridge.js) lui fournit le tuteur.
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   return { title: getModule(params.slug)?.titre ?? "Module" };
 }
 
-export default function ModulePage({ params }: { params: { slug: string } }) {
+export default async function ModulePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const m = getModule(params.slug);
   if (!m) notFound();
   return (

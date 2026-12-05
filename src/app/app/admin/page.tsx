@@ -19,7 +19,7 @@ const jourMoins = (n: number) => jourMaroc(new Date(Date.now() - n * 864e5));
 export const metadata = { title: "Suivi du pilote" };
 
 export default async function Suivi() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!estAdmin(user)) notFound();
   const db = admin();
   const [{ data: membres }, { data: prog }, { data: usage }, { data: invites }, { data: dates }, { data: sessions }, { data: resas }] = await Promise.all([

@@ -2,13 +2,16 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { MODULES } from "@/lib/modules";
+import { verrouillerAnnales } from "@/lib/annales";
 
 // Module en mode visiteur : même fichier que pour les membres, sans le pont (ni tuteur, ni synchronisation).
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   // Page du module ou l'une de ses annexes (outils intégrés dans les chapitres).
   const m = MODULES.find((x) => x.fichier === params.file || (x.annexes ?? []).includes(params.file));
   if (!m) return new NextResponse("Module introuvable", { status: 404 });
-  const html = await readFile(path.join(process.cwd(), "content", "modules", params.file), "utf8");
+  // Visiteur = offre gratuite : annales et examens blancs retirés côté serveur, comme dans /app/modules.
+  const html = verrouillerAnnales(await readFile(path.join(process.cwd(), "content", "modules", params.file), "utf8"), m.titre);
   // Ni le module ni ses annexes ne doivent apparaître seuls dans Google : seule la page /decouvrir/<module> est indexée.
   const entetes = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Frame-Options": "SAMEORIGIN", "X-Robots-Tag": "noindex" };
   if (params.file !== m.fichier) return new NextResponse(html, { headers: entetes });

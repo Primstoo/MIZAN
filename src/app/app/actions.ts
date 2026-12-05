@@ -25,7 +25,7 @@ const lienSur = (v: FormDataEntryValue | null) => { const t = String(v || "").tr
 
 export async function rejoindre(_prev: string, form: FormData): Promise<string> {
   const code = String(form.get("code") || "").trim().toUpperCase();
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return "Connecte-toi d'abord.";
   if (!code) return "Entre ton code.";
   if (await estMembre(user)) redirect("/app"); // déjà membre : on ne consomme pas de place
@@ -45,7 +45,7 @@ export async function rejoindre(_prev: string, form: FormData): Promise<string> 
 }
 
 export async function creerInvitation(): Promise<void> {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!(await estMembre(user))) return;
   const db = admin();
   const { count } = await db.from("invites").select("code", { count: "exact", head: true }).eq("owner", user!.id);
@@ -57,7 +57,7 @@ export async function creerInvitation(): Promise<void> {
 
 // ---------- Parcours ----------
 async function moi() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user || !(await estMembre(user))) throw new Error("Accès refusé");
   return user;
 }
@@ -137,7 +137,7 @@ export async function annulerReservation(form: FormData): Promise<void> {
 
 // ---------- Admin : séances live ----------
 async function chef() {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!estAdmin(user)) throw new Error("Réservé à l'admin");
 }
 
@@ -405,7 +405,7 @@ export async function changerMascotte(form: FormData): Promise<void> {
 // L'appli installée (ouverte depuis son icône) le note sur le compte : le guide d'installation disparaît alors du navigateur.
 export async function marquerInstallee(plateforme: string): Promise<void> {
   if (!["ios", "android", "ordi"].includes(plateforme)) return;
-  const sb = createClient();
+  const sb = (await createClient());
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
   const deja = Array.isArray(user.user_metadata?.appli) ? (user.user_metadata.appli as unknown[]).filter((x): x is string => typeof x === "string") : [];
