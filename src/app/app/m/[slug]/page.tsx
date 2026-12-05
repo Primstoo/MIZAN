@@ -9,7 +9,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   return { title: getModule(params.slug)?.titre ?? "Module" };
 }
 
-export default function ModulePage({ params }: { params: { slug: string } }) {
+export default async function ModulePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const m = getModule(params.slug);
   if (!m) notFound();
   return (

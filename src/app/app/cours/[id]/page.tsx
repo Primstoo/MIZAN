@@ -9,7 +9,8 @@ import Lecteur from "./Lecteur";
 export const metadata = { title: "Cours" };
 export const dynamic = "force-dynamic";
 
-export default async function Cours({ params }: { params: { id: string } }) {
+export default async function Cours(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   if (!/^[0-9a-f-]{36}$/.test(params.id)) notFound();
   const { data: { user } } = await (await createClient()).auth.getUser();
   if (!(await estMembre(user))) notFound();

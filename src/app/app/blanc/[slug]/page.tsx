@@ -38,7 +38,8 @@ function melangerOptions(q: Q): Q {
   return { ...q, o: ordre.map((i) => q.o[i]), a: ordre.indexOf(q.a), ordre };
 }
 
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const m = getModule(params.slug);
   if (!m) notFound();
   const { data: { user } } = await (await createClient()).auth.getUser();

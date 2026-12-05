@@ -13,7 +13,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   return { title: getModule(params.slug)?.titre.split(" (")[0] ?? "Cours" };
 }
 
-export default async function PageCours({ params }: { params: { slug: string } }) {
+export default async function PageCours(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const m = getModule(params.slug);
   if (!m) notFound();
   const { data: { user } } = await (await createClient()).auth.getUser();
