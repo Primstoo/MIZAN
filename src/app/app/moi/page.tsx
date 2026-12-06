@@ -24,6 +24,7 @@ export default async function Moi() {
 
       <div className="tl-liste">
         <a href="/app/supports"><span>Mes supports</span><small>Déposer un cours</small></a>
+        <a href="/app/infos"><span>Infos de la fac</span><small>Annonces de ta promo</small></a>
         <a href="/app/progres"><span>Ma progression</span><small>Voir</small></a>
         <a href="/app/offres"><span>Mon offre</span><small>{NOMS[offre.plan]}</small></a>
       </div>

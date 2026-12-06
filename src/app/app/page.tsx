@@ -7,9 +7,21 @@ import Notifications from "./moi/Notifications";
 import Toumai from "@/components/Toumai";
 import { cartesDuJour, type Carte } from "@/lib/conseils";
 import { estMascotte } from "@/components/Mascotte";
+import { admin } from "@/lib/acces";
+import { apercu, LIBELLE_INFO, type TypeInfo } from "@/lib/infos";
 
 // « Aujourd'hui » : la note prévue comme boussole, la séance du jour, puis ce qui coûte des points.
 export const metadata = { title: "Aujourd’hui" };
+
+type InfoFac = { type: TypeInfo; texte_fr: string };
+async function derniereInfo(etab: string | null | undefined, semestre: string | null | undefined): Promise<InfoFac | null> {
+  if (!etab) return null;
+  const depuis = new Date(Date.now() - 14 * 864e5).toISOString();
+  let req = admin().from("fac_infos").select("type, texte_fr").eq("etablissement_id", etab).eq("statut", "publiee").gte("created_at", depuis);
+  if (semestre && /^[SM]\d{1,2}$/.test(semestre)) req = req.or(`semestre.is.null,semestre.eq.${semestre}`);
+  const { data } = await req.order("created_at", { ascending: false }).limit(1);
+  return (data?.[0] as InfoFac | undefined) ?? null;
+}
 
 export default async function Aujourdhui() {
   const { data: { user } } = await (await createClient()).auth.getUser();
@@ -32,6 +44,8 @@ export default async function Aujourdhui() {
   const cartes: Carte[] = !cible ? cartesDuJour()
     : !note ? [{ etiquette: "Toumaï te dit", texte: "Un premier quiz de 5 minutes, et je te dis où tu en es.", action: { label: "Faire un quiz", href: `/app/m/${cible.module_slug}` } }, ...cartesDuJour()]
     : [...(faible ? [{ etiquette: "Toumaï te dit", texte: faible.statut === "fragile" ? `${faible.t} te coûte des points : ${Math.round((faible.score ?? 0) * 100)} % de réussite. On le revoit 10 minutes ?` : `${faible.t} n'est pas encore vu. On s'y met 10 minutes ?`, action: { label: "Revoir maintenant", href: `/app/module/${cible.module_slug}` } }] : []), ...(fait ? cartesDuJour() : [])];
+  // Dernière info de la fac (Miroir Darija) des 14 derniers jours, pour son établissement et son semestre.
+  const info = await derniereInfo(p.profil.etablissement_id, p.profil.semestre);
   const duree = p.profil.minutes_jour >= 120 ? "2 h" : p.profil.minutes_jour + " min";
 
   return (
@@ -41,6 +55,12 @@ export default async function Aujourdhui() {
         {cible && <strong className="tl-compte">Examen {cible.estimee ? "≈ " : ""}dans {cible.reste} jour{cible.reste > 1 ? "s" : ""}</strong>}
       </header>
       <Notifications bandeau />
+      {info && (
+        <a href="/app/infos" className="tl-pastille" style={{ display: "block", padding: "10px 16px", margin: "12px 0", fontWeight: 400 }}>
+          <strong>Infos de la fac · {LIBELLE_INFO[info.type]}</strong><br />
+          <span className="small">{apercu(info.texte_fr)}</span> <span className="small muted">Tout voir ›</span>
+        </a>
+      )}
 
       {cible && (
         <section className="tl-note">
