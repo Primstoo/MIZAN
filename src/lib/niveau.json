@@ -3760,5 +3760,84 @@
    "a": 0,
    "e": "x se simplifie en 1."
   }
+ ],
+ "algo-c-ests": [
+  {
+   "n": "algorithmique",
+   "q": "Un algorithme doit être…",
+   "o": [
+    "fini, ordonné et déterminé",
+    "rapide, court et écrit en C",
+    "infini et répétitif"
+   ],
+   "a": 0,
+   "e": "Définition de la diapo 6."
+  },
+  {
+   "n": "bases-c",
+   "q": "La fonction par laquelle commence l'exécution est…",
+   "o": [
+    "main",
+    "printf",
+    "include"
+   ],
+   "a": 0,
+   "e": "Point d'entrée."
+  },
+  {
+   "n": "boucles",
+   "q": "Dans for (init; cond; modif), l'initialisation est exécutée…",
+   "o": [
+    "une seule fois, au début",
+    "à chaque tour",
+    "à la fin"
+   ],
+   "a": 0,
+   "e": "Diapo 24."
+  },
+  {
+   "n": "tableaux",
+   "q": "int notes[5]; crée…",
+   "o": [
+    "5 cases d'entiers, notes[0] à notes[4]",
+    "5 cases, notes[1] à notes[5]",
+    "6 cases, notes[0] à notes[5]"
+   ],
+   "a": 0,
+   "e": "Indices à partir de 0."
+  },
+  {
+   "n": "matrices",
+   "q": "Dans M[i][j], i désigne…",
+   "o": [
+    "la ligne",
+    "la colonne",
+    "la taille"
+   ],
+   "a": 0,
+   "e": "Diapo 8."
+  },
+  {
+   "n": "fonctions",
+   "q": "Une fonction qui affiche un message sans rien renvoyer a pour type…",
+   "o": [
+    "void",
+    "int",
+    "return"
+   ],
+   "a": 0,
+   "e": "Pas de valeur de retour."
+  },
+  {
+   "n": "exercices-examen-blanc",
+   "q": "Pour le maximum de trois nombres, on commence par…",
+   "o": [
+    "max ← a",
+    "max ← 0",
+    "max ← a + b + c"
+   ],
+   "a": 0,
+   "e": "Puis on compare b et c."
+  }
  ]
 }

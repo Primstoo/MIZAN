@@ -1,0 +1,29 @@
+{
+  "titre": "Culture digitale · Algorithmique et programmation en C",
+  "prof": "Hafsa Harrak",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "algo-c-ests.html",
+  "cle": "algo_c_ests_scores",
+  "resume": "Informatique des filières GEII et Génie industriel (S1) : algorithmique en pseudo-code, bases du langage C, boucles, tableaux, matrices et fonctions, avec les exercices des diapos corrigés et testés.",
+  "conventions": "Module « Culture digitale » : Informatique, Algorithmique et programmation en langage C, préparé par Hafsa Harrak, EST Salé, filières GEII et GIND, 2026-2027. Partie I : initiation à l'algorithmique (pseudo-code : ALGORITHME, Variables, DEBUT/FIN, ←, Lire, Écrire, Si/Alors/Sinon/FinSi, Selon, Pour, TantQue, Répéter/Jusqu'à). Partie II : programmation en C (types, formats %d %f %lf %c %s, scanf avec &, opérateurs, bibliothèques, for/while/do...while, break/continue). Chapitres suivants : tableaux à une dimension, matrices (tableaux à deux dimensions), fonctions (avec retour, void, paramètres formels et effectifs, prototype, variables locales). Les exemples C du module sont compilés et exécutés (gcc) ; ceux qui lisent au clavier ne sont pas exécutés.",
+  "intro": "Ce module suit **les diapos d'algorithmique et de langage C** de la filière GEII-GIND de l'EST Salé : pseudo-code, bases du C, boucles, tableaux, matrices et fonctions.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et recopie chaque programme dans un compilateur (Code::Blocks, ou un compilateur en ligne).\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Refais les exercices des diapos seul, puis compare avec les corrigés.\n\n**Ce qui est sûr** : chaque programme affiché ici a été compilé et exécuté, et la sortie montrée est la sortie réelle.\n**À savoir** : deux erreurs des diapos sont signalées dans les chapitres (format d'affichage d'un double, moyenne calculée en division entière).",
+  "examen": {
+    "source": "exercices des diapos (aucun sujet fourni)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["écrire un algorithme en pseudo-code", "traduire un algorithme en C", "boucle de saisie contrôlée", "parcours d'un tableau : somme, maximum, recherche", "parcours d'une matrice et de ses diagonales", "écrire une fonction avec ou sans retour"],
+    "pieges": ["= et ==", "oublier & dans scanf", "indice hors limites (i <= n)", "division entière entre deux int"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-algorithmique.md",
+    "02-bases-c.md",
+    "03-boucles.md",
+    "04-tableaux.md",
+    "05-matrices.md",
+    "06-fonctions.md",
+    "07-exercices-examen-blanc.md"
+  ]
+}

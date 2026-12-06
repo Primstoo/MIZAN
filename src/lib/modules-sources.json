@@ -108,6 +108,24 @@
     "annexes": []
   },
   {
+    "slug": "algo-c-ests",
+    "titre": "Culture digitale · Algorithmique et programmation en C",
+    "prof": "Hafsa Harrak",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "algo-c-ests.html",
+    "resume": "Informatique des filières GEII et Génie industriel (S1) : algorithmique en pseudo-code, bases du langage C, boucles, tableaux, matrices et fonctions, avec les exercices des diapos corrigés et testés.",
+    "cles": [
+      "algo_c_ests_scores",
+      "algo_c_ests_scores_etat",
+      "mzt-algo-c-ests*"
+    ],
+    "cle": "algo_c_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
+    "annexes": []
+  },
+  {
     "slug": "culture-digitale",
     "titre": "Culture digitale (Digital skills)",
     "prof": "",

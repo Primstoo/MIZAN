@@ -3769,5 +3769,58 @@
     "g": "cours"
    }
   ]
+ },
+ "algo-c-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "algorithmique",
+    "t": "Initiation à l'algorithmique · pseudo-code",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "bases-c",
+    "t": "Les bases du langage C · types, formats, opérateurs, tests",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "boucles",
+    "t": "Les boucles en C · for, while, do...while, break et continue",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tableaux",
+    "t": "Les tableaux à une dimension",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "matrices",
+    "t": "Les matrices (tableaux à deux dimensions)",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "fonctions",
+    "t": "Les fonctions en C · retour, void, paramètres, prototype",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "exercices-examen-blanc",
+    "t": "Exercices des diapos corrigés et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }
