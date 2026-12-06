@@ -3839,5 +3839,84 @@
    "a": 0,
    "e": "Puis on compare b et c."
   }
+ ],
+ "dessin-industriel-ests": [
+  {
+   "n": "projections-vues",
+   "q": "En méthode européenne, la vue de droite se place…",
+   "o": [
+    "à droite de la vue de face",
+    "à gauche de la vue de face",
+    "au-dessus de la vue de face"
+   ],
+   "a": 1,
+   "e": "L'objet est entre l'observateur et le plan."
+  },
+  {
+   "n": "coupes-sections",
+   "q": "Une coupe sert à montrer…",
+   "o": [
+    "les formes intérieures d'une pièce",
+    "les dimensions d'une pièce",
+    "la couleur de la matière"
+   ],
+   "a": 0,
+   "e": "Sans pointillés illisibles."
+  },
+  {
+   "n": "tolerances-ajustements",
+   "q": "L'intervalle de tolérance d'un arbre vaut…",
+   "o": [
+    "es − ei",
+    "es + ei",
+    "CN − ei"
+   ],
+   "a": 0,
+   "e": "Différence des écarts."
+  },
+  {
+   "n": "cotation",
+   "q": "Les cotes fonctionnelles sont précises…",
+   "o": [
+    "au dixième de millimètre",
+    "au centième ou au millième de mm",
+    "au millimètre près seulement"
+   ],
+   "a": 1,
+   "e": "Surfaces de contact."
+  },
+  {
+   "n": "revision-examen-blanc",
+   "q": "Une pièce de 360 mm sur une zone utile de 277 mm : quelle échelle ?",
+   "o": [
+    "1:1",
+    "1:2",
+    "2:1"
+   ],
+   "a": 1,
+   "e": "180 mm tient sur la feuille."
+  },
+  {
+   "n": "bases-formats-traits",
+   "q": "Le dessin qui définit entièrement une seule pièce est…",
+   "o": [
+    "le dessin de définition",
+    "le dessin d'ensemble",
+    "la vue éclatée"
+   ],
+   "a": 0,
+   "e": "Cotes, tolérances, états de surface."
+  },
+  {
+   "n": "filetages-perspectives",
+   "q": "Un écrou est…",
+   "o": [
+    "fileté",
+    "taraudé",
+    "alésé"
+   ],
+   "a": 1,
+   "e": "Taraudage = filet intérieur."
+  }
  ]
 }

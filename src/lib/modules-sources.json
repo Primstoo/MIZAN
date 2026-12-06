@@ -162,6 +162,24 @@
     "annexes": []
   },
   {
+    "slug": "dessin-industriel-ests",
+    "titre": "Initiation au dessin industriel",
+    "prof": "A. Zine",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "dessin-industriel-ests.html",
+    "resume": "Dessin industriel de 1re année (S1) : types de dessins, formats, traits et échelles, projections et vues, coupes et sections, filetages, perspectives, tolérances et ajustements ISO, cotation fonctionnelle et chaînes de cotes.",
+    "cles": [
+      "dessin_industriel_ests_scores",
+      "dessin_industriel_ests_scores_etat",
+      "mzt-dessin-industriel-ests*"
+    ],
+    "cle": "dessin_industriel_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
+    "annexes": []
+  },
+  {
     "slug": "procedes-fabrication-ests",
     "titre": "Matériaux et procédés de fabrication",
     "prof": "",

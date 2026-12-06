@@ -1,0 +1,29 @@
+{
+  "titre": "Initiation au dessin industriel",
+  "prof": "A. Zine",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "dessin-industriel-ests.html",
+  "cle": "dessin_industriel_ests_scores",
+  "resume": "Dessin industriel de 1re année (S1) : types de dessins, formats, traits et échelles, projections et vues, coupes et sections, filetages, perspectives, tolérances et ajustements ISO, cotation fonctionnelle et chaînes de cotes.",
+  "conventions": "Cours « Initiation au dessin industriel » assuré par A. Zine, École Supérieure de Technologie de Salé (Université Mohammed V), présentation de 205 diapos. Projection européenne (l'objet est entre l'observateur et le plan ; la vue de droite se place à gauche de la vue de face). Traits : continu fort (contours visibles), interrompu fin (contours cachés), continu fin (hachures, cotation), mixte fin (axes), continu fin à main levée (interruption). Tolérances : es/ei pour les arbres, ES/EI pour les alésages, IT = es − ei ; ISO : lettre majuscule = alésage, minuscule = arbre, qualité 5 à 16. Ajustements dans le système à alésage normal H. Cotation : cotes en mm sans unité, chaîne minimale de cotes, surfaces terminales en bleu, zones de contact en rouge.",
+  "intro": "Ce module suit **le cours d'initiation au dessin industriel de l'EST Salé** : lire et produire un dessin technique, de la mise en page jusqu'à la cotation fonctionnelle.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre avec une feuille et un crayon : refais chaque petit schéma.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Refais les calculs de tolérances et de jeux seul.\n\n**Ce qui est sûr** : les règles suivent le cours ; les calculs de tolérances et d'ajustements ont été refaits.\n**À savoir** : le dessin s'apprend surtout en dessinant ; les schémas d'ici sont simplifiés. Deux erreurs des diapos sont signalées (vue arrière, jeu maxi de l'ajustement H6/p6).",
+  "examen": {
+    "source": "diapos du cours (aucun sujet fourni)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["placer les vues en projection européenne", "choisir et représenter une coupe", "calculer cotes maxi, mini, moyenne et IT", "nature d'un ajustement, jeu maxi et jeu mini", "tracer une chaîne minimale de cotes"],
+    "pieges": ["vue de droite placée à gauche de la vue de face", "hachures qui traversent un trait fort", "jeu maxi = alésage maxi − arbre mini"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-bases-formats-traits.md",
+    "02-projections-vues.md",
+    "03-coupes-sections.md",
+    "04-filetages-perspectives.md",
+    "05-tolerances-ajustements.md",
+    "06-cotation.md",
+    "07-revision-examen-blanc.md"
+  ]
+}

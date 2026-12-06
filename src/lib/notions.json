@@ -3822,5 +3822,58 @@
     "g": "cours"
    }
   ]
+ },
+ "dessin-industriel-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "bases-formats-traits",
+    "t": "Le dessin technique · types de dessins, formats, traits, échelles",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "projections-vues",
+    "t": "Projections orthogonales · les vues et leur position",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "coupes-sections",
+    "t": "Coupes et sections",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "filetages-perspectives",
+    "t": "Filetages, taraudages et perspectives",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "tolerances-ajustements",
+    "t": "Tolérances dimensionnelles et ajustements ISO",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "cotation",
+    "t": "Cotation fonctionnelle, chaînes de cotes et règles de cotation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "revision-examen-blanc",
+    "t": "Révision et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }
