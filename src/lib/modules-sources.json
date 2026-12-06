@@ -108,6 +108,24 @@
     "annexes": []
   },
   {
+    "slug": "procedes-fabrication-ests",
+    "titre": "Matériaux et procédés de fabrication",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "procedes-fabrication-ests.html",
+    "resume": "Matériaux et procédés de fabrication de Génie industriel (S1) : propriétés des matériaux, composites, aciers et leur désignation, traitements thermiques, fonderie et mise en forme par déformation plastique, avec les questions de cours corrigées.",
+    "cles": [
+      "procedes_ests_scores",
+      "procedes_ests_scores_etat",
+      "mzt-procedes-fabrication-ests*"
+    ],
+    "cle": "procedes_ests_scores",
+    "format": "score10",
+    "chapitres": 8,
+    "annexes": []
+  },
+  {
     "slug": "mecanique-point",
     "titre": "Mécanique du point",
     "prof": "Pr M. Driouich",
@@ -177,6 +195,24 @@
     "cle": "thermodynamique_scores",
     "format": "score10",
     "chapitres": 10,
+    "annexes": []
+  },
+  {
+    "slug": "thermo-appliquee-ests",
+    "titre": "Thermodynamique appliquée",
+    "prof": "Pr F. E. Ramadan",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "thermo-appliquee-ests.html",
+    "resume": "Thermodynamique appliquée de Génie industriel (S1) : variables d'état, travail et chaleur, premier et second principes, machines thermiques, changement de phase et machine frigorifique du TP (R134a).",
+    "cles": [
+      "thermo_ests_scores",
+      "thermo_ests_scores_etat",
+      "mzt-thermo-appliquee-ests*"
+    ],
+    "cle": "thermo_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
     "annexes": []
   },
   {

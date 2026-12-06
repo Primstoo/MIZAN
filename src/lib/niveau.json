@@ -3264,5 +3264,174 @@
    "a": 0,
    "e": "Cénozoïque."
   }
+ ],
+ "thermo-appliquee-ests": [
+  {
+   "n": "travail-chaleur",
+   "q": "Lors d'une compression, le travail reçu par le gaz est…",
+   "o": [
+    "positif",
+    "négatif",
+    "nul"
+   ],
+   "a": 0,
+   "e": "$dV < 0$ donc $\\delta W = -P\\,dV > 0$."
+  },
+  {
+   "n": "premier-principe",
+   "q": "Le premier principe s'écrit…",
+   "o": [
+    "$\\Delta U = W + Q$",
+    "$\\Delta U = W - Q$",
+    "$\\Delta U = Q / W$"
+   ],
+   "a": 0,
+   "e": "Convention du cours : $W$ et $Q$ reçus comptent positivement."
+  },
+  {
+   "n": "machines-thermiques",
+   "q": "Pour un moteur thermique, selon la convention du cours…",
+   "o": [
+    "$W < 0$ et $Q_c > 0$",
+    "$W > 0$ et $Q_c > 0$",
+    "$W < 0$ et $Q_c < 0$"
+   ],
+   "a": 0,
+   "e": "Il reçoit de la chaleur du chaud et fournit du travail."
+  },
+  {
+   "n": "changement-phase-frigo",
+   "q": "Dans l'évaporateur d'un frigo, le fluide…",
+   "o": [
+    "reçoit de la chaleur et s'évapore",
+    "cède de la chaleur et se condense",
+    "reçoit du travail"
+   ],
+   "a": 0,
+   "e": "Il prend la chaleur à l'intérieur du frigo."
+  },
+  {
+   "n": "bases-variables-etat",
+   "q": "Un gaz enfermé dans un cylindre à piston étanche est un système…",
+   "o": [
+    "isolé",
+    "fermé",
+    "ouvert"
+   ],
+   "a": 1,
+   "e": "Il peut recevoir du travail (piston) et de la chaleur, mais pas de matière."
+  },
+  {
+   "n": "second-principe-entropie",
+   "q": "L'entropie créée d'une transformation irréversible est…",
+   "o": [
+    "nulle",
+    "strictement positive",
+    "négative"
+   ],
+   "a": 1,
+   "e": "$S_c > 0$ pour une transformation irréversible."
+  },
+  {
+   "n": "examen-blanc",
+   "q": "Sur un cycle de trois étapes, $\\Delta U_1 = 200$ J et $\\Delta U_2 = -50$ J. $\\Delta U_3$ vaut…",
+   "o": [
+    "150 J",
+    "−150 J",
+    "250 J"
+   ],
+   "a": 1,
+   "e": "La somme sur un cycle est nulle."
+  }
+ ],
+ "procedes-fabrication-ests": [
+  {
+   "n": "proprietes-materiaux",
+   "q": "La ténacité est la résistance…",
+   "o": [
+    "à la pénétration d'un poinçon",
+    "à la propagation d'une fissure",
+    "à la corrosion"
+   ],
+   "a": 1,
+   "e": "À ne pas confondre avec la dureté."
+  },
+  {
+   "n": "aciers-designation",
+   "q": "La limite entre acier et fonte est d'environ…",
+   "o": [
+    "0,6 % de carbone",
+    "2,1 % de carbone",
+    "10,5 % de carbone"
+   ],
+   "a": 1,
+   "e": "Au-delà de 2,1 % de C, on parle de fonte."
+  },
+  {
+   "n": "traitements-thermiques",
+   "q": "La trempe consiste essentiellement en…",
+   "o": [
+    "un chauffage lent",
+    "un refroidissement rapide après austénitisation",
+    "un maintien à température ambiante"
+   ],
+   "a": 1,
+   "e": "C'est la vitesse de refroidissement qui durcit."
+  },
+  {
+   "n": "moulage-fonderie",
+   "q": "Le moulage en sable utilise un moule…",
+   "o": [
+    "non permanent",
+    "permanent",
+    "métallique"
+   ],
+   "a": 0,
+   "e": "Le sable est détruit pour sortir la pièce."
+  },
+  {
+   "n": "deformation-plastique",
+   "q": "Le laminage réduit l'épaisseur grâce à…",
+   "o": [
+    "deux cylindres tournant en sens inverse",
+    "un poinçon et une matrice",
+    "une filière où l'on pousse le métal"
+   ],
+   "a": 0,
+   "e": "Compression entre les rouleaux."
+  },
+  {
+   "n": "familles-composites",
+   "q": "Dans un composite, ce sont surtout les fibres qui…",
+   "o": [
+    "portent les efforts",
+    "protègent de l'humidité",
+    "donnent la couleur"
+   ],
+   "a": 0,
+   "e": "Le renfort apporte rigidité et résistance."
+  },
+  {
+   "n": "questions-de-cours",
+   "q": "La bonne définition de la dureté est…",
+   "o": [
+    "la capacité à absorber un choc",
+    "la résistance à la pénétration locale",
+    "l'aptitude à s'allonger"
+   ],
+   "a": 1,
+   "e": "Mesurée par Brinell, Vickers ou Rockwell."
+  },
+  {
+   "n": "conception-fabrication",
+   "q": "Dans quelle phase fixe-t-on les tolérances et les états de surface ?",
+   "o": [
+    "conception de principe",
+    "conception préliminaire",
+    "conception détaillée"
+   ],
+   "a": 2,
+   "e": "C'est la phase qui prépare la fabrication et le contrôle."
+  }
  ]
 }

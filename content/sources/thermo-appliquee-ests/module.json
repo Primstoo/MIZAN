@@ -1,0 +1,30 @@
+{
+  "titre": "Thermodynamique appliquée",
+  "prof": "Pr F. E. Ramadan",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "thermo-appliquee-ests.html",
+  "cle": "thermo_ests_scores",
+  "maths": true,
+  "resume": "Thermodynamique appliquée de Génie industriel (S1) : variables d'état, travail et chaleur, premier et second principes, machines thermiques, changement de phase et machine frigorifique du TP (R134a).",
+  "conventions": "Cours « Thermodynamique appliquée » de la Pr Fatima Ezzahra Ramadan, EST Salé (Université Mohammed V), filière Génie industriel (GInd), semestre 1, 2026-2027. Convention de signe du cours : W > 0 et Q > 0 quand le système reçoit. δW = −P dV. Capacités molaires Cp, Cv ; massiques cp, cv ; γ = Cp/Cv ; relation de Mayer Cp − Cv = R. Rendement η = −W/Qc ; COP réfrigérateur = QF/W ; COP pompe à chaleur = −Qc/W. Températures toujours en kelvins dans les formules de Carnot. TP : machine frigorifique à compression, tables du R134a (HFC-134a) en kJ/kg.",
+  "intro": "Ce module suit **le cours de Thermodynamique appliquée de la Pr Ramadan** (GInd, S1) : les outils mathématiques, le chapitre I (bases de la thermodynamique) et le chapitre II (machines), puis **le TP sur la machine frigorifique** avec les tables du R134a.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre : avant de commencer, comment l'aborder, puis les idées une à une.\n2. Refais chaque exemple chiffré, calculatrice à côté.\n3. Fais le QCM : **8/10 = chapitre maîtrisé**.\n4. Termine par l'examen blanc.\n\n**Convention à garder en tête** : tout ce que le système **reçoit** est compté **positif**.\n\n**Ce qui est sûr** : les formules suivent les diapositives du cours et les calculs ont été vérifiés.\n**À vérifier** : beaucoup de diapositives sont des images ; les explications et les corrigés sont une rédaction ToumaiLearn. Aucun sujet d'examen de l'EST Salé n'a été fourni : le format de l'examen blanc est supposé.",
+  "examen": {
+    "source": "aucun sujet fourni : format déduit des exercices du cours",
+    "duree": "1 h 30 (supposé)",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "cours": 30, "exercices": 70 },
+    "types": ["travail sur trois chemins entre deux états", "chaleur à pression constante d'un gaz parfait", "rendement et COP de Carnot", "bilan d'une machine frigorifique avec enthalpies"],
+    "pieges": ["températures en °C dans les formules de Carnot", "signe de W pour une compression", "W et Q dépendent du chemin, pas ΔU"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-bases-variables-etat.md",
+    "02-travail-chaleur.md",
+    "03-premier-principe.md",
+    "04-second-principe-entropie.md",
+    "05-machines-thermiques.md",
+    "06-changement-phase-frigo.md",
+    "07-examen-blanc.md"
+  ]
+}

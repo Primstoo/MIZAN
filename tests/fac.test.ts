@@ -49,11 +49,13 @@ describe("établissement choisi à l'inscription → cours de sa fac", () => {
     ["École Nationale des Sciences Appliquées Béni Mellal (ENSA Béni Mellal)", null],
     ["Faculté des Sciences et Techniques Al Hoceima (FST Al Hoceima)", null],
     ["Faculté Polydisciplinaire de Khouribga (FP Khouribga)", null],
-    ["École Supérieure de Technologie Salé (EST Salé)", null],
+    ["École Supérieure de Technologie Salé (EST Salé)", "EST Salé"],
+    ["École Supérieure de Technologie Fkih Ben Salah (EST Fkih Ben Salah)", null],
+    ["Faculté des Sciences Juridiques, Économiques et Sociales Salé (FSJES Salé)", null],
   ];
   for (const [nom, code] of attendu) {
     it(nom, () => {
-      for (const c of ["FSABM", "FST Béni Mellal", "ENSA Al Hoceima"]) expect(memeEtablissement(nom, c), c).toBe(c === code);
+      for (const c of ["FSABM", "FST Béni Mellal", "ENSA Al Hoceima", "EST Salé"]) expect(memeEtablissement(nom, c), c).toBe(c === code);
       expect(memeEtablissement(nom, GENERALISTE)).toBe(true);
     });
   }

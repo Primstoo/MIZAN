@@ -30,6 +30,7 @@ const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const ALIAS: Record<string, string[]> = {
   FSABM: ["fsabm", "fpbm", "polydisciplinaire de beni mellal", "polydisciplinaire beni mellal"],
   "FST Béni Mellal": ["fst · beni mellal", "fst beni mellal", "fst de beni mellal", "fstbm", "sciences et techniques de beni mellal", "sciences et techniques beni mellal"],
+  "EST Salé": ["est sale", "est · sale", "est de sale", "technologie sale", "technologie de sale"],
   "ENSA Al Hoceima": ["ensa al hoceima", "ensa · al hoceima", "ensa d'al hoceima", "ensa al-hoceima", "ensah"],
 };
 // Cours généralistes (non liés à un prof) : proposés quel que soit l'établissement.

@@ -3439,5 +3439,117 @@
     "g": "cours"
    }
   ]
+ },
+ "thermo-appliquee-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "bases-variables-etat",
+    "t": "Outils mathématiques, système et variables d'état",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "travail-chaleur",
+    "t": "Travail des forces de pression et chaleur",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "premier-principe",
+    "t": "Premier principe, enthalpie et gaz parfait",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "second-principe-entropie",
+    "t": "Second principe et entropie",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "machines-thermiques",
+    "t": "Machines thermiques, Carnot et moteur à essence",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "changement-phase-frigo",
+    "t": "Changement de phase, machine frigorifique et TP R134a",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc",
+    "t": "Révision et examen blanc",
+    "imp": 4,
+    "g": "cours"
+   }
+  ]
+ },
+ "procedes-fabrication-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "conception-fabrication",
+    "t": "Du besoin au produit · conception et familles de procédés",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "proprietes-materiaux",
+    "t": "Propriétés des matériaux · mécaniques, physiques, chimiques, technologiques",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "familles-composites",
+    "t": "Familles de matériaux et matériaux composites",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "aciers-designation",
+    "t": "Alliages, aciers et fontes · classification et désignation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "traitements-thermiques",
+    "t": "Traitements thermiques · trempe, revenu, recuit, normalisation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "moulage-fonderie",
+    "t": "Fonderie · moulage en sable, en coquille, à la cire perdue et défauts",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "deformation-plastique",
+    "t": "Mise en forme par déformation plastique · forgeage, estampage, laminage, emboutissage",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "questions-de-cours",
+    "t": "Questions de cours corrigées et révision",
+    "imp": 4,
+    "g": "cours"
+   }
+  ]
  }
 }

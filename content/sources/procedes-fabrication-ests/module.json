@@ -1,0 +1,30 @@
+{
+  "titre": "Matériaux et procédés de fabrication",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "procedes-fabrication-ests.html",
+  "cle": "procedes_ests_scores",
+  "resume": "Matériaux et procédés de fabrication de Génie industriel (S1) : propriétés des matériaux, composites, aciers et leur désignation, traitements thermiques, fonderie et mise en forme par déformation plastique, avec les questions de cours corrigées.",
+  "conventions": "Module « Matériaux et procédés de fabrication », EST Salé (Université Mohammed V), filière Génie industriel, semestre 1, 2026-2027. Le nom du professeur ne figure pas sur les supports. Le guide de révision du prof liste 16 points à connaître (fonction-matériau-forme-procédé, propriétés, composites, aciers et fontes, classification et désignation EN 10027, traitements thermiques, fonderie, moulage en sable et en coquille, défauts, déformation plastique, estampage et matriçage, laminage, emboutissage). Unités : 1 MPa = 1 N/mm². Re limite d'élasticité, Rm résistance à la traction, A % allongement à rupture.",
+  "intro": "Ce module suit **les supports de Matériaux et procédés de fabrication de l'EST Salé** (GInd, S1) et **le guide de révision du prof** : chaque point du guide est couvert par un chapitre.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais les schémas à la main : à l'examen, un procédé se décrit par ses étapes.\n2. Apprends les tableaux comparatifs : ce sont des questions de cours toutes prêtes.\n3. Fais le QCM : **8/10 = chapitre maîtrisé**.\n4. Termine par les questions de cours corrigées.\n\n**Ce qui est sûr** : le plan suit les diapositives et le guide de révision du prof.\n**À vérifier** : les corrigés des questions de cours sont une rédaction ToumaiLearn ; les figures des diapositives (courbes, schémas de machines) n'étaient pas lisibles et ont été redessinées simplement.",
+  "examen": {
+    "source": "guide de révision du prof + feuille « Questions de cours » (2026-2027)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "cours": 80, "exercices": 20 },
+    "types": ["définir des propriétés mécaniques", "décoder une désignation d'acier", "classer les aciers selon l'usage", "décrire les étapes de la trempe", "décrire le moulage en sable ou en coquille", "citer les défauts de moulage"],
+    "pieges": ["X5CrNi18-10 : après X les nombres se lisent directement en %", "dureté n'est pas ténacité", "estampage (aciers) et matriçage (non ferreux)"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-conception-fabrication.md",
+    "02-proprietes-materiaux.md",
+    "03-familles-composites.md",
+    "04-aciers-designation.md",
+    "05-traitements-thermiques.md",
+    "06-moulage-fonderie.md",
+    "07-deformation-plastique.md",
+    "08-questions-de-cours.md"
+  ]
+}
