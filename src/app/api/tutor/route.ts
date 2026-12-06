@@ -161,7 +161,7 @@ export async function POST(req: Request) {
   // Essai des modèles dans l'ordre ; on passe au suivant tant qu'aucun mot n'a été envoyé.
   // Sans image, on alterne les fournisseurs : quand Gemini est saturé (503), ses deux modèles le sont en même temps.
   // Avec une image, d'abord les fournisseurs qui lisent la photo. Dans chaque essai, les clés tournent (voir appelAvecCles).
-  const dispo = fournisseurs();
+  const dispo = fournisseurs(process.env, req.headers.get("x-vercel-oidc-token") ?? process.env.VERCEL_OIDC_TOKEN);
   const parId = new Map(dispo.map((f) => [f.id, f]));
   const essais = ordreDesEssais(dispo, images.length > 0);
   const candidats: (() => Flux)[] = essais.map((e) => {

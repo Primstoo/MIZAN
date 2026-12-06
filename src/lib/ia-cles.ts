@@ -4,6 +4,7 @@
 //   GEMINI_API_KEYS, GROQ_API_KEYS, OPENROUTER_API_KEYS, AI_GATEWAY_API_KEYS, CEREBRAS_API_KEYS, MISTRAL_API_KEYS
 //   = plusieurs clés séparées par des virgules. L'ancienne variable au singulier (GEMINI_API_KEY…) reste lue.
 //   <FOURNISSEUR>_MODEL = liste de modèles séparés par des virgules (sinon les valeurs par défaut ci-dessous).
+//   AI_GATEWAY_OIDC=1 = Vercel AI Gateway sans clé, avec le jeton OIDC que Vercel donne à chaque requête.
 //   TUTEUR_FOURNISSEURS = ordre de préférence (défaut : gemini,groq,openrouter,gateway,cerebras,mistral).
 // Un fournisseur sans clé est simplement ignoré.
 
@@ -47,12 +48,17 @@ export function clesDe(env: Record<string, string | undefined>, prefixe: string)
   return [...new Set([...liste(env[`${prefixe}_API_KEYS`]), ...liste(env[`${prefixe}_API_KEY`])])];
 }
 
-/** Fournisseurs configurés (au moins une clé), dans l'ordre de préférence. */
-export function fournisseurs(env: Record<string, string | undefined> = process.env): Fournisseur[] {
+/**
+ * Fournisseurs configurés (au moins une clé), dans l'ordre de préférence.
+ * `jetonVercel` : jeton OIDC de la requête (en-tête x-vercel-oidc-token). Avec AI_GATEWAY_OIDC=1, il sert de clé
+ * Vercel AI Gateway quand aucune clé AI_GATEWAY_API_KEYS n'est donnée : aucune clé à créer, le projet Vercel suffit.
+ */
+export function fournisseurs(env: Record<string, string | undefined> = process.env, jetonVercel?: string | null): Fournisseur[] {
   const ordre = liste(env.TUTEUR_FOURNISSEURS).filter((x): x is IdFournisseur => x in DEFS);
   return (ordre.length ? ordre : ORDRE_DEFAUT).flatMap((id) => {
     const d = DEFS[id];
-    const cles = clesDe(env, d.env);
+    let cles = clesDe(env, d.env);
+    if (id === "gateway" && !cles.length && env.AI_GATEWAY_OIDC === "1" && jetonVercel) cles = [jetonVercel];
     if (!cles.length) return [];
     const m = liste(env[`${d.env}_MODEL`]);
     return [{ id, url: d.url, vision: d.vision, cles, modeles: m.length ? m : d.modeles }];

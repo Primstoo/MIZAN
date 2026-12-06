@@ -60,3 +60,12 @@ describe("ordre des essais entre fournisseurs", () => {
     expect(ordreDesEssais(S, true).map((e) => e.m)).toEqual(["g1", "v1", "g2", "v2", "q1"]);
   });
 });
+
+describe("Vercel AI Gateway sans clé", () => {
+  it("utilise le jeton OIDC seulement si AI_GATEWAY_OIDC=1 et sans clé donnée", () => {
+    expect(fournisseurs({ AI_GATEWAY_OIDC: "1" }, "jeton").map((f) => [f.id, f.cles])).toEqual([["gateway", ["jeton"]]]);
+    expect(fournisseurs({}, "jeton")).toEqual([]);
+    expect(fournisseurs({ AI_GATEWAY_OIDC: "1" }, null)).toEqual([]);
+    expect(fournisseurs({ AI_GATEWAY_OIDC: "1", AI_GATEWAY_API_KEYS: "k" }, "jeton")[0].cles).toEqual(["k"]);
+  });
+});
