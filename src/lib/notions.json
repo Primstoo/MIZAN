@@ -3551,5 +3551,111 @@
     "g": "cours"
    }
   ]
+ },
+ "mecanique-generale-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "cinematique-coordonnees",
+    "t": "Cinématique du point · vitesse, accélération et coordonnées",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "changement-referentiel",
+    "t": "Changement de référentiel · composition des vitesses et des accélérations",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "lois-newton",
+    "t": "Dynamique · lois de Newton et moment cinétique",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "energie",
+    "t": "Énergétique · travail, puissance, énergies et équilibre",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "oscillateurs",
+    "t": "Oscillateurs · harmonique, amorti et forcé",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "td1-corrige",
+    "t": "TD 1 corrigé · cercle tournant, bielle-manivelle, éolienne",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc",
+    "t": "Révision et examen blanc",
+    "imp": 4,
+    "g": "cours"
+   }
+  ]
+ },
+ "hydraulique-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "proprietes-pression",
+    "t": "Propriétés des fluides et notion de pression",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "hydrostatique",
+    "t": "Loi fondamentale de l'hydrostatique",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "manometres-td1",
+    "t": "Mesure des pressions · manomètres et TD 1 corrigé",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "poussee-archimede",
+    "t": "Poussée hydrostatique sur les parois et poussée d'Archimède",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "ecoulements-charge",
+    "t": "Écoulement permanent en charge · débit, Reynolds, Bernoulli",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "pompes-centrifuges",
+    "t": "Pompes centrifuges · HMT, puissance, rendement",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc",
+    "t": "Révision et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }

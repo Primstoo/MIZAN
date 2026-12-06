@@ -40,6 +40,9 @@ const STYLES: Record<string, { motif: string; couleur: string }> = {
   "chimie-minerale": { motif: "cristal", couleur: "#7A6FB5" },
   "optique-radioactivite": { motif: "lentille", couleur: "#4F8FC0" },
   "thermo-appliquee-ests": { motif: "thermo", couleur: "#C25A3A" },
+  "procedes-fabrication-ests": { motif: "engrenage", couleur: "#6B7A8F" },
+  "mecanique-generale-ests": { motif: "trajectoire", couleur: "#3F6E8C" },
+  "hydraulique-ests": { motif: "fiole", couleur: "#2E7D8C" },
 };
 export const couleurCours = (slug: string) => STYLES[slug]?.couleur ?? "var(--acc)";
 

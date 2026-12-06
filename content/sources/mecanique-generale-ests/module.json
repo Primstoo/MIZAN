@@ -1,0 +1,30 @@
+{
+  "titre": "Mécanique générale I",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "mecanique-generale-ests.html",
+  "cle": "mecanique_generale_ests_scores",
+  "maths": true,
+  "resume": "Mécanique générale I de Génie industriel (S1) : cinématique et systèmes de coordonnées, changement de référentiel (vitesses et accélérations d'entraînement et de Coriolis), lois de Newton, énergie, oscillateurs, avec le TD 1 corrigé (cercle tournant, bielle-manivelle).",
+  "conventions": "Module Mécanique générale I, EST Salé (Université Mohammed V), filière Génie industriel, 1re année, S1. Support de cours fourni : polycopié « Mécanique générale I » de H. Adoch (CPGE Marrakech) ; TD 1 de l'EST Salé (cinématique du point, changement de référentiel). Notations du TD : R0 repère fixe (absolu), R1 repère mobile (relatif) ; V(M/R0) vitesse absolue, V(M/R1) vitesse relative, Ve vitesse d'entraînement ; γ accélérations ; γc accélération de Coriolis = 2 Ω(R1/R0) ∧ V(M/R1). Angles θ = ωt. Bases cylindriques (e_r, e_θ, e_z).",
+  "intro": "Ce module suit **le polycopié de Mécanique générale I** fourni dans le dossier de l'EST Salé et **le TD 1 de Génie industriel** (cinématique du point matériel, changement de référentiel), dont les deux premiers exercices sont corrigés.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais chaque dérivée sur papier : en mécanique, tout passe par les dérivées de vecteurs de base.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais le TD 1 seul, puis compare au corrigé.\n\n**Ce qui est sûr** : formules classiques vérifiées, corrigés du TD 1 contrôlés par la composition des vitesses et des accélérations.\n**À vérifier** : le polycopié n'est pas celui du prof de l'EST (il vient d'une classe préparatoire) ; les chapitres force de Lorentz et forces centrales du polycopié ne sont pas repris ici, car le TD 1 de l'EST porte sur la cinématique. Aucun sujet d'examen de l'EST n'a été fourni.",
+  "examen": {
+    "source": "TD 1 GInd 2026 (aucun sujet fourni)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["vitesse et accélération absolues par dérivation directe", "composition des vitesses et des accélérations", "accélération de Coriolis", "système bielle-manivelle"],
+    "pieges": ["dériver un vecteur de base mobile : d x1/dt = θ' y1", "oublier l'accélération de Coriolis", "confondre vitesse relative et vitesse absolue"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-cinematique-coordonnees.md",
+    "02-changement-referentiel.md",
+    "03-lois-newton.md",
+    "04-energie.md",
+    "05-oscillateurs.md",
+    "06-td1-corrige.md",
+    "07-examen-blanc.md"
+  ]
+}

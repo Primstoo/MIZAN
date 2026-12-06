@@ -1,0 +1,30 @@
+{
+  "titre": "Mécanique des fluides · Hydraulique appliquée",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "hydraulique-ests.html",
+  "cle": "hydraulique_ests_scores",
+  "maths": true,
+  "resume": "Hydraulique appliquée de Génie industriel (S1) : propriétés des fluides et pression, loi de l'hydrostatique, manomètres, poussée sur les parois et Archimède, écoulements en charge et pompes centrifuges, avec les séries de TD 1 et 2 corrigées.",
+  "conventions": "Module de Mécanique des fluides (TD « Hydraulique appliquée »), EST Salé (Université Mohammed V, Rabat-Agdal), Génie industriel S1, 2026-2027. Cours « Hydraulique, chapitre I » (polycopié scanné) + notes de cours manuscrites (chapitre 2 : écoulement permanent en charge, 21/10/2026 ; chapitre 3 : pompes centrifuges). Unités du TD : pressions en kgf/cm² (1 kgf/cm² = 9,81 × 10⁴ Pa ≈ 10⁵ Pa), densités (d du mercure = 13,57). Notations : P = P0 + ρ g h ; hauteur de charge P/(ρg) + z ; F = ρ g h_G S ; centre de poussée z_C = z_G + I_G/(S z_G) ; Re = U D / ν, Re critique = 3000 (notes de cours) ; HMT hauteur manométrique totale ; W_H = ρ g Q HMT ; η = W_H / W_E.",
+  "intro": "Ce module suit **le chapitre I d'Hydraulique** (statique des fluides), **les notes de cours** sur les écoulements en charge et les pompes centrifuges, et corrige **les séries de TD 1 et 2** de l'EST Salé.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais chaque calcul de pression en partant d'un point connu.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Refais les exercices du TD seul avant de lire les corrigés.\n\n**Ce qui est sûr** : la statique suit le polycopié du cours ; les corrigés des TD 1 et 2 ont été recalculés (et recoupés avec les corrections d'étudiants du dossier).\n**À vérifier** : les chapitres 2 et 3 du cours n'existent que sous forme de notes manuscrites photographiées ; la partie Bernoulli est complétée par ToumaiLearn. L'exercice 5 (circuit avec pompe) n'est pas corrigé ici car la figure ne permet pas de lire toutes les cotes avec certitude.",
+  "examen": {
+    "source": "séries de TD 1 et 2 (aucun sujet fourni)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["pression dans un manomètre en U", "hauteurs dans des piézomètres", "poussée et centre de poussée sur une paroi plane inclinée", "poussée d'Archimède", "puissance d'une pompe"],
+    "pieges": ["kgf/cm² et Pa", "profondeur du centre de gravité, pas du bas de la paroi", "le centre de poussée est sous G"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-proprietes-pression.md",
+    "02-hydrostatique.md",
+    "03-manometres-td1.md",
+    "04-poussee-archimede.md",
+    "05-ecoulements-charge.md",
+    "06-pompes-centrifuges.md",
+    "07-examen-blanc.md"
+  ]
+}

@@ -3433,5 +3433,163 @@
    "a": 2,
    "e": "C'est la phase qui prépare la fabrication et le contrôle."
   }
+ ],
+ "mecanique-generale-ests": [
+  {
+   "n": "cinematique-coordonnees",
+   "q": "En coordonnées cylindriques, $d\\vec e_r/dt$ vaut…",
+   "o": [
+    "$0$",
+    "$\\dot\\theta\\,\\vec e_\\theta$",
+    "$-\\dot\\theta\\,\\vec e_r$"
+   ],
+   "a": 1,
+   "e": "Le vecteur radial tourne avec le point."
+  },
+  {
+   "n": "changement-referentiel",
+   "q": "La vitesse absolue est égale à…",
+   "o": [
+    "vitesse relative + vitesse d'entraînement",
+    "vitesse relative − vitesse d'entraînement",
+    "vitesse d'entraînement seule"
+   ],
+   "a": 0,
+   "e": "Composition des vitesses."
+  },
+  {
+   "n": "td1-corrige",
+   "q": "Dans l'exercice 1, l'angle de $\\vec x_2$ par rapport à $\\vec x_0$ vaut…",
+   "o": [
+    "$\\omega t$",
+    "$2\\omega t$",
+    "$\\omega t/2$"
+   ],
+   "a": 1,
+   "e": "Rotation du cercle + rotation de M sur le cercle."
+  },
+  {
+   "n": "lois-newton",
+   "q": "Le principe d'inertie sert à définir…",
+   "o": [
+    "les référentiels galiléens",
+    "la masse inerte d'un corps",
+    "l'énergie mécanique totale"
+   ],
+   "a": 0,
+   "e": "Un référentiel est galiléen si le principe d'inertie y est vérifié."
+  },
+  {
+   "n": "energie",
+   "q": "Le travail d'une force perpendiculaire au déplacement est…",
+   "o": [
+    "nul",
+    "maximal",
+    "négatif"
+   ],
+   "a": 0,
+   "e": "$\\cos 90° = 0$."
+  },
+  {
+   "n": "examen-blanc",
+   "q": "Une bille immobile dans la rainure d'un disque tournant a une accélération absolue…",
+   "o": [
+    "nulle",
+    "centripète",
+    "de Coriolis"
+   ],
+   "a": 1,
+   "e": "Seule $\\vec\\gamma_e$ subsiste."
+  },
+  {
+   "n": "oscillateurs",
+   "q": "La pulsation propre d'un système masse-ressort est…",
+   "o": [
+    "$\\sqrt{k/m}$",
+    "$\\sqrt{m/k}$",
+    "$k/m$"
+   ],
+   "a": 0,
+   "e": "$\\omega_0 = \\sqrt{k/m}$."
+  }
+ ],
+ "hydraulique-ests": [
+  {
+   "n": "hydrostatique",
+   "q": "Dans un liquide au repos soumis à son poids, les surfaces isobares sont…",
+   "o": [
+    "des plans horizontaux",
+    "des plans verticaux",
+    "des paraboloïdes"
+   ],
+   "a": 0,
+   "e": "$dP = 0 \\Rightarrow dz = 0$."
+  },
+  {
+   "n": "manometres-td1",
+   "q": "Dans un manomètre en U, deux points au même niveau ont la même pression si…",
+   "o": [
+    "ils sont dans le même liquide continu",
+    "ils sont dans deux liquides différents",
+    "le tube est incliné"
+   ],
+   "a": 0,
+   "e": "Sinon la relation ne s'applique pas."
+  },
+  {
+   "n": "poussee-archimede",
+   "q": "La poussée sur une paroi plane vaut…",
+   "o": [
+    "$\\rho g h_G S$",
+    "$\\rho g h_{max} S$",
+    "$\\rho g S$"
+   ],
+   "a": 0,
+   "e": "Pression au centre de gravité × aire."
+  },
+  {
+   "n": "ecoulements-charge",
+   "q": "Une conduite « en charge » est…",
+   "o": [
+    "entièrement remplie de liquide",
+    "à moitié pleine",
+    "reliée à une pompe"
+   ],
+   "a": 0,
+   "e": "Pas de surface libre."
+  },
+  {
+   "n": "examen-blanc",
+   "q": "Sous 2 m d'huile (d = 0,8), la pression effective vaut environ…",
+   "o": [
+    "15,7 kPa",
+    "19,6 kPa",
+    "1,6 kPa"
+   ],
+   "a": 0,
+   "e": "$800 \\times 9{,}81 \\times 2$."
+  },
+  {
+   "n": "proprietes-pression",
+   "q": "Les effets de la viscosité apparaissent…",
+   "o": [
+    "au repos",
+    "quand le fluide est en mouvement",
+    "uniquement dans les gaz"
+   ],
+   "a": 1,
+   "e": "Ce sont des frottements entre couches en mouvement."
+  },
+  {
+   "n": "pompes-centrifuges",
+   "q": "La HMT s'exprime en…",
+   "o": [
+    "mètres",
+    "watts",
+    "m³/s"
+   ],
+   "a": 0,
+   "e": "Hauteur de liquide."
+  }
  ]
 }

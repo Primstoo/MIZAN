@@ -126,6 +126,24 @@
     "annexes": []
   },
   {
+    "slug": "hydraulique-ests",
+    "titre": "Mécanique des fluides · Hydraulique appliquée",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "hydraulique-ests.html",
+    "resume": "Hydraulique appliquée de Génie industriel (S1) : propriétés des fluides et pression, loi de l'hydrostatique, manomètres, poussée sur les parois et Archimède, écoulements en charge et pompes centrifuges, avec les séries de TD 1 et 2 corrigées.",
+    "cles": [
+      "hydraulique_ests_scores",
+      "hydraulique_ests_scores_etat",
+      "mzt-hydraulique-ests*"
+    ],
+    "cle": "hydraulique_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
+    "annexes": []
+  },
+  {
     "slug": "mecanique-point",
     "titre": "Mécanique du point",
     "prof": "Pr M. Driouich",
@@ -141,6 +159,24 @@
     "cle": "mecanique-point_scores",
     "format": "score10",
     "chapitres": 9,
+    "annexes": []
+  },
+  {
+    "slug": "mecanique-generale-ests",
+    "titre": "Mécanique générale I",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "mecanique-generale-ests.html",
+    "resume": "Mécanique générale I de Génie industriel (S1) : cinématique et systèmes de coordonnées, changement de référentiel (vitesses et accélérations d'entraînement et de Coriolis), lois de Newton, énergie, oscillateurs, avec le TD 1 corrigé (cercle tournant, bielle-manivelle).",
+    "cles": [
+      "mecanique_generale_ests_scores",
+      "mecanique_generale_ests_scores_etat",
+      "mzt-mecanique-generale-ests*"
+    ],
+    "cle": "mecanique_generale_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
     "annexes": []
   },
   {
