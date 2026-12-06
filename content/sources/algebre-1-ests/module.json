@@ -1,0 +1,30 @@
+{
+  "titre": "Algèbre I · complexes, polynômes, fractions rationnelles",
+  "prof": "Pr Omar Benslimane",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "algebre-1-ests.html",
+  "cle": "algebre_1_ests_scores",
+  "maths": true,
+  "resume": "Algèbre I des filières GEII et Génie industriel (S1) : nombres complexes, polynômes (division, Hörner, pgcd, factorisation) et décomposition des fractions rationnelles en éléments simples, avec les séries de TD 1 à 3 et les sujets 2023-2024 corrigés.",
+  "conventions": "Module Algèbre I du Pr Omar Benslimane, EST Salé (Université Mohammed V), département Maintenance industrielle, filières GEII et G. Ind, 1re année S1. Plan du polycopié : 1. Nombres complexes (forme algébrique, conjugué, module et argument, formes trigonométrique et exponentielle, applications trigonométriques, équation du second degré, applications géométriques) ; 2. Polynômes (degré, dérivées, Mac-Laurin et Taylor, division euclidienne, Hörner, divisibilité, pgcd, ppcm, irréductibles, racines, factorisation) ; 3. Fractions rationnelles (pôles, partie entière, éléments simples, méthodes (a) à (e)). Notations du prof : K = R ou C, K[X], K(X), P ∧ Q pour le pgcd, P ∨ Q pour le ppcm, d° pour le degré. Les séries de TD reprennent des sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024.",
+  "intro": "Ce module suit **le polycopié d'Algèbre I du Pr Benslimane** et corrige **les séries de TD 1, 2 et 3** de l'EST Salé, dont les exercices tirés des sujets de 2023-2024.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais l'exemple chiffré à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais les exercices du TD seul, puis compare avec les corrigés.\n\n**Ce qui est sûr** : les résultats des TD ont été recalculés avec un logiciel de calcul formel.\n**À savoir** : les tableaux des exercices 1 à 3 de la série 3 sont des images que nous n'avons pas pu lire ; ils ne sont pas corrigés ici.",
+  "examen": {
+    "source": "exercices « Contrôle », « Normal » et « Rattrapage » 2023-2024 repris dans les séries de TD",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["module et argument, forme exponentielle, cos(π/12)", "équation du second degré dans C", "pgcd, Bézout et ppcm de deux polynômes", "ordre de multiplicité par Hörner et factorisation", "décomposition en éléments simples dans R(X) et C(X)"],
+    "pieges": ["argument dans le bon quadrant", "oublier la partie entière quand le degré du numérateur est grand", "factorisation dans R[X] contre C[X]"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-complexes-forme-algebrique.md",
+    "02-forme-trigo-exponentielle.md",
+    "03-equations-geometrie.md",
+    "04-polynomes-division.md",
+    "05-pgcd-factorisation.md",
+    "06-fractions-rationnelles.md",
+    "07-annales-examen-blanc.md"
+  ]
+}

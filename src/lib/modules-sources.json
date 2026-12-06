@@ -18,6 +18,24 @@
     "annexes": []
   },
   {
+    "slug": "algebre-1-ests",
+    "titre": "Algèbre I · complexes, polynômes, fractions rationnelles",
+    "prof": "Pr Omar Benslimane",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "algebre-1-ests.html",
+    "resume": "Algèbre I des filières GEII et Génie industriel (S1) : nombres complexes, polynômes (division, Hörner, pgcd, factorisation) et décomposition des fractions rationnelles en éléments simples, avec les séries de TD 1 à 3 et les sujets 2023-2024 corrigés.",
+    "cles": [
+      "algebre_1_ests_scores",
+      "algebre_1_ests_scores_etat",
+      "mzt-algebre-1-ests*"
+    ],
+    "cle": "algebre_1_ests_scores",
+    "format": "score10",
+    "chapitres": 7,
+    "annexes": []
+  },
+  {
     "slug": "algo-python-1",
     "titre": "Algorithmique et programmation Python 1",
     "prof": "Pr Y. Madani",
@@ -51,6 +69,24 @@
     "cle": "analyse1_scores",
     "format": "score10",
     "chapitres": 15,
+    "annexes": []
+  },
+  {
+    "slug": "analyse-1-ests",
+    "titre": "Analyse I · fonctions, dérivées, développements limités",
+    "prof": "Pr Omar Benslimane",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "analyse-1-ests.html",
+    "resume": "Analyse I des filières GEII et Génie industriel (S1) : limites, continuité, dérivabilité, Rolle et accroissements finis, fonctions circulaires réciproques et hyperboliques, développements limités, fonctions de plusieurs variables, avec les séries de TD et les sujets 2023-2024 corrigés.",
+    "cles": [
+      "analyse_1_ests_scores",
+      "analyse_1_ests_scores_etat",
+      "mzt-analyse-1-ests*"
+    ],
+    "cle": "analyse_1_ests_scores",
+    "format": "score10",
+    "chapitres": 8,
     "annexes": []
   },
   {

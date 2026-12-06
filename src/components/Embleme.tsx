@@ -43,6 +43,8 @@ const STYLES: Record<string, { motif: string; couleur: string }> = {
   "procedes-fabrication-ests": { motif: "engrenage", couleur: "#6B7A8F" },
   "mecanique-generale-ests": { motif: "trajectoire", couleur: "#3F6E8C" },
   "hydraulique-ests": { motif: "fiole", couleur: "#2E7D8C" },
+  "algebre-1-ests": { motif: "ensembles", couleur: "#7A5C99" },
+  "analyse-1-ests": { motif: "courbe", couleur: "#4F7A5C" },
 };
 export const couleurCours = (slug: string) => STYLES[slug]?.couleur ?? "var(--acc)";
 

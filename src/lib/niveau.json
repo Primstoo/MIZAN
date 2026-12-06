@@ -3591,5 +3591,174 @@
    "a": 0,
    "e": "Hauteur de liquide."
   }
+ ],
+ "algebre-1-ests": [
+  {
+   "n": "complexes-algebrique",
+   "q": "$i^2$ vaut…",
+   "o": [
+    "$-1$",
+    "$1$",
+    "$i$"
+   ],
+   "a": 0,
+   "e": "Définition de $i$."
+  },
+  {
+   "n": "forme-trigo-exponentielle",
+   "q": "Un argument de $i$ est…",
+   "o": [
+    "$0$",
+    "$\\frac{\\pi}{2}$",
+    "$\\pi$"
+   ],
+   "a": 1,
+   "e": "$i$ est sur l'axe imaginaire, vers le haut."
+  },
+  {
+   "n": "equations-geometrie",
+   "q": "Dans $\\mathbb C$, une équation du second degré a…",
+   "o": [
+    "0, 1 ou 2 solutions selon le signe de Δ",
+    "2 solutions, éventuellement confondues",
+    "2 solutions réelles dans tous les cas"
+   ],
+   "a": 1,
+   "e": "Théorème fondamental."
+  },
+  {
+   "n": "polynomes-division",
+   "q": "Dans une division euclidienne, le reste vérifie…",
+   "o": [
+    "$d^\\circ R < d^\\circ B$",
+    "$d^\\circ R = d^\\circ B$",
+    "$d^\\circ R > d^\\circ Q$"
+   ],
+   "a": 0,
+   "e": "Condition d'unicité."
+  },
+  {
+   "n": "pgcd-factorisation",
+   "q": "Le pgcd s'obtient comme…",
+   "o": [
+    "le dernier reste non nul de l'algorithme d'Euclide",
+    "le premier reste de l'algorithme d'Euclide",
+    "le quotient de la dernière division"
+   ],
+   "a": 0,
+   "e": "Puis on le rend unitaire."
+  },
+  {
+   "n": "fractions-rationnelles",
+   "q": "La partie entière d'une fraction de degré négatif est…",
+   "o": [
+    "nulle",
+    "égale à 1",
+    "le numérateur"
+   ],
+   "a": 0,
+   "e": "Pas de division nécessaire."
+  },
+  {
+   "n": "annales-examen-blanc",
+   "q": "$X^2 + X + 1$ et $X^2 - X + 1$ sont dans $\\mathbb R[X]$…",
+   "o": [
+    "irréductibles",
+    "factorisables en degré 1",
+    "égaux"
+   ],
+   "a": 0,
+   "e": "$\\Delta = -3$."
+  }
+ ],
+ "analyse-1-ests": [
+  {
+   "n": "continuite-tvi",
+   "q": "f est continue en c si…",
+   "o": [
+    "$\\lim_{x \\to c} f(x) = f(c)$",
+    "f est dérivable en c",
+    "$f(c) = 0$"
+   ],
+   "a": 0,
+   "e": "Définition."
+  },
+  {
+   "n": "derivabilite-rolle-taf",
+   "q": "Si f est dérivable en a, alors f est…",
+   "o": [
+    "continue en a",
+    "croissante en a",
+    "nulle en a"
+   ],
+   "a": 0,
+   "e": "Dérivable ⟹ continue."
+  },
+  {
+   "n": "circulaires-hyperboliques",
+   "q": "$\\arcsin$ prend ses valeurs dans…",
+   "o": [
+    "$[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$",
+    "$[0, \\pi]$",
+    "$]-\\infty, +\\infty[$"
+   ],
+   "a": 0,
+   "e": "Intervalle où sin est bijective."
+  },
+  {
+   "n": "developpements-limites",
+   "q": "Le DL d'ordre 2 de $e^x$ en 0 est…",
+   "o": [
+    "$1 + x + \\frac{x^2}{2}$",
+    "$1 + x + x^2$",
+    "$x + \\frac{x^2}{2}$"
+   ],
+   "a": 0,
+   "e": "$\\frac{x^k}{k!}$."
+  },
+  {
+   "n": "annales-examen-blanc",
+   "q": "Pour développer $(1 + \\sin x)^{1/x}$, on écrit d'abord…",
+   "o": [
+    "$\\exp\\left(\\frac{\\ln(1 + \\sin x)}{x}\\right)$",
+    "$1 + \\frac{\\sin x}{x} + \\frac{\\sin^2 x}{x^2}$",
+    "$(1 + x)^{1/x}$ avec $x = \\sin x$"
+   ],
+   "a": 0,
+   "e": "Puissance variable : passer par l'exponentielle."
+  },
+  {
+   "n": "domaine-limites",
+   "q": "Le domaine de $\\sqrt{x - 2}$ est…",
+   "o": [
+    "$[2, +\\infty[$",
+    "$]2, +\\infty[$",
+    "$\\mathbb R$"
+   ],
+   "a": 0,
+   "e": "$x - 2 \\ge 0$."
+  },
+  {
+   "n": "plusieurs-variables",
+   "q": "Pour calculer $\\frac{\\partial f}{\\partial y}$, on…",
+   "o": [
+    "dérive en y en gelant x",
+    "dérive en x en gelant y",
+    "dérive en x puis en y"
+   ],
+   "a": 0,
+   "e": "Une variable à la fois."
+  },
+  {
+   "n": "integrales-equations-diff",
+   "q": "Dans $\\int x e^{-x}dx$ par parties, on dérive…",
+   "o": [
+    "$x$",
+    "$e^{-x}$",
+    "$x$ et $e^{-x}$"
+   ],
+   "a": 0,
+   "e": "x se simplifie en 1."
+  }
  ]
 }

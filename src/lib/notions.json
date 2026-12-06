@@ -3657,5 +3657,117 @@
     "g": "cours"
    }
   ]
+ },
+ "algebre-1-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "complexes-algebrique",
+    "t": "Nombres complexes · forme algébrique, conjugué, module",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "forme-trigo-exponentielle",
+    "t": "Argument, forme trigonométrique et forme exponentielle",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "equations-geometrie",
+    "t": "Équations dans C et applications géométriques",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "polynomes-division",
+    "t": "Polynômes · degré, Taylor, division euclidienne et Hörner",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "pgcd-factorisation",
+    "t": "Pgcd, Bézout, ppcm, racines et factorisation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "fractions-rationnelles",
+    "t": "Fractions rationnelles · décomposition en éléments simples",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "annales-examen-blanc",
+    "t": "Sujets 2023-2024 corrigés et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "analyse-1-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "domaine-limites",
+    "t": "Domaine de définition, trigonométrie et limites",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "continuite-tvi",
+    "t": "Continuité, prolongement, valeurs intermédiaires et bijection",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "derivabilite-rolle-taf",
+    "t": "Dérivabilité, Rolle, accroissements finis et règle de l'Hôpital",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "circulaires-hyperboliques",
+    "t": "Fonctions circulaires réciproques et fonctions hyperboliques",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "developpements-limites",
+    "t": "Développements limités et applications",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "plusieurs-variables",
+    "t": "Fonctions de plusieurs variables · dérivées partielles et points critiques",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "integrales-equations-diff",
+    "t": "Intégrales et équations différentielles (série 2024-2025)",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "annales-examen-blanc",
+    "t": "Sujets 2023-2024 corrigés et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }

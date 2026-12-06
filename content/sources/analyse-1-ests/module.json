@@ -1,0 +1,31 @@
+{
+  "titre": "Analyse I · fonctions, dérivées, développements limités",
+  "prof": "Pr Omar Benslimane",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "analyse-1-ests.html",
+  "cle": "analyse_1_ests_scores",
+  "maths": true,
+  "resume": "Analyse I des filières GEII et Génie industriel (S1) : limites, continuité, dérivabilité, Rolle et accroissements finis, fonctions circulaires réciproques et hyperboliques, développements limités, fonctions de plusieurs variables, avec les séries de TD et les sujets 2023-2024 corrigés.",
+  "conventions": "Module Analyse I du Pr Omar Benslimane, EST Salé (Université Mohammed V), département Maintenance industrielle, filières GEII et G. Ind, 1re année S1. Polycopié chapitre 1 « Fonction numérique d'une variable réelle » (généralités, limites et continuité, TVI, fonctions périodiques, Arcsin/Arccos/Arctan, dérivabilité, Rolle, accroissements finis (T.A.F.), règle de l'Hôpital, fonctions hyperboliques ch/sh/th, développements limités en 0 et à l'infini) ; chapitre 2 « Fonctions à plusieurs variables » (dérivées partielles, Taylor-Young à l'ordre 1, gradient, extrema, points critiques). Cours de trigonométrie (rappels) et fiche de révision « Fonctions, continuité, dérivabilité et théorèmes ». Séries : TD 1 (fonctions, 2025-2026), TD 3 (fonctions circulaires et DL, 2025-2026), TD 5 (2024-2025 : mêmes DL + dérivées partielles, intégrales, équations différentielles). Notations : D_f domaine, DL_n(0) développement limité d'ordre n, o(x^n).",
+  "intro": "Ce module suit **le polycopié d'Analyse I du Pr Benslimane** et corrige **les séries de TD** de l'EST Salé, dont les exercices tirés des sujets de 2023-2024.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais l'exemple à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais les exercices du TD seul, puis compare avec les corrigés.\n\n**Ce qui est sûr** : les limites, DL, intégrales et équations différentielles des TD ont été recalculés avec un logiciel de calcul formel.\n**À savoir** : le chapitre « Intégrales et équations différentielles » vient seulement de la série 2024-2025 (aucun cours fourni) ; vérifie avec ton prof s'il est au programme cette année.",
+  "examen": {
+    "source": "exercices « Contrôle », « Normal » et « Rattrapage » 2023-2024 repris dans les séries de TD",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["domaine, continuité et bijection réciproque", "dérivée d'une somme arcsin + arctan constante", "développement limité en 0 à l'ordre 2 ou 3", "tangente et asymptote à partir d'un DL", "inégalité par les accroissements finis"],
+    "pieges": ["oublier le domaine avant de dériver", "ordre insuffisant dans un DL composé", "DL à l'infini : poser X = 1/x"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-domaine-limites.md",
+    "02-continuite-tvi.md",
+    "03-derivabilite-rolle-taf.md",
+    "04-circulaires-hyperboliques.md",
+    "05-developpements-limites.md",
+    "06-plusieurs-variables.md",
+    "07-integrales-equations-diff.md",
+    "08-annales-examen-blanc.md"
+  ]
+}
