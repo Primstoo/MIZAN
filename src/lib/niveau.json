@@ -3918,5 +3918,62 @@
    "a": 1,
    "e": "Taraudage = filet intérieur."
   }
+ ],
+ "anglais-ests": [
+  {
+   "n": "present-simple",
+   "q": "Choose the correct sentence.",
+   "o": [
+    "She doesn't studies every day.",
+    "She doesn't study every day.",
+    "She don't study every day."
+   ],
+   "a": 1,
+   "e": "doesn't + base verb."
+  },
+  {
+   "n": "articles",
+   "q": "She studies for ___ hour after dinner.",
+   "o": [
+    "a",
+    "an",
+    "the"
+   ],
+   "a": 1,
+   "e": "Silent h."
+  },
+  {
+   "n": "assignment-examen-blanc",
+   "q": "(he / drive to work every day)",
+   "o": [
+    "He drives to work every day.",
+    "He drive to work every day.",
+    "He does drives to work every day."
+   ],
+   "a": 0,
+   "e": "3rd person -s."
+  },
+  {
+   "n": "reading-work-education",
+   "q": "What is Rim's job?",
+   "o": [
+    "She is an office assistant.",
+    "She is a teacher.",
+    "She is a school manager."
+   ],
+   "a": 0,
+   "e": "First sentence of the text."
+  },
+  {
+   "n": "vocabulary-debate",
+   "q": "« Scholarship » means…",
+   "o": [
+    "école",
+    "bourse d'études",
+    "bourse de commerce"
+   ],
+   "a": 1,
+   "e": "Money to study."
+  }
  ]
 }

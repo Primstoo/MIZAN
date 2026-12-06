@@ -162,6 +162,24 @@
     "annexes": []
   },
   {
+    "slug": "anglais-ests",
+    "titre": "English S1 · Work and Education",
+    "prof": "Prof. Siham Ouazzani",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "anglais-ests.html",
+    "resume": "Anglais S1 (sessions 3 et 4, « Work and Education ») : compréhension du texte sur Rim et Adam, present simple (affirmatif, négatif, questions, verbe be), articles a, an, the et article zéro, vocabulaire du travail et des études, débat, et l'Assignment 2 corrigé.",
+    "cles": [
+      "anglais_ests_scores",
+      "anglais_ests_scores_etat",
+      "mzt-anglais-ests*"
+    ],
+    "cle": "anglais_ests_scores",
+    "format": "score10",
+    "chapitres": 5,
+    "annexes": []
+  },
+  {
     "slug": "dessin-industriel-ests",
     "titre": "Initiation au dessin industriel",
     "prof": "A. Zine",

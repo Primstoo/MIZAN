@@ -3875,5 +3875,46 @@
     "g": "cours"
    }
   ]
+ },
+ "anglais-ests": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "reading-work-education",
+    "t": "Reading · « Work, Study, and the Future »",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "present-simple",
+    "t": "Present simple · affirmatif, négatif, questions et verbe be",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "articles",
+    "t": "Articles · a, an, the et l'article zéro",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "vocabulary-debate",
+    "t": "Vocabulaire du travail et des études · débat",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "assignment-examen-blanc",
+    "t": "Assignment 2 corrigé et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }

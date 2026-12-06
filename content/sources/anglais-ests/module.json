@@ -1,0 +1,27 @@
+{
+  "titre": "English S1 · Work and Education",
+  "prof": "Prof. Siham Ouazzani",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "anglais-ests.html",
+  "cle": "anglais_ests_scores",
+  "resume": "Anglais S1 (sessions 3 et 4, « Work and Education ») : compréhension du texte sur Rim et Adam, present simple (affirmatif, négatif, questions, verbe be), articles a, an, the et article zéro, vocabulaire du travail et des études, débat, et l'Assignment 2 corrigé.",
+  "conventions": "Module S1 English de Prof. Siham Ouazzani, EST Salé, sessions 3 et 4 « Work and Education ». Support : texte « Work, Study, and the Future: Is It Ever Too Late to Start Again? » (Rim, office assistant, 32 ans ; Adam, enseignant qui étudie la gestion), questions de compréhension, Grammar Discovery (present simple, articles), jeu de vocabulaire (mots mélangés), exercices de present simple et d'articles (Assignment 2), débat « Does everyone need to continue studying to succeed in life? » (Argument → Explanation → Example). Explications en français, exemples et exercices en anglais.",
+  "intro": "Ce module suit **les sessions 3 et 4 d'anglais** de Prof. Siham Ouazzani : le texte sur Rim et Adam, le **present simple**, les **articles** et le vocabulaire du travail et des études. Il corrige aussi **l'Assignment 2**.\n\n**Comment l'utiliser**\n\n1. Lis l'explication en français, puis refais les exemples en anglais à voix haute.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais l'Assignment 2 seul avant de regarder le corrigé.\n\n**À savoir** : quelques exemples de la correction « Grammar Discovery » ne sont pas exactement dans le texte ; ils sont signalés au chapitre 2.",
+  "examen": {
+    "source": "Assignment 2 et exercices des sessions 3-4 (aucun sujet fourni)",
+    "duree": "non précisée",
+    "documents": "non autorisés (supposé)",
+    "repartition": { "exercices": 100 },
+    "types": ["questions de compréhension sur un texte", "former le present simple (+, −, ?)", "compléter avec a, an, the ou zéro article", "vocabulaire du travail et des études", "donner son opinion avec des arguments"],
+    "pieges": ["doesn't + verbe à la base (pas de -s)", "a / an selon le son (an hour)", "pas de do/does avec be"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-reading-work-education.md",
+    "02-present-simple.md",
+    "03-articles.md",
+    "04-vocabulary-debate.md",
+    "05-assignment-examen-blanc.md"
+  ]
+}
