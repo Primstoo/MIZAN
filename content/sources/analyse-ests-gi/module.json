@@ -1,0 +1,29 @@
+{
+  "titre": "Analyse (GI) · fonctions, limites, dérivées, suites, DL",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "analyse-ests-gi.html",
+  "cle": "analyse_ests_gi_scores",
+  "maths": true,
+  "resume": "Analyse de la filière Génie informatique (DUT GI 1, S1) : fonctions usuelles et réciproques, limites et continuité, dérivation (Rolle, accroissements finis), suites et point fixe, développements limités, avec le devoir et les sujets 2022 à 2025 corrigés.",
+  "conventions": "Module Analyse, Département d'Informatique, EST Salé (Université Mohammed V – Rabat), DUT GI 1 (et SIR 1), année 2026-2027. Diapos : Fonctions usuelles (log/exp/puissances, trigonométriques, arcsin, arccos, arctan, fonctions hyperboliques ch, sh, th), Limites et continuité (bornes, valeur absolue, limites, continuité, prolongement, TVI), Dérivation partie 2 (extremum, Rolle, accroissements finis, variations, limite de la dérivée, dérivées successives, classe C^n), Suites partie 1 (définitions, limites, formes indéterminées, limite et inégalités), Développements limités partie 1 (équivalence, négligeabilité, formules de Taylor, Taylor-Young) et partie 2 (opérations, composition, division, intégration, calcul de limites, position par rapport à la tangente), Devoir (12 exercices). Nom du professeur non indiqué sur les supports. Sujets types : étude de fonction + équation f(x) = x + suite u_{n+1} = f(u_n) avec |u_{n+1} − α| ≤ k|u_n − α| ; DL pour une limite et une dérivée en 0 ; intégration par parties.",
+  "intro": "Ce module suit **les diapos d'Analyse du département Informatique de l'EST Salé (2026-2027)** et corrige **le devoir** et **les contrôles et examens d'analyse de 2022 à 2025**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais l'exemple à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais le sujet blanc du dernier chapitre en 1 h 30.\n\n**Ce qui est sûr** : limites, DL et valeurs numériques ont été recalculés avec un logiciel de calcul formel.\n**À savoir** : le nom du professeur n'apparaît pas sur les diapos ; l'énoncé de la suite uₙ du contrôle 2024-2025 est peu lisible sur le scan et n'est pas corrigé.",
+  "examen": {
+    "source": "CC 2022-2023, examen 2022-2023, CC 2023-2024, examen 2023-2024, CC 2024-2025 (EST Salé, DUT GI 1)",
+    "duree": "1 h 30",
+    "documents": "non autorisés",
+    "repartition": { "exercices": 100 },
+    "types": ["étude de fonction et tableau de variations", "unique solution de f(x) = x par le TVI", "suite récurrente et inégalité des accroissements finis", "DL en 0 et limite", "valeur d'une dérivée en 0 par le DL", "fonctions hyperboliques, ch(x) = 2", "fonction réciproque arcsin/arctan et simplification", "suites adjacentes", "intégration par parties"],
+    "pieges": ["oublier la stricte monotonie dans l'unicité du TVI", "DL tronqué à un ordre trop faible", "dérivée de arcsin(u) : domaine où |u| < 1", "f⁽ⁿ⁾(0) = n! × coefficient"],
+    "calibre": true
+  },
+  "chapitres": [
+    "01-fonctions-usuelles.md",
+    "02-limites-continuite.md",
+    "03-derivation.md",
+    "04-suites.md",
+    "05-developpements-limites.md",
+    "06-annales-examen-blanc.md"
+  ]
+}

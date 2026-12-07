@@ -3916,5 +3916,440 @@
     "g": "cours"
    }
   ]
+ },
+ "algebre-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "calcul-matriciel",
+    "t": "Calcul matriciel · somme, produit, transposée",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "puissances-matrices",
+    "t": "Puissances de matrices · nilpotentes, binôme, A = PDP⁻¹",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "inverse-matrice",
+    "t": "Inverse d'une matrice · polynôme annulateur, formule 2×2, Gauss-Jordan",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "determinants",
+    "t": "Déterminants · Sarrus, développement, propriétés, comatrice",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "systemes-lineaires",
+    "t": "Systèmes linéaires · écriture AX = B, pivot de Gauss, paramètre, Cramer",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "annales-algebre-gi",
+    "t": "Contrôles et examens 2022-2025 corrigés · examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "analyse-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "fonctions-usuelles",
+    "t": "Fonctions usuelles · ln, exp, puissances, trigonométriques, réciproques, hyperboliques",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "limites-continuite",
+    "t": "Limites et continuité · formes indéterminées, prolongement, valeurs intermédiaires",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "derivation",
+    "t": "Dérivation · Rolle, accroissements finis, variations, dérivées successives",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "suites",
+    "t": "Suites · monotonie, limites, suites adjacentes, suites récurrentes et point fixe",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "developpements-limites",
+    "t": "Développements limités · Taylor-Young, opérations, limites, tangente",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "annales-analyse-gi",
+    "t": "Contrôles et examens 2022-2025 corrigés · examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "archi-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "numeration",
+    "t": "Systèmes de numération · bases 2, 8, 10, 16 et conversions",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "arithmetique-signes",
+    "t": "Arithmétique binaire et entiers signés · complément à 2, débordement",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "ieee754",
+    "t": "Nombres réels · virgule fixe et norme IEEE 754 simple précision",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "codage-caracteres",
+    "t": "Codage des caractères · ASCII, Unicode et UTF-8",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "von-neumann",
+    "t": "Architecture d'un ordinateur · composants, Von Neumann, mémoires et bus",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "td-revision-archi",
+    "t": "TD corrigés, exercices de révision et examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "algo-c-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "algo-bases",
+    "t": "Algorithme · structure, variables, types, affectation, lecture et écriture",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "structures-controle",
+    "t": "Structures de contrôle · SI, CAS, POUR, TANT QUE, RÉPÉTER et trace",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "bases-c",
+    "t": "Bases du langage C · types, variables, printf, scanf, opérateurs, if et boucles",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tableaux-chaines",
+    "t": "Tableaux et chaînes de caractères · parcours, recherche, matrices, string.h",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "pointeurs",
+    "t": "Pointeurs · adresse, *, arithmétique, tableaux (TP 1 corrigé)",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "fonctions-c",
+    "t": "Fonctions · prototype, paramètres, retour, passage par valeur et par adresse",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "devoir-algo-gi",
+    "t": "Devoir surveillé d'algorithmique 2023-2024 corrigé · examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "web-html-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "web-internet",
+    "t": "Internet et le Web · serveur, navigateur, URL, HTTP",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "structure-html",
+    "t": "Structure d'une page HTML · balises, attributs, imbrication, en-tête",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "texte-listes-liens",
+    "t": "Texte, listes, liens et images · et les balises obsolètes du cours",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tableaux-html",
+    "t": "Tableaux HTML · lignes, cellules, en-têtes, fusion rowspan et colspan",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "formulaires",
+    "t": "Formulaires, multimédia et cadres · form, input, select, video, iframe",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "tp-web-gi",
+    "t": "TP HTML corrigés · page Astronomie, liste des composants, examen blanc",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "bi-powerbi-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "bi-definition",
+    "t": "L'informatique décisionnelle · définition, pyramide, applications, métiers",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "architecture-etl",
+    "t": "Architecture d'un système BI · sources, ETL, entrepôt de données, datamarts",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "olap-hypercube",
+    "t": "OLAP et hypercube · faits, dimensions, drill-down, slicing",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "kpi-tableaux-bord",
+    "t": "Indicateurs (KPI) et tableaux de bord · familles, choix, écarts",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "power-bi-pratique",
+    "t": "Premiers pas dans Power BI Desktop · données, Power Query, modèle, mesures DAX, visuels",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "revision-bi",
+    "t": "Révision et examen blanc · questions de cours et cas « magasin »",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "reseaux-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "intro-reseaux",
+    "t": "Introduction aux réseaux · définitions, composants, classifications, débit",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "osi-tcpip",
+    "t": "Modèles en couches · OSI (7 couches), TCP/IP (4 couches), encapsulation, TCP et UDP",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "physique-liaison-equipements",
+    "t": "Couches physique et liaison · carte réseau, hub, switch et table MAC, routeur, supports",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "adressage-ipv4",
+    "t": "Adressage IPv4 · classes, masque, adresse réseau, broadcast, même sous-réseau ?",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "sous-reseaux",
+    "t": "Sous-réseaux (subnetting) · bits empruntés, masque, hôtes, identifiants, plan d'adressage",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tp-examen-blanc",
+    "t": "Révision et examen blanc · cours, équipements, adressage et plan d'adressage complet",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "stats-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "vocabulaire-tableaux",
+    "t": "Vocabulaire et tableaux · population, variables, effectifs, fréquences, cumulés, diagrammes",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "variables-continues",
+    "t": "Variables continues · classes, histogramme et densités, courbe cumulative, interpolation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tendance-centrale",
+    "t": "Tendance centrale · mode, médiane, moyenne (arithmétique, géométrique, harmonique), symétrie",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "position-dispersion",
+    "t": "Position et dispersion · quartiles, étendue, variance, écart-type, coefficient de variation",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "deux-variables-indices",
+    "t": "Deux variables et indices · covariance, corrélation, droite de régression, R², indices, Laspeyres et Paasche",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "annales-examen-blanc",
+    "t": "Annales corrigées et examen blanc · sujets 2022-2023, 2023-2024 et CC SIR1",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
+ },
+ "se-linux-ests-gi": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "unix-linux-arborescence",
+    "t": "Unix et Linux · histoire, noyau, distribution, shell, arborescence des répertoires",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "navigation-fichiers",
+    "t": "Naviguer et gérer les fichiers · pwd, cd, ls, mkdir, rmdir, touch, cp, mv, rm, chemins",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "droits-liens-utilisateurs",
+    "t": "Droits, liens et utilisateurs · ls -l, rwx, chmod en octal, chown, chgrp, ln, adduser",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "affichage-recherche",
+    "t": "Afficher et rechercher · cat, more, less, head, tail, grep, wc, find",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "redirections-pipes-filtres",
+    "t": "Redirections, pipes et filtres · > >> 2> 2>&1, |, tee, tr, cut, sort, uniq, paste, join",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "vi-historique-archives",
+    "t": "vi, historique et archives · modes de vim, history et !n, tar, gzip",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "tp-examen-blanc",
+    "t": "Révision et examen blanc · commandes, droits, liens, redirections et filtres sur un fichier",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }

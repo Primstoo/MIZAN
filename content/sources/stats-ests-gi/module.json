@@ -1,0 +1,29 @@
+{
+  "titre": "Statistique descriptive (GI) · tableaux, moyenne, médiane, écart-type, quartiles",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "stats-ests-gi.html",
+  "cle": "stats_ests_gi_scores",
+  "maths": true,
+  "resume": "Statistique descriptive de la filière Génie informatique (DUT GI 1 et SIR 1, S1) : vocabulaire, tableaux et graphiques, variables continues et histogramme, mode, médiane, moyenne, quartiles, variance et coefficient de variation, puis deux variables et indices, avec le TD 1 et les sujets 2022-2023 et 2023-2024 corrigés et recalculés par programme.",
+  "conventions": "Module Statistique descriptive, Département Informatique, EST Salé (Université Mohammed V – Rabat), DUT GI 1 et SIR 1. Support de cours « Statistiques descriptives, ARI & GL, 2016-2017 » (vocabulaire, opérateur somme, tableaux et graphiques par type de variable, effectifs et fréquences cumulés, courbes cumulatives, histogramme avec effectifs rectifiés n_i/a_i, mode, médiane par interpolation, moyennes arithmétique, géométrique et harmonique, quantiles, étendue, intervalle interquartile, variance = moyenne des carrés − carré de la moyenne, variance de plusieurs populations, covariance, corrélation, régression de y en x et de x en y, ajustements exponentiel et puissance, R², indices élémentaires, Laspeyres et Paasche, séries chronologiques). TD 1 2018-2019 (5 exercices de tableaux). Sujets : examen 2022-2023 (pièces par appartement ; revenus groupés en classes inégales), examen 2023-2024 (1000 ménages ; 100 pièces vendues entre 200 et 800 DH), CC SIR1 2022-2023 (mêmes prix ; voitures au péage). Conventions : variance avec division par n ; médiane et quartiles discrets = première valeur où F dépasse p (milieu si F = p exactement) ; continus = interpolation linéaire ; mode d'une série à classes inégales = calcul sur les densités n_i/a_i.",
+  "intro": "Ce module suit **le cours de statistique descriptive du département Informatique de l'EST Salé** et corrige **le TD 1** et **les sujets d'examen 2022-2023, 2023-2024 et le contrôle SIR1**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais le tableau statistique à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais le sujet blanc du dernier chapitre en 1 h 30, avec une calculatrice.\n\n**Ce qui est sûr** : toutes les moyennes, variances, médianes, quartiles et modes des sujets ont été recalculés par programme.\n**À savoir** : le nom du professeur n'apparaît pas sur les supports ; le cours date de 2016-2017 (filières ARI et GL), il reste celui utilisé par le département.",
+  "examen": {
+    "source": "Examen 2022-2023, examen 2023-2024 et CC SIR1 2022-2023 (EST Salé, Statistique descriptive)",
+    "duree": "1 h 30",
+    "documents": "non précisé (calculatrice utile)",
+    "repartition": { "exercices": 100 },
+    "types": ["type de variable et tableau statistique (fréquences, effectifs cumulés croissants et décroissants)", "diagramme en bâtons, histogramme, polygone, courbe cumulative", "moyenne, écart-type, coefficient de variation", "médiane et quartiles (discret et par interpolation)", "mode d'une série classée, graphiquement et par le calcul", "symétrie ou asymétrie de la série"],
+    "pieges": ["classes d'amplitudes inégales : histogramme et mode avec les densités n_i/a_i", "médiane discrète quand F tombe pile sur 0,5", "variance = moyenne des carrés − carré de la moyenne (pas l'inverse)", "centre de classe pour la moyenne d'une série classée"],
+    "calibre": true
+  },
+  "chapitres": [
+    "01-vocabulaire-tableaux.md",
+    "02-variables-continues.md",
+    "03-tendance-centrale.md",
+    "04-position-dispersion.md",
+    "05-deux-variables-indices.md",
+    "06-annales-examen-blanc.md"
+  ]
+}

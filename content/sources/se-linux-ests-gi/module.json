@@ -1,0 +1,29 @@
+{
+  "titre": "Systèmes d'exploitation Linux (GI) · shell, fichiers, droits, filtres, redirections",
+  "prof": "Pr F. Toufik",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "se-linux-ests-gi.html",
+  "cle": "se_linux_ests_gi_scores",
+  "resume": "Systèmes d'exploitation (Linux) de la filière Génie informatique (GI 1, S1) : Unix et Linux, arborescence, navigation et gestion des fichiers, liens, droits et utilisateurs, affichage et recherche, redirections, pipes et filtres (tr, cut, sort, uniq, paste, join), vi, historique et archives tar, avec les trois TP corrigés et testés.",
+  "conventions": "Module Systèmes d'exploitation : Linux du Pr F. Toufik, EST de Salé, 2022/2023, filière GI. Support : diapos « Système d'Exploitation : Linux » (67 pages : historique Unix/GNU/Linux, terminologie noyau/distribution/shell/terminal, arborescence /bin /boot /dev /etc /home /lib /mnt /opt /proc /root /sbin /tmp /usr /var, commandes pwd, cd, ls -ail, permissions et types de fichiers, basename, dirname, mkdir -p, rmdir, ln et ln -s, mv, cp -r, rm -rf, touch -t, adduser, addgroup (Alpine), groups, chmod, chown, chgrp, cat, more, less, head, tail -f, grep et options, wc, find, filtres tr, uniq, cut, sort, paste, join). TP 1 commandes simples (pwd, ls, cd, mkdir, touch, rm, rmdir), TP 2 redirections, pipes, history et vi, TP 3 gestion des fichiers (cp -a, fichiers cachés, liens, tar, gzip). Toutes les commandes ont été exécutées sous GNU/Linux (bash, coreutils).",
+  "intro": "Ce module suit **les diapos Linux du Pr F. Toufik (EST Salé, GI)** et corrige **les TP 1, 2 et 3**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre avec un terminal ouvert (Linux, WSL sous Windows, ou un terminal en ligne) et tape chaque commande.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais l'examen blanc du dernier chapitre sans regarder le cours.\n\n**Ce qui est sûr** : toutes les commandes et leurs résultats ont été exécutés sous GNU/Linux.\n**À savoir** : aucun sujet d'examen de Linux n'a été fourni ; quelques erreurs des diapos sont signalées (liens physiques, touch -t, options de tr, uniq, chown).",
+  "examen": {
+    "source": "aucun sujet d'examen fourni (TP 1 à 3 et diapos)",
+    "duree": "non précisée",
+    "documents": "non précisé",
+    "repartition": { "cours": 40, "exercices": 60 },
+    "types": ["rôle des répertoires de l'arborescence", "écrire la commande qui fait une action donnée", "lire une ligne de ls -l (type, droits, liens, propriétaire)", "convertir des droits rwx en octal et inversement (chmod)", "lien physique contre lien symbolique", "redirections > >> 2> 2>&1 et pipes", "filtres cut, sort, uniq, tr, wc, grep sur un fichier donné", "archives tar et gzip"],
+    "pieges": ["rmdir ne supprime qu'un répertoire vide", "lien physique : même inode, survit à la suppression de l'original", "uniq n'enlève que les doublons consécutifs (trier d'abord)", "2>&1 après la redirection de la sortie", "* ne capture pas les fichiers cachés"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-unix-linux-arborescence.md",
+    "02-navigation-fichiers.md",
+    "03-droits-liens-utilisateurs.md",
+    "04-affichage-recherche.md",
+    "05-redirections-pipes-filtres.md",
+    "06-vi-historique-archives.md",
+    "07-tp-examen-blanc.md"
+  ]
+}

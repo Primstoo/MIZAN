@@ -1,0 +1,45 @@
+{
+  "titre": "Architecture des ordinateurs (GI) · codage, IEEE 754, Von Neumann",
+  "prof": "Pr A. Ikidid, Pr Amal Khtira",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "archi-ests-gi.html",
+  "cle": "archi_ests_gi_scores",
+  "maths": true,
+  "resume": "Architecture des ordinateurs de la filière Génie informatique (GI 1, S1) : bases de numération, arithmétique binaire, complément à 2, réels en IEEE 754, codes ASCII et Unicode, composants de l'ordinateur, mémoire et bus de Von Neumann, avec les TD 1, 2 et 4 corrigés.",
+  "conventions": "Module Architecture des Ordinateurs, Département d'Informatique, EST Salé (Université Mohammed V), filière GI 1, S1. Cours : Prof. A. Ikidid (Chapitre 1 : Introduction et systèmes de numération) et Pr Amal Khtira (Chapitre 1 Codage, Chapitre 2 Architecture d'un ordinateur : carte mère, socket LGA/PGA/BGA, processeur, SATA, HDD/SSD, CMOS, slots PCI/PCI-Express). TD 1 (codage et numération, arithmétique binaire, ASCII, Unicode arabe), série 2 (fractionnaires, IEEE 754 simple précision, ASCII 7 bits, complément à 2 sur 8 bits), exercice « Du clavier à la mémoire », TD 4 (Von Neumann : RAM/ROM, cache, bus d'adresses/données/contrôle, registre d'adresse, SRAM/DRAM, temps d'accès, capacité mémoire). Notation des bases : (N)b, H pour hexadécimal. Le fichier « Cours_complet_Archi » (FS Semlalia Marrakech) et « TD1.pdf » (FS Cadi Ayyad) viennent d'autres établissements : utilisés seulement comme compléments.",
+  "intro": "Ce module suit **les cours d'architecture des ordinateurs de la filière GI de l'EST Salé** (Prof. Ikidid et Pr Khtira) et corrige **les TD 1, 2 et 4** et les **exercices de révision** des anciens sujets.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais chaque conversion à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Vérifie tes conversions avec les petits programmes Python du cours.\n\n**Ce qui est sûr** : toutes les conversions et tous les codages IEEE 754 ont été vérifiés par programme (les sorties affichées sont réelles).\n**À savoir** : une erreur de diapo est signalée (le nombre binaire de l'exemple 2 ne vaut pas 185) ; le TD 1 parle d'« Unicode » pour des octets qui sont en fait de l'UTF-8.",
+  "examen": {
+    "source": "« Quelques exercices pour réviser » (dossier des sujets 2022-2023) et TD de la filière ; aucun examen d'architecture complet fourni",
+    "duree": "1 h 30 (supposé, comme les autres modules de la filière)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "exercices": 80,
+      "cours": 20
+    },
+    "types": [
+      "conversion entre bases 2, 8, 10, 16 (entiers et fractionnaires)",
+      "complément à 2 sur 8 ou 16 bits",
+      "codage IEEE 754 simple précision et décodage",
+      "addition, soustraction, multiplication binaires",
+      "décoder une chaîne ASCII",
+      "capacité mémoire à partir du bus d'adresses",
+      "questions de cours Von Neumann"
+    ],
+    "pieges": [
+      "oublier le biais 127 de l'exposant",
+      "bit caché 1 de la mantisse",
+      "débordement en complément à 2",
+      "taille du bus d'adresses : 2^n cases"
+    ],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-numeration.md",
+    "02-arithmetique-entiers-signes.md",
+    "03-reels-ieee754.md",
+    "04-caracteres.md",
+    "05-architecture-von-neumann.md",
+    "06-td-revision-examen-blanc.md"
+  ]
+}

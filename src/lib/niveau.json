@@ -3975,5 +3975,639 @@
    "a": 1,
    "e": "Money to study."
   }
+ ],
+ "algebre-ests-gi": [
+  {
+   "n": "calcul-matriciel",
+   "q": "$A$ est $3 \\times 2$, $B$ est $2 \\times 3$. Quel est le format de $BA$ ?",
+   "o": [
+    "$3 \\times 3$",
+    "$2 \\times 2$",
+    "n'existe pas"
+   ],
+   "a": 1,
+   "e": "$(2\\times3)(3\\times2) = 2\\times 2$."
+  },
+  {
+   "n": "puissances-matrices",
+   "q": "Pourquoi peut-on appliquer le binôme à $(2I + N)^n$ ?",
+   "o": [
+    "parce que $N$ est nilpotente",
+    "parce que $2I$ et $N$ commutent",
+    "parce que $N$ est triangulaire"
+   ],
+   "a": 1,
+   "e": "Condition du binôme : les matrices commutent."
+  },
+  {
+   "n": "inverse-matrice",
+   "q": "$A^2 - 3A + 2I = 0$. $A^{-1}$ vaut…",
+   "o": [
+    "$\\frac12(3I - A)$",
+    "$\\frac12(A - 3I)$",
+    "$3I - A$"
+   ],
+   "a": 0,
+   "e": "$A(3I - A) = 2I$."
+  },
+  {
+   "n": "determinants",
+   "q": "$\\det(3A)$ pour $A \\in M_2(\\mathbb R)$ vaut…",
+   "o": [
+    "$3\\det A$",
+    "$9\\det A$",
+    "$6\\det A$"
+   ],
+   "a": 1,
+   "e": "$3^2\\det A$."
+  },
+  {
+   "n": "systemes-lineaires",
+   "q": "Si $\\det A \\ne 0$, le système $AX = B$ a…",
+   "o": [
+    "une seule solution",
+    "aucune solution",
+    "une infinité de solutions"
+   ],
+   "a": 0,
+   "e": "$X = A^{-1}B$."
+  },
+  {
+   "n": "annales-algebre-gi",
+   "q": "Pour trouver $a$ et $b$ dans $X^n = (X-1)(X-2)Q + aX + b$, on…",
+   "o": [
+    "remplace $X$ par 1 et par 2",
+    "dérive deux fois",
+    "développe $(X-1)(X-2)$"
+   ],
+   "a": 0,
+   "e": "Les deux racines annulent le premier terme."
+  }
+ ],
+ "analyse-ests-gi": [
+  {
+   "n": "limites-continuite",
+   "q": "$\\frac00$ est…",
+   "o": [
+    "une forme indéterminée",
+    "toujours égal à 1",
+    "toujours égal à 0"
+   ],
+   "a": 0,
+   "e": "Il faut transformer l'expression."
+  },
+  {
+   "n": "derivation",
+   "q": "Le TAF exige que $f$ soit…",
+   "o": [
+    "continue sur $[a,b]$ et dérivable sur $]a,b[$",
+    "dérivable sur $\\mathbb R$",
+    "croissante"
+   ],
+   "a": 0,
+   "e": "Hypothèses du théorème."
+  },
+  {
+   "n": "suites",
+   "q": "Une suite décroissante et minorée…",
+   "o": [
+    "converge",
+    "diverge",
+    "est constante"
+   ],
+   "a": 0,
+   "e": "Théorème de la limite monotone."
+  },
+  {
+   "n": "developpements-limites",
+   "q": "Le DL de $\\sin x$ à l'ordre 3 en 0 est…",
+   "o": [
+    "$x - \\frac{x^3}{6}$",
+    "$x + \\frac{x^3}{6}$",
+    "$1 - \\frac{x^2}{2}$"
+   ],
+   "a": 0,
+   "e": "Formule usuelle."
+  },
+  {
+   "n": "annales-analyse-gi",
+   "q": "$g'(x) = \\frac{1+x^2}{x^2(1-x^2)}$ sur $]0,1[$ est…",
+   "o": [
+    "strictement positive",
+    "négative",
+    "nulle en $\\frac12$"
+   ],
+   "a": 0,
+   "e": "Tous les facteurs sont positifs."
+  },
+  {
+   "n": "fonctions-usuelles",
+   "q": "$\\arcsin(\\sin x) = x$ est vrai…",
+   "o": [
+    "pour tout réel $x$",
+    "pour $x \\in [-\\frac\\pi2, \\frac\\pi2]$",
+    "pour $x \\in [0, \\pi]$"
+   ],
+   "a": 1,
+   "e": "C'est l'intervalle des valeurs de $\\arcsin$."
+  }
+ ],
+ "archi-ests-gi": [
+  {
+   "n": "numeration",
+   "q": "$(1111)_2$ vaut…",
+   "o": [
+    "16",
+    "15",
+    "11"
+   ],
+   "a": 1,
+   "e": "$8 + 4 + 2 + 1$."
+  },
+  {
+   "n": "arithmetique-signes",
+   "q": "$-1$ sur 8 bits en complément à 2 s'écrit…",
+   "o": [
+    "10000001",
+    "11111111",
+    "11111110"
+   ],
+   "a": 1,
+   "e": "Complément à 1 de $00000001$ puis $+1$."
+  },
+  {
+   "n": "ieee754",
+   "q": "En simple précision, l'exposant est codé sur…",
+   "o": [
+    "23 bits",
+    "8 bits",
+    "11 bits"
+   ],
+   "a": 1,
+   "e": "1 + 8 + 23."
+  },
+  {
+   "n": "von-neumann",
+   "q": "Dans le modèle de Von Neumann, les instructions sont rangées…",
+   "o": [
+    "dans la même mémoire que les données",
+    "dans une mémoire séparée",
+    "dans le processeur uniquement"
+   ],
+   "a": 0,
+   "e": "C'est sa caractéristique principale."
+  },
+  {
+   "n": "td-revision-archi",
+   "q": "$(7E88)_{16}$ en octal…",
+   "o": [
+    "77210",
+    "77208",
+    "37210"
+   ],
+   "a": 0,
+   "e": "Passer par le binaire."
+  },
+  {
+   "n": "codage-caracteres",
+   "q": "Le code ASCII de « B » est…",
+   "o": [
+    "65",
+    "66",
+    "98"
+   ],
+   "a": 1,
+   "e": "« A » = 65."
+  }
+ ],
+ "algo-c-ests-gi": [
+  {
+   "n": "structures-controle",
+   "q": "Pour afficher les nombres de 1 à 100, la boucle la plus naturelle est…",
+   "o": [
+    "POUR",
+    "RÉPÉTER",
+    "CAS"
+   ],
+   "a": 0,
+   "e": "Nombre de tours connu."
+  },
+  {
+   "n": "bases-c",
+   "q": "if (x = 5) en C…",
+   "o": [
+    "teste si x vaut 5",
+    "affecte 5 à x et vaut toujours vrai",
+    "provoque une erreur de compilation"
+   ],
+   "a": 1,
+   "e": "Il fallait ==."
+  },
+  {
+   "n": "tableaux-chaines",
+   "q": "int T[5]; : quelle case n'existe pas ?",
+   "o": [
+    "T[0]",
+    "T[4]",
+    "T[5]"
+   ],
+   "a": 2,
+   "e": "Indices 0 à 4."
+  },
+  {
+   "n": "pointeurs",
+   "q": "int *p = &n; : *p vaut…",
+   "o": [
+    "la valeur de n",
+    "l'adresse de n",
+    "l'adresse de p"
+   ],
+   "a": 0,
+   "e": "Déréférencement."
+  },
+  {
+   "n": "fonctions-c",
+   "q": "Une fonction void …",
+   "o": [
+    "renvoie 0",
+    "ne renvoie pas de valeur",
+    "renvoie un pointeur"
+   ],
+   "a": 1,
+   "e": "return; sans valeur."
+  },
+  {
+   "n": "devoir-algo-gi",
+   "q": "Pour Syracuse, la boucle la plus adaptée est…",
+   "o": [
+    "POUR",
+    "TANT QUE n ≠ 1",
+    "CAS"
+   ],
+   "a": 1,
+   "e": "On ne connaît pas le nombre de tours."
+  },
+  {
+   "n": "algo-bases",
+   "q": "x ← x + 1 signifie…",
+   "o": [
+    "x est égal à x + 1",
+    "on ajoute 1 à x",
+    "erreur de syntaxe"
+   ],
+   "a": 1,
+   "e": "Affectation."
+  }
+ ],
+ "web-html-ests-gi": [
+  {
+   "n": "structure-html",
+   "q": "<b><i>texte</b></i> est…",
+   "o": [
+    "correct",
+    "incorrect (balises croisées)",
+    "correct seulement en HTML5"
+   ],
+   "a": 1,
+   "e": "Fermer </i> avant </b>."
+  },
+  {
+   "n": "texte-listes-liens",
+   "q": "Pour une liste numérotée en chiffres romains, on écrit…",
+   "o": [
+    "<ol type=\"I\">",
+    "<ul type=\"I\">",
+    "<li type=\"roman\">"
+   ],
+   "a": 0,
+   "e": "<ol> + type."
+  },
+  {
+   "n": "tableaux-html",
+   "q": "Une ligne de tableau s'écrit avec…",
+   "o": [
+    "<tr>",
+    "<td>",
+    "<line>"
+   ],
+   "a": 0,
+   "e": "Table row."
+  },
+  {
+   "n": "tp-web-gi",
+   "q": "Pour que tout le texte de la page soit bleu, on met color: blue sur…",
+   "o": [
+    "la balise body",
+    "chaque titre h1",
+    "la balise head"
+   ],
+   "a": 0,
+   "e": "Les enfants héritent de la couleur."
+  },
+  {
+   "n": "web-internet",
+   "q": "Le Web est…",
+   "o": [
+    "un synonyme d'Internet",
+    "un service d'Internet",
+    "un navigateur"
+   ],
+   "a": 1,
+   "e": "Il circule sur Internet, comme le mail."
+  },
+  {
+   "n": "formulaires",
+   "q": "L'attribut qui indique où envoyer le formulaire est…",
+   "o": [
+    "action",
+    "method",
+    "href"
+   ],
+   "a": 0,
+   "e": "URL du programme serveur."
+  }
+ ],
+ "bi-powerbi-ests-gi": [
+  {
+   "n": "architecture-etl",
+   "q": "Le T de ETL signifie…",
+   "o": [
+    "Transfer",
+    "Transform",
+    "Table"
+   ],
+   "a": 1,
+   "e": "Nettoyage et standardisation."
+  },
+  {
+   "n": "olap-hypercube",
+   "q": "Passer du CA annuel au CA mensuel est…",
+   "o": [
+    "un drill-down",
+    "un drill-up",
+    "un slicing"
+   ],
+   "a": 0,
+   "e": "Descendre dans la hiérarchie du temps."
+  },
+  {
+   "n": "kpi-tableaux-bord",
+   "q": "Le turnover est un indicateur…",
+   "o": [
+    "financier",
+    "des ressources humaines",
+    "logistique"
+   ],
+   "a": 1,
+   "e": "Rotation du personnel."
+  },
+  {
+   "n": "revision-bi",
+   "q": "Les doublons sont supprimés pendant…",
+   "o": [
+    "l'extraction",
+    "la transformation",
+    "la présentation"
+   ],
+   "a": 1,
+   "e": "Nettoyage."
+  },
+  {
+   "n": "bi-definition",
+   "q": "La BI s'adresse d'abord…",
+   "o": [
+    "aux décideurs",
+    "aux techniciens réseau",
+    "aux clients finaux"
+   ],
+   "a": 0,
+   "e": "Informatique décisionnelle."
+  },
+  {
+   "n": "power-bi-pratique",
+   "q": "Nettoyer les données dans Power BI se fait dans…",
+   "o": [
+    "Power Query",
+    "la vue Rapport",
+    "le service en ligne"
+   ],
+   "a": 0,
+   "e": "Transformer les données."
+  }
+ ],
+ "reseaux-ests-gi": [
+  {
+   "n": "osi-tcpip",
+   "q": "La couche qui choisit le chemin entre réseaux est…",
+   "o": [
+    "Liaison",
+    "Réseau",
+    "Transport"
+   ],
+   "a": 1,
+   "e": "Routage, IP."
+  },
+  {
+   "n": "physique-liaison-equipements",
+   "q": "Le hub travaille en couche…",
+   "o": [
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 0,
+   "e": "Il recopie des bits."
+  },
+  {
+   "n": "adressage-ipv4",
+   "q": "175.12.239.244 est de classe…",
+   "o": [
+    "A",
+    "B",
+    "C"
+   ],
+   "a": 1,
+   "e": "175 est entre 128 et 191."
+  },
+  {
+   "n": "sous-reseaux",
+   "q": "Pour 84 sous-réseaux, on emprunte…",
+   "o": [
+    "6 bits",
+    "7 bits",
+    "8 bits"
+   ],
+   "a": 1,
+   "e": "2⁷ = 128 ≥ 84."
+  },
+  {
+   "n": "tp-examen-blanc",
+   "q": "172.20.75.200/20 est dans le sous-réseau…",
+   "o": [
+    "172.20.75.0",
+    "172.20.64.0",
+    "172.20.72.0"
+   ],
+   "a": 1,
+   "e": "75 ET 240 = 64."
+  },
+  {
+   "n": "intro-reseaux",
+   "q": "Le réseau d'une salle de TP est un…",
+   "o": [
+    "LAN",
+    "MAN",
+    "WAN"
+   ],
+   "a": 0,
+   "e": "Local."
+  }
+ ],
+ "stats-ests-gi": [
+  {
+   "n": "vocabulaire-tableaux",
+   "q": "Le nombre de pièces d'un logement est une variable…",
+   "o": [
+    "qualitative ordinale",
+    "quantitative discrète",
+    "quantitative continue"
+   ],
+   "a": 1,
+   "e": "Valeurs entières isolées."
+  },
+  {
+   "n": "variables-continues",
+   "q": "Avec des classes d'amplitudes inégales, la hauteur d'un rectangle est…",
+   "o": [
+    "l'effectif nᵢ",
+    "l'effectif divisé par l'amplitude",
+    "la fréquence cumulée"
+   ],
+   "a": 1,
+   "e": "Effectif rectifié."
+  },
+  {
+   "n": "tendance-centrale",
+   "q": "Le mode des 1000 ménages est…",
+   "o": [
+    "2",
+    "3",
+    "2,915"
+   ],
+   "a": 1,
+   "e": "296 est le plus grand effectif."
+  },
+  {
+   "n": "position-dispersion",
+   "q": "La variance vaut…",
+   "o": [
+    "moyenne des carrés − carré de la moyenne",
+    "carré de la moyenne − moyenne des carrés",
+    "moyenne des écarts"
+   ],
+   "a": 0,
+   "e": "Toujours positive ou nulle."
+  },
+  {
+   "n": "annales-examen-blanc",
+   "q": "Dans l'examen 2023-2024, la classe modale des prix est…",
+   "o": [
+    "[300 ; 450[",
+    "[450 ; 550[",
+    "[200 ; 300["
+   ],
+   "a": 1,
+   "e": "Plus grande densité."
+  },
+  {
+   "n": "deux-variables-indices",
+   "q": "Une covariance négative signifie que…",
+   "o": [
+    "x et y sont indépendantes",
+    "x et y varient en sens contraire",
+    "la corrélation vaut 1"
+   ],
+   "a": 1,
+   "e": "Quand l'une monte, l'autre baisse."
+  }
+ ],
+ "se-linux-ests-gi": [
+  {
+   "n": "navigation-fichiers",
+   "q": "Pour afficher le répertoire courant, on tape…",
+   "o": [
+    "pwd",
+    "cd",
+    "ls -l"
+   ],
+   "a": 0,
+   "e": "Print working directory."
+  },
+  {
+   "n": "droits-liens-utilisateurs",
+   "q": "Le premier caractère « d » dans ls -l signifie…",
+   "o": [
+    "fichier supprimé",
+    "répertoire",
+    "droit de lecture"
+   ],
+   "a": 1,
+   "e": "Type de fichier."
+  },
+  {
+   "n": "affichage-recherche",
+   "q": "Pour voir un long fichier en pouvant remonter…",
+   "o": [
+    "more",
+    "less",
+    "cat"
+   ],
+   "a": 1,
+   "e": "less permet b (page précédente)."
+  },
+  {
+   "n": "redirections-pipes-filtres",
+   "q": "Pour ajouter une ligne à la fin d'un fichier sans l'écraser…",
+   "o": [
+    ">",
+    ">>",
+    "2>"
+   ],
+   "a": 1,
+   "e": "Double chevron."
+  },
+  {
+   "n": "tp-examen-blanc",
+   "q": "grep -c GI notes.csv affiche…",
+   "o": [
+    "2",
+    "4",
+    "6"
+   ],
+   "a": 1,
+   "e": "Quatre lignes contiennent GI."
+  },
+  {
+   "n": "unix-linux-arborescence",
+   "q": "Linux a été créé par…",
+   "o": [
+    "Richard Stallman",
+    "Linus Torvalds",
+    "Ken Thompson"
+   ],
+   "a": 1,
+   "e": "En 1991."
+  },
+  {
+   "n": "vi-historique-archives",
+   "q": "Pour passer en mode insertion dans vi…",
+   "o": [
+    "i",
+    ":i",
+    "Échap"
+   ],
+   "a": 0,
+   "e": "Échap fait l'inverse."
+  }
  ]
 }

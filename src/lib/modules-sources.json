@@ -1,5 +1,23 @@
 [
   {
+    "slug": "algebre-ests-gi",
+    "titre": "Algèbre (GI) · matrices, déterminants, systèmes linéaires",
+    "prof": "Pr Younes Louartassi",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "algebre-ests-gi.html",
+    "resume": "Algèbre de la filière Génie informatique (DUT GI 1, S1) : calcul matriciel, puissances de matrices, inverse, déterminants et systèmes linéaires (Gauss, Cramer, paramètre), avec les contrôles et examens 2022 à 2025 corrigés.",
+    "cles": [
+      "algebre_ests_gi_scores",
+      "algebre_ests_gi_scores_etat",
+      "mzt-algebre-ests-gi*"
+    ],
+    "cle": "algebre_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
+    "annexes": []
+  },
+  {
     "slug": "algebre-1",
     "titre": "Algèbre 1",
     "prof": "Pr M. El Omari",
@@ -36,6 +54,24 @@
     "annexes": []
   },
   {
+    "slug": "algo-c-ests-gi",
+    "titre": "Algorithmique et langage C (GI) · pseudo-code, tableaux, pointeurs",
+    "prof": "Pr A. Lasfar, Pr Latifa Oubedda",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "algo-c-ests-gi.html",
+    "resume": "Algorithmique et programmation C de la filière Génie informatique (GI 1, S1) : pseudo-code, structures de contrôle, trace d'algorithme, bases du C, tableaux et chaînes, pointeurs, fonctions, avec le TP pointeurs et le devoir surveillé 2023-2024 corrigés et testés.",
+    "cles": [
+      "algo_c_ests_gi_scores",
+      "algo_c_ests_gi_scores_etat",
+      "mzt-algo-c-ests-gi*"
+    ],
+    "cle": "algo_c_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 7,
+    "annexes": []
+  },
+  {
     "slug": "algo-python-1",
     "titre": "Algorithmique et programmation Python 1",
     "prof": "Pr Y. Madani",
@@ -51,6 +87,24 @@
     "cle": "algo-python-1_scores",
     "format": "score10",
     "chapitres": 11,
+    "annexes": []
+  },
+  {
+    "slug": "analyse-ests-gi",
+    "titre": "Analyse (GI) · fonctions, limites, dérivées, suites, DL",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "analyse-ests-gi.html",
+    "resume": "Analyse de la filière Génie informatique (DUT GI 1, S1) : fonctions usuelles et réciproques, limites et continuité, dérivation (Rolle, accroissements finis), suites et point fixe, développements limités, avec le devoir et les sujets 2022 à 2025 corrigés.",
+    "cles": [
+      "analyse_ests_gi_scores",
+      "analyse_ests_gi_scores_etat",
+      "mzt-analyse-ests-gi*"
+    ],
+    "cle": "analyse_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
     "annexes": []
   },
   {
@@ -87,6 +141,42 @@
     "cle": "analyse_1_ests_scores",
     "format": "score10",
     "chapitres": 8,
+    "annexes": []
+  },
+  {
+    "slug": "archi-ests-gi",
+    "titre": "Architecture des ordinateurs (GI) · codage, IEEE 754, Von Neumann",
+    "prof": "Pr A. Ikidid, Pr Amal Khtira",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "archi-ests-gi.html",
+    "resume": "Architecture des ordinateurs de la filière Génie informatique (GI 1, S1) : bases de numération, arithmétique binaire, complément à 2, réels en IEEE 754, codes ASCII et Unicode, composants de l'ordinateur, mémoire et bus de Von Neumann, avec les TD 1, 2 et 4 corrigés.",
+    "cles": [
+      "archi_ests_gi_scores",
+      "archi_ests_gi_scores_etat",
+      "mzt-archi-ests-gi*"
+    ],
+    "cle": "archi_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
+    "annexes": []
+  },
+  {
+    "slug": "bi-powerbi-ests-gi",
+    "titre": "Business Intelligence et Power BI (GI) · ETL, entrepôt, OLAP, tableaux de bord",
+    "prof": "Pr Latifa Oubedda",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "bi-powerbi-ests-gi.html",
+    "resume": "Informatique décisionnelle de la filière Génie informatique (GI 1, S1) : définition et métiers de la BI, architecture (sources, ETL, entrepôt, datamarts), OLAP et hypercube, indicateurs (KPI) et tableaux de bord, premiers pas dans Power BI Desktop.",
+    "cles": [
+      "bi_powerbi_ests_gi_scores",
+      "bi_powerbi_ests_gi_scores_etat",
+      "mzt-bi-powerbi-ests-gi*"
+    ],
+    "cle": "bi_powerbi_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
     "annexes": []
   },
   {
@@ -198,6 +288,24 @@
     "annexes": []
   },
   {
+    "slug": "web-html-ests-gi",
+    "titre": "Initiation au web (GI) · HTML, liens, tableaux, formulaires",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "web-html-ests-gi.html",
+    "resume": "Initiation au web de la filière Génie informatique (GI 1, S1) : Internet, Web, URL et HTTP, structure d'une page HTML, texte, listes, liens, images, tableaux et formulaires, avec les deux TP HTML corrigés et les balises obsolètes du cours signalées.",
+    "cles": [
+      "web_html_ests_gi_scores",
+      "web_html_ests_gi_scores_etat",
+      "mzt-web-html-ests-gi*"
+    ],
+    "cle": "web_html_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
+    "annexes": []
+  },
+  {
     "slug": "procedes-fabrication-ests",
     "titre": "Matériaux et procédés de fabrication",
     "prof": "",
@@ -303,6 +411,60 @@
     "cle": "reactivite-chimique_scores",
     "format": "score10",
     "chapitres": 6,
+    "annexes": []
+  },
+  {
+    "slug": "reseaux-ests-gi",
+    "titre": "Réseaux informatiques (GI) · OSI, équipements, adressage IP, sous-réseaux",
+    "prof": "Pr Adil Hilmani",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "reseaux-ests-gi.html",
+    "resume": "Réseaux informatiques de la filière Génie informatique (GI 1, S1) : définitions et classifications, modèles OSI et TCP/IP, supports et équipements (hub, switch, routeur), adressage IPv4 par classes et découpage en sous-réseaux, avec les TP d'adressage et de subnetting corrigés et vérifiés par programme.",
+    "cles": [
+      "reseaux_ests_gi_scores",
+      "reseaux_ests_gi_scores_etat",
+      "mzt-reseaux-ests-gi*"
+    ],
+    "cle": "reseaux_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
+    "annexes": []
+  },
+  {
+    "slug": "stats-ests-gi",
+    "titre": "Statistique descriptive (GI) · tableaux, moyenne, médiane, écart-type, quartiles",
+    "prof": "",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "stats-ests-gi.html",
+    "resume": "Statistique descriptive de la filière Génie informatique (DUT GI 1 et SIR 1, S1) : vocabulaire, tableaux et graphiques, variables continues et histogramme, mode, médiane, moyenne, quartiles, variance et coefficient de variation, puis deux variables et indices, avec le TD 1 et les sujets 2022-2023 et 2023-2024 corrigés et recalculés par programme.",
+    "cles": [
+      "stats_ests_gi_scores",
+      "stats_ests_gi_scores_etat",
+      "mzt-stats-ests-gi*"
+    ],
+    "cle": "stats_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 6,
+    "annexes": []
+  },
+  {
+    "slug": "se-linux-ests-gi",
+    "titre": "Systèmes d'exploitation Linux (GI) · shell, fichiers, droits, filtres, redirections",
+    "prof": "Pr F. Toufik",
+    "semestre": "S1",
+    "etablissement": "EST Salé",
+    "fichier": "se-linux-ests-gi.html",
+    "resume": "Systèmes d'exploitation (Linux) de la filière Génie informatique (GI 1, S1) : Unix et Linux, arborescence, navigation et gestion des fichiers, liens, droits et utilisateurs, affichage et recherche, redirections, pipes et filtres (tr, cut, sort, uniq, paste, join), vi, historique et archives tar, avec les trois TP corrigés et testés.",
+    "cles": [
+      "se_linux_ests_gi_scores",
+      "se_linux_ests_gi_scores_etat",
+      "mzt-se-linux-ests-gi*"
+    ],
+    "cle": "se_linux_ests_gi_scores",
+    "format": "score10",
+    "chapitres": 7,
     "annexes": []
   },
   {

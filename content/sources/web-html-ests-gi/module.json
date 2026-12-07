@@ -1,0 +1,28 @@
+{
+  "titre": "Initiation au web (GI) · HTML, liens, tableaux, formulaires",
+  "prof": "",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "web-html-ests-gi.html",
+  "cle": "web_html_ests_gi_scores",
+  "resume": "Initiation au web de la filière Génie informatique (GI 1, S1) : Internet, Web, URL et HTTP, structure d'une page HTML, texte, listes, liens, images, tableaux et formulaires, avec les deux TP HTML corrigés et les balises obsolètes du cours signalées.",
+  "conventions": "Module Initiation au web, EST Salé, filière GI 1, 2024-2025. Supports : « Cours HTML » (2022 : généralités Internet/Web/serveur/navigateur/page/site, URI/URL/URN, HTTP, HTTPS, FTP ; langage HTML : historique jusqu'à HTML5, syntaxe balise/élément/attribut, commentaires, structure, imbrication, éléments vides, DOCTYPE, en-tête HEAD et META, texte, listes UL/OL/LI, liens A HREF, images IMG, tableaux TABLE/TR/TD/TH, cadres FRAMESET/FRAME, formulaires FORM/INPUT/LABEL/SELECT/OPTION/OPTGROUP/TEXTAREA/FIELDSET, VIDEO, CANVAS), TP1 HTML GI 2024-2025 (page1.html, couleurs, polices, alignement, liens internes vers #terre), TP n°1 HTML (listes imbriquées « Les composants d'un ordinateur », liens et images). Le cours utilise des balises et attributs obsolètes en HTML5 (FONT, CENTER, bgcolor, FRAMESET, MARQUEE) : le module donne l'équivalent CSS. Professeur non nommé sur les supports.",
+  "intro": "Ce module suit **le cours HTML et les deux TP de la filière GI de l'EST Salé** : du fonctionnement du Web jusqu'aux formulaires.\n\n**Comment l'utiliser**\n\n1. Ouvre un éditeur (VS Code, Notepad++) et recopie chaque exemple dans un fichier `.html`.\n2. Ouvre le fichier dans ton navigateur et compare avec le rendu montré.\n3. Fais le QCM : **8/10 = chapitre maîtrisé**.\n\n**À savoir** : le cours date de 2022 et utilise des balises abandonnées par HTML5 (`<font>`, `<center>`, `<frameset>`, `bgcolor`). Elles fonctionnent encore souvent, mais le module te montre la forme moderne avec CSS. Aucun sujet d'examen n'a été fourni.",
+  "examen": {
+    "source": "TP de la filière (aucun sujet d'examen fourni)",
+    "duree": "non précisée",
+    "documents": "non précisé",
+    "repartition": { "cours": 30, "exercices": 70 },
+    "types": ["écrire la structure minimale d'une page", "listes imbriquées numérotées", "lien interne vers une ancre", "tableau avec fusion de cellules", "formulaire d'inscription", "définitions : Internet, Web, URL, HTTP, serveur, navigateur"],
+    "pieges": ["imbrication croisée des balises", "rowspan/colspan qui décalent les cellules", "name manquant dans les champs de formulaire", "balises obsolètes"],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-web-internet.md",
+    "02-structure-html.md",
+    "03-texte-listes-liens-images.md",
+    "04-tableaux.md",
+    "05-formulaires-multimedia.md",
+    "06-tp-examen-blanc.md"
+  ]
+}

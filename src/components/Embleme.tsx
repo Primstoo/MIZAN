@@ -48,6 +48,15 @@ const STYLES: Record<string, { motif: string; couleur: string }> = {
   "algo-c-ests": { motif: "accolades", couleur: "#3A6EA5" },
   "dessin-industriel-ests": { motif: "vues", couleur: "#5E6B7A" },
   "anglais-ests": { motif: "ensembles", couleur: "#B0703A" },
+  "algebre-ests-gi": { motif: "ensembles", couleur: "#8C5A9E" },
+  "analyse-ests-gi": { motif: "courbe", couleur: "#3F7F6A" },
+  "archi-ests-gi": { motif: "archi", couleur: "#4C8C6E" },
+  "algo-c-ests-gi": { motif: "accolades", couleur: "#4A6FA5" },
+  "web-html-ests-gi": { motif: "balise", couleur: "#D0703C" },
+  "bi-powerbi-ests-gi": { motif: "donnees", couleur: "#C2A23A" },
+  "reseaux-ests-gi": { motif: "reseaux", couleur: "#4E86C8" },
+  "stats-ests-gi": { motif: "proba", couleur: "#B9822E" },
+  "se-linux-ests-gi": { motif: "terminal", couleur: "#5C8A45" },
 };
 export const couleurCours = (slug: string) => STYLES[slug]?.couleur ?? "var(--acc)";
 

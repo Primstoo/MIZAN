@@ -1,0 +1,42 @@
+{
+  "titre": "Business Intelligence et Power BI (GI) · ETL, entrepôt, OLAP, tableaux de bord",
+  "prof": "Pr Latifa Oubedda",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "bi-powerbi-ests-gi.html",
+  "cle": "bi_powerbi_ests_gi_scores",
+  "maths": true,
+  "resume": "Informatique décisionnelle de la filière Génie informatique (GI 1, S1) : définition et métiers de la BI, architecture (sources, ETL, entrepôt, datamarts), OLAP et hypercube, indicateurs (KPI) et tableaux de bord, premiers pas dans Power BI Desktop.",
+  "conventions": "Module Power BI / Business Intelligence du Pr Latifa Oubedda, EST Salé, filière GI 1, 2026-2027. Supports : « Business Intelligence - Introduction » (45 diapos : définition ID/BI, CIGREF, applications finance/vente/marketing/logistique/RH, pyramide collecte-stockage-analyse-décision, 4 métiers Data Integrator, Data Analyst, Data Scientist, Data Steward, architecture, base opérationnelle/datawarehouse/datamart, fonctions collecte-intégration-diffusion-présentation, ETL et logiciels, OLAP, hypercube et opérations rotate/slicing/scoping/drill-up/drill-down/drill-through, SQL, services web, web scraping, Pentaho, datamining) ; « POWER BI » (avantages de la BI, objectifs, dashboards, KPI et familles d'indicateurs, tableau fonction/préoccupations/actions/indicateurs, entrepôt, ETL, analyses multidimensionnelles, architecture en 5 blocs, 9 étapes de l'ETL) ; document « Tableau de bord - remontée des comptes » (définition, utilité, objectifs, écarts prévision/réalisation, contrôle de gestion). La manipulation de Power BI Desktop (Power Query, modèle, mesures DAX) n'est pas détaillée dans les supports : le chapitre 5 est un ajout ToumaiLearn signalé.",
+  "intro": "Ce module suit **les deux cours de Business Intelligence du Pr Oubedda** (EST Salé, GI) et le document **« Tableau de bord - remontée des comptes »**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et retiens le schéma qu'il contient : la BI est surtout une chaîne (sources → ETL → entrepôt → analyse → décision).\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Installe Power BI Desktop (gratuit, Windows) et refais l'exemple du chapitre 5.\n\n**À savoir** : les supports ne détaillent pas les manipulations dans Power BI ; le chapitre 5 est notre ajout, signalé comme tel. Aucun sujet d'examen n'a été fourni.",
+  "examen": {
+    "source": "aucun sujet fourni ; format déduit des cours",
+    "duree": "non précisée",
+    "documents": "non précisé",
+    "repartition": {
+      "cours": 60,
+      "exercices": 40
+    },
+    "types": [
+      "définir BI, entrepôt, datamart, ETL, OLAP",
+      "schéma de l'architecture d'un système BI",
+      "opérations sur l'hypercube (drill-down, slicing…)",
+      "choisir des KPI pour une fonction de l'entreprise",
+      "calculer un écart prévision / réalisation, un taux"
+    ],
+    "pieges": [
+      "entrepôt contre base opérationnelle",
+      "drill-up contre drill-down",
+      "datamart = sous-ensemble métier de l'entrepôt"
+    ],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-bi-definition-metiers.md",
+    "02-architecture-etl-entrepot.md",
+    "03-olap-hypercube.md",
+    "04-kpi-tableaux-de-bord.md",
+    "05-power-bi-pratique.md",
+    "06-revision-examen-blanc.md"
+  ]
+}

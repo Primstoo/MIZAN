@@ -1,0 +1,29 @@
+{
+  "titre": "Algèbre (GI) · matrices, déterminants, systèmes linéaires",
+  "prof": "Pr Younes Louartassi",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "algebre-ests-gi.html",
+  "cle": "algebre_ests_gi_scores",
+  "maths": true,
+  "resume": "Algèbre de la filière Génie informatique (DUT GI 1, S1) : calcul matriciel, puissances de matrices, inverse, déterminants et systèmes linéaires (Gauss, Cramer, paramètre), avec les contrôles et examens 2022 à 2025 corrigés.",
+  "conventions": "Module Mathématiques I – Algèbre, EST Salé (Université Mohammed V – Rabat), Département Informatique, DUT GI 1 (et SIR 1), S1. Supports : aide-mémoire « Matrices » et polycopié d'exercices résolus « Algèbre » du Pr Younes Louartassi (Matrices, Déterminants, Systèmes linéaires), diapos « Chapitre 2 : matrices », diapos « Déterminants », TD 1 Calcul matriciel et TD 2 Déterminants (2024-2025). Notations : M_n(R), I_n, 0_n, A^T pour la transposée, com(A) pour la comatrice, det(A). Méthodes privilégiées par les sujets : polynôme annulateur pour inverser (A² − 3A + 2I = 0), binôme de Newton avec une matrice nilpotente (T = 2I + N, N² = 0), changement de base A = P T P⁻¹, division euclidienne Xⁿ = (X − 1)(X − 2)Q + aX + b, pivot de Gauss avec paramètre (3 cas).",
+  "intro": "Ce module suit **les polycopiés d'algèbre du Pr Louartassi** (EST Salé, département Informatique) et corrige **les TD 1 et 2** ainsi que **les contrôles et examens d'algèbre de 2022 à 2025**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais l'exemple chiffré à la main.\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Fais les sujets du dernier chapitre en 1 h 30, sans calculatrice, comme le jour J.\n\n**Ce qui est sûr** : tous les résultats (produits, inverses, déterminants, solutions) ont été recalculés avec un logiciel de calcul formel.\n**À savoir** : les sujets sont des scans ; une matrice de l'exercice 3 du contrôle 2023-2024 est partiellement illisible et n'est pas corrigée.",
+  "examen": {
+    "source": "contrôles continus 2022-2023, 2023-2024, 2024-2025 et examens 2022-2023 (EST Salé, DUT GI 1)",
+    "duree": "1 h 30",
+    "documents": "non autorisés, téléphone interdit",
+    "repartition": { "exercices": 100 },
+    "types": ["polynôme annulateur → inverse", "puissance n-ième par binôme de Newton (T = 2I + N)", "Aⁿ = P Dⁿ P⁻¹ puis somme des Aᵏ", "Aⁿ par division euclidienne de Xⁿ", "déterminant d'ordre 3 ou 4, avec paramètre", "système avec paramètre par pivot de Gauss (3 cas)", "comatrice et inverse"],
+    "pieges": ["AB ≠ BA : le binôme ne s'applique que si les matrices commutent", "det(λA) = λⁿ det(A)", "oublier le cas sans solution / infinité de solutions", "transposer la comatrice"],
+    "calibre": true
+  },
+  "chapitres": [
+    "01-calcul-matriciel.md",
+    "02-puissances.md",
+    "03-inverse.md",
+    "04-determinants.md",
+    "05-systemes.md",
+    "06-annales-examen-blanc.md"
+  ]
+}

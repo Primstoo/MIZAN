@@ -1,0 +1,44 @@
+{
+  "titre": "Algorithmique et langage C (GI) · pseudo-code, tableaux, pointeurs",
+  "prof": "Pr A. Lasfar, Pr Latifa Oubedda",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "algo-c-ests-gi.html",
+  "cle": "algo_c_ests_gi_scores",
+  "maths": true,
+  "resume": "Algorithmique et programmation C de la filière Génie informatique (GI 1, S1) : pseudo-code, structures de contrôle, trace d'algorithme, bases du C, tableaux et chaînes, pointeurs, fonctions, avec le TP pointeurs et le devoir surveillé 2023-2024 corrigés et testés.",
+  "conventions": "Modules Algorithmique et Programmation C, EST Salé, filière GI 1 (Développement informatique). Algorithmique : diapos du Pr A. Lasfar (Chapitre 1 Introduction : algorithme, pseudo-langage, structure entête/corps, variables, types, expressions, affectation ←, LIRE/ECRIRE ; Chapitre 2 : SI…ALORS…SINON, CAS, POUR, TANT QUE, REPETER…JUSQU'A, exercices somme des N entiers, remise, trace) et diapos « Algorithmique 1 » (organigramme, algorithme Facture). Langage C : diapos du Pr A. Lasfar (types, variables, structures de contrôle, tableaux, pointeurs, chaînes, fonctions) et du Pr Latifa Oubedda (installation MSys2/gcc, déclaration et initialisation, types et bornes, entrées/sorties). TP 1 pointeurs (5 exercices) et devoir surveillé d'algorithmique 2023-2024 (nombre parfait, somme et moyenne d'un tableau à deux dimensions, suite de Syracuse, carrés parfaits). Les programmes C du module sont compilés avec gcc et exécutés ; ceux qui lisent au clavier ne sont pas exécutés.",
+  "intro": "Ce module suit **les cours d'algorithmique et de langage C de la filière GI de l'EST Salé** (Pr Lasfar, Pr Oubedda) et corrige **le TP pointeurs** et **le devoir surveillé d'algorithmique 2023-2024**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et recopie chaque programme dans ton compilateur (gcc, Code::Blocks ou VS Code).\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Refais le devoir surveillé du dernier chapitre en temps limité.\n\n**Ce qui est sûr** : chaque programme C affiché a été compilé et exécuté ; la sortie montrée est la sortie réelle.\n**À savoir** : la durée du devoir surveillé est raturée sur le scan.",
+  "examen": {
+    "source": "devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) et TP 1 pointeurs",
+    "duree": "non lisible sur le scan (raturée)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "exercices": 100
+    },
+    "types": [
+      "fonction qui teste une propriété d'un entier (nombre parfait)",
+      "parcours d'un tableau à deux dimensions : somme et moyenne",
+      "boucle tant que avec compteur (suite de Syracuse)",
+      "parcours de tableau avec test (carrés parfaits)",
+      "expressions sur pointeurs *P+2, *(P+2)",
+      "trace d'un algorithme"
+    ],
+    "pieges": [
+      "*P+2 et *(P+2) ne sont pas la même chose",
+      "division entière pour la moyenne",
+      "condition d'arrêt de la boucle (n = 1)",
+      "oublier & dans scanf"
+    ],
+    "calibre": true
+  },
+  "chapitres": [
+    "01-algorithme-bases.md",
+    "02-structures-controle.md",
+    "03-bases-c.md",
+    "04-tableaux-chaines.md",
+    "05-pointeurs.md",
+    "06-fonctions.md",
+    "07-devoir-examen-blanc.md"
+  ]
+}

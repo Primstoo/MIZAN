@@ -1,0 +1,44 @@
+{
+  "titre": "Réseaux informatiques (GI) · OSI, équipements, adressage IP, sous-réseaux",
+  "prof": "Pr Adil Hilmani",
+  "semestre": "S1",
+  "etablissement": "EST Salé",
+  "fichier": "reseaux-ests-gi.html",
+  "cle": "reseaux_ests_gi_scores",
+  "maths": true,
+  "resume": "Réseaux informatiques de la filière Génie informatique (GI 1, S1) : définitions et classifications, modèles OSI et TCP/IP, supports et équipements (hub, switch, routeur), adressage IPv4 par classes et découpage en sous-réseaux, avec les TP d'adressage et de subnetting corrigés et vérifiés par programme.",
+  "conventions": "Module Réseaux informatiques du Pr Adil Hilmani, EST Salé, filière Génie informatique 1. Supports : « Chapitre I - Introduction aux réseaux informatiques » (définitions, composants E.I/L.D, ETCD, services, classifications par transmission, taille PAN/LAN/MAN/WAN, performances débit/latence, mode avec/sans connexion, architectures en couches, OSI, TCP/IP), « Architecture et fonctionnement d'un réseau informatique » (bits/octets, débit, PAN/LAN/MAN/WAN/SAN/VPN, OSI 7 couches avec protocoles, encapsulation, TCP/IP 4 couches, TCP/UDP, signaux), « Chapitre 2 : couche physique et liaison de données » (carte réseau, Ethernet 10/100/1000 Mbit/s, répéteur, hub, pont, commutateur et table MAC, routeur, passerelle, supports). TP « Adressage IP » (même sous-réseau, adresse de sous-réseau, tableau classe/réseau/broadcast/masque) et TP « Subnetting » (bits de sous-réseau, masques, identifiants, cas 73 machines en 3 sous-réseaux, 512 machines en 5 sous-réseaux). Convention de comptage : sous-réseau zéro autorisé (2^n sous-réseaux) ; l'ancienne convention 2^n − 2 est signalée.",
+  "intro": "Ce module suit **les cours de réseaux du Pr Hilmani** (EST Salé, GI) et corrige **les TP d'adressage IP et de subnetting**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et refais les calculs d'adresses à la main (en binaire).\n2. Fais le QCM : **8/10 = chapitre maîtrisé**.\n3. Vérifie tes réponses avec les petits programmes Python fournis (module `ipaddress`).\n\n**Ce qui est sûr** : toutes les adresses, masques et plages ont été calculés par programme.\n**À savoir** : certains profs comptent 2ⁿ − 2 sous-réseaux (on retire le premier et le dernier) ; nous utilisons la règle actuelle 2ⁿ et signalons la différence. Aucun sujet d'examen n'a été fourni.",
+  "examen": {
+    "source": "TP de la filière (aucun sujet d'examen fourni)",
+    "duree": "non précisée",
+    "documents": "non précisé",
+    "repartition": {
+      "cours": 30,
+      "exercices": 70
+    },
+    "types": [
+      "classe, adresse réseau, broadcast et masque par défaut",
+      "deux machines dans le même sous-réseau ?",
+      "nombre de bits pour n sous-réseaux",
+      "masque, hôtes par sous-réseau, identifiants des sous-réseaux",
+      "plan d'adressage d'une société (adresses privées)",
+      "couches OSI et protocoles",
+      "rôle des équipements"
+    ],
+    "pieges": [
+      "retirer 2 adresses (réseau et broadcast) pour le nombre d'hôtes",
+      "2ⁿ ou 2ⁿ − 2 sous-réseaux selon la convention",
+      "hub (couche 1) contre switch (couche 2) contre routeur (couche 3)"
+    ],
+    "calibre": false
+  },
+  "chapitres": [
+    "01-introduction-reseaux.md",
+    "02-osi-tcpip.md",
+    "03-physique-liaison-equipements.md",
+    "04-adressage-ipv4.md",
+    "05-sous-reseaux.md",
+    "06-tp-examen-blanc.md"
+  ]
+}
