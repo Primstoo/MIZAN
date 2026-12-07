@@ -82,7 +82,10 @@ export default async function Progres() {
                         {i.statut === "fragile" ? `${Math.round((i.score ?? 0) * 100)} %` : "jamais testé"}
                       </span>
                     </div>
-                    <span className="small muted">Importance à l&apos;examen : {"★".repeat(i.imp)}{"☆".repeat(5 - i.imp)}</span>
+                    <div className="row between">
+                      <span className="small muted">Importance à l&apos;examen : {"★".repeat(i.imp)}{"☆".repeat(5 - i.imp)}</span>
+                      <a href={`/app/feynman/${m.slug}?n=${encodeURIComponent(i.id)}`} className="small">Expliquer avec mes mots →</a>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -92,6 +95,7 @@ export default async function Progres() {
             <div className="row">
               <a href={`/app/m/${m.slug}`} className="btn alt small">Ouvrir le module</a>
               <a href={`/app/blanc/${m.slug}`} className="btn alt small">Examen blanc · 20 min</a>
+              <a href={`/app/feynman/${m.slug}`} className="btn alt small">Méthode Feynman</a>
             </div>
             <details className="chap">
               <summary>{reelle ? `Ta note réelle : ${String(reelle.note).replace(".", ",")}/20` : "J'ai eu ma note à l'examen"}</summary>

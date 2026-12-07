@@ -406,3 +406,12 @@ a.cx-google{text-decoration:none}
 
 /* Infos de la fac : filtres */
 a.chip{text-decoration:none}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* Mini-minuteur Pomodoro dans la barre d'un module */
+.mini-minuteur{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 14px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.mini-minuteur.actif{border-color:var(--acc);color:var(--acc);background:var(--accsoft)}
+.mini-minuteur.actif.pause{border-color:var(--ok);color:var(--ok);background:var(--goodsoft)}
+/* Méthode Feynman */
+.feynman-zone{width:100%;box-sizing:border-box;margin:12px 0 8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;line-height:1.5;resize:vertical}
+.feynman-zone:focus{outline:2px solid var(--acc);outline-offset:1px}
+.bad-t{color:var(--bad)}
+.top.slim strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

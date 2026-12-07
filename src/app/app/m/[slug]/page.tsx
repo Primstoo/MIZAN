@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getModule } from "@/lib/modules";
 import ModuleFrame from "@/components/ModuleFrame";
+import MiniMinuteur from "@/components/MiniMinuteur";
 
 // Le module d'origine (HTML autonome) est affiché en plein écran.
 // ModuleFrame synchronise sa progression ; le pont (public/mizan-bridge.js) lui fournit le tuteur.
@@ -18,6 +19,8 @@ export default async function ModulePage(props: { params: Promise<{ slug: string
       <header className="top slim">
         <a href="/app/modules" className="back">← Cours</a>
         <strong>{m.titre}</strong>
+        <a href={`/app/feynman/${m.slug}`} className="back small">Expliquer</a>
+        <MiniMinuteur />
       </header>
       <ModuleFrame slug={m.slug} fichier={m.fichier} titre={m.titre} cles={m.cles} />
     </main>

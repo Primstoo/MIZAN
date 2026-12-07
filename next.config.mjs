@@ -34,6 +34,8 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/app/modules/[file]": ["./content/modules/**/*"],
     "/decouvrir/fichier/[file]": ["./content/modules/**/*"],
+    // Méthode Feynman : le tuteur corrige à partir du chapitre du cours.
+    "/app/feynman/[slug]": ["./content/sources/**/*.md", "./content/sources/**/module.json"],
   },
 };
 
