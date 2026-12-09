@@ -19,7 +19,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="shell">
       <Nav />{children}
-      {profil && <Visite mascotte={estMascotte(profil.mascotte) ? profil.mascotte : "toumai"} prenom={profil.prenom ?? ""} vue={user!.user_metadata?.visite === true} />}
+      {profil && <Visite mascotte={estMascotte(profil.mascotte) ? profil.mascotte : "toumai"} prenom={profil.prenom ?? ""} vue={user!.user_metadata?.visite === true} nouveautes={Number(user!.user_metadata?.nouveautes) || 0} />}
     </div>
   );
 }
