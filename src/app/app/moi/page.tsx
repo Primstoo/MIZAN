@@ -67,6 +67,7 @@ export default async function Moi() {
           <Ligne href="/app/bienvenue?etape=profil" label="Prénom et guide" valeur={nomGuide} />
           <div className="rg-ligne rg-bloc"><span>Apparence</span><Theme /></div>
           <div className="rg-ligne rg-bloc"><span>Notifications</span><Notifications /></div>
+          <Ligne href="/app/support" label="Contacter le support" />
           <Ligne href="/app?visite=1" label="Revoir le tutoriel" />
           {estAdmin(user) && <Ligne href="/app/admin" label="Suivi admin" />}
         </div>

@@ -1,6 +1,7 @@
 ﻿import { createClient } from "@/lib/supabase/server";
 import { admin, estAdmin } from "@/lib/acces";
 import { rangEffectif } from "@/lib/offres";
+import { BOT_WHATSAPP } from "@/lib/contact";
 import { apercu, LIBELLE_INFO, TYPES_INFO, type TypeInfo } from "@/lib/infos";
 
 // Infos de la fac : les annonces des groupes de promo (souvent en darija), traduites en français.
@@ -101,9 +102,9 @@ export default async function Infos(props: { searchParams: Promise<{ q?: string;
 }
 
 // Mode d'emploi : comment les annonces de la promo arrivent ici (bot WhatsApp Miroir Darija).
-// Le numéro du bot vient de NEXT_PUBLIC_BOT_WHATSAPP (Vercel), au format international, ex. +212600000000.
+// Le numéro du bot est dans src/lib/contact.ts (NEXT_PUBLIC_BOT_WHATSAPP pour le changer sans code).
 function ModeEmploi({ ouvert, etabOk }: { ouvert: boolean; etabOk: boolean }) {
-  const numero = (process.env.NEXT_PUBLIC_BOT_WHATSAPP || "").trim();
+  const numero = BOT_WHATSAPP;
   return (
     <details className="mode-emploi" open={ouvert}>
       <summary>Comment recevoir les infos de ta fac</summary>
