@@ -60,7 +60,7 @@ export default async function Infos(props: { searchParams: Promise<{ q?: string;
         <h1>Infos de la fac</h1>
         <p className="muted small">Les annonces des groupes de ta promo, traduites en français : dates d&apos;examen, séances déplacées, documents à récupérer. Le groupe d&apos;origine fait foi.</p>
       </header>
-      {!p?.etablissement_id && <div className="card soft"><p>Choisis d&apos;abord ton établissement dans <a href="/app/modules">Modules</a>.</p></div>}
+      <ModeEmploi ouvert={!infos.length} etabOk={!!p?.etablissement_id} />
       {p?.etablissement_id && (
         <form action="/app/infos" className="stack bloc" role="search">
           <input type="search" name="q" defaultValue={q} placeholder={complet ? "Chercher : salle, contrôle, rattrapage…" : "Recherche incluse dans les offres Essentiel et Premium"} disabled={!complet} aria-label="Chercher dans les infos" />
@@ -97,5 +97,31 @@ export default async function Infos(props: { searchParams: Promise<{ q?: string;
       ))}
       {encore && <p className="bloc"><a href={lien({ n: n + PAGE })} className="btn alt">Voir les infos plus anciennes</a></p>}
     </main>
+  );
+}
+
+// Mode d'emploi : comment les annonces de la promo arrivent ici (bot WhatsApp Miroir Darija).
+// Le numéro du bot vient de NEXT_PUBLIC_BOT_WHATSAPP (Vercel), au format international, ex. +212600000000.
+function ModeEmploi({ ouvert, etabOk }: { ouvert: boolean; etabOk: boolean }) {
+  const numero = (process.env.NEXT_PUBLIC_BOT_WHATSAPP || "").trim();
+  return (
+    <details className="mode-emploi" open={ouvert}>
+      <summary>Comment recevoir les infos de ta fac</summary>
+      <ol>
+        <li>
+          <strong>Renseigne ton établissement et ton semestre.</strong>{" "}
+          {etabOk ? <span className="small muted">C&apos;est fait.</span> : <a href="/app/bienvenue?etape=etablissement&amp;retour=/app/infos">Le faire maintenant</a>}
+        </li>
+        <li>
+          <strong>Ajoute le bot ToumaiLearn au groupe WhatsApp de ta promo.</strong>{" "}
+          {numero
+            ? <>Enregistre le numéro <strong>{numero}</strong> dans tes contacts, puis dans le groupe : nom du groupe › Ajouter des participants. Si seuls les admins peuvent ajouter, demande au délégué.</>
+            : <span className="small muted">Le numéro du bot sera affiché ici très bientôt.</span>}
+        </li>
+        <li>
+          <strong>C&apos;est tout.</strong> Chaque annonce du groupe (dates d&apos;examen, séances déplacées, documents) apparaît ici, traduite en français. Le groupe d&apos;origine fait foi.
+        </li>
+      </ol>
+    </details>
   );
 }

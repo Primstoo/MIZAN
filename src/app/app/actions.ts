@@ -107,8 +107,10 @@ export async function enregistrerProfil(form: FormData): Promise<void> {
   if (aRetirer.length && form.get("complet") === "1") await db.from("exams").delete().eq("user_id", u.id).in("module_slug", aRetirer);
   revalidatePath("/app");
   revalidatePath("/app/moi");
-  // Mode réglage (depuis Moi) : on y retourne ; inscription : on arrive sur Aujourd'hui.
-  redirect(form.get("retour") === "/app/moi" ? "/app/moi" : "/app");
+  revalidatePath("/app/examens");
+  // Mode réglage (depuis Examens ou Moi) : on y retourne ; inscription : on arrive sur Aujourd'hui.
+  const retour = String(form.get("retour") || "");
+  redirect(["/app/moi", "/app/examens", "/app/infos"].includes(retour) ? retour : "/app");
 }
 
 export async function reserverLive(form: FormData): Promise<void> {

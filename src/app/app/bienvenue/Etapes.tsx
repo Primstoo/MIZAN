@@ -8,7 +8,7 @@ import { SEMESTRES, suggestions, type Etab } from "@/lib/fac-commun";
 
 type M = { slug: string; titre: string; semestre: string; etablissement: string };
 
-export default function Etapes({ edition = null, etabs, etablissementId, semestre, modules, prenom, minutes, dates, inconnues, communes, mascotte, etablissement, ville, filiere }: { edition?: number | null; etabs: Etab[]; etablissementId: string; semestre: string; etablissement: string; ville: string; filiere: string; mascotte: MascotteId; modules: M[]; prenom: string; minutes: number; dates: Record<string, string>; inconnues: string[]; communes: Record<string, { date: string; officielle: boolean }> }) {
+export default function Etapes({ edition = null, retour = "/app/moi", etabs, etablissementId, semestre, modules, prenom, minutes, dates, inconnues, communes, mascotte, etablissement, ville, filiere }: { edition?: number | null; retour?: string; etabs: Etab[]; etablissementId: string; semestre: string; etablissement: string; ville: string; filiere: string; mascotte: MascotteId; modules: M[]; prenom: string; minutes: number; dates: Record<string, string>; inconnues: string[]; communes: Record<string, { date: string; officielle: boolean }> }) {
   const [etape, setEtape] = useState(edition ?? 0);
   const [nom, setNom] = useState(prenom);
   const [choix, setChoix] = useState<string[]>([...Object.keys(dates), ...inconnues]);
@@ -38,8 +38,8 @@ export default function Etapes({ edition = null, etabs, etablissementId, semestr
       <input type="hidden" name="complet" value="1" />
       {edition !== null ? (
         <>
-          <input type="hidden" name="retour" value="/app/moi" />
-          <a href="/app/moi" className="small muted">‹ Retour à Moi</a>
+          <input type="hidden" name="retour" value={retour} />
+          <a href={retour} className="small muted">‹ Retour</a>
         </>
       ) : (
         <>
@@ -156,7 +156,7 @@ export default function Etapes({ edition = null, etabs, etablissementId, semestr
 
       {edition !== null ? (
         <div className="row between onb-nav">
-          <a href="/app/moi" className="btn alt">Annuler</a>
+          <a href={retour} className="btn alt">Annuler</a>
           <button type="submit" className="btn" disabled={!peutSuivre}>Enregistrer</button>
         </div>
       ) : (

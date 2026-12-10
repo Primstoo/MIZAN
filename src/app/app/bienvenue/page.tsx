@@ -13,8 +13,10 @@ export const metadata = { title: "Bienvenue" };
 
 const PARTIES = { profil: 0, etablissement: 1, examens: 2, temps: 3 } as const;
 
-export default async function Bienvenue(props: { searchParams: Promise<{ etape?: string }> }) {
-  const { etape } = await props.searchParams;
+const RETOURS = ["/app/examens", "/app/moi", "/app/infos"];
+
+export default async function Bienvenue(props: { searchParams: Promise<{ etape?: string; retour?: string }> }) {
+  const { etape, retour } = await props.searchParams;
   const { data: { user } } = await (await createClient()).auth.getUser();
   const { profil, examens } = await chargerParcours(user!);
   const db = admin();
@@ -28,6 +30,7 @@ export default async function Bienvenue(props: { searchParams: Promise<{ etape?:
     <main className="page narrow-m">
       <Etapes
         edition={edition}
+        retour={retour && RETOURS.includes(retour) ? retour : etape === "examens" ? "/app/examens" : "/app/moi"}
         etabs={(etabs ?? []) as Etab[]}
         etablissementId={lieu?.etablissement_id ?? ""}
         semestre={lieu?.semestre ?? ""}

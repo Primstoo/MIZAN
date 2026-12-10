@@ -146,9 +146,9 @@ select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;
 .nav-logo{margin-right:auto;padding-left:0!important;background:none!important;color:var(--acc)!important;font-weight:800!important}
 @media (max-width:700px){
   .shell{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-  .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:1px solid var(--line);border-bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr)}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:1px solid var(--line);border-bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}
   .nav-logo{display:none!important}
-  .nav a{flex-direction:column;gap:2px;font-size:11px;padding:4px}
+  .nav a{flex-direction:column;gap:2px;font-size:12px;padding:4px;min-height:48px;justify-content:center}
   .nav a.on{background:none}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .tab{display:block;overflow-x:auto}
@@ -250,7 +250,7 @@ form.stack label{display:flex;flex-direction:column;gap:4px}
 .tl-back{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--mute);font-weight:600;font-size:15px;text-decoration:none}
 .tl-haut{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tl-pastille{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:600;font-size:15px;text-decoration:none}
-.tl-compte{color:var(--acc);font-size:14px;text-align:right}
+.tl-compte{color:var(--acc);font-size:14px;font-weight:700;text-align:right;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .tl-note-ligne{display:flex;align-items:baseline;gap:8px}
 .tl-chiffre{font:700 clamp(72px,24vw,108px)/.9 Fraunces,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
 .tl-sur{font:600 30px/1 Fraunces,Georgia,serif;color:var(--mute);white-space:nowrap}
@@ -383,7 +383,7 @@ a.cx-google{text-decoration:none}
 .tm-points button.on{width:18px;background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.tm-points button{transition:none}}
 .nav-btn{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);padding:8px 12px;border-radius:8px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
-@media (max-width:720px){.nav-btn{flex-direction:column;gap:2px;font-size:11px;padding:4px}}
+@media (max-width:720px){.nav-btn{flex-direction:column;gap:2px;font-size:12px;padding:4px;min-height:48px;justify-content:center}}
 .porte{position:fixed;inset:0;z-index:50;background:rgba(10,13,20,.55);display:flex;align-items:flex-end;justify-content:center}
 .porte-feuille{width:100%;max-width:480px;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:24px 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .porte-feuille h2{margin:0;font-size:22px}
@@ -406,3 +406,30 @@ a.cx-google{text-decoration:none}
 
 /* Infos de la fac : filtres */
 a.chip{text-decoration:none}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* Moi : réglages en liste groupée (une ligne = un réglage, cibles d'au moins 48 px) */
+.nav a.on{font-weight:700}.nav a.on svg{stroke-width:2.4}
+.rg{margin-top:22px;display:flex;flex-direction:column;gap:6px}
+.rg h2{margin:0 4px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rg-carte{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rg-ligne{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 16px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.rg-ligne+.rg-ligne{border-top:1px solid var(--line)}
+.rg-ligne small{font-size:13px;color:var(--mute);text-align:right}
+a.rg-ligne:hover{background:var(--accsoft)}
+.rg-action{color:var(--acc);font-weight:600}
+.rg-bloc{flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px}
+.rg-fin{display:flex;justify-content:center;margin:28px 0 8px}
+.linkbtn.danger{color:var(--bad);min-height:44px;font-size:15px}
+
+/* Onglet Examens */
+.ex-liste{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ex-carte{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px}
+.ex-infos{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none;color:var(--ink)}
+.ex-note{display:flex;flex-direction:column;align-items:flex-end}
+.ex-note strong{font:700 22px Fraunces,Georgia,serif}
+.ex-modif{flex:none;width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--acc);background:var(--accsoft)}
+.ex-ajout{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border:1.5px dashed var(--acc);border-radius:14px;color:var(--acc);font-weight:700;text-decoration:none}
+/* Infos de la fac : mode d'emploi */
+.mode-emploi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.mode-emploi summary{font-weight:700;cursor:pointer;min-height:32px}
+.mode-emploi ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
