@@ -106,7 +106,9 @@ export async function enregistrerProfil(form: FormData): Promise<void> {
   const aRetirer = (avant ?? []).map((x) => x.module_slug as string).filter((s) => !choisis.includes(s));
   if (aRetirer.length && form.get("complet") === "1") await db.from("exams").delete().eq("user_id", u.id).in("module_slug", aRetirer);
   revalidatePath("/app");
-  redirect("/app");
+  revalidatePath("/app/moi");
+  // Mode réglage (depuis Moi) : on y retourne ; inscription : on arrive sur Aujourd'hui.
+  redirect(form.get("retour") === "/app/moi" ? "/app/moi" : "/app");
 }
 
 export async function reserverLive(form: FormData): Promise<void> {

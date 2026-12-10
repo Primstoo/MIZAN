@@ -91,7 +91,7 @@ export default async function Aujourdhui() {
             <p className="tl-seance-haut"><span>Pour commencer</span></p>
             <h2>Ajoute ta date d&apos;examen</h2>
             <p className="tl-seance-info">Je calcule ta note prévue et je prépare ta séance chaque jour.</p>
-            <a href="/app/bienvenue" className="tl-btn sombre">Ajouter ma date</a>
+            <a href="/app/bienvenue?etape=examens" className="tl-btn sombre">Ajouter ma date</a>
           </section>
         </>
       )}
