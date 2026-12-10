@@ -52,15 +52,19 @@ export default async function Aujourdhui() {
     <main className="page tl">
       <header className="tl-haut">
         {cible ? <a href={`/app/module/${cible.module_slug}`} className="tl-pastille">{titre} ›</a> : <h1 className="tl-salut">{salut}</h1>}
-        {cible && <strong className="tl-compte">Examen {cible.estimee ? "≈ " : ""}dans {cible.reste} jour{cible.reste > 1 ? "s" : ""}</strong>}
+        {cible && <a href="/app/examens" className="tl-compte" aria-label={`Examen dans ${cible.reste} jours : voir ou modifier mes dates`}>Examen {cible.estimee ? "≈ " : ""}dans {cible.reste} jour{cible.reste > 1 ? "s" : ""} ›</a>}
       </header>
       <Notifications bandeau />
-      {info && (
-        <a href="/app/infos" className="tl-pastille" style={{ display: "block", padding: "10px 16px", margin: "12px 0", fontWeight: 400 }}>
+      {/* Raccourci permanent vers Infos de la fac : la dernière annonce s'il y en a une, sinon comment les recevoir. */}
+      <a href="/app/infos" className="tl-pastille" style={{ display: "block", padding: "10px 16px", margin: "12px 0", fontWeight: 400 }}>
+        {info ? <>
           <strong>Infos de la fac · {LIBELLE_INFO[info.type]}</strong><br />
           <span className="small">{apercu(info.texte_fr)}</span> <span className="small muted">Tout voir ›</span>
-        </a>
-      )}
+        </> : <>
+          <strong>Infos de la fac</strong><br />
+          <span className="small">Les annonces de ta promo, traduites en français.</span> <span className="small muted">Comment les recevoir ›</span>
+        </>}
+      </a>
 
       {cible && (
         <section className="tl-note">
@@ -91,7 +95,7 @@ export default async function Aujourdhui() {
             <p className="tl-seance-haut"><span>Pour commencer</span></p>
             <h2>Ajoute ta date d&apos;examen</h2>
             <p className="tl-seance-info">Je calcule ta note prévue et je prépare ta séance chaque jour.</p>
-            <a href="/app/bienvenue" className="tl-btn sombre">Ajouter ma date</a>
+            <a href="/app/bienvenue?etape=examens&retour=/app/examens" className="tl-btn sombre">Ajouter ma date</a>
           </section>
         </>
       )}

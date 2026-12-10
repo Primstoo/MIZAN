@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { admin, estAdmin, estMembre, nouveauCode } from "@/lib/acces";
 import { MODULES } from "@/lib/modules";
 import { communesPour, dateEstimee, jourMaroc } from "@/lib/parcours";
-import { secretWebhook } from "@/lib/telegram";
+import { botActif, envoyer, secretWebhook } from "@/lib/telegram";
+import { lienWhatsApp, SUPPORT_WHATSAPP } from "@/lib/contact";
 import { pousser, pousserAdmins } from "@/lib/push";
 import { randomBytes } from "node:crypto";
 import NIVEAU from "@/lib/niveau.json";
@@ -106,7 +107,11 @@ export async function enregistrerProfil(form: FormData): Promise<void> {
   const aRetirer = (avant ?? []).map((x) => x.module_slug as string).filter((s) => !choisis.includes(s));
   if (aRetirer.length && form.get("complet") === "1") await db.from("exams").delete().eq("user_id", u.id).in("module_slug", aRetirer);
   revalidatePath("/app");
-  redirect("/app");
+  revalidatePath("/app/moi");
+  revalidatePath("/app/examens");
+  // Mode réglage (depuis Examens ou Moi) : on y retourne ; inscription : on arrive sur Aujourd'hui.
+  const retour = String(form.get("retour") || "");
+  redirect(["/app/moi", "/app/examens", "/app/infos"].includes(retour) ? retour : "/app");
 }
 
 export async function reserverLive(form: FormData): Promise<void> {
@@ -411,4 +416,24 @@ export async function marquerInstallee(plateforme: string): Promise<void> {
   const deja = Array.isArray(user.user_metadata?.appli) ? (user.user_metadata.appli as unknown[]).filter((x): x is string => typeof x === "string") : [];
   if (deja.includes(plateforme)) return;
   await sb.auth.updateUser({ data: { appli: [...deja, plateforme].slice(0, 3) } });
+}
+
+// Support : le message arrive sur le téléphone de l'admin en notification (appli installée, notifications activées)
+// et sur son Telegram si SUPPORT_TELEGRAM_CHAT_ID est posé. Si rien n'a pu partir, on ouvre WhatsApp
+// avec le message déjà rédigé vers le numéro du support : il arrive toujours quelque part.
+export async function envoyerSupport(form: FormData): Promise<void> {
+  const u = await moi();
+  const sujet = String(form.get("sujet") || "Autre").slice(0, 40);
+  const message = String(form.get("message") || "").trim().slice(0, 1500);
+  if (message.length < 3) redirect("/app/support?erreur=1");
+  const { data: pr } = await admin().from("profiles").select("prenom, etablissement").eq("user_id", u.id).maybeSingle();
+  const qui = [pr?.prenom, u.email, pr?.etablissement].filter(Boolean).join(" · ");
+  let parti = (await pousserAdmins({ title: `Support · ${sujet}`, body: `${qui}\n${message}`.slice(0, 400), url: "/app/admin", tag: `support-${Date.now()}` }).catch(() => 0)) > 0;
+  const chat = process.env.SUPPORT_TELEGRAM_CHAT_ID;
+  if (chat && botActif()) {
+    const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    parti = (await envoyer(chat, `<b>Support ToumaiLearn · ${esc(sujet)}</b>\n${esc(qui)}\n\n${esc(message)}`).catch(() => false)) || parti;
+  }
+  if (parti) redirect("/app/support?ok=1");
+  redirect(lienWhatsApp(SUPPORT_WHATSAPP, `[Support ToumaiLearn · ${sujet}]\n${qui}\n\n${message}`));
 }

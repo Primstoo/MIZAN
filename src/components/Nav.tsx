@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
-// Barre de navigation : trois onglets, en bas sur téléphone, en haut sur ordinateur. Masquée dans un module.
+// Barre de navigation : quatre onglets (Material 3 : 3 à 5 destinations principales), en bas sur téléphone, en haut sur ordinateur. Masquée dans un module.
 const LIENS = [
   { href: "/app", label: "Aujourd'hui", ic: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3", sous: [] as string[] },
-  { href: "/app/modules", label: "Cours", ic: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5", sous: ["/app/module/", "/app/progres"] },
-  { href: "/app/moi", label: "Moi", ic: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", sous: ["/app/supports", "/app/cours/", "/app/offres", "/app/live", "/app/contribuer", "/app/infos"] },
+  { href: "/app/modules", label: "Cours", ic: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5", sous: ["/app/module/"] },
+  // Examens : la date d'examen est le cœur de l'appli (compte à rebours, note prévue, séance du jour).
+  { href: "/app/examens", label: "Examens", ic: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", sous: ["/app/progres", "/app/blanc/"] },
+  { href: "/app/moi", label: "Moi", ic: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", sous: ["/app/supports", "/app/cours/", "/app/offres", "/app/live", "/app/contribuer", "/app/infos", "/app/support"] },
 ];
 
 export default function Nav({ visiteur = false }: { visiteur?: boolean }) {

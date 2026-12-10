@@ -8,8 +8,8 @@ import { SEMESTRES, suggestions, type Etab } from "@/lib/fac-commun";
 
 type M = { slug: string; titre: string; semestre: string; etablissement: string };
 
-export default function Etapes({ etabs, etablissementId, semestre, modules, prenom, minutes, dates, inconnues, communes, mascotte, etablissement, ville, filiere }: { etabs: Etab[]; etablissementId: string; semestre: string; etablissement: string; ville: string; filiere: string; mascotte: MascotteId; modules: M[]; prenom: string; minutes: number; dates: Record<string, string>; inconnues: string[]; communes: Record<string, { date: string; officielle: boolean }> }) {
-  const [etape, setEtape] = useState(0);
+export default function Etapes({ edition = null, retour = "/app/moi", etabs, etablissementId, semestre, modules, prenom, minutes, dates, inconnues, communes, mascotte, etablissement, ville, filiere }: { edition?: number | null; retour?: string; etabs: Etab[]; etablissementId: string; semestre: string; etablissement: string; ville: string; filiere: string; mascotte: MascotteId; modules: M[]; prenom: string; minutes: number; dates: Record<string, string>; inconnues: string[]; communes: Record<string, { date: string; officielle: boolean }> }) {
+  const [etape, setEtape] = useState(edition ?? 0);
   const [nom, setNom] = useState(prenom);
   const [choix, setChoix] = useState<string[]>([...Object.keys(dates), ...inconnues]);
   const [d, setD] = useState<Record<string, string>>(dates);
@@ -36,8 +36,17 @@ export default function Etapes({ etabs, etablissementId, semestre, modules, pren
   return (
     <form action={enregistrerProfil} className="onb">
       <input type="hidden" name="complet" value="1" />
-      <div className="bar"><i style={{ width: `${((etape + 1) / total) * 100}%` }} /></div>
-      <p className="eyebrow">Étape {etape + 1} sur {total}</p>
+      {edition !== null ? (
+        <>
+          <input type="hidden" name="retour" value={retour} />
+          <a href={retour} className="small muted">‹ Retour</a>
+        </>
+      ) : (
+        <>
+          <div className="bar"><i style={{ width: `${((etape + 1) / total) * 100}%` }} /></div>
+          <p className="eyebrow">Étape {etape + 1} sur {total}</p>
+        </>
+      )}
 
       {/* Les champs restent dans le formulaire même quand l'étape est masquée */}
       <section hidden={etape !== 0}>
@@ -85,7 +94,7 @@ export default function Etapes({ etabs, etablissementId, semestre, modules, pren
       </section>
 
       <section hidden={etape !== 2}>
-        <h1>Quels modules, et c&apos;est quand l&apos;examen ?</h1>
+        <h1>{edition !== null ? "Mes modules et dates d’examen" : <>Quels modules, et c&apos;est quand l&apos;examen ?</>}</h1>
         {siens.length === 0 && !tous ? (
           <div className="card soft stack">
             <p><strong>{etab || "Ton établissement"} n&apos;est pas encore couvert.</strong> On l&apos;a noté : les établissements les plus demandés passent en premier.</p>
@@ -145,12 +154,19 @@ export default function Etapes({ etabs, etablissementId, semestre, modules, pren
         ))}
       </section>
 
+      {edition !== null ? (
+        <div className="row between onb-nav">
+          <a href={retour} className="btn alt">Annuler</a>
+          <button type="submit" className="btn" disabled={!peutSuivre}>Enregistrer</button>
+        </div>
+      ) : (
       <div className="row between onb-nav">
         {etape > 0 ? <button type="button" className="btn alt" onClick={() => setEtape(etape - 1)}>Retour</button> : <span />}
         {etape < total - 1
           ? <button type="button" className="btn" disabled={!peutSuivre} onClick={() => setEtape(etape + 1)}>Continuer</button>
           : <button type="submit" className="btn">C&apos;est parti</button>}
       </div>
+      )}
     </form>
   );
 }
