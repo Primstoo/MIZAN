@@ -73,6 +73,21 @@ Même méthode pour $\frac{x}{1 + x^2} < \arctan x < x$ (dérivée $\frac{1}{1 +
 
 $f(x) = \frac{x}{\sqrt[3]{x^3 - 1}}$, $D_f = \mathbb R \setminus \{1\}$. Sur $]1, +\infty[$, $f(x) = x \iff \sqrt[3]{x^3 - 1} = 1 \iff x^3 = 2$ : l'unique solution est $c = \sqrt[3]{2}$. Et $f$ est sa propre réciproque : $y = f(x) \iff x = \frac{y}{\sqrt[3]{y^3 - 1}}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Exercice type : démontrer une inégalité avec les accroissements finis, ou une limite avec la règle de l'Hôpital.
+
+```etapes
+Choisir la fonction :: celle dont la dérivée apparaît dans l'inégalité
+Hypothèses :: $f$ continue sur $[a, b]$ et dérivable sur $]a, b[$
+Appliquer :: il existe $c$ dans $]a, b[$ tel que $f(b) - f(a) = (b - a) f'(c)$
+Encadrer :: encadrer $f'(c)$ grâce à $a < c < b$, puis multiplier par $b - a > 0$
+```
+
+> [!astuce] Les inégalités du type $\frac{x}{1 + x^2} < \arctan x < x$ ou $\frac{x}{1 + x} < \ln(1 + x) < x$ se démontrent toutes ainsi. Reconnais la forme et la fonction s'impose.
+
+> [!attention] Ce qui coûte des points : les hypothèses non citées, et l'oubli du signe de $b - a$ avant de multiplier l'encadrement.
+
 ## S'exercer
 
 ```exercice Exercices types

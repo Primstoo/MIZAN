@@ -65,6 +65,21 @@ c) $y'' + 9y = e^{-x}\cos x$ :: $r = \pm 3i$ ; $y = C_1\cos 3x + C_2\sin 3x + \f
 2) $y'' + 2y' + y = 9e^x$ :: $r = -1$ double ; $y = (C_1 + C_2x)e^{-x} + \frac94 e^x$. Avec $y(0) = 1$, $y'(0) = 0$ : $y = -\left(\frac54 + \frac{7x}{2}\right)e^{-x} + \frac94 e^x$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Questions possibles, si cette partie est à ton programme : une intégration par parties, puis une équation différentielle linéaire d'ordre 1.
+
+```etapes
+Par parties :: dériver le facteur qui se simplifie, intégrer l'autre
+Équation homogène :: $y' + a(x) y = 0$ donne $y = C e^{-A(x)}$ avec $A$ une primitive de $a$
+Solution particulière :: variation de la constante ou forme évidente
+Solution générale :: somme des deux, puis la condition initiale fixe $C$
+```
+
+> [!astuce] Vérifie toujours ta solution particulière en la remplaçant dans l'équation : une erreur de signe se voit en une ligne.
+
+> [!attention] Ce qui coûte des points : oublier la constante, et appliquer la condition initiale avant d'avoir ajouté la solution particulière.
+
 ## S'exercer
 
 ```exercice Exercices types

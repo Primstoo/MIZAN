@@ -69,6 +69,21 @@ Pour la nature, on utilise (complément classique, à vérifier avec ton prof) $
 3) $x^2 + xy - y^2 + 3x - y$ :: $2x + y + 3 = 0$ et $x - 2y - 1 = 0$ : point $(-1, -1)$. $rt - s^2 = 2 \times (-2) - 1 = -5 < 0$ : **col**.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Exercice type : calculer les dérivées partielles, trouver les points critiques, puis dire s'ils sont des extremums.
+
+```etapes
+Dérivées partielles :: dériver par rapport à $x$ en gardant $y$ fixe, puis l'inverse
+Points critiques :: résoudre le système des deux dérivées nulles
+Dérivées secondes :: $r = f''_{xx}$, $s = f''_{xy}$, $t = f''_{yy}$
+Conclure :: $rt - s^2 > 0$ donne un extremum (minimum si $r > 0$), $rt - s^2 < 0$ un point col
+```
+
+> [!astuce] Note les quatre cas de $rt - s^2$ dans un coin de la copie avant de commencer : tu les appliques ensuite à chaque point critique sans hésiter.
+
+> [!attention] Ce qui coûte des points : un point critique oublié dans la résolution du système, et conclure quand $rt - s^2 = 0$ (on ne peut rien dire avec ce test).
+
 ## S'exercer
 
 ```exercice Exercices types

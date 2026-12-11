@@ -76,6 +76,21 @@ Croissances comparées :: $\frac{\ln x}{x} \to 0$ en $+\infty$, $x\ln x \to 0$ e
 | $\frac{x + 2}{x^2 \ln x}$, $0^+$ | $-\infty$ | $\frac{2}{0^-}$ |
 | $\frac{x^3 - 2x^2 + 3}{x\ln x}$, $+\infty$ | $+\infty$ | $\frac{x^2}{\ln x} \to +\infty$ |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Questions types : donner le domaine d'une fonction, puis lever une forme indéterminée.
+
+```etapes
+Domaine :: dénominateur non nul, argument d'un logarithme strictement positif, sous une racine positif ou nul
+Limite directe :: remplacer, et repérer la forme indéterminée s'il y en a une
+Lever l'indétermination :: factoriser par le terme dominant, multiplier par la quantité conjuguée, ou utiliser une limite usuelle
+Conclure :: écrire la limite avec la notation complète
+```
+
+> [!astuce] Devant une racine dans une différence (forme $\infty - \infty$), multiplie par la quantité conjuguée : c'est la méthode attendue presque à chaque fois.
+
+> [!attention] Ce qui coûte des points : un domaine oublié en début d'exercice, et une forme indéterminée « levée » sans calcul.
+
 ## S'exercer
 
 ```exercice Exercices types

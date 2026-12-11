@@ -67,6 +67,21 @@ $$\mathrm{ch}\,x = \frac{e^x + e^{-x}}{2} \qquad \mathrm{sh}\,x = \frac{e^x - e^
 
 > [!attention] Attention au signe : $\cos^2 + \sin^2 = 1$, mais $\mathrm{ch}^2 - \mathrm{sh}^2 = 1$, et $\mathrm{ch}' = +\mathrm{sh}$ (pas de signe moins comme pour $\cos$).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Exercice type : montrer qu'une somme comme $\arctan x + \arctan\frac{1}{x}$ est constante, en dérivant.
+
+```etapes
+Domaine :: préciser où la fonction est définie et dérivable
+Dériver :: avec $(\arcsin u)' = \frac{u'}{\sqrt{1 - u^2}}$ et $(\arctan u)' = \frac{u'}{1 + u^2}$
+Conclure sur chaque intervalle :: dérivée nulle sur un intervalle, donc fonction constante sur cet intervalle
+Trouver la constante :: évaluer en un point simple de chaque intervalle
+```
+
+> [!astuce] Si le domaine est fait de deux intervalles, la constante peut changer de l'un à l'autre : $\arctan x + \arctan\frac{1}{x}$ vaut $\frac{\pi}{2}$ pour $x > 0$ et $-\frac{\pi}{2}$ pour $x < 0$.
+
+> [!attention] Ce qui coûte des points : conclure « constante » sur une réunion d'intervalles, et oublier la dérivée intérieure $u'$.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -76,6 +76,21 @@ Prolongement en $\pm 1$ :: impossible, les limites sont infinies.
 
 > [!attention] L'énoncé dit « $f^{-1}$ définie de $]-1, 1[$ vers $J$ ». En réalité $f^{-1}$ va de $\mathbb R$ vers $]-1, 1[$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Exercice type : montrer qu'une fonction est continue, la prolonger en un point, puis prouver qu'elle réalise une bijection et étudier sa réciproque.
+
+```etapes
+Continuité :: opérations sur des fonctions continues, puis étude séparée des points de raccord
+Prolongement :: calculer la limite au point exclu ; si elle est finie, poser $f(c)$ égal à cette limite
+Bijection :: $f$ continue et strictement monotone sur $I$ réalise une bijection de $I$ sur $f(I)$
+Réciproque :: même sens de variation que $f$, et courbe symétrique par rapport à la droite $y = x$
+```
+
+> [!astuce] Pour montrer qu'une équation $f(x) = 0$ a une unique solution, cite les trois hypothèses dans l'ordre : continuité, stricte monotonie, changement de signe. C'est la rédaction qui rapporte tous les points.
+
+> [!attention] Ce qui coûte des points : oublier « strictement » dans la monotonie, et parler de continuité en un point où $f$ n'est pas définie.
+
 ## S'exercer
 
 ```exercice Exercices types

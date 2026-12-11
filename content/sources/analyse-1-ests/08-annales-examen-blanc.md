@@ -65,6 +65,21 @@ Exercice 3 :: $f'(x) = \frac{1}{1 + x^2} - \frac{1}{x^2}\cdot\frac{1}{1 + 1/x^2}
 Exercice 4 :: sin est continue et dérivable : $\sin b - \sin a = (b - a)\cos c$ et $|\cos c| \le 1$. DL : $(1 + x - \frac{x^2}{2})(1 - \frac{x^2}{2}) = 1 + x - x^2 + o(x^2)$ ; tangente $y = 1 + x$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Fais l'examen blanc sans document, en temps limité, puis compare ta copie au corrigé ligne par ligne.
+
+```etapes
+Lire :: tout le sujet, et repérer les blocs (continuité et bijection, dérivées, DL)
+Commencer :: par le DL, souvent le plus rentable si la méthode est sûre
+Rédiger :: hypothèses citées, calcul, conclusion encadrée
+Vérifier :: une limite par un ordre de grandeur, une dérivée en un point simple
+```
+
+> [!astuce] Le DL et l'inégalité par les accroissements finis reviennent dans les sujets 2023-2024 : ce sont les deux méthodes à savoir faire sans hésiter.
+
+> [!attention] Ce qui coûte des points : un domaine oublié avant de dériver, et une conclusion qui ne répond pas exactement à la question posée.
+
 ## S'exercer
 
 ```exercice Refais les sujets

@@ -73,6 +73,21 @@ Conclure :: la droite $y = ax + b$ est asymptote ; le signe de $\frac{c}{x}$ don
 
 **TD 3, ex. 4.** $f(x) = e^{-1/x}\sqrt{x(x - 1)}$. En $+\infty$ : $\sqrt{x(x-1)} = x\sqrt{1 - X}$ et $f(x) = x\left(1 - \frac{3}{2}X + o(X)\right) = x - \frac32 + o(1)$ : asymptote $y = x - \frac32$. En $-\infty$, $\sqrt{x^2} = -x$ : asymptote $y = -x + \frac32$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD. L'examen est fait d'exercices à rédiger : le correcteur attend chaque hypothèse citée (continuité, dérivabilité, intervalle), pas seulement le résultat. Exercices types : DL en 0 à l'ordre 2 ou 3, puis tangente, position de la courbe ou asymptote déduites du DL.
+
+```etapes
+Prévoir l'ordre :: celui demandé, plus ce que fera perdre une division ou une composition
+Morceaux usuels :: $e^x$, $\ln(1 + x)$, $(1 + x)^\alpha$, $\sin x$, $\cos x$
+Combiner :: produit, quotient ou composition, en tronquant à l'ordre voulu
+Interpréter :: les deux premiers termes donnent la tangente, le suivant non nul donne la position
+```
+
+> [!astuce] Pour un DL à l'infini, pose $X = \frac{1}{x}$, fais un DL en 0, puis reviens à $x$ : l'asymptote et la position de la courbe se lisent directement.
+
+> [!attention] Ce qui coûte des points : un ordre trop faible dans un morceau, et la composition directe de $e^{f}$ quand $f(0) \neq 0$.
+
 ## S'exercer
 
 ```exercice Exercices types
