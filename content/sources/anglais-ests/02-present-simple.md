@@ -101,6 +101,21 @@ Avec *be*, on ajoute *not* après le verbe et on **inverse** sujet et verbe pour
 >
 > Les règles de grammaire de la diapo restent justes.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Prof. Siham Ouazzani : ce qui suit s'appuie sur l'Assignment 2 et les exercices des sessions 3 et 4. Attends-toi à un texte suivi de questions, puis à des exercices de grammaire courts. Chaque faute de forme (un -s oublié, un mauvais article) coûte des points, même si le sens est bon. Exercice type : mettre des phrases au present simple à la forme affirmative, négative et interrogative.
+
+```etapes
+Affirmatif :: ajouter -s ou -es au verbe avec he, she, it (*she works*, *he watches*)
+Négatif :: don't ou doesn't, puis le verbe à la base (*she doesn't work*)
+Question :: Do ou Does devant le sujet, puis le verbe à la base (*Does she work?*)
+Verbe be :: pas de do ni de does (*Is she a student?*, *She isn't late*)
+```
+
+> [!astuce] Le -s ne se met qu'une fois par phrase : soit sur le verbe (*she works*), soit sur does (*does she work?*). Jamais sur les deux.
+
+> [!attention] Ce qui coûte des points : *she doesn't works*, *Does he is…*, et le -s oublié à la troisième personne.
+
 ## S'exercer
 
 ```exercice Exercices types (réponds en un seul mot)

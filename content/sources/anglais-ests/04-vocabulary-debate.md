@@ -68,6 +68,21 @@ Argument -> Explanation -> Example
 
 > [!retenir] Ta liste avant le débat : une position claire, une phrase d'ouverture, **au moins trois arguments** avec chacun un exemple, des réponses aux arguments adverses, une conclusion forte.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Prof. Siham Ouazzani : ce qui suit s'appuie sur l'Assignment 2 et les exercices des sessions 3 et 4. Attends-toi à un texte suivi de questions, puis à des exercices de grammaire courts. Chaque faute de forme (un -s oublié, un mauvais article) coûte des points, même si le sens est bon. Questions types : retrouver le mot qui correspond à une définition, et donner ton avis argumenté sur le travail ou les études.
+
+```etapes
+Annoncer ton avis :: *In my opinion*, *I think that*
+Donner deux arguments :: *Firstly*, *Secondly*, avec un exemple chacun
+Nuancer :: *However*, *On the other hand*
+Conclure :: *To sum up*, en reprenant ton avis en une phrase
+```
+
+> [!astuce] Apprends ces six mots de liaison par cœur : ils structurent n'importe quel paragraphe d'opinion et montrent au correcteur que tu sais organiser tes idées.
+
+> [!attention] Ce qui coûte des points : confondre *employee* et *employer*, *grade* et *degree*, et un avis sans aucun argument.
+
 ## S'exercer
 
 ```exercice Exercices types (un seul mot en anglais)

@@ -79,6 +79,21 @@ On ne met **pas d'article** :
 14. It was a cold morning on the first Monday in April :: un matin quelconque ; ordinal.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Prof. Siham Ouazzani : ce qui suit s'appuie sur l'Assignment 2 et les exercices des sessions 3 et 4. Attends-toi à un texte suivi de questions, puis à des exercices de grammaire courts. Chaque faute de forme (un -s oublié, un mauvais article) coûte des points, même si le sens est bon. Exercice type : compléter un texte avec a, an, the ou l'article zéro.
+
+```etapes
+Première mention, singulier dénombrable :: a ou an (*a job*, *an engineer*)
+Choisir a ou an :: d'après le son du mot suivant (*an hour*, *a university*)
+Chose déjà connue ou unique :: the (*the manager we met*, *the sun*)
+Généralité, pluriel ou indénombrable :: pas d'article (*Students need sleep*, *Information is useful*)
+```
+
+> [!astuce] Lis le mot à voix haute dans ta tête : s'il commence par un son de voyelle, c'est an ; sinon, a. La lettre écrite ne compte pas.
+
+> [!attention] Ce qui coûte des points : *a hour*, *an university*, et *the* devant une généralité comme *The life is hard*.
+
 ## S'exercer
 
 ```exercice Exercices types (écris a, an, the, ou 0 pour l'article zéro)

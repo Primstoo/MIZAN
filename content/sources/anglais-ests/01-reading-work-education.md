@@ -55,6 +55,21 @@ Opinion : I think… / In my opinion… -> Reason : because… -> Example : For 
 
 **Exemple.** *In my opinion, I need a new qualification to reach my goals, because technology changes fast. For example, I want to learn data analysis. Today, I can start a free online course and practise one hour every evening.*
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Prof. Siham Ouazzani : ce qui suit s'appuie sur l'Assignment 2 et les exercices des sessions 3 et 4. Attends-toi à un texte suivi de questions, puis à des exercices de grammaire courts. Chaque faute de forme (un -s oublié, un mauvais article) coûte des points, même si le sens est bon. Partie type : un texte court sur le travail ou les études, puis des questions de compréhension (vrai ou faux, réponses courtes, sens d'un mot).
+
+```etapes
+Lire les questions d'abord :: tu sais ainsi quoi chercher dans le texte
+Lire le texte :: souligner les noms, les chiffres et les mots de liaison (but, because, however)
+Répondre :: une phrase complète qui reprend les mots de la question
+Vrai ou faux :: citer la ligne du texte qui justifie ta réponse
+```
+
+> [!astuce] Un mot inconnu se devine par son entourage : la phrase d'avant et celle d'après donnent souvent un synonyme ou un contraire.
+
+> [!attention] Ce qui coûte des points : recopier un paragraphe entier au lieu de répondre, et une réponse sans sujet ni verbe.
+
 ## S'exercer
 
 ```exercice Exercices types

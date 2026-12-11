@@ -79,6 +79,21 @@ Durée conseillée : 30 minutes. Réponds sans regarder le cours.
 9. Opinion :: Do you need a new qualification? (3 phrases) → Opinion + reason + example (voir chapitre 1, Idée 3).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Prof. Siham Ouazzani : ce qui suit s'appuie sur l'Assignment 2 et les exercices des sessions 3 et 4. Attends-toi à un texte suivi de questions, puis à des exercices de grammaire courts. Chaque faute de forme (un -s oublié, un mauvais article) coûte des points, même si le sens est bon. Fais l'examen blanc en temps limité, sans dictionnaire, puis compare avec le corrigé.
+
+```etapes
+Lire tout le sujet :: repérer la partie texte et la partie grammaire
+Commencer :: par la grammaire, rapide et sûre
+Texte :: questions d'abord, puis lecture ciblée
+Relire :: les -s du present simple, les articles, la ponctuation
+```
+
+> [!astuce] Garde cinq minutes pour une relecture ciblée : cherche seulement les verbes avec he, she, it, puis seulement les articles. Deux passages rapides trouvent plus de fautes qu'une lecture générale.
+
+> [!attention] Ce qui coûte des points : une phrase sans majuscule ni point, et une question écrite sans point d'interrogation.
+
 ## S'exercer
 
 ```exercice Exercices types (un seul mot)
