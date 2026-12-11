@@ -58,6 +58,19 @@ Deux divisions après une seule réplication.
 
 > [!retenir] Deux sources de diversité : le crossing-over (prophase I) et la répartition au hasard des homologues (anaphase I).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. Les divisions tombent en questions de cours : reconnaître une phase, comparer mitose et méiose, dire d'où vient la diversité génétique.
+
+```etapes
+Reconnaître :: aspect des chromosomes et position sur le fuseau
+Mitose :: une division, deux cellules identiques à la cellule mère
+Méiose :: deux divisions après une seule réplication, quatre cellules haploïdes différentes
+Diversité :: crossing-over en prophase I, répartition au hasard des homologues en anaphase I
+```
+
+> [!astuce] En anaphase I, ce sont les homologues qui se séparent ; en anaphase II et en mitose, ce sont les chromatides sœurs. C'est la question piège classique.
+
 ## S'exercer
 
 ```exercice Application
@@ -140,4 +153,12 @@ Méiose I / méiose II :: Réductionnelle (2n → n) / équationnelle (sépare l
 + 23
 - 92
 = Cellules sexuelles.
+```
+
+## Pour viser 18+
+
+```exercice Chromosomes après la méiose
+? Chez l'humain (2n = 46), combien de chromosomes a chaque cellule produite par la méiose ?
+reponse: 23
+= La méiose I est réductionnelle : 2n = 46 donne n = 23. La méiose II garde ce nombre.
 ```

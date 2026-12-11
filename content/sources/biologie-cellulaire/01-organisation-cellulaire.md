@@ -69,6 +69,18 @@ Trois énoncés, à connaître par cœur :
 
 > [!prof] En TP, on observe un procaryote dans un frottis de yaourt, puis des cellules animales et végétales (épiderme d'oignon).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. Ce chapitre sert surtout de base : il tombe en définitions (procaryote, eucaryote) et en comparaison de cellules.
+
+```etapes
+Procaryote ou eucaryote :: noyau délimité ou non, organites membranaires ou non
+Animale ou végétale :: paroi, chloroplastes, grande vacuole d'un côté ; centrioles et lysosomes de l'autre
+Présenter :: un tableau de comparaison vaut mieux qu'un paragraphe
+```
+
+> [!astuce] Les mitochondries sont dans les deux cellules, animale et végétale. C'est un piège fréquent des questions oui ou non.
+
 ## S'exercer
 
 ```exercice Application

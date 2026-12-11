@@ -55,6 +55,19 @@ Le **nucléofilament** (fibre de 10 nm, « collier de perles ») est fait d'ADN 
 4. Lis par triplets jusqu'au premier codon stop (TAA, TAG, TGA).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. Le noyau fournit des questions oui ou non (pores, nucléofilament) et le schéma de la synthèse des ARN ribosomiques. La partie information génétique se travaille avec le TD 4 : lire un gène bactérien.
+
+```etapes
+Pores :: moins de 40 kDa, passage libre ; au-delà, transport actif avec un signal
+Nucléofilament :: ADN plus histones, jamais « uniquement de l'ADN »
+Transcription :: l'ARN polymérase lit le brin transcrit ; l'ARNm ressemble au brin codant, avec U au lieu de T
+Lire un gène :: promoteur, RBS, premier ATG, puis triplets jusqu'au codon stop
+```
+
+> [!astuce] Le codon stop ne code aucun acide aminé. Pour une séquence codante de N nucléotides, stop compris, la protéine compte N ÷ 3 − 1 acides aminés.
+
 ## S'exercer
 
 ```exercice TD 4
@@ -89,6 +102,7 @@ RBS (Shine-Dalgarno) :: Séquence de l'ARNm bactérien qui s'apparie à l'ARNr 1
 ? Les pores nucléaires laissent passer librement une protéine de 100 kDa :
 - oui
 + non
+- oui, si elle est assez soluble
 = Au-dessus de ≈ 40 kDa, transport actif.
 
 ? Les nucléofilaments sont composés :
@@ -110,9 +124,9 @@ RBS (Shine-Dalgarno) :: Séquence de l'ARNm bactérien qui s'apparie à l'ARNr 1
 = Comme l'ADN polymérase.
 
 ? L'ARNm a la même séquence que :
-- le brin transcrit
+- le brin transcrit, lu par l'ARN polymérase
 + le brin codant (U à la place de T)
-- l'ARNr
+- l'ARNr 16S du ribosome
 = Il est complémentaire du brin transcrit.
 
 ? Codon d'initiation :
@@ -144,4 +158,12 @@ RBS (Shine-Dalgarno) :: Séquence de l'ARNm bactérien qui s'apparie à l'ARNr 1
 + faux-sens
 - silencieuse
 = Asp devient Glu.
+```
+
+## Pour viser 18+
+
+```exercice Longueur d'une protéine
+? Une séquence codante compte 303 nucléotides, de l'ATG au codon stop inclus. Combien d'acides aminés a la protéine ?
+reponse: 100
+= 303 ÷ 3 = 101 codons, dont le codon stop qui ne code rien : 100 acides aminés, en commençant par la méthionine.
 ```

@@ -61,6 +61,19 @@ On broie (homogénéisation), puis on centrifuge à vitesse croissante : les gro
 - **Cytochimie et immunocytochimie** : un colorant ou un anticorps marqué révèle une molécule précise.
 - **Culture cellulaire** : cellules vivantes hors de l'organisme.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. Les méthodes d'étude tombent au TD 1 et dans les justifications : pourquoi tel microscope, pourquoi telle cellule, comment isoler un organite.
+
+```etapes
+Microscope :: optique (cellule vivante, faible résolution) ou électronique (MET pour l'intérieur, MEB pour la surface)
+Préparer :: fixer, contraster (tétroxyde d'osmium pour les lipides), couper
+Fractionner :: broyer, puis centrifuger à vitesses croissantes : noyaux, mitochondries, microsomes
+Justifier :: dire pourquoi la méthode convient à la question posée
+```
+
+> [!astuce] Ordre du culot en centrifugation différentielle : du plus gros au plus petit. Les noyaux tombent les premiers, les ribosomes les derniers.
+
 ## S'exercer
 
 ```exercice TD 1
@@ -102,15 +115,15 @@ Pulse-chase :: Marquage bref par un précurseur radioactif, puis suivi dans le t
 = Ce sont les plus gros éléments.
 
 ? Le tétroxyde d'osmium sert à :
-- couper
+- couper l'échantillon en coupes fines
 + fixer et contraster les lipides
-- broyer
+- broyer les cellules avant la centrifugation
 = Il fixe et colore les membranes.
 
 ? Les microsomes sont :
-- des petits noyaux
+- des petits noyaux issus de la centrifugation
 + des fragments de RE refermés en vésicules
-- des bactéries
+- des bactéries qui contaminent le culot
 = Ils apparaissent au broyage.
 
 ? L'autoradiographie utilise :

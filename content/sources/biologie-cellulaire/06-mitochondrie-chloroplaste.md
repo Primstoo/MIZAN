@@ -67,6 +67,21 @@ Double membrane plus un troisième système : les **thylakoïdes** (empilés en 
 *Filaments intermédiaires (≈ 10 nm), résistance mécanique
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. La question IV de 2020 (rôle de l'O₂ et équation) et le sujet IV de l'examen blanc (comparer les deux membranes, citer les complexes) viennent de ce chapitre.
+
+```etapes
+Comparer les membranes :: forme, perméabilité, composition, rôle, sous forme de tableau
+Chaîne respiratoire :: complexes I à IV, ubiquinone et cytochrome c, ATP synthase
+Rôle de l'O₂ :: accepteur final des électrons, réduit en eau
+Équation :: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O
+```
+
+> [!astuce] Un tableau à deux colonnes (membrane externe, membrane interne) et quatre lignes répond au sujet IV de l'examen blanc en moins de 5 minutes, et le correcteur y retrouve tout d'un coup d'œil.
+
+> [!attention] Ce qui coûte des points : dire que l'O₂ sert à « fabriquer l'ATP » sans parler des électrons, et oublier que les cellules végétales ont aussi des mitochondries.
+
 ## S'exercer
 
 ```exercice TD 3
@@ -144,8 +159,22 @@ Catalase :: Enzyme du peroxysome qui détruit H₂O₂.
 = Couplage chimio-osmotique.
 
 ? Les cellules végétales possèdent :
-- seulement des chloroplastes
+- des chloroplastes, qui remplacent les mitochondries
 + des chloroplastes et des mitochondries
-- seulement des mitochondries
+- des mitochondries, mais aucun chloroplaste
 = Elles respirent aussi.
+```
+
+## Pour viser 18+
+
+```exercice Électrons et oxygène
+? Combien d'électrons faut-il pour réduire une molécule d'O₂ en eau ?
+reponse: 4
+= O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O : 4 électrons, qui arrivent par le complexe IV.
+```
+
+```exercice Bilan de la respiration
+? Combien de molécules d'O₂ faut-il pour oxyder complètement une molécule de glucose ?
+reponse: 6
+= C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O. Chaque carbone du glucose finit en CO₂.
 ```

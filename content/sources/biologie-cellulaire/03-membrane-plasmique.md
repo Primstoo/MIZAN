@@ -58,6 +58,21 @@ Les phospholipides sont les lipides **les plus nombreux**. Le cholestérol règl
 4. Les glucides forment le glycocalyx sur la face externe : asymétrie.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. La membrane plasmique est tombée en sujet entier à l'examen blanc : composition chimique, puis architecture.
+
+```etapes
+Matériel :: dire pourquoi on choisit l'hématie de mammifère (ni noyau ni organites)
+Composition :: protéines ≈ 50 %, lipides ≈ 40 %, glucides ≈ 10 %, avec des exemples
+Architecture :: mosaïque fluide, en quatre phrases (bicouche, protéines, fluidité, glycocalyx)
+Schéma :: bicouche, protéine intrinsèque, protéine extrinsèque, glycocalyx sur la face externe, tout légendé
+```
+
+> [!astuce] « Fluide » et « asymétrique » sont les deux mots que le correcteur cherche. Place-les tous les deux, avec leur preuve (mouvement latéral ; glucides seulement dehors).
+
+> [!attention] Ce qui coûte des points : oublier le cholestérol, et dessiner le glycocalyx sur la face interne.
+
 ## S'exercer
 
 ```exercice Sujet I de l'examen blanc
@@ -139,4 +154,18 @@ Glycocalyx :: Couche de glucides sur la face externe de la membrane.
 + hydrophobe
 - chargé positivement
 = Les queues d'acides gras.
+```
+
+## Pour viser 18+
+
+```exercice Composition de la membrane
+? Dans la membrane de l'hématie, les protéines font environ 50 % et les lipides environ 40 %. Quel est le pourcentage des glucides ?
+reponse: 10
+= 100 − 50 − 40 = 10 %. Ces glucides forment le glycocalyx, sur la face externe.
+```
+
+```exercice Aspect au microscope électronique
+? En combien de feuillets (sombres et clairs) la membrane apparaît-elle au microscope électronique à transmission ?
+reponse: 3
+= Elle est tristratifiée : sombre, claire, sombre, sur environ 7,5 nm. C'est l'unité de membrane de Robertson.
 ```

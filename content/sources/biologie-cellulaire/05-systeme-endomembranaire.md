@@ -57,6 +57,19 @@ Le Golgi est une pile de saccules (dictyosome). Il reçoit les vésicules du RE 
 
 Vésicules contenant des **hydrolases acides** (pH ≈ 5). Ils digèrent ce que la cellule a ingéré (hétérophagie) ou ses propres organites usés (autophagie).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. Le sujet III de l'examen blanc portait sur ce chapitre : cellule pour étudier le RE, fonctions du RE lisse, modifications dans le RE rugueux, étapes golgiennes.
+
+```etapes
+Cellule modèle :: cellule pancréatique ou plasmocyte pour le RE rugueux, hépatocyte pour le RE lisse
+RE rugueux :: repliement (chaperons), ponts disulfure, N-glycosylation
+Golgi :: entrée par la face cis, glycosylation terminale, tri, sortie par la face trans
+Lysosome :: hydrolases acides à pH ≈ 5, hétérophagie et autophagie
+```
+
+> [!astuce] Suis le trajet d'une protéine sécrétée comme une chaîne d'usine : ribosome, RE rugueux, vésicule, Golgi (cis vers trans), vésicule de sécrétion, exocytose. Chaque étape ajoute une modification.
+
 ## S'exercer
 
 ```exercice Sujet 3 de l'examen blanc
@@ -138,4 +151,12 @@ Lysosome :: Vésicule d'hydrolases acides, pH ≈ 5.
 + exocytose
 - phagocytose
 = Libération à l'extérieur.
+```
+
+## Pour viser 18+
+
+```exercice L'acidité du lysosome
+? Le lysosome est à pH 5, le cytosol à pH 7. Combien de fois plus d'ions H⁺ trouve-t-on dans le lysosome ?
+reponse: 100
+= Un écart de 2 unités de pH correspond à un facteur 10 × 10 = 100 en concentration d'ions H⁺.
 ```

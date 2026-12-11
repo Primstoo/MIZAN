@@ -2521,14 +2521,14 @@
   },
   {
    "n": "echanges-membranaires",
-   "q": "La pompe Na⁺/K⁺ fait entrer :",
+   "q": "La membrane plasmique est perméable aux substances liposolubles :",
    "o": [
-    "3 K⁺",
-    "2 K⁺",
-    "3 Na⁺"
+    "oui",
+    "non",
+    "uniquement si de l'ATP est consommé"
    ],
-   "a": 1,
-   "e": "3 Na⁺ sortent, 2 K⁺ entrent."
+   "a": 0,
+   "e": "Elles traversent la bicouche par diffusion simple."
   },
   {
    "n": "mitochondrie-chloroplaste",
@@ -2543,22 +2543,22 @@
   },
   {
    "n": "noyau-information-genetique",
-   "q": "Les nucléofilaments sont composés :",
+   "q": "Les pores nucléaires laissent passer librement une protéine de 100 kDa :",
    "o": [
-    "uniquement d'ADN",
-    "d'ADN et d'histones",
-    "d'ARN"
+    "oui",
+    "non",
+    "oui, si elle est assez soluble"
    ],
    "a": 1,
-   "e": "« Collier de perles » des nucléosomes."
+   "e": "Au-dessus de ≈ 40 kDa, transport actif."
   },
   {
    "n": "annales-corrigees",
    "q": "En 45 minutes, l'examen demande surtout :",
    "o": [
     "des définitions, des oui/non et des schémas",
-    "de longs calculs",
-    "des dissertations"
+    "de longs calculs de bioénergétique",
+    "des dissertations de plusieurs pages"
    ],
    "a": 0,
    "e": "Format des sujets FST."

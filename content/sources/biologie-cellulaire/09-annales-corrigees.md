@@ -85,13 +85,26 @@ Deux vrais sujets de la FST Béni Mellal : l'examen du 18/09/2020 (45 minutes) e
 
 > [!attention] Le sujet de l'examen blanc est coupé à la fin (sujet 4, question 2) dans le document fourni.
 
+## Ce qui tombe à l'examen
+
+> [!prof] En 45 minutes, l'examen de 2020 comptait 5 définitions, 5 questions oui ou non, 2 schémas à expliquer et une question sur la respiration. Il faut reprendre chaque question avec son numéro, dans l'ordre : c'est une consigne du sujet.
+
+```etapes
+Définitions :: une phrase précise, puis un exemple, environ 2 minutes chacune
+Oui ou non :: répondre, puis justifier en une phrase, même si ce n'est pas demandé
+Schémas :: titre, légendes et étapes numérotées
+Respiration :: rôle de l'O₂ et équation équilibrée
+```
+
+> [!astuce] Pour un oui ou non, la justification en une ligne protège ta réponse : un correcteur qui hésite sur ton « oui » le valide s'il voit le bon argument.
+
 ## QCM
 
 ```qcm
 ? En 45 minutes, l'examen demande surtout :
 + des définitions, des oui/non et des schémas
-- de longs calculs
-- des dissertations
+- de longs calculs de bioénergétique
+- des dissertations de plusieurs pages
 = Format des sujets FST.
 
 ? Le précurseur des ARNr chez les mammifères est :
@@ -147,4 +160,18 @@ Deux vrais sujets de la FST Béni Mellal : l'examen du 18/09/2020 (45 minutes) e
 + par les pores, de façon active
 - par exocytose
 = Elles dépassent largement 40 kDa.
+```
+
+## Pour viser 18+
+
+```exercice La pompe en proportion
+? Si la pompe Na⁺/K⁺ fait sortir 6 ions Na⁺, combien d'ions K⁺ fait-elle entrer ?
+reponse: 4
+= Rapport 3 Na⁺ pour 2 K⁺ : 6 Na⁺ correspondent à 4 K⁺, pour 2 ATP consommés.
+```
+
+```exercice Eau formée
+? Combien de molécules d'eau se forment quand 3 molécules d'O₂ sont réduites au bout de la chaîne respiratoire ?
+reponse: 6
+= Chaque O₂ donne 2 H₂O : 3 × 2 = 6 molécules d'eau.
 ```

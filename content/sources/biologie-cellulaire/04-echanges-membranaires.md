@@ -62,6 +62,21 @@ Pour 1 ATP, elle fait sortir **3 Na⁺** et entrer **2 K⁺**. Elle maintient le
 
 > [!prof] Organes spécialisés dans les échanges (examen blanc, sujet II) : l'intestin et le rein. Leurs cellules portent des **microvillosités** (bordure en brosse) qui multiplient la surface d'échange.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de la partie ultrastructures (FST Béni Mellal, BCG S2) dure 45 minutes : des définitions, des questions oui ou non, des schémas à expliquer et une question de bioénergétique. L'examen de 2020 et l'examen blanc 2019-2020 sont corrigés dans le dernier chapitre. Les échanges membranaires fournissent la moitié des définitions de 2020 (gradient, transport actif secondaire, exocytose, osmose) et deux questions oui ou non.
+
+```etapes
+Classer le transport :: avec ou sans énergie, avec ou sans protéine
+Donner l'exemple :: O₂ (diffusion simple), GLUT (facilitée), pompe Na⁺/K⁺ (actif primaire), SGLT (actif secondaire)
+Osmose :: l'eau va du milieu le moins concentré en solutés vers le plus concentré
+Vésicules :: endocytose (phagocytose, pinocytose) et exocytose
+```
+
+> [!astuce] Pour la pompe Na⁺/K⁺, retiens « 3 dehors, 2 dedans, 1 ATP ». À chaque cycle, une charge positive de plus sort : c'est pour cela qu'elle entretient aussi le gradient électrique.
+
+> [!attention] Ce qui coûte des points : dire que l'eau va vers le milieu le moins concentré, et classer le cotransport Na⁺/glucose en diffusion facilitée.
+
 ## S'exercer
 
 ```exercice Définitions de l'examen 2020
@@ -87,6 +102,7 @@ GLUT / SGLT :: GLUT = diffusion facilitée du glucose ; SGLT = cotransport Na⁺
 ? La membrane plasmique est perméable aux substances liposolubles :
 + oui
 - non
+- uniquement si de l'ATP est consommé
 = Elles traversent la bicouche par diffusion simple.
 
 ? La pompe Na⁺/K⁺ fait entrer :
@@ -142,4 +158,18 @@ GLUT / SGLT :: GLUT = diffusion facilitée du glucose ; SGLT = cotransport Na⁺
 + d'eau
 - de protéines
 = À travers une membrane semi-perméable.
+```
+
+## Pour viser 18+
+
+```exercice La pompe Na⁺/K⁺
+? La pompe consomme 10 ATP. Combien d'ions Na⁺ fait-elle sortir ?
+reponse: 30
+= 3 Na⁺ par ATP : 10 × 3 = 30 Na⁺ sortis, et 10 × 2 = 20 K⁺ entrés.
+```
+
+```exercice Charges nettes
+? À chaque cycle de la pompe, combien de charges positives sortent de plus qu'il n'en entre ?
+reponse: 1
+= 3 Na⁺ sortent, 2 K⁺ entrent : 3 − 2 = 1 charge positive nette sort. L'intérieur devient plus négatif.
 ```
