@@ -8,6 +8,34 @@
   "resume": "Fonctions Python, NumPy (tableaux, matrices, aléatoire, ufuncs) et Pandas (Series, DataFrames, groupby). Séances 1 à 6 + TP corrigés.",
   "conventions": "Cours du Pr Y. Madani, licence MIACSD S5 à la FSA Béni Mellal. Python 3, import numpy as np, import pandas as pd. Exemples en contexte marocain (DH, FSABM, ONCF).",
   "intro": "Ce module suit **les 6 séances du Pr Y. Madani** (octobre–novembre 2026) et corrige les TP/TD 1 et 2.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre en entier : les grilles colorées montrent ce que fait chaque instruction sur un tableau.\n2. Recopie et exécute les exemples (Google Colab ou ton PC). Lire du code ne suffit pas.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.** En dessous, relis les encadrés « Piège ».\n4. Le bouton du tuteur (en bas à droite) répond à tes questions sur le chapitre ouvert.\n\n**Ce qui est sûr** : tout le contenu vient des diapositives des séances et des fiches de TP. Les exemples de code ont été exécutés.\n**À vérifier** : le barème et le format de l'examen ne sont pas publics. Demande-les au prof.",
+  "examen": {
+    "source": "séances 1 à 6 et TP/TD 1 et 2 du Pr Madani ; aucun sujet d'examen vu",
+    "duree": "1 h 30 (supposé)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "cours": 30,
+      "exercices": 70
+    },
+    "types": [
+      "écrire une fonction Python (arguments par défaut, *args, récursion)",
+      "prévoir la forme et le contenu d'un tableau NumPy après indexation, reshape, masque",
+      "opérations d'ensemble, produit matriciel, déterminant et inverse",
+      "tirages aléatoires (bornes, graine, choice, shuffle) et statistiques",
+      "créer, lire et inspecter un DataFrame",
+      "filtrer, trier, groupby, agg, transform, apply"
+    ],
+    "pieges": [
+      "print au lieu de return",
+      "le découpage NumPy est une vue",
+      "and / or entre masques au lieu de & / |",
+      "randint(a, b) n'atteint jamais b",
+      "A * B au lieu de A @ B",
+      "loc inclut la fin, iloc l'exclut",
+      "oublier de réaffecter après drop, rename, sort_values",
+      "np.std divise par n, Series.std par n − 1"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-fonctions.md",
     "02-numpy-tableaux.md",

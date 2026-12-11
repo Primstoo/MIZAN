@@ -18,6 +18,22 @@ import pandas as pd
 
 > [!prof] Toujours `import pandas as pd`, **jamais** `from pandas import *` : le préfixe `pd.` montre d'où vient chaque fonction. L'ancien objet 3D `Panel` n'existe plus ; pour plus de 2 dimensions on utilise un `MultiIndex`.
 
+## Avant de commencer
+
+Il te faut les tableaux NumPy et les dictionnaires Python.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Avec <code>d = {"a": 1, "b": 2}</code>, que renvoie <code>list(d.keys())</code> ?</summary><p>['a', 'b']. Un DataFrame se construit souvent à partir d'un dictionnaire : les clés deviennent les noms de colonnes.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « tableau NumPy avec des étiquettes ».** Une Series, c'est un tableau 1D dont chaque valeur porte un nom (l'index) ; un DataFrame, c'est un tableau 2D dont les lignes et les colonnes portent des noms. Tout ce que tu sais de NumPy reste vrai, en plus lisible.
+
+> [!piege] Confondre l'étiquette et la position. `s["b"]` et `s.loc["b"]` cherchent par étiquette, `s.iloc[1]` par position. Avec un index de nombres, `s[1]` devient ambigu : prends l'habitude de `loc` et `iloc`.
+
+À la fin, tu sais créer une Series et un DataFrame, lire et écrire un fichier CSV ou Excel, et inspecter un jeu de données dès qu'il est chargé.
+
 ## 1. Les deux structures
 
 | | **Series** | **DataFrame** |
@@ -336,6 +352,21 @@ print(df["Age"].describe().round(2).to_dict())
 
 > [!attention] Avec **Pandas 3**, les colonnes de texte s'affichent avec le type `str` au lieu de `object` (Pandas 2). Le cours a été écrit avec Pandas 2 : ne sois pas surpris par cette différence.
 
+## Ce qui tombe à l'examen
+
+**Probable :** créer un DataFrame à partir d'un dictionnaire, accéder à une valeur par étiquette ou par position, et les options de `read_csv` (`sep`, `header`, `skiprows`, `index_col`, `usecols`).
+
+```etapes Les 4 réflexes après un chargement
+df.shape :: le nombre de lignes et de colonnes, pour vérifier que tout est lu.
+df.head() :: les premières lignes, pour vérifier les en-têtes et le séparateur.
+df.info() :: les types et les valeurs manquantes (elle affiche et renvoie None).
+df.describe() :: les statistiques des colonnes numériques.
+```
+
+> [!astuce] **Un CSV marocain ou français mal lu ?** Si tout arrive dans une seule colonne, le séparateur est sans doute `;` : `pd.read_csv("f.csv", sep=";")`. Et si les décimales s'écrivent avec une virgule, ajoute `decimal=","`.
+
+> [!retenir] `skiprows=2` saute les 2 premières lignes ; `skiprows=[0, 2]` saute précisément les lignes 0 et 2. Un entier compte, une liste désigne.
+
 ## QCM du chapitre
 
 ```qcm
@@ -376,7 +407,7 @@ print(df["Age"].describe().round(2).to_dict())
 
 ? Dans `pd.read_csv("f.csv", skiprows=[0, 2])` :
 - on saute les 2 premières lignes
-+ on saute uniquement les lignes 0 et 2 du fichier
++ on saute les lignes 0 et 2
 - on ne lit que les lignes 0 et 2
 - on saute une ligne sur deux
 = Une liste désigne des lignes précises ; un entier N saute les N premières.
@@ -404,8 +435,8 @@ print(df["Age"].describe().round(2).to_dict())
 
 ? `df.info()` renvoie :
 - un DataFrame de statistiques
-+ None : il affiche un résumé technique (types, non-nuls, mémoire)
-- la forme du DataFrame
++ None, après avoir affiché un résumé
+- la forme (lignes, colonnes)
 - les 5 premières lignes
 = info() affiche puis renvoie None ; c'est le premier réflexe après un chargement.
 
@@ -422,4 +453,29 @@ print(df["Age"].describe().round(2).to_dict())
 - `"split"`
 - `"index"`
 = records = une liste d'objets, un par ligne : le format des APIs web.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `s = pd.Series([10, 20, 30], index=["a", "b", "c"])`. Que vaut `s["b"]` ?
+reponse: 20
+= Accès par étiquette : **20**. `s.iloc[1]` donne la même valeur, par position.
+? Même Series : que vaut `s.iloc[-1]` ?
+reponse: 30
+= `iloc` accepte les positions négatives comme une liste : la dernière valeur, **30**.
+? `pd.DataFrame({"Nom": ["A", "B", "C"], "Note": [12, 15, 9]})` : combien de lignes a ce DataFrame ?
+reponse: 3
+= Chaque clé devient une colonne, chaque liste en donne les valeurs : **3** lignes et 2 colonnes, `shape` = (3, 2).
+```
+
+## Flashcards
+
+```cartes
+Series :: Tableau 1D dont chaque valeur porte une étiquette (l'index).
+DataFrame :: Tableau 2D avec des étiquettes de lignes (index) et de colonnes.
+loc ou iloc :: loc cherche par étiquette, iloc par position.
+df.info() :: Affiche types, valeurs non nulles et mémoire, puis renvoie None.
+CSV lu dans une seule colonne :: Le séparateur est sans doute ; : read_csv(..., sep=";").
+skiprows=2 ou skiprows=[0, 2] :: Un entier saute les N premières lignes ; une liste saute ces lignes-là.
 ```

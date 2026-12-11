@@ -9,6 +9,22 @@ importance: 5
 import numpy as np
 ```
 
+## Avant de commencer
+
+Il te faut le chapitre précédent (tableaux, formes) et le produit de deux matrices vu en algèbre.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Quel est le déterminant de la matrice [[1, 2], [3, 4]] ?</summary><p>1 × 4 − 2 × 3 = −2. Si ce calcul ne te dit rien, revois le déterminant 2 × 2 : il revient dans les questions sur l'inverse.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « élément par élément » ou « matriciel ».** En NumPy, `*` multiplie case par case ; `@` (ou `np.dot`) fait le vrai produit matriciel. Avant chaque calcul, demande-toi lequel des deux l'énoncé veut.
+
+> [!piege] Écrire `A * B` pour un produit de matrices. Le code tourne (si les formes sont égales), mais le résultat est faux : c'est l'erreur la plus coûteuse du chapitre.
+
+À la fin, tu sais comparer deux tableaux, faire les opérations d'ensemble, multiplier des matrices et savoir quand une matrice est inversible.
+
 ## 1. Comparer deux tableaux
 
 Trois façons, à ne pas confondre :
@@ -317,6 +333,22 @@ True
 - Selon la version de NumPy, les valeurs peuvent s'afficher en complexes (`3.618+0.j`) : `np.real(...)` garde la partie réelle, comme sur la diapo.
 - `np.linalg.eig(A)` : valeurs **et** vecteurs. Les vecteurs propres sont les **colonnes** de `vecs` (d'où `vecs[:, 0]`).
 
+## Ce qui tombe à l'examen
+
+**Probable :** prévoir le résultat de `intersect1d`, `union1d`, `setdiff1d`, calculer un déterminant 2 × 2, un produit matriciel 2 × 2, et dire si `np.linalg.inv` va marcher. Le TP/TD 2 (exercice 2) contient le piège de la question 9.
+
+| Fonction | Ce qu'elle renvoie | Exemple sur [1, 2, 3, 4] et [3, 4, 5] |
+|---|---|---|
+| `intersect1d` | éléments communs, triés | [3, 4] |
+| `union1d` | tous les éléments, sans doublon, triés | [1, 2, 3, 4, 5] |
+| `setdiff1d(a, b)` | dans a mais pas dans b | [1, 2] |
+| `setxor1d` | dans un seul des deux | [1, 2, 5] |
+| `in1d` / `isin` | masque booléen sur a | [False, False, True, True] |
+
+> [!astuce] **Avant d'inverser, deux vérifications de 5 secondes :** la matrice est-elle carrée ? son déterminant est-il non nul ? Si une ligne est multiple d'une autre (comme [[3, 2], [6, 4]]), le déterminant est 0 sans calcul.
+
+> [!retenir] **Comparer des flottants :** jamais `==`, toujours `np.allclose(a, b)`. `A @ np.linalg.inv(A)` donne l'identité **à 1e-16 près**, et `==` répondrait souvent `False`.
+
 ## QCM du chapitre
 
 ```qcm
@@ -356,17 +388,17 @@ True
 = L'axe 0 (lignes) disparaît : il reste une somme par colonne.
 
 ? Le déterminant de `[[3, 2], [6, 4]]` vaut :
-+ 0, donc la matrice n'est pas inversible
-- 24
-- 12
-- −24
++ 0 : pas inversible
+- 24 : inversible
+- 12 : inversible
+- −24 : inversible
 = 3·4 − 2·6 = 0 : matrice singulière.
 
 ? `np.linalg.inv` sur une matrice 2 × 3 :
 - renvoie une matrice 3 × 2
-+ lève une erreur : seule une matrice carrée peut être inversée
-- renvoie la transposée
-- renvoie None
++ lève une erreur (non carrée)
+- renvoie la transposée 3 × 2
+- renvoie None sans erreur
 = L'inverse n'existe que pour les matrices carrées de déterminant non nul.
 
 ? `np.var([2, 4, 6])` vaut :
@@ -377,9 +409,9 @@ True
 = Moyenne 4 ; écarts² 4, 0, 4 ; somme 8 divisée par N = 3.
 
 ? Quelle différence entre `np.dot(a, b)` et `np.cross(a, b)` pour deux vecteurs 3D ?
-+ dot renvoie un nombre, cross renvoie un vecteur perpendiculaire
-- Aucune
-- dot renvoie un vecteur, cross un nombre
++ dot donne un nombre, cross un vecteur
+- dot et cross donnent le même nombre
+- dot donne un vecteur, cross un nombre
 - cross n'existe qu'en 2D
 = Produit scalaire → scalaire ; produit vectoriel → vecteur 3D.
 
@@ -396,4 +428,31 @@ True
 - det(A) = λ
 - A·λ = v
 = A ne fait que multiplier v par λ.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Combien d'éléments contient `np.union1d([1, 2, 3, 4], [3, 4, 5])` ?
+reponse: 5
+= [1, 2, 3, 4, 5] : **5** éléments, sans doublon.
+? Déterminant de [[2, 1], [3, 4]] ?
+reponse: 5
+= 2 × 4 − 1 × 3 = **5**, non nul : la matrice est inversible. `np.linalg.det` renvoie 5.000000000000001, d'où l'usage de `round` ou `np.isclose`.
+? Que vaut `np.dot([1, 2, 3], [4, 5, 6])` ?
+reponse: 32
+= 1 × 4 + 2 × 5 + 3 × 6 = **32** (produit scalaire). `np.cross` donnerait un vecteur.
+? `np.array([[1, 2], [3, 4]]) @ np.array([[5, 6], [7, 8]])` : que vaut la case [0, 0] ?
+reponse: 19
+= Ligne 0 de A par colonne 0 de B : 1 × 5 + 2 × 7 = **19**. Le résultat complet est [[19, 22], [43, 50]]. Avec `*`, on aurait eu 5.
+```
+
+## Flashcards
+
+```cartes
+* ou @ entre deux matrices :: * multiplie case par case ; @ (ou np.dot) fait le produit matriciel.
+Condition pour np.linalg.inv :: Matrice carrée et déterminant non nul.
+setdiff1d(a, b) :: Les éléments de a absents de b, triés.
+Comparer deux tableaux de flottants :: np.allclose(a, b), pas ==.
+np.dot de deux vecteurs :: Un nombre (produit scalaire). np.cross donne un vecteur perpendiculaire.
 ```

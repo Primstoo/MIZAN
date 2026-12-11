@@ -9,6 +9,22 @@ Les énoncés sont ceux du Pr Madani. Les noms de fonctions gardent **son orthog
 
 > [!astuce] Essaie **d'abord seul** chaque exercice (15 min max), puis compare. Recopier un corrigé ne fait pas progresser.
 
+## Avant de commencer
+
+Il te faut les chapitres sur les fonctions et sur NumPy : ce chapitre les met en pratique.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Comment obtenir la liste des chiffres de 153 en Python ?</summary><p><code>[int(c) for c in str(153)]</code> donne [1, 5, 3]. C'est la base de l'exercice sur les nombres d'Armstrong.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Cherche d'abord seul, 10 minutes, puis compare.** Un corrigé lu sans avoir cherché ne laisse presque rien. Écris ta version, exécute-la, puis lis la correction en cherchant ce qui diffère.
+
+> [!piege] Recopier le code sans tester les cas limites : chaîne vide, tableau de taille 1, nombre à un seul chiffre. L'examen les choisit souvent exprès.
+
+À la fin, tu sais refaire les TP/TD 1 et 2 sans aide, et tu reconnais les variantes probables à l'examen.
+
 ## TP/TD 1 · Exercice 1 : nombres d'Armstrong
 
 Un nombre est d'Armstrong s'il est égal à la somme de ses chiffres **élevés à la puissance du nombre de chiffres** : 153 = 1³ + 5³ + 3³. Contrainte : **ne jamais convertir en chaîne**.
@@ -229,6 +245,23 @@ else:
 
 Pourquoi `abs(d) > 1e-10` et pas `d != 0` : un déterminant théoriquement nul peut valoir 1e-16 à cause des arrondis. Comme `mat1` est tirée au hasard puis arrondie, sa partie carrée **peut** être singulière : d'où le test demandé par l'énoncé.
 
+## Ce qui tombe à l'examen
+
+Les TP/TD donnent la forme la plus probable des exercices d'examen : une petite fonction Python à écrire (TD 1) et une suite d'instructions NumPy à prévoir ou à écrire (TD 2).
+
+| TD | Exercice | Variante probable à l'examen |
+|---|---|---|
+| 1 | nombres d'Armstrong | une autre propriété des chiffres (somme des chiffres, palindrome) |
+| 1 | `changer_car` sans `replace` | parcourir une chaîne et reconstruire le résultat |
+| 1 | `verifie_ordre` | chercher une sous-suite dans une liste |
+| 1 | produit matriciel en Python pur | trois boucles imbriquées, ou la transposée |
+| 2 | manipulation de tableaux | `reshape`, masques, `where`, tri |
+| 2 | matrices NumPy | `@`, `inv`, `det`, et la question piège de l'ordre des opérations |
+
+> [!astuce] **Le produit matriciel en Python pur en une phrase :** C[i][j] = somme sur k de A[i][k] × B[k][j]. Trois boucles : i sur les lignes de A, j sur les colonnes de B, k sur le côté commun. Si tu sais dire cette phrase, tu sais écrire le code.
+
+> [!retenir] Dans les exercices NumPy enchaînés, l'**ordre** compte : un masque calculé avant un `reshape` garde l'ancienne forme. Relis toujours l'énoncé pour savoir sur quelle forme il veut le résultat.
+
 ## QCM du chapitre
 
 ```qcm
@@ -261,10 +294,10 @@ Pourquoi `abs(d) > 1e-10` et pas `d != 0` : un déterminant théoriquement nul p
 = (m, n) @ (n, p) → (m, p).
 
 ? Dans le TD2, pourquoi `sup_a_3` doit-il être calculé avant `tab1.reshape(2, 3)` ?
-+ L'énoncé le veut de la même taille que tab1 en 1D (6,)
++ L'énoncé veut un masque de forme (6,)
 - Sinon reshape lève une erreur
 - Les masques ne marchent pas en 2D
-- Pour gagner de la mémoire
+- Pour gagner de la mémoire vive
 = Après le reshape, le masque aurait la forme (2, 3).
 
 ? `np.linalg.inv(mat1)` avec mat1 de forme (3, 4) :
@@ -273,4 +306,46 @@ Pourquoi `abs(d) > 1e-10` et pas `d != 0` : un déterminant théoriquement nul p
 - renvoie la transposée
 - renvoie une matrice remplie de NaN
 = Seules les matrices carrées de déterminant non nul ont un inverse.
+
+? Combien de nombres d'Armstrong à 3 chiffres existe-t-il ?
+- 1
+- 2
++ 4
+- 9
+= 153, 370, 371 et 407.
+
+? Dans un produit matriciel C = A × B en Python pur, la boucle la plus interne parcourt :
+- les lignes de A
+- les colonnes de B
++ le côté commun k
+- les lignes de C
+= C[i][j] = somme sur k de A[i][k] × B[k][j].
+
+? Pour `changer_car` sans `replace`, la méthode la plus simple consiste à :
+- modifier la chaîne caractère par caractère sur place
++ reconstruire une nouvelle chaîne en la parcourant
+- convertir la chaîne en entier
+- trier les caractères
+= Une chaîne est immuable : on construit le résultat morceau par morceau.
+
+? `(np.array([1, 5, 8, 2]) > 3).sum()` vaut :
+- 4
++ 2
+- 13
+- 0
+= Le masque [False, True, True, False] se somme comme [0, 1, 1, 0].
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Combien existe-t-il de nombres d'Armstrong à 3 chiffres (égaux à la somme des cubes de leurs chiffres) ?
+reponse: 4
+= **4** : 153, 370, 371 et 407. Par exemple 153 = 1 + 125 + 27. Vérifié par exécution sur 100 à 999.
+? Produit de [[1, 2], [3, 4]] par [[5, 6], [7, 8]] : que vaut la case en bas à droite ?
+reponse: 50
+= Ligne 1 de A par colonne 1 de B : 3 × 6 + 4 × 8 = **50**. Le produit complet vaut [[19, 22], [43, 50]].
+? Combien d'éléments de `np.array([1, 5, 8, 2])` sont strictement supérieurs à 3 ?
+reponse: 2
+= 5 et 8 : `(t > 3).sum()` vaut **2**. Un masque booléen se somme comme des 0 et des 1.
 ```

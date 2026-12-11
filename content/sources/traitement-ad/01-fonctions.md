@@ -13,6 +13,22 @@ Entrées (arguments) -> Traitement (le corps) -> Sortie (return)
 
 Pourquoi c'est indispensable : on écrit le code **une fois** et on le réutilise partout. Le programme devient plus lisible et plus facile à corriger.
 
+## Avant de commencer
+
+Il te faut les bases de Python : variables, `if`, boucles `for` et `while`, listes.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que vaut <code>len([1, [2, 3], 4])</code> ?</summary><p>3 : la liste contient trois éléments, dont une liste. Si tu as répondu 4, revois les listes imbriquées avant d'attaquer les fonctions.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « boîte noire ».** Une fonction prend des entrées, renvoie une sortie, et le reste du programme ne voit rien d'autre. Pour chaque exemple, demande-toi : qu'est-ce qui entre, qu'est-ce qui sort, qu'est-ce qui a changé dehors ?
+
+> [!piege] Écrire `print` à la place de `return`. La fonction affiche le bon résultat, mais renvoie `None` : impossible de le réutiliser. C'est le piège n° 1 de la liste de révision.
+
+À la fin, tu sais écrire une fonction avec tous les types d'arguments, prévoir l'effet d'une fonction sur une liste passée en paramètre, et écrire une fonction récursive correcte.
+
 ## 1. Définir et appeler une fonction
 
 Quatre ingrédients :
@@ -334,6 +350,23 @@ Cas de base :: `factorielle(1)` renvoie **1** : on arrête d'empiler.
 Dépilement :: 2 × 1 = 2 → 3 × 2 = 6 → 4 × 6 = 24 → 5 × 24 = **120**
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Madani n'a encore été vu sur ToumaiLearn. Ce qui suit vient de ses séances et des TP/TD 1 et 2, dont la forme (petites fonctions à écrire, sortie à prédire) est la meilleure indication.
+
+**Probable :** écrire une fonction courte (le TD 1 en donne le modèle : Armstrong, `changer_car`, `verifie_ordre`), prévoir ce qu'affiche un appel avec arguments par défaut, `*args` ou `**kwargs`, et une récursion.
+
+```etapes L'ordre des paramètres, à ne jamais rater
+Positionnels obligatoires d'abord :: `def f(a, b)`.
+Puis ceux qui ont une valeur par défaut :: `def f(a, b=2)`. Un paramètre par défaut avant un obligatoire est une `SyntaxError`.
+Puis `*args` :: tous les arguments positionnels en trop, rangés dans un tuple.
+Puis `**kwargs` :: tous les arguments nommés en trop, rangés dans un dictionnaire.
+```
+
+> [!astuce] **Moyen mnémotechnique :** « **O**bligatoires, **D**éfauts, **É**toile, **D**ouble étoile » : **ODÉD**. Si l'énoncé mélange tout, range les paramètres dans cet ordre et tu ne te trompes plus.
+
+> [!retenir] **Liste en paramètre :** la modifier (`L.append(4)`) change l'original ; la réaffecter (`L = [0]`) ne change rien dehors. À l'examen, une question « que vaut L après l'appel ? » teste exactement cette différence.
+
 ## QCM du chapitre
 
 ```qcm
@@ -380,10 +413,10 @@ Dépilement :: 2 × 1 = 2 → 3 × 2 = 6 → 4 × 6 = 24 → 5 × 24 = **120**
 = `yield` suspend la fonction à chaque valeur ; `return` l'aurait arrêtée au premier tour.
 
 ? Pourquoi une fonction récursive a-t-elle besoin d'un cas de base ?
-- Pour aller plus vite
-+ Pour arrêter les appels, sinon `RecursionError`
+- Pour que la fonction aille plus vite
++ Pour arrêter les appels successifs
 - Pour pouvoir utiliser `return`
-- Ce n'est pas obligatoire
+- Pour éviter une variable globale
 = Sans cas de base, la fonction s'appelle à l'infini jusqu'à dépasser la limite de la pile.
 
 ? Dans une fonction, `budget = 10000` sans `global budget` :
@@ -402,8 +435,37 @@ Dépilement :: 2 × 1 = 2 → 3 × 2 = 6 → 4 × 6 = 24 → 5 × 24 = **120**
 
 ? Les annotations `def f(x: int) -> int:` :
 - empêchent d'appeler `f("a")`
-+ sont indicatives : Python ne vérifie rien à l'exécution
++ sont indicatives, rien n'est vérifié
 - convertissent `x` en entier
-- sont obligatoires depuis Python 3
+- sont exigées depuis Python 3.0
 = Python reste à typage dynamique ; les annotations servent à la lecture et aux outils.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `def f(a, b=2, *args): return a + b + len(args)`. Que renvoie `f(1, 5, 7, 8)` ?
+reponse: 8
+= `a = 1`, `b = 5` (la valeur par défaut est remplacée), `args = (7, 8)`. Donc 1 + 5 + 2 = **8**.
+? `def ajoute(L): L.append(4)`, puis `L = [1, 2, 3]; ajoute(L)`. Que vaut `len(L)` ?
+reponse: 4
+= **4** : la fonction reçoit la même liste et la modifie sur place. Avec `L = L + [4]` dans la fonction, la liste de dehors n'aurait pas changé.
+? `def s(n): return 0 if n == 0 else n + s(n - 1)`. Que renvoie `s(4)` ?
+reponse: 10
+= 4 + 3 + 2 + 1 + 0 = **10**. Le cas de base `n == 0` arrête les appels.
+? Que renvoie `(lambda x, y=3: x * y)(4)` ?
+reponse: 12
+= Une lambda accepte aussi les valeurs par défaut : 4 × 3 = **12**.
+```
+
+## Flashcards
+
+```cartes
+print ou return :: print affiche et renvoie None ; return renvoie une valeur réutilisable.
+Ordre des paramètres :: obligatoires, valeurs par défaut, *args, **kwargs (ODÉD).
+*args :: les arguments positionnels en trop, rangés dans un tuple.
+**kwargs :: les arguments nommés en trop, rangés dans un dictionnaire.
+Liste passée en paramètre :: la modifier change l'original ; la réaffecter ne change rien dehors.
+yield :: transforme la fonction en générateur : elle produit les valeurs une par une, à la demande.
+Cas de base d'une récursion :: la condition qui arrête les appels ; sans lui, RecursionError.
 ```

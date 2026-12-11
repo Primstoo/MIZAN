@@ -28,6 +28,22 @@ print(df)
 4  Yassine   19          IT    15000
 ```
 
+## Avant de commencer
+
+Il te faut le chapitre précédent : créer un DataFrame, `loc` et `iloc`.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que renvoie <code>df["Age"]</code> : une Series ou un DataFrame ?</summary><p>Une Series. Avec des doubles crochets, <code>df[["Age"]]</code>, on obtient un DataFrame d'une colonne.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « Split · Apply · Combine ».** Presque toute analyse se ramène à couper les données en groupes (`groupby`), appliquer un calcul à chaque groupe (`sum`, `mean`, `agg`), puis recombiner. Dès que l'énoncé dit « par ville », « par filière », « par mois », c'est un `groupby`.
+
+> [!piege] Oublier de réaffecter. `df.drop("col", axis=1)`, `df.rename(...)` et `df.sort_values(...)` renvoient un **nouveau** DataFrame : sans `df = ...`, rien n'a changé.
+
+À la fin, tu sais sélectionner, ajouter et supprimer lignes et colonnes, trier, transformer avec `apply` et `map`, et résumer un jeu de données par groupe.
+
 ## 1. Sélectionner des colonnes
 
 | Écriture | Résultat |
@@ -334,14 +350,30 @@ print(ventes.groupby("Ville").filter(lambda x: x["Ventes_DH"].sum() > 40000)["Ve
 
 > [!astuce] `groupby(["Departement", "Ville"])` regroupe sur **plusieurs clés** (index hiérarchique). On peut parcourir les groupes : `for cle, groupe in df.groupby("Ville"):`.
 
+## Ce qui tombe à l'examen
+
+**Probable :** un `groupby` à prévoir (somme ou moyenne par groupe), un filtre avec condition, la différence `loc` / `iloc` sur un découpage, et `agg` contre `transform`.
+
+| Instruction | Taille du résultat |
+|---|---|
+| `df.groupby("Ville")["Ventes"].sum()` | une ligne par ville |
+| `df.groupby("Ville")["Ventes"].transform("sum")` | une ligne par ligne d'origine |
+| `df.loc[1:3]` | lignes d'étiquettes 1, 2 **et 3** |
+| `df.iloc[1:3]` | positions 1 et 2 (3 exclu) |
+| `df[df["Ventes"] > 25]` | seulement les lignes qui vérifient la condition |
+
+> [!astuce] **`loc` inclut la fin, `iloc` l'exclut.** Moyen mnémotechnique : **l**oc = **l**abel = on donne la dernière **l**igne voulue ; **i**loc = **i**ndice comme en Python = la fin est exclue.
+
+> [!retenir] Plusieurs conditions : `df[(df["Ventes"] > 25) & (df["Ville"] == "Rabat")]`, avec `&`, `|` et des parenthèses, comme pour les masques NumPy.
+
 ## QCM du chapitre
 
 ```qcm
 ? `df[["Age"]]` renvoie :
-- une Series
+- une Series de la colonne Age
 + un DataFrame d'une colonne
-- une liste
-- une erreur
+- une liste Python des âges
+- une erreur de syntaxe
 = Les doubles crochets gardent le format DataFrame, même pour une seule colonne.
 
 ? Après `df.drop(columns=["Age"])` (sans réaffectation ni inplace), la colonne Age :
@@ -401,10 +433,10 @@ print(ventes.groupby("Ville").filter(lambda x: x["Ventes_DH"].sum() > 40000)["Ve
 = axis=1 : de gauche à droite, une ligne à la fois (pour combiner plusieurs colonnes d'un individu).
 
 ? Après `groupby("Ville")["Ventes"].transform("sum")` sur 5 lignes et 2 villes, on obtient :
-- 2 valeurs
-+ 5 valeurs (le total de la ville recopié sur chaque ligne)
-- 1 valeur
-- une erreur
+- 2 valeurs, une par ville
++ 5 valeurs, une par ligne
+- 1 valeur, le total général
+- une erreur de dimension
 = transform garde la taille d'origine ; c'est agg qui réduit à une ligne par groupe.
 
 ? `groupby("Ville").filter(lambda g: g["Ventes"].sum() > 40000)` :
@@ -420,4 +452,32 @@ print(ventes.groupby("Ville").filter(lambda x: x["Ventes_DH"].sum() > 40000)["Ve
 - la ville la plus fréquente
 - le nombre de lignes
 = unique() donne les valeurs, nunique() leur nombre.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `df = pd.DataFrame({"Ville": ["Rabat", "Fès", "Rabat", "Fès", "Rabat"], "Ventes": [10, 20, 30, 40, 50]})`. Que vaut `df.groupby("Ville")["Ventes"].sum()["Rabat"]` ?
+reponse: 90
+= Rabat : 10 + 30 + 50 = **90**. Fès : 20 + 40 = 60.
+? Même DataFrame : que vaut la moyenne des ventes de Fès ?
+reponse: 30
+= (20 + 40) / 2 = **30**. Ici Rabat a la même moyenne (90 / 3 = 30), bien que son total soit plus grand.
+? Même DataFrame : combien de lignes renvoie `df.loc[1:3]` ?
+reponse: 3
+= **3** : `loc` inclut l'étiquette de fin (1, 2 et 3). `df.iloc[1:3]` n'en renvoie que 2.
+? Même DataFrame : combien de lignes renvoie `df[df["Ventes"] > 25]` ?
+reponse: 3
+= Les ventes 30, 40 et 50 : **3** lignes.
+```
+
+## Flashcards
+
+```cartes
+Split · Apply · Combine :: groupby coupe en groupes, on applique un calcul, puis on recombine.
+agg ou transform :: agg réduit à une ligne par groupe ; transform garde la taille d'origine.
+loc[1:3] ou iloc[1:3] :: loc inclut l'étiquette 3 ; iloc exclut la position 3.
+drop, rename, sort_values :: Renvoient un nouveau DataFrame : il faut réaffecter (df = ...).
+Ajouter des lignes :: pd.concat([df1, df2]) ; df.append a été supprimé.
+apply ou map :: map transforme chaque valeur d'une Series ; apply applique une fonction à une Series ou à chaque ligne / colonne.
 ```

@@ -9,6 +9,22 @@ importance: 5
 import numpy as np
 ```
 
+## Avant de commencer
+
+Il te faut les tableaux NumPy (création, forme) et les notions de moyenne et de médiane.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Quelle est la médiane de 1, 3 et 100 ?</summary><p>3 : la valeur du milieu une fois triées. La moyenne, elle, vaut environ 34,7 : la médiane résiste aux valeurs extrêmes, la moyenne non.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « bornes ».** Pour chaque fonction aléatoire, la première question est : la borne haute est-elle incluse ? `randint(1, 6)` ne donne jamais 6, `rand()` donne des réels dans [0, 1[. Note-le à côté de chaque fonction.
+
+> [!piege] Croire qu'un résultat aléatoire ne peut pas être reproduit. Avec une graine (`np.random.seed(42)` ou `default_rng(42)`), le même programme donne exactement les mêmes tirages : c'est indispensable pour comparer deux expériences.
+
+À la fin, tu sais tirer des nombres au hasard de façon reproductible, choisir la bonne loi, et utiliser les ufuncs et les fonctions statistiques sans boucle.
+
 ## 1. Pseudo-aléatoire et graine
 
 Les nombres de `numpy.random` sont **pseudo-aléatoires** : un algorithme déterministe produit une suite qui *ressemble* au hasard. Si on fixe la **graine** (*seed*), on retrouve exactement la même suite : c'est indispensable pour des expériences **reproductibles**.
@@ -339,6 +355,23 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 
 > [!attention] **Corrélation n'est pas causalité** : deux variables peuvent évoluer ensemble sans que l'une cause l'autre.
 
+## Ce qui tombe à l'examen
+
+**Probable :** les bornes de `randint` et `rand`, `choice` avec ou sans remise, `shuffle` contre `permutation`, et quelques calculs de statistiques (`mean`, `median`, `std`, `var`, `cumsum`) sur un petit tableau.
+
+| Fonction | Ce qu'il faut retenir |
+|---|---|
+| `randint(a, b)` | entiers de a à **b − 1** |
+| `rand(n)` | n réels dans [0, 1[ |
+| `choice(t, size, replace=False)` | sans remise : `size` ≤ taille de t, sinon `ValueError` |
+| `shuffle(t)` | mélange **sur place**, renvoie None |
+| `permutation(t)` | renvoie une **copie** mélangée |
+| `np.std(t)` | écart-type de population (ddof = 0) ; Pandas utilise ddof = 1 |
+
+> [!astuce] **Le piège de l'écart-type :** NumPy divise par n, Pandas par n − 1. Sur [2, 4, 6], `np.std` donne 1,633 et `pd.Series([2, 4, 6]).std()` donne 2. Si deux options ne diffèrent que par là, regarde quelle bibliothèque est utilisée.
+
+> [!retenir] Une **ufunc** s'applique à chaque élément sans boucle (`np.sqrt`, `np.exp`, `np.add`). `np.cumsum` donne les sommes cumulées : son dernier élément est la somme totale.
+
 ## QCM du chapitre
 
 ```qcm
@@ -365,9 +398,9 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 
 ? `np.random.choice([1, 2, 3], size=5, replace=False)` :
 - renvoie 5 valeurs distinctes
-+ lève une erreur, car on ne peut pas tirer 5 éléments distincts parmi 3
++ lève une `ValueError`
 - renvoie 3 valeurs puis s'arrête
-- renvoie des doublons
+- renvoie 5 valeurs avec doublons
 = Sans remise, `size` doit être inférieur ou égal à la taille du tableau.
 
 ? Dans `np.random.normal(10, 3, 100)`, que vaut 3 ?
@@ -413,10 +446,10 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 = Différences successives : 5 − 2 et 9 − 5. Le résultat a une case de moins.
 
 ? Une corrélation r = −0.95 entre X et Y signifie :
-- aucun lien
-+ un fort lien linéaire : quand X augmente, Y diminue
-- X cause la baisse de Y
-- une erreur de calcul
+- aucun lien entre X et Y
++ quand X augmente, Y diminue nettement
+- que X cause la baisse de Y
+- une erreur de calcul (r ≥ 0)
 = r proche de −1 = forte relation linéaire décroissante. Pas de causalité pour autant.
 
 ? `np.cumsum([1, 2, 3])` vaut :
@@ -425,4 +458,32 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 - `[1 2 3]`
 - `[6 5 3]`
 = Somme cumulée : chaque case additionne tout ce qui précède.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Quelle est la plus grande valeur que peut renvoyer `np.random.randint(1, 6)` ?
+reponse: 5
+= **5** : la borne haute est exclue. Pour un dé, il faut `randint(1, 7)`.
+? Que vaut `np.median([1, 3, 100])` ?
+reponse: 3
+= **3**, alors que la moyenne vaut environ 34,7. La valeur extrême 100 ne déplace pas la médiane.
+? Que vaut `np.std([2, 4, 6])` (arrondi à 0,001) ?
+reponse: 1.633 ~0.001
+= Moyenne 4, écarts au carré 4, 0, 4, variance 8 / 3, écart-type ≈ **1,633**. Avec Pandas (division par n − 1), on aurait 2.
+? Que vaut le dernier élément de `np.cumsum([1, 2, 3])` ?
+reponse: 6
+= `cumsum` donne [1, 3, 6] : le dernier élément est la somme totale, **6**.
+```
+
+## Flashcards
+
+```cartes
+randint(a, b) :: Entiers de a à b − 1 : la borne haute est exclue.
+shuffle ou permutation :: shuffle mélange sur place et renvoie None ; permutation renvoie une copie mélangée.
+choice sans remise :: size doit être ≤ à la taille du tableau, sinon ValueError.
+np.std ou Series.std :: NumPy divise par n (ddof = 0), Pandas par n − 1 (ddof = 1).
+Rendre un tirage reproductible :: Fixer une graine : np.random.seed(42) ou np.random.default_rng(42).
+Ufunc :: Fonction appliquée à chaque élément sans boucle (sqrt, exp, add).
 ```

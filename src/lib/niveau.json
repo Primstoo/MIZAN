@@ -519,10 +519,10 @@
    "n": "pandas-manipulation",
    "q": "df[[\"Age\"]] renvoie :",
    "o": [
-    "une Series",
+    "une Series de la colonne Age",
     "un DataFrame d'une colonne",
-    "une liste",
-    "une erreur"
+    "une liste Python des âges",
+    "une erreur de syntaxe"
    ],
    "a": 1,
    "e": "Les doubles crochets gardent le format DataFrame, même pour une seule colonne."

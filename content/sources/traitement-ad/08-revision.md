@@ -5,6 +5,22 @@ seance: Avant l'examen
 importance: 3
 ---
 
+## Avant de commencer
+
+Ce chapitre suppose que tu as lu les sept chapitres et fait leurs QCM.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Cite de tête trois pièges de NumPy.</summary><p>Par exemple : le découpage est une vue, <code>randint(1, 6)</code> ne donne jamais 6, et on combine les masques avec <code>&amp;</code> et pas <code>and</code>. Si tu bloques, relis la liste des 12 pièges ci-dessous avant l'examen blanc.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Fais l'examen blanc dans les conditions réelles** : 1 h 30, sans le cours, sur papier. Écrire du code à la main est une compétence à part, et c'est celle qu'on te demande.
+
+> [!piege] Relire passivement les tableaux de survie. Cache la colonne de droite et récite : ce que tu ne sais pas dire de tête, tu ne le sauras pas le jour J.
+
+À la fin, tu as revu tout le module en une page et tu sais où tu perds encore des points.
+
 ## 1. Les tableaux de survie
 
 ### Bornes : incluse ou exclue ?
@@ -155,6 +171,19 @@ SVI      12.2      1
 
 > [!retenir] Q3 = `agg` (1 ligne par filière), Q4 = `transform` (une valeur par étudiant), Q5 = `filter` (des filières entières gardées ou supprimées). Savoir lequel choisir, c'est la moitié des points de l'exercice.
 
+## Ce qui tombe à l'examen
+
+> [!attention] Aucun sujet ni barème du Pr Madani n'a encore été vu sur ToumaiLearn pour ce module. L'examen blanc ci-dessus suit la forme des TP/TD : du code Python à écrire, des sorties NumPy et Pandas à prévoir.
+
+```etapes Écrire du code sur papier sans perdre de points
+Commence par les imports :: `import numpy as np` et `import pandas as pd`, une fois, en haut.
+Écris la signature avant le corps :: `def nom(param):` puis le `return` : tu ne l'oublieras pas.
+Indente proprement :: sur papier, l'indentation est la seule façon de montrer tes blocs.
+Teste à la main :: une ligne de commentaire avec un exemple et le résultat attendu, comme `# verifie_ordre([1, 2, 3]) -> True`.
+```
+
+> [!astuce] **Pour prévoir une sortie, écris la forme d'abord**, puis les valeurs. « (2, 3) puis [[...]] » : même si une valeur est fausse, la forme juste montre que tu as compris.
+
 ## QCM de synthèse
 
 ```qcm
@@ -213,4 +242,46 @@ SVI      12.2      1
 - lève une erreur
 - donne toujours [1, 2, 3]
 = Même graine, même suite : c'est la reproductibilité.
+
+? `pd.Series([2, 4, 6]).std()` vaut :
+- 1,633
++ 2
+- 4
+- 8 / 3
+= Pandas divise par n − 1 : variance 8 / 2 = 4, écart-type 2. `np.std` donnerait 1,633.
+
+? `df.loc[1:3]` sur un DataFrame à index 0, 1, 2, 3, 4 renvoie :
+- 2 lignes
++ 3 lignes
+- 4 lignes
+- 1 ligne
+= `loc` inclut l'étiquette de fin : 1, 2 et 3.
+
+? `np.ones(2, 3)` :
+- crée un tableau 2 × 3 de 1
++ lève une erreur
+- crée un tableau de 6 éléments
+- crée deux tableaux de 3 éléments
+= La forme se passe en tuple : `np.ones((2, 3))`.
+
+? Après `df.sort_values("Note")` sans réaffectation, `df` est :
++ inchangé
+- trié par Note
+- vidé
+- trié par index
+= La méthode renvoie un nouveau DataFrame : il faut écrire `df = df.sort_values("Note")`.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `a = np.arange(6).reshape(2, 3)`. Que vaut `a.T[0, 1]` ?
+reponse: 3
+= `a` = [[0, 1, 2], [3, 4, 5]] ; la transposée a pour première ligne [0, 3]. Donc **3**.
+? Que vaut `np.eye(3).sum()` ?
+reponse: 3
+= La matrice identité 3 × 3 a trois 1 sur sa diagonale : somme **3** (affichée 3.0, car `eye` crée des flottants).
+? `def f(L): L = L + [0]`, puis `L = [1, 2]; f(L)`. Que vaut `len(L)` ?
+reponse: 2
+= **2** : `L = L + [0]` crée une **nouvelle** liste locale ; la liste de dehors n'est pas touchée. Avec `L.append(0)`, on aurait eu 3.
 ```

@@ -7,6 +7,22 @@ importance: 5
 
 **NumPy** (*Numerical Python*) est la bibliothèque de calcul numérique de Python. Son objet central est le **`ndarray`** (*N-dimensional array*) : un tableau de nombres **du même type**, rangés de façon compacte en mémoire.
 
+## Avant de commencer
+
+Il te faut les listes Python et leur découpage (`L[1:3]`), et savoir écrire une fonction.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Avec <code>L = [10, 20, 30, 40, 50]</code>, que vaut <code>L[1:4]</code> ?</summary><p>[20, 30, 40] : on part de l'indice 1 et on s'arrête <b>avant</b> l'indice 4. NumPy reprend exactement cette règle, sur chaque axe.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] **Pense « forme » avant « valeurs ».** Devant chaque instruction NumPy, demande-toi d'abord quelle sera la **forme** (`shape`) du résultat. La moitié des questions d'examen se règle sans calculer une seule valeur.
+
+> [!piege] Croire que le découpage copie le tableau. En NumPy, `b = a[0]` est une **vue** : modifier `b` modifie `a`. Pour une vraie copie, `a[0].copy()`.
+
+À la fin, tu sais créer un tableau, prévoir sa forme après `reshape`, l'indexer en 1D et en 2D, filtrer avec un masque et distinguer vue, copie et alias.
+
 ## 1. Pourquoi NumPy plutôt qu'une liste ?
 
 | | Liste Python | Tableau NumPy |
@@ -433,6 +449,21 @@ print(np.append(m, [7, 8]))
 [1 2 3 4 5 6 7 8]
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** prévoir le résultat d'une indexation 2D (`a[1, 2]`, `a[:, 1]`, `a[a > 3]`), la forme après `reshape`, et le piège de la vue. Le TP/TD 2 (exercice 1) est entièrement bâti là-dessus.
+
+```etapes Lire a[lignes, colonnes] sans erreur
+Repère la virgule :: avant, les lignes ; après, les colonnes.
+Un entier enlève une dimension :: `a[1]` est une ligne (1D), `a[1, 2]` un nombre.
+Un découpage garde la dimension :: `a[1:2]` est un tableau 2D d'une ligne.
+Un masque aplatit :: `a[a > 3]` renvoie toujours un tableau 1D.
+```
+
+> [!astuce] **`reshape(-1)` et le calcul du `-1` :** NumPy remplace le `-1` par ce qu'il faut pour garder le même nombre d'éléments. 12 éléments et `reshape(2, -1)` donnent (2, 6). Vérifie toujours : produit des dimensions = taille.
+
+> [!retenir] **Masques :** combine-les avec `&` et `|`, chaque condition entre parenthèses : `a[(a > 2) & (a < 8)]`. Avec `and`, Python lève une erreur. Et `(a > 3).sum()` compte les éléments qui vérifient la condition.
+
 ## QCM du chapitre
 
 ```qcm
@@ -507,16 +538,47 @@ print(np.append(m, [7, 8]))
 = `&` exige des parenthèses autour de chaque condition ; `and` ne marche pas sur des tableaux.
 
 ? `np.array([1, '2', 3]).dtype` est :
-- int64
-- object
+- int64, le type des entiers
+- object, un type générique
 + une chaîne Unicode (`<U...`)
-- float64
+- float64, le type des réels
 = Promotion de type : le type commun capable de tout contenir est la chaîne.
 
 ? Différence entre `np.sort(a)` et `a.sort()` :
-+ `np.sort` renvoie une copie triée, `a.sort()` trie `a` sur place
-- Aucune
++ `np.sort` copie, `a.sort()` trie sur place
+- `np.sort` est plus rapide, sinon identiques
 - `a.sort()` renvoie une copie triée
 - `np.sort` trie dans l'ordre décroissant
 = La fonction ne touche pas l'original ; la méthode le modifie et renvoie `None`.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `a = np.arange(12).reshape(3, 4)`. Que vaut `a[1, 2]` ?
+reponse: 6
+= Ligne 1 = [4, 5, 6, 7], colonne 2 : **6**. Raccourci : dans `arange(n).reshape(l, c)`, la case (i, j) vaut i × c + j, ici 1 × 4 + 2 = 6.
+? Même tableau : que vaut `a[:, 1].sum()` ?
+reponse: 15
+= La colonne 1 est [1, 5, 9] : somme **15**.
+? Même tableau : que vaut `a.reshape(2, -1).shape[1]` ?
+reponse: 6
+= 12 éléments sur 2 lignes : **6** colonnes.
+? `b = a[0]; b[0] = 99`. Que vaut `a[0, 0]` ?
+reponse: 99
+= **99** : `a[0]` est une vue sur la première ligne de `a`, pas une copie.
+? Combien d'éléments contient `np.arange(2, 11, 3)` ?
+reponse: 3
+= [2, 5, 8] : **3** éléments. 11 est exclu, et 11 n'est de toute façon pas atteint.
+```
+
+## Flashcards
+
+```cartes
+Vue ou copie après a[0] :: Une vue : modifier le résultat modifie a. Pour copier : a[0].copy().
+reshape(2, -1) sur 12 éléments :: (2, 6) : le -1 est calculé pour garder la taille.
+Combiner deux masques :: & et |, chaque condition entre parenthèses ; jamais and / or.
+a[a > 3] :: Toujours un tableau 1D des éléments qui vérifient la condition.
+Compter les éléments qui vérifient une condition :: (a > 3).sum()
+np.ones(2, 3) :: Erreur : la forme se passe en tuple, np.ones((2, 3)).
 ```
