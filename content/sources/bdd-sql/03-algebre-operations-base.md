@@ -157,6 +157,19 @@ Appliquer l'opérateur suivant :: π nom garde la colonne nom : Ali, Saad.
 Éliminer les doublons :: Aucun ici. Résultat : 2 tuples.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'algèbre relationnelle pesait environ **7 questions sur 30** en 2025 (chapitres 3 et 4 ensemble). Le piège favori : quatre options qui écrivent la même condition avec σ, π, ρ et τ. Il faut savoir dire en une seconde ce que fait chaque symbole.
+
+> [!retenir] σ garde des **lignes** (même nombre de colonnes), π garde des **colonnes** (et enlève les doublons), ρ **renomme**, × fait toutes les paires. ∪, ∩ et − exigent deux relations **de même schéma**.
+
+> [!astuce] Calcule les tailles sans rien écrire :
+> - |R × S| = |R| × |S| lignes et (colonnes de R + colonnes de S) colonnes ;
+> - |R ∪ S| = |R| + |S| − |R ∩ S| ;
+> - |σ(R)| ≤ |R| et |π(R)| ≤ |R| (moins si des doublons disparaissent).
+
+> [!piege] Croire que R − S = S − R. La différence n'est **pas commutative** : R − S garde ce qui est dans R et pas dans S.
+
 ## S'exercer
 
 ```exercice Exercices types (TD2, examen)
@@ -233,9 +246,9 @@ Schéma vs extension :: Schéma = structure (nom + attributs) ; extension = lign
 = Elle décrit les opérations à effectuer.
 
 ? Pour renommer un seul attribut avec ρ :
-- on écrit seulement le nouveau nom
+- on écrit le nouveau nom à la place de l'ancien
 + on recopie toute la liste des attributs
-- c'est impossible
+- on passe par une projection π
 = Il n'existe pas de notation pour un seul attribut.
 
 ? INFO = {101, 102, 103}, MATH = {201, 102, 202}. INFO ∩ MATH contient :
@@ -245,8 +258,25 @@ Schéma vs extension :: Schéma = structure (nom + attributs) ; extension = lign
 = Seul 102 est dans les deux.
 
 ? Opérateurs « fermés » signifie :
-- ils ne marchent que sur une table
-+ leur résultat est une relation, donc on peut les combiner
-- ils ne renvoient jamais de doublons
+- ils ne s'appliquent qu'à une seule table
++ leur résultat est une relation qu'on peut réutiliser
+- ils ne renvoient jamais de lignes en double
 = C'est ce qui permet les expressions imbriquées.
+```
+
+## Pour viser 18+
+
+```exercice Compter les lignes sans exécuter
+? Avec ETUDIANTS_INFO (101, 102, 103) et ETUDIANTS_MATH (201, 102, 202), combien de lignes contient ETUDIANTS_INFO ∪ ETUDIANTS_MATH ?
+reponse: 5
+= **5** = 3 + 3 − 1 : la ligne (102, Hassan, Laila) est commune et n'apparaît qu'une fois, car une relation est un ensemble.
+? Combien de lignes contient ETUDIANTS_MATH − ETUDIANTS_INFO ?
+reponse: 2
+= **2** : Nadia (201) et Karim (202). Hassan (102) est retiré car il est aussi dans ETUDIANTS_INFO.
+? ÉTUDIANT a 3 lignes et 4 colonnes, ETUDIANTS_INFO 3 lignes et 3 colonnes. Combien de lignes contient ÉTUDIANT × ETUDIANTS_INFO ?
+reponse: 9
+= **9** = 3 × 3, avec 4 + 3 = 7 colonnes. Le produit cartésien associe chaque ligne de l'un à chaque ligne de l'autre.
+? Combien de lignes renvoie π code_formation (ÉTUDIANT) ?
+reponse: 2
+= **2** : Python et JavaScript. Python apparaît deux fois dans ÉTUDIANT, mais π élimine les doublons.
 ```

@@ -166,6 +166,16 @@ ORDER BY puis LIMIT :: On trie, puis on coupe.
 
 > [!retenir] Toute colonne du SELECT qui n'est pas dans une fonction d'agrégation doit figurer dans le GROUP BY (MySQL l'impose avec le mode ONLY_FULL_GROUP_BY, actif par défaut depuis 5.7).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2025 a posé une question sur LIKE avec `_` et `%`, et sur les alias sans AS. Dans les TP, les demandes types sont : filtrer, trier, les N meilleurs, une moyenne par groupe avec HAVING.
+
+> [!retenir] Les quatre fonctions d'agrégation **ignorent les NULL**, sauf COUNT(*). Sur la base du TP2 : COUNT(*) = 10, mais COUNT(moyenne) = 9, et AVG(moyenne) divise par 9, pas par 10.
+
+> [!astuce] Pour écrire une requête de TP sans te tromper, remplis la grille dans cet ordre : **FROM** (quelles tables ?) → **WHERE** (quelles lignes ?) → **GROUP BY** (par quoi ?) → **HAVING** (quels groupes ?) → **SELECT** (quoi afficher ?) → **ORDER BY / LIMIT**. C'est l'ordre d'exécution, donc la logique suit.
+
+> [!piege] `WHERE moyenne <> 15.5` ne renvoie pas « tous sauf Sara ». Elle exclut aussi la ligne où moyenne est NULL : 8 lignes, pas 9.
+
 ## S'exercer
 
 ```exercice Exercices types (TP2, examen)
@@ -196,9 +206,9 @@ DISTINCT :: Supprime les lignes en double du résultat (équivalent de la projec
 
 ```qcm
 ? Que sélectionne `WHERE email LIKE '_.%@gmail.com'` ?
-- Tous les emails Gmail
+- Tous les emails Gmail, quel que soit le nom
 - Les emails avec un seul caractère avant le @
-+ Les emails avec un caractère, un point, puis n'importe quoi avant @gmail.com
++ Un caractère, un point, puis le reste avant @gmail.com
 - Les emails finissant par .gmail.com
 = Examen 2025.
 
@@ -240,9 +250,9 @@ DISTINCT :: Supprime les lignes en double du résultat (équivalent de la projec
 = On ne peut filtrer que ce qui a été lu.
 
 ? `SELECT nom lastName FROM etudiant;` :
-- provoque une erreur
-+ affiche la colonne nom sous l'alias lastName
-- sélectionne deux colonnes
+- provoque une erreur de syntaxe
++ affiche nom sous l'alias lastName
+- sélectionne deux colonnes distinctes
 = AS est facultatif.
 
 ? Le mot-clé qui supprime les doublons d'un résultat :
@@ -256,4 +266,27 @@ DISTINCT :: Supprime les lignes en double du résultat (équivalent de la projec
 - ville = 'Agadir' AND ville = 'Rabat'
 - ville BETWEEN 'Agadir' AND 'Rabat'
 = IN est un raccourci pour une suite de OR.
+```
+
+## Pour viser 18+
+
+```exercice Prédire le résultat (base du TP2)
+? Combien vaut SELECT COUNT(moyenne) FROM etudiant; ?
+reponse: 9
+= **9** : 10 étudiants, mais Hanane n'a pas de moyenne et COUNT(colonne) ignore les NULL.
+? Combien vaut SELECT AVG(moyenne) FROM etudiant; (arrondi à 2 décimales) ?
+reponse: 14.56 ~0.01
+= **14,56** = 131 ÷ 9. AVG ignore la ligne NULL : diviser par 10 donnerait 13,10, une erreur classique.
+? Combien de lignes renvoie SELECT * FROM etudiant WHERE moyenne <> 15.5; ?
+reponse: 8
+= **8**. Sara (15,50) est exclue, et Hanane aussi, car NULL <> 15.5 n'est pas vrai.
+? Combien de lignes renvoie SELECT * FROM etudiant WHERE moyenne BETWEEN 12.5 AND 15.5; ?
+reponse: 5
+= **5** : Sara (15,50), Youssef (13,20), Kamal (12,80), Rami (14,00) et Salma (12,50). Les bornes sont incluses.
+? Combien de lignes renvoie SELECT id_filiere FROM etudiant GROUP BY id_filiere HAVING COUNT(*) >= 2; ?
+reponse: 2
+= **2** : la filière 1 (3 étudiants) et la filière 2 (2 étudiants). Les autres n'ont qu'un étudiant.
+? Combien d'étudiants ont un nom qui commence par S (WHERE nom LIKE 'S%') ?
+reponse: 6
+= **6** : Sara, Sami, Said, Souad, Saad et Salma.
 ```

@@ -109,6 +109,22 @@ SUIVRE
 
 > [!retenir] 2NF = « toute la clé », 3NF = « rien que la clé », BCNF = « seules les (super-)clés déterminent ».
 
+## Ce qui tombe à l'examen
+
+> [!prof] À l'examen 2025, une question portait sur la définition de la 2NF, et la conversion MCD → MLD revient dans les TD. Les deux points à maîtriser : les **quatre règles de passage** et la **différence 2NF / 3NF**.
+
+> [!retenir] La phrase qui sauve les QCM de normalisation :
+> - **1NF** : attributs atomiques (pas de liste dans une case) ;
+> - **2NF** : 1NF + pas de dépendance d'une **partie** de la clé (le problème n'existe que si la clé est composée) ;
+> - **3NF** : 2NF + pas de dépendance **entre attributs non-clés** (transitive) ;
+> - **BCNF** : tout déterminant est une clé.
+
+> [!astuce] Raccourci : si la clé primaire n'a **qu'un seul attribut**, la table est **automatiquement en 2NF** dès qu'elle est en 1NF. Ne cherche la dépendance partielle que quand la clé est composée.
+
+> [!astuce] Pour le MLD, regarde seulement les **maximums** des cardinalités : un 1 d'un côté → la clé de l'autre côté descend en clé étrangère chez l'entité au 1 ; N des deux côtés → une nouvelle table avec les deux clés.
+
+> [!piege] Mettre la clé étrangère du mauvais côté dans un 1,1 — 0,N. La clé étrangère va **chez l'entité qui a le 1,1** (la commande reçoit num_client#), jamais l'inverse.
+
 ## S'exercer
 
 ```exercice MLD et normalisation (TD1, examen)
@@ -140,10 +156,10 @@ ON DELETE CASCADE :: Supprimer la ligne parente supprime les lignes enfants qui 
 
 ```qcm
 ? Une table est en 2NF si :
-+ elle est en 1NF et tous les attributs non-clés dépendent entièrement de la clé primaire
++ elle est en 1NF et chaque attribut non-clé dépend de toute la clé
 - elle est en 1NF et n'a pas de dépendance transitive
-- tous les attributs sont atomiques
-- elle respecte la forme de Boyce-Codd
+- tous ses attributs sont atomiques, sans liste
+- elle respecte la forme normale de Boyce-Codd
 = Question de l'examen 2025. « Pas de dépendance transitive », c'est la 3NF.
 
 ? Combien de clés primaires possède une relation ?
@@ -153,8 +169,8 @@ ON DELETE CASCADE :: Supprimer la ligne parente supprime les lignes enfants qui 
 = Une seule clé primaire, qui peut contenir plusieurs attributs.
 
 ? Association Étudiant 0,N — Suivre — 0,N Cours. Au MLD :
-- clé étrangère dans Étudiant
-- clé étrangère dans Cours
+- une clé étrangère code_cours# dans Étudiant
+- une clé étrangère num_etu# dans Cours
 + nouvelle relation SUIVRE(num_etu#, code_cours#)
 = Deux maximums N : relation associative.
 
@@ -195,8 +211,22 @@ ON DELETE CASCADE :: Supprimer la ligne parente supprime les lignes enfants qui 
 = Mettre à NULL, c'est ON DELETE SET NULL.
 
 ? Une super-clé est :
-+ un ensemble d'attributs qui identifie une ligne, éventuellement avec des attributs en trop
-- une clé étrangère composée
-- la plus petite clé possible
++ des attributs qui identifient une ligne, parfois en trop
+- une clé étrangère composée de plusieurs attributs
+- la plus petite clé qui identifie une ligne
 = La clé candidate est minimale ; la super-clé peut contenir du superflu.
+```
+
+## Pour viser 18+
+
+```exercice Passage au MLD et formes normales
+? MCD : Client (0,N) — Passer — (1,1) Commande ; Commande (1,N) — Contenir (quantité) — (0,N) Produit. Combien de tables obtiens-tu au MLD ?
+reponse: 4
+= **4** : CLIENT, COMMANDE (avec num_client#), PRODUIT, et CONTENIR(num_commande#, ref_produit#, quantité) car Contenir a deux maximums N. L'attribut quantité suit l'association dans sa table.
+? R(A, B, C, D) a pour clé (A, B), avec A → C et C → D. Quelle est la forme normale la plus élevée que respecte R ? (écris 1NF, 2NF, 3NF ou BCNF)
+reponse: 1NF
+= **1NF**. C dépend de A seul, donc d'une partie de la clé : la 2NF est violée.
+? Toujours avec R(A, B, C, D), clé (A, B), A → C et C → D : en combien de relations la décomposes-tu pour arriver en 3NF ?
+reponse: 3
+= **3** : R1(A, B) garde la clé, R2(A, C) règle la dépendance partielle, R3(C, D) règle la transitivité. Aucune information n'est perdue : on retrouve R par jointures.
 ```

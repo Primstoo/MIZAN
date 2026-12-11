@@ -160,6 +160,19 @@ SQL | 14.67
 
 Sous-requête dans le FROM : elle forme une table temporaire, qui **doit avoir un alias** en MySQL.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Deux questions sur les jointures SQL en 2025 (types de jointure, FULL OUTER JOIN absent de MySQL). Dans le TD4 et le TP3, on demande aussi des sous-requêtes : « au-dessus de la moyenne », « qui n'a aucune note », « qui a la meilleure note ».
+
+> [!retenir] Trois modèles à savoir écrire les yeux fermés :
+> - **au-dessus de la moyenne** : `WHERE note > (SELECT AVG(note) FROM …)` ;
+> - **sans correspondance** (anti-jointure) : `LEFT JOIN … WHERE droite.cle IS NULL`, ou `NOT EXISTS` ;
+> - **le maximum** : `WHERE note = (SELECT MAX(note) FROM …)`.
+
+> [!astuce] Préfère NOT EXISTS à NOT IN quand la sous-requête peut contenir un NULL : un seul NULL dans la liste suffit à faire renvoyer **zéro ligne** à NOT IN.
+
+> [!piege] Une jointure interne peut faire **grossir** le résultat : un étudiant qui a deux notes apparaît deux fois. Compte les lignes de la table « plusieurs », pas celles de la table « un ».
+
 ## S'exercer
 
 ```exercice Exercices types (TD4, TP3)
@@ -210,15 +223,15 @@ Sous-requête corrélée :: Elle utilise une colonne de la requête externe et e
 = Toutes les paires de lignes.
 
 ? UNION exige :
-+ le même nombre de colonnes et des types compatibles
-- les mêmes noms de colonnes
-- une clé primaire commune
++ autant de colonnes, de types compatibles
+- les mêmes noms de colonnes des deux côtés
+- une clé primaire commune aux deux tables
 = Les noms ne sont pas pris en compte.
 
 ? Pour lister les formations sans aucun étudiant :
-- FORMATION INNER JOIN ETUDIANT
+- FORMATION INNER JOIN ETUDIANT … WHERE ETUDIANT.CNE IS NULL
 + FORMATION LEFT JOIN ETUDIANT … WHERE ETUDIANT.CNE IS NULL
-- FORMATION CROSS JOIN ETUDIANT
+- FORMATION CROSS JOIN ETUDIANT … WHERE ETUDIANT.CNE IS NULL
 = Anti-jointure (TP3 Q7).
 
 ? `Note > ALL (SELECT Note FROM NOTE WHERE Module='Java')` avec Java = {9, 14} garde les notes :
@@ -234,9 +247,9 @@ Sous-requête corrélée :: Elle utilise une colonne de la requête externe et e
 = Le contenu des colonnes n'importe pas.
 
 ? MySQL supporte-t-il FULL OUTER JOIN ?
-- Oui, depuis toujours
-+ Non : on combine LEFT JOIN et RIGHT JOIN avec UNION
-- Oui, avec le mot-clé FULL
+- Oui, depuis ses premières versions
++ Non : on fait LEFT JOIN UNION RIGHT JOIN
+- Oui, avec le seul mot-clé FULL JOIN
 = SQLite 3.39+ et PostgreSQL le supportent, pas MySQL.
 
 ? `WHERE Note = (SELECT Note FROM NOTE)` provoque une erreur si :
@@ -250,4 +263,24 @@ Sous-requête corrélée :: Elle utilise une colonne de la requête externe et e
 + doit recevoir un alias
 - ne peut pas contenir de WHERE
 = Every derived table must have its own alias.
+```
+
+## Pour viser 18+
+
+```exercice Jointures et sous-requêtes (données de la séance)
+? Combien de lignes renvoie SELECT * FROM ETUDIANT e JOIN NOTE n ON e.CNE = n.CNE; ?
+reponse: 6
+= **6**, une par note : Youssef et Fatima ont chacun deux notes, Salma et Mehdi une, Omar aucune.
+? Et avec LEFT JOIN à la place de JOIN ?
+reponse: 7
+= **7** : les 6 lignes précédentes, plus Omar avec des NULL dans les colonnes de NOTE.
+? Combien de notes de SQL sont strictement supérieures à la moyenne des notes de SQL ?
+reponse: 2
+= **2**. La moyenne de SQL vaut (15 + 17 + 12 + 8) ÷ 4 = 13 ; seules 15 (Youssef) et 17 (Salma) la dépassent.
+? Combien d'étudiants ont à la fois une note en SQL et une note en Java ?
+reponse: 2
+= **2** : Youssef et Fatima. En MySQL 8.0.31+ on peut écrire INTERSECT ; avant, on passe par IN ou une jointure.
+? Combien d'étudiants n'ont aucune note (WHERE CNE NOT IN (SELECT CNE FROM NOTE)) ?
+reponse: 1
+= **1** : Omar.
 ```

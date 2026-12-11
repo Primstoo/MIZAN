@@ -185,6 +185,19 @@ C'est γ ID_Formation ; COMPTE(Matricule) → Nombre_Etudiants, MOYENNE(Age) →
 
 Le **tri τ** (tau) est une extension, pas un opérateur de l'algèbre classique (les relations sont des ensembles non ordonnés). Exemple : τ Age DESC (ETU), équivalent de `ORDER BY Age DESC`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] À l'examen 2025 : la définition de la jointure naturelle et le rôle des jointures externes. Les jointures SQL (chapitre 8) ont donné 2 questions de plus.
+
+> [!retenir] Avec les données du prof (5 étudiants, 5 formations, Omar sans formation existante, Cybersécurité sans étudiant) :
+> - jointure interne ou naturelle → **4** lignes (les orphelins disparaissent) ;
+> - externe gauche ⟕ ou droite ⟖ → **5** lignes (on garde les orphelins d'un côté) ;
+> - externe complète ⟗ → **6** lignes (on garde les orphelins des deux côtés).
+
+> [!astuce] Reconnaître une division en 3 secondes : l'énoncé contient « **tous** » ou « **chacun** » (« les étudiants qui ont passé **tous** les examens »). Sans ce mot, ce n'est pas une division.
+
+> [!piege] Confondre ⟕ et ⟖ : la barre du symbole est du côté de la relation dont on **garde toutes les lignes**. ÉTUDIANT ⟕ FORMATION garde tous les étudiants.
+
 ## S'exercer
 
 ```exercice Exercices types (TD2, examen)
@@ -236,9 +249,9 @@ Division en SQL :: Double NOT EXISTS (il n'existe pas d'élément de S non assoc
 = Examen 2025 : γ = regroupement.
 
 ? La jointure naturelle :
-- combine deux relations sans condition
-+ fusionne automatiquement les relations en utilisant toutes les colonnes communes
-- sélectionne uniquement les lignes identiques
+- combine deux relations sans aucune condition
++ joint sur toutes les colonnes de même nom
+- garde uniquement les lignes identiques des deux
 = Examen 2025.
 
 ? Quelle jointure retourne uniquement les lignes avec correspondance dans les deux tables ?
@@ -249,9 +262,9 @@ Division en SQL :: Double NOT EXISTS (il n'existe pas d'élément de S non assoc
 = Examen 2025.
 
 ? Dans ÉTUDIANT ⟕ FORMATION, Omar (formation 5 inexistante) :
-+ apparaît, avec NULL dans les colonnes de FORMATION
-- disparaît
-- provoque une erreur
++ apparaît, avec NULL côté FORMATION
+- disparaît du résultat
+- provoque une erreur d'intégrité
 = C'est le rôle de la jointure externe gauche.
 
 ? L'équi-jointure, par rapport à la jointure naturelle :
@@ -273,8 +286,25 @@ Division en SQL :: Double NOT EXISTS (il n'existe pas d'élément de S non assoc
 = 64 / 3 ≈ 21,33.
 
 ? Le tri τ en algèbre relationnelle :
-- est une opération fondamentale
-+ est une extension, car une relation est un ensemble non ordonné
-- n'existe pas en SQL
+- est une des opérations fondamentales
++ est une extension : une relation n'a pas d'ordre
+- n'a pas d'équivalent en SQL
 = C'est le « bonus » de la séance 5.
+```
+
+## Pour viser 18+
+
+```exercice Jointures sur les données du prof
+? Combien de lignes renvoie ÉTUDIANT ⋈ FORMATION (jointure naturelle sur ID_Formation) ?
+reponse: 4
+= **4**. Omar (formation 5, absente de FORMATION) disparaît, et Cybersécurité (aucun étudiant) n'apparaît pas.
+? Combien de lignes renvoie ÉTUDIANT ⟗ FORMATION (jointure externe complète) ?
+reponse: 6
+= **6** : les 4 paires qui se correspondent, plus Omar avec des NULL côté FORMATION, plus Cybersécurité avec des NULL côté ÉTUDIANT.
+? Combien de lignes renvoie ÉTUDIANT × FORMATION ?
+reponse: 25
+= **25** = 5 × 5. La jointure n'est qu'une sélection sur ce produit : σ ÉTUDIANT.ID_Formation = FORMATION.ID_Formation garde 4 de ces 25 lignes.
+? Dans Diplome γ COMPTE(*) (FORMATION), combien de formations compte le groupe Master ?
+reponse: 4
+= **4** : Ingénierie Informatique, Intelligence Artificielle, Big Data et Cybersécurité. Le groupe Licence n'en compte qu'une.
 ```

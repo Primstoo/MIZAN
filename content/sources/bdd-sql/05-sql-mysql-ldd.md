@@ -150,6 +150,23 @@ TRUNCATE TABLE Etudiant;   -- vide la table
 
 > [!retenir] En MySQL, une contrainte UNIQUE est un **index** : on la supprime avec `ALTER TABLE t DROP INDEX nom_contrainte;` (question de l'examen 2025).
 
+## Ce qui tombe à l'examen
+
+> [!prof] C'est **le plus gros bloc de l'examen 2025 : environ 10 questions sur 30** sur MySQL et le LDD. Beaucoup sont des détails faciles si tu les as lus une fois : port 3306, moteur InnoDB, CHAR contre VARCHAR, ENUM et SET, ALTER TABLE … MODIFY, suppression d'une contrainte UNIQUE avec DROP INDEX.
+
+> [!retenir] Les syntaxes MySQL qu'on confond le plus, à connaître par cœur.
+
+| Pour… | On écrit | Pas |
+|---|---|---|
+| ajouter une colonne | ALTER TABLE t ADD COLUMN c INT | INSERT COLUMN |
+| changer un type | ALTER TABLE t MODIFY c VARCHAR(50) | ALTER COLUMN c VARCHAR(50) (syntaxe SQL Server) |
+| renommer une colonne | ALTER TABLE t CHANGE ancien nouveau INT (ou RENAME COLUMN) | RENAME TO |
+| retirer un UNIQUE | ALTER TABLE t DROP INDEX nom | DROP UNIQUE |
+
+> [!astuce] DECIMAL(p, s) : **p** chiffres au total, dont **s** après la virgule. Donc p − s avant la virgule. DECIMAL(4,2) va jusqu'à 99,99 : parfait pour une note sur 20, trop court pour un prix de 150,00.
+
+> [!piege] Croire que VARCHAR(255) réserve 255 caractères. VARCHAR ne prend que la longueur réelle (plus un ou deux octets de longueur) ; c'est CHAR(n) qui réserve toujours n caractères.
+
 ## S'exercer
 
 ```exercice Exercices types (TD3, TP1, examen)
@@ -188,9 +205,9 @@ GRANT et REVOKE appartiennent à :: DCL / LCD (contrôle des données).
 = Examen 2025.
 
 ? En MySQL, différence principale entre CHAR(n) et VARCHAR(n) ?
-- CHAR pour les nombres, VARCHAR pour le texte
-+ CHAR a une taille fixe complétée par des espaces, VARCHAR une taille variable
-- CHAR accepte les caractères spéciaux, VARCHAR non
+- CHAR stocke des nombres, VARCHAR du texte
++ CHAR a une taille fixe, VARCHAR variable
+- CHAR accepte les accents, VARCHAR non
 = Examen 2025.
 
 ? Quelle contrainte garantit qu'une colonne n'a pas de doublons ?
@@ -254,4 +271,21 @@ GRANT et REVOKE appartiennent à :: DCL / LCD (contrôle des données).
 + 99.99
 - 4.2
 = 4 chiffres en tout, dont 2 après la virgule.
+```
+
+## Pour viser 18+
+
+```exercice Types et contraintes MySQL
+? Combien de caractères CHAR(10) réserve-t-il pour stocker 'Ali' ?
+reponse: 10
+= **10**. CHAR a une taille fixe : 'Ali' est complété par 7 espaces (MySQL les retire à la lecture). VARCHAR(10) ne garderait que 3 caractères plus l'octet de longueur.
+? Quelle est la plus grande valeur positive qu'accepte une colonne DECIMAL(5,2) ?
+reponse: 999.99
+= **999,99** : 5 chiffres au total, dont 2 après la virgule, donc 3 avant.
+? Quelle est la plus grande valeur d'un TINYINT signé en MySQL ?
+reponse: 127
+= **127** : un TINYINT tient sur 1 octet, de −128 à 127 (de 0 à 255 en UNSIGNED).
+? On insère 'C,A,C,B' dans une colonne de type SET('A','B','C'). Combien de valeurs contient la case après l'insertion ?
+reponse: 3
+= **3** : MySQL trie et dédoublonne un SET, la case vaut 'A,B,C'. Ce comportement a été demandé à l'examen 2025.
 ```

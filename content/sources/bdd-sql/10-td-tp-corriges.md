@@ -226,6 +226,14 @@ id_auteur | id_livre
 | TP3 | Jointures, sous-requêtes | LEFT JOIN + IS NULL, COUNT par cours, NOT IN, meilleure note par cours (chapitre 8) |
 | TP4 | Utilisateurs, vues, index | CREATE USER, GRANT colonne, SHOW GRANTS, vue, EXPLAIN avant/après index (chapitre 9) |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les TD ne sont pas notés, mais l'examen 2025 en reprenait les situations : ON DELETE CASCADE (TD3), traduction d'une requête en algèbre (TD2, TD4), requêtes de TP. Refaire ces corrigés sans regarder, c'est réviser une bonne partie de l'examen.
+
+> [!retenir] Pour chaque question de TD, entraîne-toi à donner **les deux versions** : l'expression d'algèbre (σ, π, ⋈) et la requête SQL. Les QCM proposent souvent une version et te demandent de reconnaître l'autre.
+
+> [!astuce] Quand une suppression « réussit alors qu'elle ne devrait pas » ou « échoue alors qu'elle devrait réussir », regarde d'abord les clés étrangères : ON DELETE CASCADE, SET NULL ou RESTRICT expliquent presque toujours le résultat.
+
 ## S'exercer
 
 ```exercice Questions de TP
@@ -300,9 +308,9 @@ Anti-jointure :: LEFT JOIN puis WHERE colonne_de_droite IS NULL.
 = On supprime le lien, pas l'auteur ni le livre.
 
 ? Pourquoi « DELETE FROM Livre WHERE id_livre = 101 » réussit-il dans le TD3 corrigé ?
-+ Les clés étrangères de Rediger sont en ON DELETE CASCADE
-- Le livre n'est référencé par personne
-- MySQL ignore les clés étrangères
++ Rediger est en ON DELETE CASCADE
+- Le livre 101 n'est référencé par personne
+- MySQL ignore les clés étrangères InnoDB
 = Les lignes liées de Rediger sont supprimées automatiquement.
 
 ? π ISBN, Titre (σ IdAuteur='A1' (LIVRE ⋈ REDIGE)) donne combien de lignes ?
@@ -312,7 +320,7 @@ Anti-jointure :: LEFT JOIN puis WHERE colonne_de_droite IS NULL.
 = L1, L2, L3.
 
 ? Dans la Q5 en algèbre, l'équivalent du DISTINCT SQL est assuré par :
-+ la projection π, qui élimine les doublons
++ la projection π
 - la sélection σ
 - la jointure ⋈
 = π travaille sur des ensembles.

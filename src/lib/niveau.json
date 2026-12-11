@@ -1469,9 +1469,9 @@
    "n": "sql-select",
    "q": "Que sélectionne WHERE email LIKE '_.%@gmail.com' ?",
    "o": [
-    "Tous les emails Gmail",
+    "Tous les emails Gmail, quel que soit le nom",
     "Les emails avec un seul caractère avant le @",
-    "Les emails avec un caractère, un point, puis n'importe quoi avant @gmail.com",
+    "Un caractère, un point, puis le reste avant @gmail.com",
     "Les emails finissant par .gmail.com"
    ],
    "a": 2,
@@ -1505,10 +1505,10 @@
    "n": "mld-normalisation",
    "q": "Une table est en 2NF si :",
    "o": [
-    "elle est en 1NF et tous les attributs non-clés dépendent entièrement de la clé primaire",
+    "elle est en 1NF et chaque attribut non-clé dépend de toute la clé",
     "elle est en 1NF et n'a pas de dépendance transitive",
-    "tous les attributs sont atomiques",
-    "elle respecte la forme de Boyce-Codd"
+    "tous ses attributs sont atomiques, sans liste",
+    "elle respecte la forme normale de Boyce-Codd"
    ],
    "a": 0,
    "e": "Question de l'examen 2025. « Pas de dépendance transitive », c'est la 3NF."
@@ -1529,10 +1529,10 @@
    "n": "sql-lmd",
    "q": "Que fait REPLACE INTO Etudiant VALUES (5, 'Karim', NULL, DEFAULT, 15.5); ?",
    "o": [
-    "Insère toujours un nouvel étudiant",
-    "Supprime l'étudiant 5",
-    "Génère une erreur à cause de NULL",
-    "Met à jour (supprime puis réinsère) l'étudiant 5 s'il existe, sinon l'insère"
+    "Insère un deuxième étudiant numéro 5",
+    "Supprime l'étudiant 5 sans le remplacer",
+    "Génère une erreur à cause du NULL",
+    "Supprime puis réinsère l'étudiant 5 s'il existe"
    ],
    "a": 3,
    "e": "Examen 2025."

@@ -62,6 +62,16 @@ UPDATE/DELETE sans WHERE :: Toute la table est touchée.
 TIMESTAMP DEFAULT CURRENT_TIMESTAMP :: Insérer NULL ou rien donne la date/heure du serveur, pas une erreur.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Format de 2025 : **30 QCM en 1 h 30**, soit 3 minutes par question. Répartition approximative : MySQL et LDD ≈ 10, algèbre ≈ 7, index, vues et utilisateurs 4, DF et MCD ≈ 3, LMD ≈ 3, jointures SQL 2, normalisation 1.
+
+> [!retenir] Ordre de révision qui rapporte le plus de points par heure : chapitre 5 (MySQL, LDD), puis chapitres 3 et 4 (algèbre), puis chapitre 9, puis le reste.
+
+> [!astuce] Gestion du temps : fais un premier passage en ne répondant qu'aux questions sûres (environ 1 minute chacune), marque les autres, puis reviens dessus. Pour une question de code, exécute-la dans ta tête dans l'ordre FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.
+
+> [!piege] Les options se ressemblent mot pour mot (σ, π, ρ, τ avec la même condition ; ADD COLUMN et INSERT COLUMN). Lis chaque option jusqu'au bout avant de cocher.
+
 ## S'exercer
 
 ```exercice Problème de synthèse (style TD)
@@ -132,15 +142,15 @@ Jointure qui ne garde que les correspondances :: INNER JOIN.
 
 ? 7/20 · CREATE TABLE Log (id INT PRIMARY KEY AUTO_INCREMENT, horodatage TIMESTAMP DEFAULT CURRENT_TIMESTAMP); INSERT INTO Log (id) VALUES (NULL); SELECT horodatage FROM Log; renvoie :
 - NULL
-+ la date/heure du serveur au moment de l'insertion
-- 0000-00-00 00:00:00
++ la date et l'heure de l'insertion
+- 0000-00-00 00:00:00 (date nulle)
 - une erreur
 = Question 28 de l'examen 2025 : id NULL déclenche l'auto-incrément, horodatage prend sa valeur par défaut.
 
 ? 8/20 · `DELETE FROM Etudiant;` :
-+ supprime toutes les lignes mais garde la table
-- supprime la table
-- ne fait rien sans WHERE
++ vide la table sans la supprimer
+- supprime la table et sa structure
+- ne fait rien sans clause WHERE
 = DROP TABLE supprime la table.
 
 ? 9/20 · Pour vérifier qu'une valeur n'existe pas dans une autre table, on peut utiliser :
@@ -150,9 +160,9 @@ Jointure qui ne garde que les correspondances :: INNER JOIN.
 = Ou NOT IN, ou LEFT JOIN … IS NULL.
 
 ? 10/20 · GRANT SELECT ON ecole.* TO 'ali'@'%'; donne à Ali :
-+ la lecture de toutes les tables de ecole, depuis n'importe quel hôte
-- tous les droits sur ecole
-- la lecture d'une table nommée *
++ la lecture de toute la base ecole, de tout hôte
+- tous les droits sur la base ecole
+- la lecture d'une seule table nommée *
 = % = tout hôte, ecole.* = toutes les tables de la base.
 
 ? 11/20 · Le niveau Merise indépendant de toute technologie est :

@@ -104,6 +104,19 @@ Lecture du schéma : un étudiant est inscrit dans **une et une seule** formatio
 > 1. « Association Enseigner entre Enseignant **et Enseignant** … (1,1) côté Matière » alors que la règle dit qu'une matière peut être enseignée par **un ou plusieurs** enseignants. Correction : Enseigner relie Enseignant et Matière, avec **1,N des deux côtés**.
 > 2. Les règles disent « chaque cours appartient à une seule formation », mais le MCD final met (1,N – 1,N) entre Formation et Cours. Dans ce module on suit le **MCD final** (un cours peut être dans plusieurs formations), comme le MLD de la séance 3.
 
+## Ce qui tombe à l'examen
+
+> [!prof] En 2025, environ **3 questions sur 30** portaient sur les dépendances fonctionnelles et le MCD : reconnaître une DF, lire une cardinalité, repérer ce qui rend un MCD invalide.
+
+> [!retenir] Trois réflexes qui rapportent des points :
+> - une cardinalité se lit **depuis l'entité vers l'association** : « un client passe **0 à N** commandes » s'écrit 0,N du côté Client ;
+> - une donnée **calculée** (âge, total TTC) ou **non élémentaire** (adresse complète dans un seul champ) n'a rien à faire dans le MCD ;
+> - chaque entité a un **identifiant** souligné, et chaque entité est reliée à au moins une association.
+
+> [!astuce] Pour trouver une cardinalité, pose deux questions à voix haute avec « un seul » : « Pour **une seule** commande, combien de clients au minimum, au maximum ? » → 1,1. « Pour **un seul** client, combien de commandes ? » → 0,N. Tu ne te trompes plus de côté.
+
+> [!piege] Confondre DF et association : A → B veut dire « une valeur de A donne **une seule** valeur de B ». num_etu → nom est une DF ; nom → num_etu n'en est pas une (deux étudiants peuvent s'appeler Ali).
+
 ## S'exercer
 
 ```exercice Exercices types (TD1 et examen)
@@ -151,7 +164,7 @@ Condition de validité d'un MCD :: Toute entité doit être reliée à au moins 
 - chaque entité doit avoir au moins 5 attributs
 + toute entité doit être reliée à au moins une association
 - chaque association relie exactement 2 entités
-- toutes les cardinalités valent (1,1)
+- chaque cardinalité vaut (1,1)
 = Règle de la séance 2, reprise à l'examen 2025.
 
 ? Quel logiciel est un SGBD léger, sans serveur, stocké dans un seul fichier ?
@@ -169,9 +182,9 @@ Condition de validité d'un MCD :: Toute entité doit être reliée à au moins 
 = Il contient lettres et chiffres et on ne calcule pas dessus.
 
 ? Pourquoi ne stocke-t-on pas l'âge d'un étudiant ?
-- C'est une donnée confidentielle
-+ C'est une donnée calculée à partir de la date de naissance
-- MySQL ne connaît pas les entiers
+- C'est une donnée personnelle et confidentielle
++ Elle se calcule à partir de la date de naissance
+- MySQL ne sait pas stocker les nombres entiers
 = Les données du MCD doivent être élémentaires, non calculées.
 
 ? « Étudiant 1,1 — Inscrit — 0,N Formation » signifie :
@@ -197,4 +210,18 @@ Condition de validité d'un MCD :: Toute entité doit être reliée à au moins 
 + le couple (id_cours, id_etudiant)
 - l'identifiant du cours seul
 = Concaténation des identifiants des entités reliées.
+```
+
+## Pour viser 18+
+
+```exercice Cardinalités et DF
+? Un client passe zéro ou plusieurs commandes ; une commande est passée par un seul client. Quelle cardinalité écris-tu du côté Commande (format min,max) ?
+reponse: 1,1
+= **1,1**. Pour une seule commande, il faut au moins un client et au plus un. Du côté Client, on écrit 0,N.
+? Parmi ces attributs prévus pour Facture : numéro, date, prix_HT, taux_TVA, total_TTC, âge_du_client. Combien sont à retirer du MCD parce qu'ils se calculent ?
+reponse: 2
+= **2** : total_TTC (= prix_HT × (1 + taux_TVA)) et l'âge du client (calculé depuis sa date de naissance). Les autres sont des données élémentaires.
+? On a les DF num_etu → nom, num_etu → code_filiere, code_filiere → nom_filiere. Par transitivité, num_etu détermine combien d'attributs autres que lui-même ?
+reponse: 3
+= **3** : nom, code_filiere, et nom_filiere (par transitivité num_etu → code_filiere → nom_filiere). C'est cette transitivité que la 3NF fera disparaître au chapitre 2.
 ```

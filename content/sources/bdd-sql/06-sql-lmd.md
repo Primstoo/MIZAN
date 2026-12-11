@@ -137,6 +137,22 @@ Vérifier :: Relancer le SELECT pour contrôler la nouvelle valeur.
 
 > [!retenir] Avec une clé étrangère, on ne peut pas supprimer une ligne **parente** encore référencée (ex. une filière qui a des étudiants), sauf si la clé a été déclarée `ON DELETE CASCADE` ou `SET NULL`. C'est la question 17 du TD3 : « supprimez le livre si c'est possible ».
 
+## Ce qui tombe à l'examen
+
+> [!prof] Environ **3 questions sur 30** en 2025 sur le LMD, dont REPLACE INTO et le comportement d'une colonne omise dans un INSERT. Les trois façons de gérer un doublon de clé sont un classique.
+
+> [!retenir] Doublon de clé primaire : MySQL offre trois réponses, et le nombre de lignes affectées les distingue.
+
+| Commande | Si la clé existe déjà | Lignes affectées |
+|---|---|---|
+| INSERT IGNORE | ne fait rien (avertissement) | 0 |
+| INSERT … ON DUPLICATE KEY UPDATE | met à jour la ligne existante | 2 (1 si nouvelle ligne, 0 si rien ne change) |
+| REPLACE INTO | supprime puis réinsère | 2 (1 si nouvelle ligne) |
+
+> [!astuce] Avant tout UPDATE ou DELETE, écris d'abord le **SELECT avec le même WHERE** et compte les lignes. C'est le réflexe des pros : tu vois ce que tu vas modifier avant de le modifier.
+
+> [!piege] Les NULL échappent aux comparaisons : `WHERE moyenne < 13` ne touche **pas** les étudiants sans moyenne. Pour eux, il faut `OR moyenne IS NULL`.
+
 ## S'exercer
 
 ```exercice Exercices types (TD3, TP2)
@@ -166,16 +182,16 @@ INSERT … SELECT :: Insère le résultat d'une requête, sans VALUES.
 
 ```qcm
 ? Que fait REPLACE INTO Etudiant VALUES (5, 'Karim', NULL, DEFAULT, 15.5); ?
-- Insère toujours un nouvel étudiant
-- Supprime l'étudiant 5
-- Génère une erreur à cause de NULL
-+ Met à jour (supprime puis réinsère) l'étudiant 5 s'il existe, sinon l'insère
+- Insère un deuxième étudiant numéro 5
+- Supprime l'étudiant 5 sans le remplacer
+- Génère une erreur à cause du NULL
++ Supprime puis réinsère l'étudiant 5 s'il existe
 = Examen 2025.
 
 ? Une colonne omise dans un INSERT avec liste de colonnes prend :
 + sa valeur DEFAULT, ou NULL s'il n'y en a pas
 - toujours 0
-- la valeur de la ligne précédente
+- la valeur saisie à la ligne d'avant
 = Si elle est NOT NULL sans DEFAULT, MySQL strict refuse l'insertion.
 
 ? `UPDATE Etudiant SET ville = 'Rabat';` :
@@ -225,4 +241,18 @@ INSERT … SELECT :: Insère le résultat d'une requête, sans VALUES.
 - VALUES (…); VALUES (…)
 - INSERT MULTI
 = Syntaxe standard.
+```
+
+## Pour viser 18+
+
+```exercice LMD sur la base du TP2
+? Sur la base du TP2 (10 étudiants), combien de lignes modifie UPDATE etudiant SET moyenne = moyenne + 1 WHERE moyenne < 13; ?
+reponse: 3
+= **3** : Kamal (12,80), Said (11,50) et Salma (12,50). Hanane, qui n'a pas de moyenne (NULL), n'est pas touchée : NULL < 13 n'est ni vrai ni faux.
+? Combien de lignes supprime DELETE FROM etudiant WHERE ville IS NULL; ?
+reponse: 1
+= **1** : Saad, dont la ville est NULL. Avec `WHERE ville = NULL`, la requête ne supprimerait rien.
+? En MySQL, combien de lignes affectées annonce REPLACE INTO quand la clé existait déjà ?
+reponse: 2
+= **2** : une ligne supprimée plus une ligne insérée. Si la clé n'existait pas, MySQL annonce 1.
 ```

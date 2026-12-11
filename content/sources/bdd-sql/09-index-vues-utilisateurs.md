@@ -135,6 +135,18 @@ Vérifier :: SHOW GRANTS FOR 'utilisateur'@'hôte';
 
 > [!prof] Bonne pratique de sécurité : principe du **moindre privilège**, ne jamais travailler en root dans une application, des mots de passe forts.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Environ **4 questions sur 30** en 2025 sur les index, les vues et les utilisateurs : ce que ralentit un index, la syntaxe de GRANT, le sens de `'ali'@'%'`, ce que stocke une vue.
+
+> [!retenir] Une **vue** ne stocke pas de données : c'est une requête enregistrée, recalculée à chaque appel. Si la table change, la vue change. Un **index** accélère les lectures (WHERE, JOIN, ORDER BY) et ralentit les écritures.
+
+> [!astuce] GRANT se lit comme une phrase : **GRANT** quoi **ON** base.table **TO** 'qui'@'d'où'. REVOKE est la même phrase avec FROM à la place de TO.
+
+> [!astuce] Pour aller plus loin (hors programme) : un index B-tree sur 1 000 000 de lignes trouve une valeur en environ 20 comparaisons (2²⁰ ≈ 1 000 000), contre jusqu'à 1 000 000 sans index.
+
+> [!piege] Croire qu'une vue est une copie figée de la table au moment de sa création.
+
 ## S'exercer
 
 ```exercice Exercices types (TP4, examen)
@@ -194,8 +206,8 @@ Retirer un droit :: REVOKE privilège ON base.table FROM 'utilisateur'@'hôte';
 
 ? Un index accélère surtout :
 + les recherches (WHERE, JOIN, ORDER BY)
-- les insertions
-- les suppressions
+- les insertions de nouvelles lignes
+- les suppressions de lignes
 = Les écritures sont au contraire ralenties.
 
 ? Une vue simple :
@@ -224,8 +236,22 @@ Retirer un droit :: REVOKE privilège ON base.table FROM 'utilisateur'@'hôte';
 = En SQLite, on omet ON table.
 
 ? `EXPLAIN SELECT …` en MySQL sert à :
-- exécuter la requête deux fois
-+ afficher le plan d'exécution (scan complet ou utilisation d'un index)
-- expliquer une erreur de syntaxe
+- exécuter la requête deux fois pour comparer
++ afficher le plan d'exécution de la requête
+- expliquer une erreur de syntaxe en français
 = On compare le plan avant et après la création d'un index.
+```
+
+## Pour viser 18+
+
+```exercice Vues et privilèges
+? Sur la base du TP2, on crée CREATE VIEW bons AS SELECT * FROM etudiant WHERE moyenne >= 14; Combien de lignes renvoie SELECT * FROM bons; ?
+reponse: 5
+= **5** : Sara (15,50), Sami (17,00), Rami (14,00), Souad (16,20) et Saad (18,30).
+? On insère ensuite dans la table etudiant une nouvelle étudiante avec 15 de moyenne. Combien de lignes renvoie maintenant SELECT * FROM bons; ?
+reponse: 6
+= **6**. La vue relit la table à chaque appel : la nouvelle étudiante y apparaît tout de suite.
+? GRANT SELECT, INSERT, UPDATE ON ecole.etudiant TO 'ali'@'localhost'; Combien de privilèges Ali reçoit-il sur cette table ?
+reponse: 3
+= **3** : SELECT, INSERT et UPDATE, sur la seule table etudiant, et seulement depuis la machine du serveur (localhost).
 ```
