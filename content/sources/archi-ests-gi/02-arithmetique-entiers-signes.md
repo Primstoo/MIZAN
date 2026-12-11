@@ -89,6 +89,21 @@ négatif + négatif -> bit de signe à 0 ? -> débordement
 
 Exemple : $01101011 + 10111101$ (TD 1) : $107 + (-67) = 40$, signes différents, **pas** de débordement ; la retenue sortante est ignorée et il reste $00101000$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Question type : coder un négatif en complément à 2 sur 8 ou 16 bits, puis faire une addition et dire s'il y a débordement.
+
+```etapes
+Fixer n :: écrire le nombre de bits avant tout calcul
+Complément à 2 :: écrire $|x|$ en binaire, inverser tous les bits, ajouter 1
+Additionner :: poser l'addition bit à bit et ignorer la retenue qui sort
+Débordement :: deux opérandes de même signe et un résultat de signe opposé
+```
+
+> [!astuce] Raccourci pour le complément à 2 : recopie les bits de droite jusqu'au premier 1 inclus, puis inverse tous les autres. Une seule passe, sans addition.
+
+> [!attention] Ce qui coûte des points : un complément à 2 sans nombre de bits, et confondre la retenue finale avec un débordement.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -161,7 +176,7 @@ Multiplier par 2 en binaire :: décaler d'un rang à gauche (ajouter un 0).
 ? Avec signe + valeur absolue, zéro a…
 - une représentation
 + deux représentations
-- aucune représentation
+- trois représentations
 = $+0$ et $-0$.
 
 ? Multiplier un binaire par 4 revient à…

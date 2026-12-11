@@ -91,6 +91,21 @@ Bus de 16 bits :: $2^{16} = 65\,536$ cases, 16 fois plus.
 10 ns :: 100 millions par seconde.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Questions de cours sur le modèle de Von Neumann, et calcul de capacité mémoire à partir du bus d'adresses.
+
+```etapes
+Bus d'adresses :: $n$ fils donnent $2^n$ cases
+Bus de données :: sa largeur donne la taille d'une case (le mot)
+Capacité :: nombre de cases × taille d'une case
+Unités :: convertir en Ko, Mo ou Go avec $2^{10} = 1024$
+```
+
+> [!astuce] Retiens $2^{10} \approx$ 1 kilo, $2^{20} \approx$ 1 méga, $2^{30} \approx$ 1 giga : un bus de 32 bits adresse $2^{32}$ cases, soit 4 Gi cases.
+
+> [!attention] Ce qui coûte des points : confondre bus d'adresses et bus de données, et mélanger bits et octets dans la capacité.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -170,9 +185,9 @@ Mémoire cache :: petite mémoire rapide qui garde les données les plus utilis�
 = Ball Grid Array.
 
 ? L'UAL sert à…
-- stocker le programme
+- stocker le programme et les données
 + faire les calculs et les opérations logiques
-- relier les périphériques
+- relier les périphériques au processeur
 = Unité arithmétique et logique.
 
 ? 12 bits d'adresse et des cases d'un octet donnent…

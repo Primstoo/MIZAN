@@ -85,6 +85,21 @@ Pour $b = 16$ :: $16 = (10)_{16}$, $16^2 = (100)_{16}$ ; à 3 chiffres : de $256
 | Mot mémoire ? | Contenu d'une case, de la taille du bus de données. |
 | Microprocesseur / microcontrôleur ? | Le microcontrôleur intègre aussi mémoire et entrées-sorties sur une seule puce. |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Refais les exercices de révision et l'examen blanc en 1 h 30, sans calculatrice si le sujet l'impose.
+
+```etapes
+Ordre :: commencer par les conversions, rapides et sûres
+Présenter :: chaque résultat avec sa base en indice
+IEEE 754 :: toujours découper en 1 + 8 + 23 bits
+Relire :: compter les bits de chaque résultat
+```
+
+> [!astuce] Écris la base en indice partout, par exemple $(1011)_2$ : une ambiguïté de base suffit au correcteur pour retirer le point.
+
+> [!attention] Ce qui coûte des points : des résultats sans base indiquée, et un nombre de bits qui ne correspond pas au format demandé.
+
 ## S'exercer
 
 ```exercice Examen blanc (1 h 30)

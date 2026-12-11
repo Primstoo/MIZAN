@@ -95,6 +95,22 @@ for b in ["10111101010000000000000000000000", "11000001111100000000000000000000"
 
 Exercice de révision : $96{,}875 = 1100000{,}111_2$ s'écrit $42C1C000$ et $-544{,}0625$ s'écrit $C4080400$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Question type : coder un réel en IEEE 754 simple précision, ou décoder 32 bits (souvent donnés en hexadécimal).
+
+```etapes
+Signe :: 0 pour positif, 1 pour négatif
+Normaliser :: écrire $|x| = 1{,}M \times 2^E$ en binaire
+Exposant :: stocker $E + 127$ sur 8 bits
+Mantisse :: les 23 bits après la virgule, sans le 1 caché
+Présenter :: 1 + 8 + 23 bits, puis en hexadécimal si demandé
+```
+
+> [!astuce] Pour décoder, pars de l'hexadécimal, écris les 32 bits, découpe 1 + 8 + 23, puis calcule $(-1)^s \times 1{,}M \times 2^{e - 127}$.
+
+> [!attention] Ce qui coûte des points : oublier le biais 127, stocker le 1 caché dans la mantisse, et rendre un résultat non découpé en trois champs.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -178,9 +194,9 @@ Exposant 255, mantisse 0 :: l'infini.
 = Not a Number.
 
 ? Pourquoi $19{,}6$ n'est-il pas codé exactement ?
-- l'exposant est trop grand
+- son exposant dépasse la plage autorisée
 + sa partie fractionnaire est infinie en binaire
-- il est négatif
+- sa partie entière est trop grande
 = $0{,}6 = 0{,}1001\,1001\dots_2$.
 
 ? $-30$ en IEEE 754 commence par…

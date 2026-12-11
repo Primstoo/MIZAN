@@ -90,6 +90,21 @@ Résultat :: $(1010{,}1001)_2$, puis par paquets : $(A{,}9)_{16}$ et $(12{,}44)_
 
 Autres résultats de la série 2 : $(1011{,}0011)_2 = 11{,}1875$ ; $(7{,}7)_8 = 7{,}875$ ; $(4B{,}CC)_{16} = 75{,}796875$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Les conversions entre bases ouvrent presque chaque exercice : un résultat faux ici fausse tout ce qui suit.
+
+```etapes
+Base b vers décimal :: somme des chiffres multipliés par leurs poids $b^k$
+Décimal vers base b :: divisions successives, restes lus de bas en haut
+Binaire et hexadécimal :: paquets de 4 bits ; binaire et octal : paquets de 3
+Partie fractionnaire :: multiplications successives par b, parties entières lues de haut en bas
+```
+
+> [!astuce] Vérifie chaque conversion en refaisant le chemin inverse. Pour l'hexadécimal, apprends par cœur les 16 paquets de 4 bits : c'est la conversion la plus rapide du sujet.
+
+> [!attention] Ce qui coûte des points : lire les restes dans le mauvais sens, et écrire un chiffre impossible dans la base (8 ou 9 en octal).
+
 ## S'exercer
 
 ```exercice Exercices types

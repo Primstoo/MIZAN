@@ -78,6 +78,20 @@ touches du clavier -> codes des caractères (ASCII/UTF-8) -> conversion par le p
 - 512 comme entier : $(0000\,0010\,0000\,0000)_2$ sur 16 bits.
 - 23,75 comme réel : $41BE0000$ en IEEE 754 (chapitre 3).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun examen complet d'architecture n'a été fourni : ce qui suit s'appuie sur « Quelques exercices pour réviser » (dossier des sujets 2022-2023) et sur les TD de la filière. Attends-toi à 1 h 30 d'exercices de codage (bases, complément à 2, IEEE 754, ASCII), plus quelques questions de cours sur Von Neumann et la mémoire. Question type : décoder une suite de codes ASCII en texte, ou expliquer la différence entre le caractère « 5 » et le nombre 5.
+
+```etapes
+Repères ASCII :: 'A' = 65, 'a' = 97, '0' = 48, espace = 32
+Décoder :: convertir chaque octet (souvent en hexadécimal) en décimal, puis en caractère
+Majuscule et minuscule :: écart constant de 32
+```
+
+> [!astuce] Retiens trois codes (48, 65, 97) : tous les autres chiffres et lettres s'en déduisent par simple addition.
+
+> [!attention] Ce qui coûte des points : confondre le caractère « 5 » (code 53) et l'entier 5.
+
 ## S'exercer
 
 ```exercice Exercices types
