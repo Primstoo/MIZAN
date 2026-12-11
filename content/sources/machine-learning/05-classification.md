@@ -237,6 +237,23 @@ L'AUC est **invariante au seuil** et **invariante à l'échelle** des scores (el
 | Frontière | linéaire | quelconque (non linéaire) |
 | Coût | rapide à prédire | lent à prédire sur de gros jeux |
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** une sigmoïde à calculer, une prédiction KNN à faire à la main (distances puis vote), une question sur le seuil et la courbe ROC, et le choix de métrique selon le coût des erreurs.
+
+```etapes KNN à la main
+Calcule toutes les distances :: au point à classer, euclidienne sauf mention contraire.
+Trie :: garde les $k$ plus proches.
+Vote :: classe majoritaire. Avec un vote pondéré, chaque voisin pèse $1/d$.
+Vérifie l'échelle :: si une variable est en milliers et l'autre en unités, l'énoncé attend sans doute la remarque « il faut standardiser ».
+```
+
+> [!astuce] **Valeurs de sigmoïde à connaître par cœur :** $\sigma(0) = 0{,}5$ ; $\sigma(1) \approx 0{,}731$ ; $\sigma(-1) \approx 0{,}269$ ; $\sigma(2) \approx 0{,}881$. Et la symétrie $\sigma(-z) = 1 - \sigma(z)$ te donne les négatives gratuitement.
+
+> [!retenir] **Baisser le seuil** (de 0,5 à 0,3) : plus de positifs déclarés, donc rappel ↑ et précision ↓. La courbe ROC trace tous les seuils à la fois ; l'AUC ne dépend d'aucun seuil.
+
+> [!piege] Softmax et One-vs-Rest ne se comportent pas pareil : les sorties softmax **somment à 1**, celles de OvR non. En QCM, « les sorties forment une distribution de probabilité » n'est vrai que pour softmax.
+
 ## S'exercer
 
 ```exercice Classification à la main
@@ -307,8 +324,8 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 
 
 ? Pourquoi ne pas entraîner la régression logistique avec la MSE ?
-+ avec la sigmoïde, la MSE donne une fonction de coût non convexe
-- la MSE ne s'applique qu'aux entiers
++ avec la sigmoïde, la MSE n'est pas convexe
+- la MSE ne s'applique qu'à des entiers
 - la MSE est trop lente à calculer
 = La log loss garantit un coût convexe, sans minima locaux secondaires.
 
@@ -321,10 +338,10 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 
 
 ? En One-vs-Rest à 3 classes, les sorties 0,70 ; 0,40 ; 0,10 :
-- sont impossibles
+- sont impossibles en One-vs-Rest
 - forment une distribution de probabilité
-+ ne somment pas à 1, mais on prédit quand même la classe à 0,70
-= Les 3 modèles sont indépendants ; on applique un argmax.
++ ne somment pas à 1 ; on prédit la classe 1
+= Les 3 modèles sont indépendants : leurs sorties ne somment pas à 1. On applique un argmax, donc on prédit la classe 1 (0,70).
 
 
 ? La fonction softmax garantit que :
@@ -356,16 +373,16 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 
 
 ? Pourquoi standardiser avant KNN ?
-- pour accélérer l'entraînement
-+ parce qu'une variable à grande échelle écrase les autres dans le calcul des distances
-- parce que KNN n'accepte que des valeurs entre 0 et 1
+- pour accélérer l'entraînement du modèle
++ une grande échelle écrase les autres distances
+- KNN n'accepte que des valeurs entre 0 et 1
 = Un écart de revenu de 50 000 noie un écart d'âge de 10.
 
 
 ? Dans l'étude de cas du prof, la prédiction passe de Rouge ($k = 3$) à Bleu ($k = 5$). Cela illustre que :
-- le vote pondéré est inutile
-- KNN est déterministe
-+ un grand $k$ dilue l'information locale au profit de la classe globale
+- le vote pondéré par la distance est inutile
+- KNN donne des résultats aléatoires
++ un grand $k$ dilue l'information locale
 = Avec $k = 5$, tous les points votent : la classe majoritaire globale (Bleu) gagne.
 
 
@@ -377,8 +394,8 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 
 
 ? Pendant `fit()`, KNN :
-- calcule des coefficients $w$
-+ mémorise simplement les données d'entraînement
+- calcule des coefficients $w$ optimaux
++ mémorise les données d'entraînement
 - construit un arbre de décision
 = Tout le calcul (distances, vote) se fait à la prédiction.
 
@@ -427,7 +444,21 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 
 ? Une AUC de 0,85 signifie :
 - 85 % des prédictions sont correctes
-- le seuil optimal vaut 0,85
-+ 85 % de chances qu'un positif tiré au hasard ait un score plus élevé qu'un négatif tiré au hasard
+- le seuil de décision optimal vaut 0,85
++ un positif a 85 % de chances d'être devant un négatif
 = C'est l'interprétation probabiliste de l'AUC.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Que vaut $\sigma(-1)$ (arrondi à 0,001) ?
+reponse: 0.269 ~0.001
+= $\sigma(-1) = 1 - \sigma(1) = 1 - 0{,}731 = 0{,}269$. La symétrie évite tout calcul d'exponentielle.
+? Scores softmax pour $z = (2, 1, 0)$ : quelle probabilité reçoit la première classe (arrondi à 0,01) ?
+reponse: 0.67 ~0.01
+= $e^2 / (e^2 + e + 1) \approx 7{,}389 / 11{,}107 \approx 0{,}665$. Les trois probabilités (0,665 ; 0,245 ; 0,090) somment à 1.
+? Distance euclidienne entre $(0, 0)$ et $(3, 4)$ ?
+reponse: 5
+= $\sqrt{9 + 16} = 5$. La distance de Manhattan vaudrait $3 + 4 = 7$.
 ```

@@ -241,6 +241,24 @@ print(accuracy_score(y_test, y_pred), precision_score(y_test, y_pred), recall_sc
 - En production, le prétraitement doit appliquer **exactement** les mêmes transformations qu'à l'entraînement.
 - Le **data drift** : la distribution des données réelles s'éloigne de celle de l'entraînement (nouveaux comportements, capteurs modifiés). On surveille, puis on réentraîne.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** un calcul de métriques sur une matrice de confusion (précision, rappel, F1, accuracy, spécificité), une question sur la fuite de données, et « train, validation ou test ? ».
+
+```etapes Lire une matrice de confusion sans se tromper
+Repère la classe positive :: souvent la classe rare et importante (attaque, fraude, malade).
+Place TP, FP, FN, TN :: le premier mot dit si la prédiction est juste (True) ou fausse (False), le second ce que le modèle a **prédit**.
+Précision :: parmi ce que j'ai **déclaré** positif, combien l'étaient ? $TP / (TP + FP)$.
+Rappel :: parmi les **vrais** positifs, combien en ai-je trouvés ? $TP / (TP + FN)$.
+F1 :: moyenne harmonique : $2PR / (P + R)$, toujours plus proche de la plus petite des deux.
+```
+
+> [!astuce] **Moyen mnémotechnique précision / rappel :** la **P**récision regarde la colonne des **P**rédits positifs ; le **R**appel regarde la ligne des **R**éels positifs. Et pour la détection d'attaques, c'est le rappel qui compte : une attaque ratée (FN) coûte bien plus qu'une fausse alerte.
+
+> [!piege] Une accuracy de 98 % sur des données à 2 % de positifs ne prouve rien : le modèle qui répond toujours « négatif » fait pareil. En QCM, si les classes sont déséquilibrées, l'option qui défend l'accuracy est fausse.
+
+> [!retenir] **La règle anti-fuite qui tombe toujours :** tout ce qui apprend quelque chose des données (moyenne, écart-type, médiane d'imputation, encodeur) se calcule sur le **train seulement**, puis s'applique au test. Le `Pipeline` de scikit-learn le garantit.
+
 ## S'exercer
 
 ```exercice Métriques et protocole
@@ -294,8 +312,8 @@ Data drift :: La distribution des données réelles change après le déploiemen
 
 ? Pour la variable Risque ∈ {Faible, Moyen, Élevé}, l'encodage le plus naturel est :
 + l'Ordinal Encoding (1, 2, 3)
-- le target encoding obligatoirement
-- le One-Hot obligatoirement
+- le target encoding (moyenne de la cible)
+- le One-Hot (trois colonnes 0/1)
 = L'ordre Faible < Moyen < Élevé a un sens métier.
 
 
@@ -308,8 +326,8 @@ Data drift :: La distribution des données réelles change après le déploiemen
 
 ? La normalisation Min-Max :
 - donne une moyenne 0 et un écart-type 1
-- est insensible aux valeurs aberrantes
-+ ramène les valeurs dans $[0, 1]$ et est très sensible aux valeurs aberrantes
+- résiste bien aux valeurs aberrantes
++ ramène dans $[0, 1]$, mais craint les outliers
 = Un seul outlier fixe $x_{min}$ ou $x_{max}$ et écrase toutes les autres valeurs.
 
 
@@ -321,9 +339,9 @@ Data drift :: La distribution des données réelles change après le déploiemen
 
 
 ? Le jeu de validation sert à :
-- l'évaluation finale du modèle
-+ comparer des modèles et régler les hyperparamètres
-- apprendre les coefficients
+- l'évaluation finale du modèle retenu
++ comparer des modèles et régler les réglages
+- apprendre les coefficients du modèle
 = La validation guide les choix ; le test reste à l'écart jusqu'à la fin.
 
 
@@ -335,9 +353,9 @@ Data drift :: La distribution des données réelles change après le déploiemen
 
 
 ? Pourquoi utiliser `stratify=y` sur des données 98 % / 2 % ?
-+ pour conserver les proportions 98 / 2 dans le train et le test
-- pour supprimer la classe minoritaire
-- pour équilibrer les classes à 50 / 50
++ pour garder 98 / 2 dans le train et le test
+- pour retirer la classe minoritaire du test
+- pour rééquilibrer les classes à 50 / 50
 = La stratification ne rééquilibre pas : elle préserve la distribution d'origine.
 
 
@@ -393,6 +411,26 @@ Data drift :: La distribution des données réelles change après le déploiemen
 ? Le data drift désigne :
 - un surapprentissage dû à trop d'arbres
 - une fuite de données pendant l'entraînement
-+ un changement de la distribution des données après le déploiement
++ des données réelles qui changent après déploiement
 = Les données réelles s'éloignent de celles de l'entraînement : il faut surveiller et réentraîner.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Matrice de confusion : TP = 30, FP = 20, FN = 10, TN = 140. Que vaut la précision ?
+reponse: 0.6 ~0.001
+= $30 / (30 + 20) = 0{,}6$. Sur les 50 alertes, 30 étaient justes.
+? Même matrice : que vaut le rappel ?
+reponse: 0.75 ~0.001
+= $30 / (30 + 10) = 0{,}75$. Le modèle trouve 3 positifs sur 4.
+? Même matrice : que vaut le F1 (arrondi à 0,01) ?
+reponse: 0.67 ~0.01
+= $2 \times 0{,}6 \times 0{,}75 / (0{,}6 + 0{,}75) = 0{,}9 / 1{,}35 \approx 0{,}67$. Plus proche de 0,6 que de 0,75 : c'est l'effet de la moyenne harmonique.
+? Même matrice : que vaut la spécificité ?
+reponse: 0.875 ~0.001
+= $TN / (TN + FP) = 140 / 160 = 0{,}875$.
+? Min-Max sur la colonne [10, 20, 30, 110] : quelle valeur prend 30 ?
+reponse: 0.2 ~0.001
+= $(30 - 10)/(110 - 10) = 0{,}2$. L'outlier 110 écrase les trois autres valeurs entre 0 et 0,2 : c'est la faiblesse de Min-Max.
 ```

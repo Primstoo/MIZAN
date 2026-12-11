@@ -215,6 +215,24 @@ eps = 0.02 : 0 cluster(s), 250 point(s) de bruit
 | `eps = 0.8` puis `0.02` ? | 0,8 : un seul cluster (les lunes fusionnent). 0,02 : tout devient bruit. |
 | Les « x » noirs ? | Points de bruit (−1). Utile pour repérer des fraudes, mais un point de bruit n'est pas forcément une fraude. |
 
+## Ce qui tombe à l'examen
+
+Le prof a annoncé que l'examen porte sur **le cours et les TP**. Les QCM tirés des TP testent surtout trois choses : l'ordre des appels scikit-learn, la fuite de données, et l'effet d'un hyperparamètre.
+
+| Ce qu'on te demande | Réponse attendue |
+|---|---|
+| Sur quoi appeler `fit` d'un scaler ? | le train seulement ; `transform` sur le test |
+| `fit_transform` sur le test ? | non : fuite de données |
+| `random_state` sert à | rendre le résultat reproductible |
+| `max_depth` trop grand | surapprentissage |
+| `n_estimators` plus grand | plus stable, rarement du surapprentissage |
+| `eps` de DBSCAN trop petit | tout en bruit (−1) |
+| `eps` trop grand | un seul gros groupe |
+
+> [!astuce] **Lire un bout de code scikit-learn :** repère d'abord la ligne `fit`. Tout ce qui est appelé **avant** et utilise le test est suspect. C'est le schéma de presque toutes les questions « où est l'erreur ? ».
+
+> [!retenir] Dans scikit-learn, `fit` apprend, `transform` applique, `predict` prédit, `score` évalue. Un `Pipeline` enchaîne scaler et modèle, et applique automatiquement `fit` au train seul pendant la validation croisée.
+
 ## S'exercer
 
 ```exercice Questions de TP
@@ -264,8 +282,8 @@ DBSCAN sur les lunes :: eps = 0,2 : 2 clusters ; 0,8 : 1 cluster ; 0,02 : tout e
 
 ? Dans le TP 1, la fonction `Standardiseur.fit` doit être appelée sur :
 - le jeu de test
-- toute la base
-+ le jeu d'entraînement seulement
+- la base entière
++ le jeu d'entraînement
 = Sinon on introduit une fuite de données.
 
 
@@ -298,22 +316,33 @@ DBSCAN sur les lunes :: eps = 0,2 : 2 clusters ; 0,8 : 1 cluster ; 0,02 : tout e
 
 
 ? Sur `make_moons`, K-Means avec $K = 2$ échoue parce que :
-- il détecte trop de bruit
-+ il sépare les points par une frontière droite entre les deux centroïdes
+- il classe trop de points en bruit
++ sa frontière est une droite entre centroïdes
 - il ne peut pas traiter deux dimensions
 = Chaque point va au centroïde le plus proche : la frontière est la médiatrice.
 
 
 ? Sur les lunes, DBSCAN avec `eps = 0.02` et `min_samples = 5` donne :
-- 2 clusters
-- 1 cluster
-+ aucun cluster, tous les points en bruit
+- 2 clusters, un par lune
+- 1 seul cluster pour tous
++ que du bruit (étiquette −1)
 = Le rayon est trop petit pour atteindre 5 voisins.
 
 
 ? Pourquoi la CAH est-elle peu adaptée à 500 000 observations ?
-+ elle doit calculer et stocker les distances entre toutes les paires de points
++ elle stocke les distances de toutes les paires
 - elle ne fonctionne qu'avec la méthode de Ward
 - elle exige de connaître $K$ à l'avance
 = La mémoire et le temps explosent ; K-Means reste linéaire en $n$.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Une feuille d'arbre de régression contient trois logements à 500, 520 et 550 kDH. Que prédit-elle (arrondi à 0,01) ?
+reponse: 523.33 ~0.01
+= La moyenne : $(500 + 520 + 550)/3 \approx 523{,}33$, une valeur qu'aucun logement n'a. C'est ce que fait un `DecisionTreeRegressor`.
+? Validation croisée à 5 plis sur 1 000 observations : combien d'observations servent à l'entraînement dans chaque pli ?
+reponse: 800
+= Chaque pli garde 200 observations pour la validation et entraîne sur les 800 autres. Au total, chaque observation sert une fois en validation.
 ```

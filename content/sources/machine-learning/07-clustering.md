@@ -198,6 +198,23 @@ Point X (4,5 ; 4,5) :: Le plus proche est E à $\approx 2{,}91 > 1{,}5$. Voisina
 
 Limite de DBSCAN : un seul couple ($\varepsilon$, MinPts) convient mal à des groupes de **densités très différentes**, et il marche moins bien en grande dimension.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** une itération de K-Means à la main (affectation puis recentrage), une silhouette, la méthode du coude, les linkages de la CAH et les trois types de points de DBSCAN.
+
+```etapes Une itération de K-Means
+Affectation :: chaque point va au centroïde le plus proche.
+Mise à jour :: chaque centroïde devient la moyenne des points de son groupe.
+Arrêt :: quand plus aucun point ne change de groupe.
+Inertie :: somme des carrés des distances de chaque point à son centroïde ; elle ne remonte jamais d'une itération à l'autre.
+```
+
+> [!astuce] **Silhouette en un coup d'œil :** $s = (b - a)/\max(a, b)$. Si $a < b$ (plus proche de son groupe), $s > 0$ ; si $a > b$, $s < 0$ et le point est mal placé. Pas besoin de calculer pour répondre « signe de la silhouette ».
+
+> [!retenir] **Quel algorithme ?** K-Means : groupes ronds, $K$ connu, gros volumes. CAH : petits volumes, $K$ choisi sur le dendrogramme. DBSCAN : formes quelconques, bruit à détecter, $K$ inconnu.
+
+> [!piege] L'inertie baisse **toujours** quand $K$ augmente (elle vaut 0 avec un groupe par point). On ne choisit donc pas le $K$ qui minimise l'inertie, mais celui du **coude**.
+
 ## S'exercer
 
 ```exercice Clustering à la main
@@ -304,9 +321,9 @@ Choisir ε :: Graphe des k-distances (k = MinPts) : ε = ordonnée du coude.
 
 
 ? Une silhouette négative signifie que le point :
-- est un point cœur
-+ est plus proche d'un autre groupe que du sien
-- est parfaitement affecté
+- est un point cœur de son groupe
++ est plus proche d'un autre groupe
+- est parfaitement bien affecté
 = $a(i) > b(i)$ : affectation probablement mauvaise.
 
 
@@ -332,15 +349,15 @@ Choisir ε :: Graphe des k-distances (k = MinPts) : ε = ordonnée du coude.
 
 
 ? Sur un dendrogramme, on coupe de préférence :
-- toujours à mi-hauteur
-- tout en bas
-+ là où le saut vertical sans fusion est le plus grand
+- à mi-hauteur, par convention
+- tout en bas, pour garder chaque point
++ là où le saut vertical est le plus grand
 = Couper plus haut forcerait l'union de groupes très éloignés.
 
 
 ? Avantage de la CAH sur K-Means :
-+ le nombre de groupes peut être choisi après coup sur le dendrogramme
-- elle est plus rapide sur 500 000 observations
++ on choisit le nombre de groupes après coup
+- elle est plus rapide sur 500 000 points
 - elle détecte le bruit avec l'étiquette −1
 = Mais elle est bien plus lourde en calcul et en mémoire.
 
@@ -368,8 +385,8 @@ Choisir ε :: Graphe des k-distances (k = MinPts) : ε = ordonnée du coude.
 
 ? Pourquoi DBSCAN réussit-il sur deux lunes entrelacées là où K-Means échoue ?
 - parce qu'il utilise la distance de Manhattan
-+ parce qu'il suit les zones denses au lieu de former des groupes autour d'un centre
-- parce qu'il fixe K = 2
++ il suit les zones denses, sans centre
+- parce qu'on lui impose K = 2 groupes
 = K-Means coupe par une frontière droite entre deux centroïdes.
 
 
@@ -378,4 +395,18 @@ Choisir ε :: Graphe des k-distances (k = MinPts) : ε = ordonnée du coude.
 - on obtient plus de points de bruit
 + des groupes distincts risquent de fusionner
 = Un rayon trop grand relie tout ; trop petit, tout devient bruit.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Points sur une droite : 1, 2, 3, 10, 11, 12. Centroïdes initiaux 1 et 12. Après une itération, où est le premier centroïde ?
+reponse: 2
+= Affectation : {1, 2, 3} au centroïde 1, {10, 11, 12} au centroïde 12. Recentrage : $(1 + 2 + 3)/3 = 2$ et $(10 + 11 + 12)/3 = 11$.
+? Même exemple : que vaut l'inertie après cette itération ?
+reponse: 4
+= $(1 + 0 + 1) + (1 + 0 + 1) = 4$. Une deuxième itération ne change plus rien : l'algorithme s'arrête.
+? Silhouette d'un point avec $a(i) = 4$ et $b(i) = 2$ ?
+reponse: -0.5 ~0.001
+= $(2 - 4)/\max(4, 2) = -0{,}5$. Négative : le point est plus proche d'un autre groupe que du sien.
 ```

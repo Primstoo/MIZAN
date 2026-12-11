@@ -1071,8 +1071,8 @@
    "n": "ml-fondements",
    "q": "Selon le cours, qu'est-ce qui n'est pas écrit à la main en Machine Learning ?",
    "o": [
-    "les paramètres du modèle (la relation à apprendre)",
-    "le code de prétraitement",
+    "les paramètres du modèle",
+    "le code de prétraitement des données",
     "l'algorithme d'apprentissage"
    ],
    "a": 0,

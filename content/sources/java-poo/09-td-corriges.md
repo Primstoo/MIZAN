@@ -570,7 +570,7 @@ Que fait r1.Addition(r2).Affiche() ? :: Addition renvoie un Rationnel, sur leque
 reponse: 120
 = **120** = 1 × 2 × 3 × 4 × 5. Avec un `int`, le résultat devient faux à partir de 13! : utilise un `long` si l'énoncé demande de grandes valeurs.
 ? Avec la facturation **par tranches** du TD (0,6 DH jusqu'à 100 kWh, 0,9 DH de 100 à 150, taxe 10 %), combien coûte une consommation de 120 kWh, TTC ?
-reponse: 85.8|85,8~0.05
+reponse: 85.8 ~0.05
 indice: 100 kWh à 0,6, puis 20 kWh à 0,9, puis la taxe.
 = 100 × 0,6 = 60 ; 20 × 0,9 = 18 ; HT = 78 DH ; TTC = 78 × 1,1 = **85,8 DH**. Le corrigé fourni (un seul tarif pour toute la consommation) donnerait 118,8 DH.
 ? Suite du TD : U0 = 7, U1 = 4, Un = Un-1 + Un-2. Que vaut U4 ?

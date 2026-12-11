@@ -194,6 +194,22 @@ Exemple du prof avec $w_1 = 2,\ w_2 = -3$ : L1 $= 2 + 3 = 5$, L2 $= 4 + 9 = 13$.
 
 > [!retenir] La régularisation **modifie la fonction objectif**. Ce n'est pas un algorithme d'optimisation : on minimise ensuite $J_{reg}$ avec une méthode (formule fermée, descente de gradient…).
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** MAE / MSE / RMSE sur 3 ou 4 erreurs, une ou deux itérations de descente de gradient, le rôle de $\eta$, biais ou variance, L1 ou L2.
+
+> [!astuce] **Deux itérations de gradient en 30 secondes :** écris la règle $w \leftarrow w - \eta\,J'(w)$, calcule $J'$ **une seule fois** sous forme littérale, puis fais un petit tableau $w_0 \to w_1 \to w_2$. Vérifie que $w$ se rapproche du minimum : s'il s'en éloigne, soit tu t'es trompé de signe, soit $\eta$ est trop grand (et c'est peut-être justement la question).
+
+> [!retenir] **MSE ou MAE :** la MSE élève au carré, donc une grosse erreur pèse énormément (sensible aux outliers) ; la MAE reste linéaire (robuste). La RMSE revient dans l'unité de $y$. Et toujours MAE ≤ RMSE : si ton calcul donne l'inverse, recommence.
+
+| Question type | Réponse |
+|---|---|
+| Modèle trop simple, mauvais sur train et test | biais élevé, sous-apprentissage |
+| Excellent sur train, mauvais sur test | variance élevée, surapprentissage |
+| Régularisation qui fait de la sélection de variables | L1 (Lasso) |
+| Régularisation contre la colinéarité, sans annuler | L2 (Ridge) |
+| $\lambda$ augmente | biais ↑, variance ↓ |
+
 ## S'exercer
 
 ```exercice Calculs du chapitre
@@ -322,7 +338,7 @@ Choisir λ :: Sur la validation ou par validation croisée, jamais sur le train 
 ? Quelle régularisation peut annuler **exactement** certains coefficients ?
 + L1 (Lasso)
 - L2 (Ridge)
-- aucune des deux
+- la standardisation
 = Sa contrainte à coins pousse des $w_j$ à 0 : sélection automatique de variables.
 
 
@@ -345,4 +361,15 @@ Choisir λ :: Sur la validation ou par validation croisée, jamais sur le train 
 - une méthode de séparation des données
 - un algorithme d'optimisation
 = Elle ajoute $\lambda R(\theta)$ à $J$ ; on minimise ensuite avec un optimiseur.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Erreurs $e = [2, -4, 4]$. Que vaut la MSE ?
+reponse: 12
+= $(4 + 16 + 16)/3 = 12$. La MAE vaut $10/3 \approx 3{,}33$ et la RMSE $\sqrt{12} \approx 3{,}46$ : on a bien MAE ≤ RMSE.
+? $J(w) = (w - 5)^2$, $\eta = 0{,}25$, $w_0 = 1$. Que vaut $w_2$ ?
+reponse: 4
+= $J'(w) = 2(w - 5)$. $w_1 = 1 - 0{,}25 \times 2 \times (-4) = 3$ ; $w_2 = 3 - 0{,}25 \times 2 \times (-2) = 4$. On se rapproche de 5 en divisant l'écart par 2 à chaque pas.
 ```

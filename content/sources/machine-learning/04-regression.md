@@ -196,6 +196,21 @@ Ce que ce résultat montre :
 
 > [!attention] Sur les diapos, le code de l'atelier a des erreurs de copie : la parenthèse `})` qui ferme le `DataFrame` manque, et la ligne `r2 = r2_score(...)` a perdu son nom de variable. Le commentaire parle de « k€ » et de `Prix_kEUR` alors que tout le cours est en kDH. Le code ci-dessus est corrigé.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** calculer $w$ et $b$ par les MCO sur 3 ou 4 points, interpréter la pente dans l'unité du problème, lire un $R^2$, et reconnaître quand passer au polynôme ou à Ridge/Lasso.
+
+```etapes MCO à la main, sans erreur
+Moyennes :: $\bar x$ et $\bar y$.
+Écarts :: pour chaque point, $(x_i - \bar x)$ et $(y_i - \bar y)$.
+Pente :: $w = \sum (x_i - \bar x)(y_i - \bar y) \,/\, \sum (x_i - \bar x)^2$ (les $1/n$ de Cov et Var s'annulent).
+Ordonnée :: $b = \bar y - w \bar x$. La droite passe toujours par $(\bar x, \bar y)$ : c'est ton contrôle.
+```
+
+> [!astuce] **Contrôle express :** la somme des résidus des MCO vaut toujours 0. Si tu as le temps, calcule $\hat y$ pour chaque point et vérifie que les erreurs se compensent.
+
+> [!piege] **$R^2$ sur le test peut être négatif** : le modèle fait alors pire que prédire la moyenne. En QCM, l'option « $R^2$ est toujours entre 0 et 1 » est fausse dès qu'on parle de données de test.
+
 ## S'exercer
 
 ```exercice Régression à la main
@@ -257,9 +272,9 @@ alpha en scikit-learn :: Force de régularisation de Ridge et Lasso (λ dans le 
 
 
 ? Dans l'exemple du prof, $w = 9{,}35$ signifie :
-- le prix est divisé par 9,35
-+ chaque m² en plus augmente le prix prédit de 9 350 DH
-- un logement coûte 9,35 kDH
+- le prix est divisé par 9,35 à chaque m²
++ chaque m² en plus ajoute 9 350 DH au prix
+- un logement coûte 9,35 kDH en moyenne
 = La pente est la hausse de $\hat y$ pour une unité de $x$ en plus (ici en kDH).
 
 
@@ -278,9 +293,9 @@ alpha en scikit-learn :: Force de régularisation de Ridge et Lasso (λ dans le 
 
 
 ? La formule $\hat w = (\tilde X^T \tilde X)^{-1} \tilde X^T y$ exige que :
-- $y$ soit centré
-+ $\tilde X^T \tilde X$ soit inversible (pas de multicolinéarité parfaite)
-- toutes les variables soient positives
+- la cible $y$ soit centrée sur 0
++ $\tilde X^T \tilde X$ soit inversible
+- chaque variable soit positive
 = Si une colonne est combinaison exacte des autres, la matrice n'est pas inversible.
 
 
@@ -299,16 +314,16 @@ alpha en scikit-learn :: Force de régularisation de Ridge et Lasso (λ dans le 
 
 
 ? $R^2 = 0$ signifie que le modèle :
-- est parfait
-+ ne fait pas mieux que prédire la moyenne $\bar y$
-- est pire que la moyenne
+- est parfait sur ces données
++ fait aussi bien que la moyenne $\bar y$
+- est pire que prédire la moyenne
 = $SS_{res} = SS_{tot}$. Un $R^2$ négatif voudrait dire pire que la moyenne.
 
 
 ? $R^2 = 0{,}95$ signifie :
 - l'erreur moyenne est de 5 %
 - 95 % des prédictions sont exactes
-+ 95 % de la variance de $y$ est expliquée par le modèle
++ 95 % de la variance de $y$ est expliquée
 = C'est une part de variance expliquée, pas un taux de bonnes réponses.
 
 
@@ -345,4 +360,18 @@ alpha en scikit-learn :: Force de régularisation de Ridge et Lasso (λ dans le 
 + pour que la pénalité traite toutes les variables à la même échelle
 - parce que ces modèles n'acceptent que des valeurs entre 0 et 1
 = La pénalité porte sur la taille des coefficients, qui dépend de l'unité de chaque variable.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Points $(1, 2)$, $(2, 4)$, $(3, 5)$. Que vaut la pente $w$ des MCO ?
+reponse: 1.5 ~0.001
+= $\bar x = 2$, $\bar y = 11/3$. $\sum (x_i - \bar x)(y_i - \bar y) = (-1)(-5/3) + 0 + (1)(4/3) = 3$ ; $\sum (x_i - \bar x)^2 = 2$. Donc $w = 1{,}5$.
+? Même exemple : que vaut $b$ (arrondi à 0,01) ?
+reponse: 0.67 ~0.01
+= $b = 11/3 - 1{,}5 \times 2 = 2/3 \approx 0{,}67$.
+? Même exemple : que vaut $R^2$ (arrondi à 0,01) ?
+reponse: 0.96 ~0.01
+= Prédictions 2,17 ; 3,67 ; 5,17. $SS_{res} = 1/6$, $SS_{tot} = 14/3$. $R^2 = 1 - (1/6)/(14/3) \approx 0{,}964$.
 ```

@@ -209,6 +209,23 @@ Exemple MDA du prof : accuracy OOB 90 % ; en permutant $X_1$ elle tombe à 65 % 
 
 Principaux hyperparamètres : `n_estimators` (100 par défaut), `max_depth`, `max_features`, `min_samples_split`, `min_samples_leaf`, `max_leaf_nodes`, `bootstrap`.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** entropie et Gini d'un nœud, un gain d'information, la différence ID3 / C4.5 / CART, et une question sur le bagging, le bootstrap et l'out-of-bag.
+
+```etapes Gain d'information à la main
+Entropie du parent :: $H = -\sum p_k \log_2 p_k$.
+Entropie de chaque enfant :: même formule, sur ses propres proportions.
+Moyenne pondérée :: chaque enfant pèse sa part d'observations.
+Gain :: $H_{parent} -$ moyenne pondérée. On choisit la variable au plus grand gain.
+```
+
+> [!astuce] **Entropies à connaître par cœur** (évite les $\log_2$ à l'examen) : 50/50 → 1 ; 75/25 → 0,811 ; 60/40 → 0,971 ; 80/20 → 0,722 ; pur → 0. Pour Gini, $1 - \sum p_k^2$ : 50/50 → 0,5 ; 75/25 → 0,375 ; 80/20 → 0,32.
+
+> [!retenir] **ID3** : gain d'information, variables catégorielles. **C4.5** : gain ratio (corrige le biais vers les variables à nombreuses valeurs). **CART** : Gini, toujours binaire, classification et régression. **Forêt** = bagging + tirage de variables à chaque nœud.
+
+> [!piege] Un échantillon bootstrap contient environ **63,2 %** d'observations distinctes, donc **36,8 %** restent hors du sac (OOB). En QCM on t'inverse souvent les deux nombres.
+
 ## S'exercer
 
 ```exercice Impureté et forêts
@@ -286,9 +303,9 @@ MDI vs MDA :: MDI : baisse d'impureté (rapide, biaisée). MDA : baisse du score
 
 
 ? Pourquoi le gain d'information d'ID3 favorise-t-il une variable « identifiant » ?
-- parce qu'elle est toujours corrélée à la cible
-- parce qu'elle est numérique
-+ parce qu'elle crée une branche par individu, avec des feuilles toutes pures
+- parce qu'elle est corrélée à la cible
+- parce qu'elle est numérique et continue
++ une branche par individu : feuilles pures
 = Gain maximal, mais aucune généralisation : c'est l'hyper-fragmentation.
 
 
@@ -314,9 +331,9 @@ MDI vs MDA :: MDI : baisse d'impureté (rapide, biaisée). MDA : baisse du score
 
 
 ? Dans un arbre de régression, une feuille prédit :
-+ la moyenne des valeurs cibles de ses observations
++ la moyenne des cibles de ses observations
 - la médiane de toutes les données
-- la valeur la plus fréquente
+- la valeur la plus fréquente de la feuille
 = Prix 500, 520, 550 → prédiction 523,33, une valeur absente des données.
 
 
@@ -342,8 +359,8 @@ MDI vs MDA :: MDI : baisse d'impureté (rapide, biaisée). MDA : baisse du score
 
 
 ? Ce que la forêt aléatoire ajoute au bagging :
-- le boosting des erreurs
-+ un tirage aléatoire des variables candidates à chaque nœud
+- le boosting des erreurs d'arbre en arbre
++ un tirage des variables à chaque nœud
 - la standardisation des variables
 = Cela décorrèle les arbres.
 
@@ -381,4 +398,18 @@ MDI vs MDA :: MDI : baisse d'impureté (rapide, biaisée). MDA : baisse du score
 - elles réduisent la variance par rapport à un arbre seul
 - elles nécessitent peu de normalisation
 = Une moyenne de feuilles ne peut pas dépasser les valeurs observées.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Entropie d'un nœud avec 3 positifs et 1 négatif (arrondi à 0,001) ?
+reponse: 0.811 ~0.001
+= $-(0{,}75 \log_2 0{,}75 + 0{,}25 \log_2 0{,}25) \approx 0{,}311 + 0{,}5 = 0{,}811$.
+? Indice de Gini du même nœud ?
+reponse: 0.375 ~0.001
+= $1 - (0{,}75^2 + 0{,}25^2) = 1 - 0{,}625 = 0{,}375$.
+? Parent : 4 positifs et 4 négatifs. Une variable le coupe en deux enfants de 4 : (3+, 1−) et (1+, 3−). Que vaut le gain d'information (arrondi à 0,001) ?
+reponse: 0.189 ~0.002
+= $H_{parent} = 1$. Chaque enfant a une entropie de 0,811 et pèse 1/2. Gain $= 1 - 0{,}811 \approx 0{,}189$.
 ```

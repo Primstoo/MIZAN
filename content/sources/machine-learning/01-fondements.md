@@ -134,6 +134,22 @@ y_pred = model.predict(X_test)   # prédire sur des données inédites
 
 > [!piege] Choisir l'algorithme en premier. Le prof le répète : un projet ML commence par **comprendre le problème et les données**, pas par le choix d'un algorithme.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le Pr Madani a annoncé un examen composé **d'au moins 90 % de QCM**. Ce chapitre fournit les questions « faciles » du sujet : une erreur ici coûte autant qu'une erreur sur un calcul d'entropie. Aucun sujet passé n'a encore été vu sur ToumaiLearn.
+
+**Quasi sûr :** reconnaître le type de problème (classification, régression, non supervisé, renforcement) à partir d'un énoncé d'une ligne, la définition de Mitchell (E, T, P), et la place IA ⊃ ML ⊃ Deep Learning.
+
+```etapes Reconnaître le type de problème en 5 secondes
+Y a-t-il une cible y dans les données ? :: Non → non supervisé (clustering). Oui → supervisé.
+La cible est-elle une catégorie ou un nombre ? :: Catégorie (spam / pas spam, attaque / normal) → classification. Nombre (prix en kDH) → régression.
+Un agent agit-il et reçoit-il une récompense ? :: Oui → apprentissage par renforcement.
+```
+
+> [!astuce] **Le piège du nombre qui est une catégorie :** une note de 1 à 5 étoiles ou un code postal sont des nombres, mais on les traite souvent en **classification** (on ne calcule pas une moyenne de codes postaux). Demande-toi : « une valeur entre deux a-t-elle un sens ? » Si non, c'est une catégorie.
+
+> [!retenir] **Mitchell en une ligne :** un programme apprend de l'**E**xpérience pour une **T**âche, mesurée par une **P**erformance, si P sur T s'améliore avec E. Moyen mnémotechnique : **E**lle **T**ravaille, donc **P**rogresse.
+
 ## S'exercer
 
 ```exercice La mini-activité du prof
@@ -165,15 +181,15 @@ fit() et predict() :: fit apprend les paramètres sur le train ; predict appliqu
 
 ```qcm
 ? Selon le cours, qu'est-ce qui n'est **pas** écrit à la main en Machine Learning ?
-+ les paramètres du modèle (la relation à apprendre)
-- le code de prétraitement
++ les paramètres du modèle
+- le code de prétraitement des données
 - l'algorithme d'apprentissage
 = L'algorithme est bien programmé. Ce sont les paramètres, appris à partir des exemples, qui ne sont pas fixés à la main.
 
 
 ? Dans la définition de Mitchell, que désigne E ?
-- l'erreur du modèle
-+ l'expérience : les données ou interactions disponibles
+- l'erreur commise par le modèle
++ l'expérience : les données disponibles
 - l'espérance de la performance
 = E = expérience, T = tâche, P = mesure de performance.
 
@@ -186,9 +202,9 @@ fit() et predict() :: fit apprend les paramètres sur le train ; predict appliqu
 
 
 ? Le Deep Learning se définit par :
-+ l'usage de réseaux de neurones à plusieurs couches qui apprennent des représentations
-- l'absence de données d'entraînement
-- au moins 10 couches de neurones
++ des réseaux de neurones à plusieurs couches
+- un apprentissage sans données d'entraînement
+- un réseau d'au moins 10 couches de neurones
 = Le prof précise qu'aucun nombre fixe de couches ne définit le « deep ».
 
 
@@ -235,9 +251,9 @@ fit() et predict() :: fit apprend les paramètres sur le train ; predict appliqu
 
 
 ? À quoi sert le jeu de test ?
-- entraîner le modèle
-+ évaluer le modèle final sur des données inédites
-- choisir les hyperparamètres
+- entraîner le modèle et ajuster ses poids
++ évaluer le modèle final sur du neuf
+- choisir les meilleurs hyperparamètres
 = Il doit rester indépendant : ni entraînement, ni sélection du modèle.
 
 
@@ -253,4 +269,15 @@ fit() et predict() :: fit apprend les paramètres sur le train ; predict appliqu
 - `predict()`
 - `score()`
 = `fit()` entraîne ; `predict()` applique le modèle appris.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Un jeu de données compte 1 000 logements décrits par 8 caractéristiques, plus le prix. Combien de colonnes a la matrice $X$ ?
+reponse: 8
+= **8** : $X$ contient seulement les caractéristiques ($n \times p = 1\,000 \times 8$). Le prix est la cible $y$, à part. Mettre la cible dans $X$, c'est une fuite de données.
+? On découpe ces 1 000 logements en 80 % d'entraînement et 20 % de test. Combien de logements le modèle ne voit-il jamais pendant l'entraînement ?
+reponse: 200
+= **200** : le jeu de test. C'est lui qui mesure la capacité à **généraliser**, la vraie question du ML.
 ```

@@ -75,6 +75,19 @@ Silhouette :: $a = 2$, $b = 5$ → 0,6.
 | 2 · mise à l'échelle | standardisation « robuste aux outliers » | seulement **moins** sensible que Min-Max |
 | 6 · gain d'information | gain = 0,0466, gain ratio = 0,0480 | valeurs exactes 0,0464 et 0,0478 (arrondis intermédiaires) |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annonce du prof : examen entre la 3e et la 4e semaine de décembre, **au moins 90 % de QCM**, sur le cours et les TP. Durée et barème non connus sur ToumaiLearn : à vérifier.
+
+```etapes Stratégie pour un QCM de ML
+Premier passage rapide :: réponds à toutes les questions de cours sûres, saute les calculs.
+Deuxième passage : les calculs :: métriques, entropie, Gini, gradient, distances, silhouette. Utilise les valeurs par cœur de la fiche.
+Élimine avant de choisir :: deux options sont souvent fausses pour une raison nette (signe, formule, unité).
+Relis les mots qui changent tout :: « pas », « toujours », « exactement », « sur le test ». La moitié des pièges est dans ces mots.
+```
+
+> [!astuce] **Les options trop belles :** une réponse qui promet « toujours », « garantit » ou « supprime le surapprentissage » est presque toujours fausse en ML, où tout est compromis (biais / variance, précision / rappel). Méfie-toi aussi des options qui inversent deux notions proches : c'est le piège favori.
+
 ## S'exercer
 
 ```exercice Trois questions ouvertes de synthèse
@@ -109,9 +122,9 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 
 
 ? On règle `max_depth` d'un arbre en comparant plusieurs valeurs sur le jeu de test. Conséquence :
-- le modèle sous-apprend forcément
-- aucune, c'est la méthode recommandée
-+ le score de test devient optimiste : le test a servi à choisir le modèle
+- le modèle va sous-apprendre
+- c'est la méthode recommandée par le cours
++ le score de test devient trop optimiste
 = Le réglage se fait par validation ou validation croisée.
 
 
@@ -174,7 +187,7 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 ? La régression polynomiale de degré 3 est :
 - non linéaire en ses paramètres
 - un modèle de classification
-+ linéaire en ses paramètres, donc résoluble par les MCO
++ linéaire en ses paramètres (MCO)
 = On ajoute $x^2$ et $x^3$ comme features, puis MCO.
 
 
@@ -215,8 +228,8 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 
 ? Une AUC de 0,3 indique un modèle :
 - parfait
-- au hasard
-+ pire que le hasard (inverser ses prédictions l'améliorerait)
+- équivalent au hasard
++ pire que le hasard
 = Sous 0,5, l'ordre des scores est majoritairement inversé.
 
 
@@ -258,7 +271,7 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 ? Dans une forêt aléatoire, les observations out-of-bag d'un arbre sont :
 - celles du jeu de test
 - les observations aberrantes
-+ celles absentes de son échantillon bootstrap
++ celles hors de son bootstrap
 = Environ 36,8 % ; elles servent à estimer l'erreur.
 
 
@@ -279,8 +292,8 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 ? Silhouette d'un point avec $a(i) = 3$ et $b(i) = 3$ :
 - 1
 - −1
-+ 0, le point est à la frontière
-= $(3 - 3)/3 = 0$.
++ 0
+= $(3 - 3)/3 = 0$ : le point est à la frontière entre deux groupes.
 
 
 ? Pour des groupes très compacts en CAH, avec prise en compte des effectifs, on choisit :
@@ -309,4 +322,18 @@ Valeurs maximales en binaire :: Entropie : 1. Gini : 0,5. Les deux valent 0 pour
 - K-Means
 - la CAH
 = K-Means demande $K$ ; la CAH demande une coupe ; aucun des deux ne marque le bruit.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? TP = 40, FP = 10, FN = 20, TN = 130. Que vaut l'accuracy ?
+reponse: 0.85 ~0.001
+= $(40 + 130)/200 = 0{,}85$. La précision vaut 0,8 et le rappel 0,667 : l'accuracy cache que le modèle rate un tiers des positifs.
+? $P = 0{,}9$ et $R = 0{,}6$. Que vaut $F_1$ ?
+reponse: 0.72 ~0.001
+= $2 \times 0{,}9 \times 0{,}6 / 1{,}5 = 0{,}72$.
+? Indice de Gini d'un nœud 8 / 2 ?
+reponse: 0.32 ~0.001
+= $1 - (0{,}8^2 + 0{,}2^2) = 1 - 0{,}68 = 0{,}32$.
 ```
