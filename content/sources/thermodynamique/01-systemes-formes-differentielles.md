@@ -94,6 +94,22 @@ La seconde (le « $-1$ ») sert au chapitre suivant pour relier les coefficients
 
 Vérification avec $PV = nRT$ : $\left(\frac{\partial P}{\partial V}\right)_T = -\frac{P}{V}$, $\left(\frac{\partial V}{\partial T}\right)_P = \frac{V}{T}$, $\left(\frac{\partial T}{\partial P}\right)_V = \frac{T}{P}$. Produit : $-\frac{P}{V}\cdot\frac{V}{T}\cdot\frac{T}{P} = -1$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Ce chapitre fournit la première question de l'examen : montrer qu'une forme différentielle n'est pas exacte, puis trouver le facteur qui la rend exacte (δQ non exacte, δQ/T exacte).
+
+```etapes
+Écrire la forme :: $\delta\omega = P(x,y)\,dx + Q(x,y)\,dy$, en nommant P et Q
+Dérivées croisées :: calculer $\left(\frac{\partial P}{\partial y}\right)_x$ et $\left(\frac{\partial Q}{\partial x}\right)_y$
+Conclure :: égales, la forme est exacte (différentielle d'une fonction d'état) ; sinon elle ne l'est pas
+Facteur intégrant :: diviser par T (ou par la variable suggérée) et refaire le test
+Intégrer :: si elle est exacte, retrouver la fonction en intégrant P puis en ajustant par Q
+```
+
+> [!astuce] Écris le test de Schwarz en une ligne avant de dériver : le correcteur donne déjà les points de méthode, même si un calcul de dérivée glisse.
+
+> [!attention] Ce qui coûte des points : dériver P par rapport à x au lieu de y, et conclure sans écrire la phrase « δQ n'est pas une différentielle totale exacte, Q n'est pas une fonction d'état ».
+
 ## S'exercer
 
 ```exercice Exercices du TD 1
@@ -173,14 +189,28 @@ Relation « −1 » :: $(\partial x/\partial y)_z(\partial y/\partial z)_x(\part
 = C'est la relation générale « −1 ».
 
 ? Une équation d'état est :
-- une fonction qui dépend du chemin
-+ une relation entre variables d'état, du type $f(P,V,T) = 0$
+- une fonction du chemin suivi
++ une relation $f(P,V,T) = 0$
 - une forme différentielle non exacte
 = Ex. $PV = nRT$ pour le gaz parfait.
 
 ? $\left(\frac{\partial f}{\partial x}\right)_y$ signifie :
-- dériver f par rapport à y
-+ dériver f par rapport à x en gardant y constant
-- dériver x par rapport à f
+- dériver f en y, x fixé
++ dériver f en x, y fixé
+- dériver x par rapport à f, y fixé
 = L'indice rappelle la variable maintenue constante.
+```
+
+## Pour viser 18+
+
+```exercice Test de Schwarz
+? Pour $\delta\omega = y\,dx + 2x\,dy$, calcule $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$.
+reponse: 1
+= $\frac{\partial(2x)}{\partial x} - \frac{\partial y}{\partial y} = 2 - 1 = 1 \ne 0$ : la forme n'est pas exacte.
+```
+
+```exercice Équation d'état
+? Une mole de gaz parfait à 300 K occupe 24,8 L. Pression, en kPa ? ($R = 8{,}314$)
+reponse: 100.6 ~0.1
+= $P = \frac{nRT}{V} = \frac{8{,}314 \times 300}{0{,}0248} \approx 100\,573$ Pa ≈ 100,6 kPa, environ la pression atmosphérique.
 ```

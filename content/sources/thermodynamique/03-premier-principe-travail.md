@@ -83,6 +83,21 @@ Exemples du prof : 1 m d'eau ($\rho = 10^3$ kg/m³, g = 10) donne $|\Delta P| = 
 
 Atmosphère : troposphère (0–10,5 km, T baisse d'environ 6 °C/km), stratosphère (10,5–50 km, modèle isotherme T = 217 K), ionosphère (au-delà, pas de modèle simple).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Le premier principe est présent dans chaque question d'un cycle : travail de chaque transformation, puis bilan $\Delta U = W + Q$.
+
+```etapes
+Convention du prof :: W et Q comptés positifs quand le système les reçoit
+Travail :: $\delta W = -P_{ext}\,dV$, à intégrer sur la transformation
+Premier principe :: $\Delta U = W + Q$ pour chaque étape
+Cycle :: $\Delta U = 0$, donc $W = -Q$ sur le cycle entier
+```
+
+> [!astuce] Vérifie le signe de chaque travail avec le bon sens : une détente (V augmente) donne W < 0, le gaz fournit du travail. Si ton signe dit l'inverse, relis la convention.
+
+> [!attention] Ce qui coûte des points : utiliser P du gaz au lieu de $P_{ext}$ pour une transformation brutale, et oublier les unités (des litres dans une formule en pascals).
+
 ## S'exercer
 
 ```exercice Travail et pression
@@ -173,4 +188,24 @@ Atmosphère isotherme :: $P(z) = P_0 e^{-Mg(z-z_0)/(RT)}$.
 + isotherme (T ≈ 217 K)
 - incompressible
 = Pas de courants verticaux, T presque constante.
+```
+
+## Pour viser 18+
+
+```exercice Travail isobare
+? Un gaz passe de 1 L à 3 L sous 10⁵ Pa constants. Travail reçu, en J ?
+reponse: -200 ~0.5
+= $W = -P\Delta V = -10^5 \times 2\cdot10^{-3} = -200$ J : le gaz fournit 200 J.
+```
+
+```exercice Bilan d'énergie
+? Pendant cette détente, le gaz reçoit Q = 500 J. Variation d'énergie interne, en J ?
+reponse: 300 ~0.5
+= $\Delta U = W + Q = -200 + 500 = 300$ J.
+```
+
+```exercice Statique des fluides
+? Surpression à 10 m sous l'eau (ρ = 1000 kg/m³, g = 9,81), en Pa ?
+reponse: 98100 ~10
+= $\Delta P = \rho g h = 1000 \times 9{,}81 \times 10 = 98\,100$ Pa, presque une atmosphère de plus.
 ```

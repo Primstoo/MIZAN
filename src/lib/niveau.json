@@ -2039,8 +2039,8 @@
    "q": "La détente de Joule–Gay-Lussac est :",
    "o": [
     "iso-énergétique ($\\Delta U = 0$)",
-    "isenthalpique",
-    "isobare"
+    "isenthalpique ($\\Delta H = 0$)",
+    "isobare ($\\Delta P = 0$)"
    ],
    "a": 0,
    "e": "W = 0 et Q = 0."

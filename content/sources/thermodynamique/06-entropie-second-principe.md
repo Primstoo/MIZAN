@@ -88,6 +88,21 @@ Exemple : 1 kg d'eau (c = 4180) à 280 K mis au contact d'un thermostat à 350 K
 
 > [!retenir] **Clausius** : la chaleur ne passe pas spontanément d'un corps froid à un corps chaud. **Kelvin** : un cycle monotherme ne peut que recevoir du travail (W ≥ 0) et céder de la chaleur (Q ≤ 0). Pas de moteur monotherme.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Le second principe sert à la dernière question de l'examen 2022-2023 : sur un cycle réversible, $\oint\frac{\delta Q}{T} = 0$, d'où une relation entre les températures.
+
+```etapes
+Variation d'entropie :: $dS = \frac{\delta Q_{rev}}{T}$, à intégrer sur un chemin réversible
+Solide ou liquide :: $\Delta S = mc\ln\frac{T_2}{T_1}$
+Gaz parfait :: $\Delta S = nC_{V,m}\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$
+Cycle réversible :: $\oint\frac{\delta Q}{T} = 0$ ; irréversible : entropie créée positive
+```
+
+> [!astuce] Pour une transformation irréversible, calcule ΔS sur un chemin réversible imaginaire entre les mêmes états : S est une fonction d'état, le chemin ne compte pas.
+
+> [!attention] Ce qui coûte des points : écrire $\Delta S = \frac{Q}{T}$ quand la température varie, et utiliser des degrés Celsius dans le logarithme.
+
 ## S'exercer
 
 ```exercice Entropie
@@ -158,14 +173,14 @@ Inégalité de Clausius (cycle) :: $\sum Q_i/T_i \le 0$.
 
 ? L'énoncé de Clausius dit :
 - l'entropie d'un cycle est nulle
-+ la chaleur ne passe pas spontanément d'un corps froid à un corps chaud
-- un moteur peut avoir un rendement de 1
++ pas de transfert spontané du froid au chaud
+- un moteur peut atteindre un rendement de 1
 = Énoncé historique du second principe.
 
 ? Selon Kelvin, un cycle monotherme :
 - peut fournir du travail
-+ ne peut que recevoir du travail et céder de la chaleur
-- n'échange rien
++ reçoit du travail, cède de la chaleur
+- n'échange rien avec l'extérieur
 = W ≥ 0 et Q ≤ 0.
 
 ? L'inégalité de Clausius pour un cycle s'écrit :
@@ -179,4 +194,24 @@ Inégalité de Clausius (cycle) :: $\sum Q_i/T_i \le 0$.
 + un solide fond
 - un liquide gèle
 = Le désordre augmente.
+```
+
+## Pour viser 18+
+
+```exercice Entropie de l'eau chauffée
+? 1 kg d'eau ($c = 4\,185$ J·K⁻¹·kg⁻¹) passe de 20 °C à 80 °C. Variation d'entropie, en J/K ?
+reponse: 779.3 ~1
+= $\Delta S = mc\ln\frac{353{,}15}{293{,}15} \approx 779$ J/K.
+```
+
+```exercice Entropie d'une détente isotherme
+? Une mole de gaz parfait double son volume à température constante. Variation d'entropie, en J/K ?
+reponse: 5.763 ~0.01
+= $\Delta S = nR\ln 2 \approx 5{,}76$ J/K.
+```
+
+```exercice Rendement de Carnot
+? Moteur entre 600 K et 300 K. Rendement maximal ?
+reponse: 0.5 ~0.001
+= $\rho_C = 1 - \frac{T_f}{T_c} = 1 - \frac{300}{600} = 0{,}5$, soit 50 %.
 ```

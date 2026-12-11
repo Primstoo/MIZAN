@@ -91,6 +91,21 @@ $$Q = mL$$
 - Eau : $L_v = 537$ cal/g à 100 °C ; $L_f = 80$ cal/g à 0 °C (≈ 334 J/g).
 - L'eau bout à 100 °C sous 1 atm, 151 °C sous 5 bar, 6,7 °C sous 0,01 bar ; vers 85 °C à 4500 m.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. La calorimétrie revient dans les TD et dans toutes les annales de la FST : mélange de deux masses d'eau, valeur en eau du calorimètre, fusion de la glace.
+
+```etapes
+Système isolé :: la somme des chaleurs échangées est nulle, $\sum Q_i = 0$
+Une ligne par corps :: $Q = mc(T_f - T_i)$, avec le calorimètre comme masse d'eau μ
+Changement d'état :: ajouter $mL$ au bon endroit, avec son signe
+Vérifier l'hypothèse :: si on a supposé que toute la glace fond, vérifier que $T_f \ge 0$ °C
+```
+
+> [!astuce] Écris toujours $T_f - T_i$ (final moins initial) pour chaque corps : les signes se placent tout seuls et l'équation $\sum Q = 0$ se résout sans réfléchir au sens des échanges.
+
+> [!attention] Ce qui coûte des points : supposer que toute la glace fond sans le vérifier, et oublier la valeur en eau du calorimètre.
+
 ## S'exercer
 
 ```exercice Calorimétrie
@@ -149,9 +164,9 @@ Eau : chaleur massique :: ≈ 4180 J·K⁻¹·kg⁻¹.
 = $\sum Q_i = 0$.
 
 ? La valeur en eau μ d'un calorimètre représente :
-- sa masse réelle
-+ la masse d'eau thermiquement équivalente au calorimètre
-- la masse d'eau qu'il contient
+- sa masse réelle en grammes
++ une masse d'eau équivalente
+- l'eau qu'il contient
 = On remplace le calorimètre par une masse μ d'eau.
 
 ? Pendant la fusion de la glace sous 1 atm, la température :
@@ -179,8 +194,22 @@ Eau : chaleur massique :: ≈ 4180 J·K⁻¹·kg⁻¹.
 = La température d'ébullition dépend de la pression.
 
 ? La chaleur massique de l'eau liquide est :
-- la plus faible des liquides
-+ la plus élevée des liquides courants (≈ 4187 J·K⁻¹·kg⁻¹)
+- la plus faible des liquides courants
++ la plus élevée des liquides courants
 - égale à celle de l'éthanol
 = Remarque du prof.
+```
+
+## Pour viser 18+
+
+```exercice Mélange de deux masses d'eau
+? On mélange 200 g d'eau à 80 °C et 300 g d'eau à 20 °C (calorimètre parfait). Température finale, en °C ?
+reponse: 44 ~0.1
+= $200(T - 80) + 300(T - 20) = 0$, donc $T = \frac{16\,000 + 6\,000}{500} = 44$ °C.
+```
+
+```exercice Valeur en eau
+? Un calorimètre contient 200 g d'eau à 20 °C. On ajoute 100 g d'eau à 60 °C ; l'équilibre est à 32 °C. Valeur en eau μ du calorimètre, en g ?
+reponse: 33.3 ~0.2
+= $100(60 - 32) = (200 + \mu)(32 - 20)$, soit $2\,800 = 12(200 + \mu)$ et $\mu \approx 33{,}3$ g.
 ```

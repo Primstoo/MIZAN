@@ -66,6 +66,17 @@ reponse: 0.3
 reponse: 1660.9
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Ces annales viennent de la FST Béni Mellal (filière BCG), pas du cours du Pr Arroub. Elles sont utiles parce que les mêmes calculs reviennent partout : calorimétrie, isotherme, adiabatique, entropie. Pour l'examen de la FSABM, l'ordre de priorité reste le TD du Pr Arroub.
+
+```etapes
+Calorimétrie :: $\sum Q = 0$ avec une ligne par corps
+Isotherme et adiabatique :: W, Q et ΔU par le tableau du cours
+Entropie :: ΔS sur un chemin réversible
+QCM justifié :: une phrase de justification par case cochée
+```
+
 ## QCM
 
 ```qcm

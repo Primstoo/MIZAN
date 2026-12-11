@@ -78,6 +78,21 @@ cyclique | *état final = état initial
 
 Unités utiles : 1 bar = $10^5$ Pa ; 1 atm = 1,01325 × $10^5$ Pa = 760 mmHg ; 1 kWh = 3600 kJ ; 1 cal ≈ 4,18 J.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Les coefficients thermoélastiques arrivent en début d'exercice (« calcule α, β, χ_T pour un gaz parfait, vérifie la relation entre eux »).
+
+```etapes
+Définition :: écrire la formule de α, β ou $\chi_T$ avec la bonne variable fixe
+Équation d'état :: exprimer V (ou P) en fonction des deux autres variables
+Dériver :: en tenant fixe la variable indiquée
+Vérifier :: la relation $\alpha = P\beta\chi_T$
+```
+
+> [!astuce] Pour un gaz parfait, retiens les trois résultats : $\alpha = \frac1T$, $\beta = \frac1T$, $\chi_T = \frac1P$. Ils servent de vérification sur tout calcul plus général (gaz de Van der Waals qui tend vers le gaz parfait).
+
+> [!attention] Ce qui coûte des points : oublier le signe moins dans $\chi_T = -\frac1V\left(\frac{\partial V}{\partial P}\right)_T$, et confondre monotherme (une seule source) et isotherme (T constante tout le long).
+
 ## S'exercer
 
 ```exercice Coefficients
@@ -141,8 +156,8 @@ Réversible :: Quasi-statique et parcourable en sens inverse par les mêmes éta
 
 ? Une transformation monotherme :
 - se fait à T constante
-+ met le système en contact avec une seule source de chaleur
-- est toujours réversible
++ se fait avec une seule source
+- est réversible par nature
 = Seules T initiale et T finale sont égales à celle de la source.
 
 ? Quelle affirmation est vraie ?
@@ -164,8 +179,22 @@ Réversible :: Quasi-statique et parcourable en sens inverse par les mêmes éta
 = Il justifie la mesure de température.
 
 ? Lequel n'est **pas** une cause d'irréversibilité citée par le prof ?
-- frottements
-- effet Joule
-+ compression infiniment lente sans frottement
+- les frottements internes
+- l'effet Joule dans un fil
++ une compression infiniment lente
 = C'est au contraire le modèle de transformation réversible.
+```
+
+## Pour viser 18+
+
+```exercice Dilatation d'un gaz parfait
+? Pour un gaz parfait à 300 K, que vaut $1/\alpha$, en kelvins ?
+reponse: 300
+= $\alpha = \frac1V\left(\frac{\partial V}{\partial T}\right)_P = \frac1T$, donc $1/\alpha = T = 300$ K.
+```
+
+```exercice Compressibilité
+? Gaz parfait sous 2 bars. Que vaut $\chi_T$, en bar⁻¹ ?
+reponse: 0.5 ~0.001
+= $\chi_T = \frac1P = 0{,}5$ bar⁻¹ : plus la pression est forte, moins le gaz se comprime.
 ```

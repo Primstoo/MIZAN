@@ -83,6 +83,21 @@ $$\frac{\chi_T}{\chi_{Q=0}} = \gamma \quad\text{(relation de Reech)}$$
 
 Application : vitesse du son $v = \sqrt{\frac{\gamma RT}{M}}$. Pour l'air à 293 K : $v = \sqrt{1{,}4\times8{,}314\times293/0{,}029} \approx 343$ m/s.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Les gaz parfaits forment le cœur de l'exercice 2 de l'examen : chaque branche du cycle est une isochore, une isobare, une isotherme ou une adiabatique réversible.
+
+```etapes
+Nommer la transformation :: et écrire ce qui reste constant
+Loi utile :: $PV = nRT$, ou Laplace $PV^\gamma = $ cte pour une adiabatique réversible
+Énergie :: $\Delta U = nC_{V,m}\Delta T$ toujours ; W et Q selon le tableau du cours
+Vérifier :: sur le cycle, la somme des ΔU doit être nulle
+```
+
+> [!astuce] $\Delta U = nC_{V,m}\Delta T$ vaut pour **toute** transformation d'un gaz parfait, même une isobare. C'est la ligne la plus sûre de chaque calcul : commence par elle.
+
+> [!attention] Ce qui coûte des points : appliquer Laplace à une adiabatique brutale (irréversible), et utiliser des températures en °C dans $PV = nRT$.
+
 ## S'exercer
 
 ```exercice Gaz parfaits
@@ -116,8 +131,8 @@ Relation de Reech :: $\chi_T/\chi_S = \gamma$ : l'adiabatique est γ fois plus p
 ```qcm
 ? La détente de Joule–Gay-Lussac est :
 + iso-énergétique ($\Delta U = 0$)
-- isenthalpique
-- isobare
+- isenthalpique ($\Delta H = 0$)
+- isobare ($\Delta P = 0$)
 = W = 0 et Q = 0.
 
 ? La détente de Joule–Thomson est :
@@ -139,8 +154,8 @@ Relation de Reech :: $\chi_T/\chi_S = \gamma$ : l'adiabatique est γ fois plus p
 = U ne dépend que de T.
 
 ? La loi de Laplace $PV^\gamma = $ cte vaut pour :
-- toute transformation adiabatique
-+ une adiabatique quasi-statique d'un gaz parfait (γ constant)
+- une adiabatique brutale
++ une adiabatique réversible
 - une isotherme
 = Elle suppose la réversibilité.
 
@@ -152,14 +167,14 @@ Relation de Reech :: $\chi_T/\chi_S = \gamma$ : l'adiabatique est γ fois plus p
 
 ? Le travail d'une adiabatique réversible vaut :
 + $\frac{P_2V_2 - P_1V_1}{\gamma - 1}$
-- $nRT\ln(V_1/V_2)$
-- 0
+- $nRT\ln(V_1/V_2)$, comme une isotherme
+- $0$, car $Q = 0$
 = $W = \Delta U = nC_{V,m}\Delta T$.
 
 ? Dans le diagramme (P, V), au même point :
 - l'isotherme est plus pentue
 + l'adiabatique est γ fois plus pentue
-- les deux ont la même pente
+- isotherme et adiabatique ont même pente
 = Pentes $-P/V$ et $-\gamma P/V$.
 
 ? Air, $T_1 = 293$ K, a = 10, γ = 1,4 : $T_2$ vaut environ :
@@ -170,7 +185,27 @@ Relation de Reech :: $\chi_T/\chi_S = \gamma$ : l'adiabatique est γ fois plus p
 
 ? En compression isotherme, le gaz :
 - reçoit de la chaleur
-+ cède de la chaleur égale au travail reçu
-- n'échange pas de chaleur
++ cède une chaleur égale à W
+- n'échange aucune chaleur
 = $Q = -W < 0$.
+```
+
+## Pour viser 18+
+
+```exercice Isotherme réversible
+? Une mole de gaz parfait à 300 K double son volume de façon isotherme et réversible. Travail reçu, en J ?
+reponse: -1728.8 ~1
+= $W = -nRT\ln\frac{V_2}{V_1} = -8{,}314 \times 300 \times \ln 2 \approx -1\,729$ J, et $Q = +1\,729$ J.
+```
+
+```exercice Compression adiabatique
+? Gaz parfait (γ = 1,4) à 300 K, comprimé de façon adiabatique réversible jusqu'à un volume 8 fois plus petit. Température finale, en K ?
+reponse: 689.2 ~0.5
+= $TV^{\gamma - 1} = $ cte, donc $T_2 = 300 \times 8^{0{,}4} \approx 689$ K. C'est ainsi qu'un moteur Diesel enflamme son carburant.
+```
+
+```exercice Énergie interne d'un diatomique
+? Deux moles de gaz diatomique ($C_{V,m} = \frac52 R$) chauffées de 100 K. Variation d'énergie interne, en J ?
+reponse: 4157 ~2
+= $\Delta U = 2 \times 2{,}5 \times 8{,}314 \times 100 \approx 4\,157$ J.
 ```

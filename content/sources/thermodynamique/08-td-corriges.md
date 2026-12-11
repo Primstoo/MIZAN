@@ -175,6 +175,19 @@ T1 = 384.09 K, V1 = 1.152 L, dU = 124.9 J
 
 > [!piege] Ici, pas de Laplace : la transformation est brusque. Laplace donnerait $T_1 \approx 365$ K, ce qui est faux.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le Pr Arroub reprend ses exercices de TD à l'examen : l'exercice 1 de 2022-2023 est l'exercice 2 du TD 1. Chaque exercice des séries 1 et 2 doit pouvoir se refaire sans le corrigé, en 20 minutes.
+
+```etapes
+Refaire sans regarder :: chronomètre en main, au brouillon
+Comparer :: méthode d'abord, puis calcul
+Noter l'erreur :: dans un carnet, pour la relire la veille de l'examen
+Refaire deux jours après :: les exercices ratés seulement
+```
+
+> [!astuce] Les exercices de TD qui ne sont pas encore tombés ont le plus de chances de tomber : vise d'abord ceux-là.
+
 ## S'exercer
 
 ```exercice Refais seul
@@ -245,8 +258,8 @@ Compression adiabatique brusque :: $\Delta U = -P_1(V_1 - V_0)$, pas de Laplace.
 
 ? Avec 200 g de glace à −10 °C dans 200 g d'eau à 50 °C :
 - tout fond
-+ $T_f = 0$ °C, il reste environ 87 g de glace
-- toute l'eau gèle
++ il reste 87 g de glace à 0 °C
+- toute l'eau gèle à 0 °C
 = 41 800 J disponibles < 70 980 J nécessaires.
 
 ? Pour une compression adiabatique **brusque**, on utilise :
@@ -266,4 +279,12 @@ Compression adiabatique brusque :: $\Delta U = -P_1(V_1 - V_0)$, pas de Laplace.
 - 17,8 L
 - 0,178 L
 = $nRT/P$ avec n = 2/28 mol.
+```
+
+## Pour viser 18+
+
+```exercice Glace dans l'eau tiède
+? On met 100 g de glace à 0 °C dans 400 g d'eau à 30 °C ($c = 4\,180$ J·K⁻¹·kg⁻¹, $L_f = 334$ kJ/kg). Température finale, en °C ?
+reponse: 8.02 ~0.05
+= L'eau peut céder 0,4 × 4 180 × 30 = 50 160 J > 33 400 J pour fondre la glace : tout fond. $0{,}4 \times 4\,180(30 - T) = 33\,400 + 0{,}1 \times 4\,180\,T$, donc $T \approx 8{,}02$ °C.
 ```

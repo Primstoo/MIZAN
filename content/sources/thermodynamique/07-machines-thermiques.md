@@ -79,6 +79,22 @@ $$\rho = 1 - a^{1-\gamma}$$
 
 > [!prof] Pour a ≈ 9 et γ = 1,4 : ρ ≈ 58,5 % en théorie, contre ≈ 35 % pour un moteur réel.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de session ordinaire 2022-2023 du Pr Arroub (1 h 30) compte deux exercices : le premier est **exactement l'exercice 2 du TD 1** (forme différentielle de la chaleur, exacte ou non), le second un cycle de gaz parfait (cycle de Brayton, rendement et second principe). Le prof reprend ses exercices de TD et exige des résultats avec unités et trois chiffres significatifs. Les machines thermiques font l'exercice 2 de l'examen : un cycle (Brayton, Beau de Rochas ou Carnot), son rendement en fonction d'un rapport, puis l'application numérique.
+
+```etapes
+Tracer le cycle :: dans le diagramme (P, V), avec le sens de parcours (horaire pour un moteur)
+Chaleurs :: repérer les branches qui échangent de la chaleur et leur signe
+Rendement :: $\rho = \frac{-W}{Q_c}$ pour un moteur, efficacité $e = \frac{Q_f}{W}$ pour un frigo
+Simplifier :: avec Laplace, jusqu'à une formule en a et γ
+Application numérique :: trois chiffres significatifs, comparée au rendement de Carnot
+```
+
+> [!astuce] Repère le rapport donné : rapport de **volumes** (Beau de Rochas) donne $1 - a^{1-\gamma}$, rapport de **pressions** (Brayton) donne $1 - a^{(1-\gamma)/\gamma}$. Le correcteur piège souvent sur ce point.
+
+> [!attention] Ce qui coûte des points : diviser par la chaleur totale au lieu de la chaleur reçue de la source chaude, et trouver un rendement supérieur à celui de Carnot sans s'en étonner.
+
 ## S'exercer
 
 ```exercice Machines
@@ -170,4 +186,24 @@ Rendement de Beau de Rochas :: $\rho = 1 - a^{1-\gamma}$, a = rapport volumétri
 - $Q_c + Q_f = 0$
 - $Q_c/T_c = Q_f/T_f$
 = Égalité de Clausius.
+```
+
+## Pour viser 18+
+
+```exercice Beau de Rochas
+? Rapport volumétrique a = 9 et γ = 1,4. Rendement du cycle ?
+reponse: 0.585 ~0.002
+= $\rho = 1 - a^{1 - \gamma} = 1 - 9^{-0{,}4} \approx 0{,}585$.
+```
+
+```exercice Réfrigérateur de Carnot
+? Réfrigérateur idéal entre −10 °C et 25 °C. Efficacité maximale ?
+reponse: 7.514 ~0.01
+= $e = \frac{T_f}{T_c - T_f} = \frac{263}{35} \approx 7{,}51$ (températures en K, arrondies).
+```
+
+```exercice Pompe à chaleur de Carnot
+? Pompe à chaleur idéale entre 0 °C dehors et 20 °C dedans. Efficacité maximale ?
+reponse: 14.65 ~0.05
+= $e = \frac{T_c}{T_c - T_f} = \frac{293}{20} \approx 14{,}7$. En pratique, on obtient 3 à 4.
 ```

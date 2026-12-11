@@ -81,6 +81,20 @@ Soit **ρ ≈ 44,8 %**.
 
 > [!piege] Ici $a = P_2/P_1$ est un rapport de **pressions** : l'exposant est $(1-\gamma)/\gamma$. Avec un rapport de volumes (Beau de Rochas), c'est $1 - \gamma$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen de 1 h 30 en deux exercices : forme différentielle (environ 40 minutes) puis cycle de gaz parfait (environ 50 minutes). Le barème n'est pas fourni. Consigne du prof : unités et trois chiffres significatifs.
+
+```etapes
+Exercice 1 :: test de Schwarz, conclusion rédigée, puis facteur intégrant
+Exercice 2 :: tableau P, V, T de chaque point avant tout calcul d'énergie
+Rendement :: formule littérale, puis application numérique
+Second principe :: $\oint\frac{\delta Q}{T} = 0$ pour la relation entre températures
+Relecture :: unités et signes de W et Q
+```
+
+> [!astuce] Remplis d'abord le tableau des états (P, V, T aux quatre sommets) : toutes les questions du cycle s'en déduisent, et un tableau juste rapporte des points même si une formule finale manque.
+
 ## S'exercer
 
 ```exercice Entraînement final
@@ -146,15 +160,15 @@ Q d'une isobare en P et V :: $\frac{\gamma}{\gamma-1}P\Delta V$.
 = U = U(T).
 
 ? La relation $T_C/T_B = T_D/T_A$ se démontre avec :
-- le premier principe seul
-+ le second principe ($\oint\delta Q/T = 0$)
+- le premier principe seul, $\Delta U = 0$
++ le second principe
 - la loi de Joule
 = Demandé à la question 4.
 
 ? Pour une isochore d'un gaz parfait :
 + $Q = \Delta U = nC_{V,m}\Delta T$
-- $Q = \Delta H$
-- $Q = 0$
+- $Q = \Delta H = nC_{P,m}\Delta T$
+- $Q = 0$, car $V$ est constant
 = W = 0.
 
 ? Le rendement d'un cycle réel entre deux sources est :
@@ -168,4 +182,18 @@ Q d'une isobare en P et V :: $\frac{\gamma}{\gamma-1}P\Delta V$.
 - un exercice inédit sur l'entropie
 - un exercice sur Van der Waals
 = Revoir les TD est la meilleure préparation.
+```
+
+## Pour viser 18+
+
+```exercice Brayton avec a = 10
+? Cycle de Brayton, rapport de pressions a = 10, γ = 1,4. Rendement ?
+reponse: 0.482 ~0.002
+= $\rho = 1 - a^{(1-\gamma)/\gamma} = 1 - 10^{-0{,}286} \approx 0{,}482$.
+```
+
+```exercice Température après compression
+? Même cycle avec a = 8 : l'air entre à 300 K dans la compression adiabatique AB. Température en B, en K ?
+reponse: 543.4 ~0.5
+= $T_B = T_A\,a^{(\gamma - 1)/\gamma} = 300 \times 8^{0{,}286} \approx 543$ K.
 ```
