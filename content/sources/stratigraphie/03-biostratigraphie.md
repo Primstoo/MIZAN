@@ -56,6 +56,21 @@ Exemples : ammonites (Mésozoïque), graptolites (Paléozoïque inférieur), tri
 
 On relie deux coupes éloignées en reconnaissant les mêmes biozones. Les limites de biozones sont des lignes de temps, contrairement aux limites de formations.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles du Pr Rhalmi (1 h, BCG S3 section A) sont des contrôles de cours : des définitions (souvent 5 points pour 10 termes), des questions d'explication et des questions de synthèse notées sur 5 points. Les sujets 2015-2016 et 2019-2020 sont corrigés dans le dernier chapitre. Au contrôle 2019-2020, la différence entre étude biostratigraphique et étude paléoécologique valait 5 points. On attend aussi les qualités d'un bon fossile stratigraphique et les types de biozones.
+
+```etapes
+Bon fossile stratigraphique :: évolution rapide, large répartition géographique, abondant, facile à reconnaître
+Biozones :: extension (durée d'un taxon), intervalle (entre deux événements), association, abondance (acmé)
+Corréler :: reconnaître les mêmes biozones dans deux coupes éloignées
+Opposer :: biostratigraphie = dater et corréler ; paléoécologie = reconstituer le milieu
+```
+
+> [!astuce] Les ammonites et les foraminifères planctoniques sont les deux exemples à citer pour un bon fossile stratigraphique : évolution rapide et vie en pleine eau, donc répartition mondiale.
+
+> [!attention] Ce qui coûte des points : citer un fossile de faciès (corail, qui dépend du milieu) comme bon fossile stratigraphique, et confondre zone d'extension et zone d'intervalle.
+
 ## S'exercer
 
 ```exercice Contrôle 2019-2020
@@ -107,8 +122,8 @@ Corrélation :: Mise en équivalence d'âge de couches éloignées.
 
 ? Une zone d'acmé correspond :
 + au maximum d'abondance d'un taxon
-- à son apparition
-- à son extinction
+- à l'apparition du taxon
+- à l'extinction du taxon
 = Abondance.
 
 ? Les limites de biozones sont :
@@ -125,8 +140,8 @@ Corrélation :: Mise en équivalence d'âge de couches éloignées.
 
 ? Les foraminifères planctoniques sont utiles car :
 + abondants et largement répandus
-- très grands
-- terrestres
+- très grands et visibles à l'œil nu
+- terrestres et liés aux sols
 = Microfossiles marins.
 
 ? La paléoécologie reconstitue :
@@ -134,4 +149,18 @@ Corrélation :: Mise en équivalence d'âge de couches éloignées.
 - l'âge en années
 - l'ordre des couches
 = Environnement.
+```
+
+## Pour viser 18+
+
+```exercice Zone d'extension
+? L'espèce B a vécu de 8 Ma à 3 Ma. Combien de millions d'années dure sa zone d'extension ?
+reponse: 5
+= La zone d'extension couvre toute la durée du taxon : 8 − 3 = 5 Ma.
+```
+
+```exercice Coexistence de deux espèces
+? L'espèce A a vécu de 10 Ma à 6 Ma, l'espèce B de 8 Ma à 3 Ma. Combien de millions d'années dure leur coexistence ?
+reponse: 2
+= Elles vivent ensemble de 8 Ma (apparition de B) à 6 Ma (disparition de A) : 2 Ma. C'est un intervalle bien plus précis que chacune des deux zones d'extension.
 ```

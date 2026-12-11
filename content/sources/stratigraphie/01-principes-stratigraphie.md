@@ -50,6 +50,22 @@ Une **discordance angulaire** montre : dépôt, déformation, érosion, puis nou
 
 Transgression : la mer avance sur le continent, les dépôts deviennent plus marins vers le haut. Régression : la mer recule, les dépôts deviennent plus continentaux.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles du Pr Rhalmi (1 h, BCG S3 section A) sont des contrôles de cours : des définitions (souvent 5 points pour 10 termes), des questions d'explication et des questions de synthèse notées sur 5 points. Les sujets 2015-2016 et 2019-2020 sont corrigés dans le dernier chapitre. Les principes servent dans toute question de chronologie relative : ordonner des événements sur une coupe (dépôts, plis, failles, érosion, intrusion).
+
+```etapes
+Superposition :: le bas est plus ancien, à condition que la série ne soit pas renversée
+Recoupement :: ce qui coupe (faille, filon) est plus récent que ce qui est coupé
+Inclusion :: un élément inclus (galet, enclave) est plus ancien que la roche qui l'enferme
+Continuité :: une même couche a le même âge sur toute son étendue
+Rédiger :: écrire les événements du plus ancien au plus récent, en citant le principe utilisé à chaque étape
+```
+
+> [!astuce] Sur une coupe, commence par repérer les **discordances** : chacune sépare l'histoire en deux blocs et cache un épisode d'érosion (souvent précédé d'une déformation). Ensuite seulement, ordonne les couches de chaque bloc.
+
+> [!attention] Ce qui coûte des points : appliquer la superposition à une série renversée sans vérifier la polarité (figures sédimentaires, fossiles en position de vie), et oublier l'érosion avant un dépôt discordant.
+
 ## S'exercer
 
 ```exercice Application
@@ -92,14 +108,14 @@ Transgression :: Avancée de la mer sur le continent.
 
 ? Le principe d'inclusion :
 + l'inclus est plus ancien que l'encaissant
-- l'inclus est plus récent
-- ils ont le même âge
+- l'inclus est plus récent, car il a été apporté après
+- ils ont le même âge, car ils sont pris ensemble
 = Galets.
 
 ? L'actualisme signifie :
 + les processus actuels expliquent le passé
-- tout est récent
-- les fossiles sont actuels
+- les roches se sont toutes formées récemment
+- les fossiles appartiennent à des espèces actuelles
 = Lyell.
 
 ? Une lacune correspond à :
@@ -116,8 +132,8 @@ Transgression :: Avancée de la mer sur le continent.
 
 ? Avant d'appliquer la superposition, il faut vérifier :
 + que la série n'est pas renversée
-- la couleur
-- la température
+- que les couches ont la même couleur
+- la température de dépôt de chaque couche
 = Polarité.
 
 ? L'identité paléontologique sert à :
@@ -128,7 +144,21 @@ Transgression :: Avancée de la mer sur le continent.
 
 ? Le principe d'horizontalité concerne :
 + le dépôt initial des couches
-- les failles
-- les plis
+- les failles qui recoupent la série
+- les plis formés pendant la tectonique
 = Avant déformation.
+```
+
+## Pour viser 18+
+
+```exercice Recoupement
+? Une coupe montre quatre couches A (en bas), B, C puis D. Une faille coupe A, B et C, et la couche D la recouvre sans être décalée. Combien de couches sont plus anciennes que la faille ?
+reponse: 3
+= A, B et C sont coupées, donc antérieures (recoupement). D recouvre la faille intacte, donc elle est postérieure.
+```
+
+```exercice Durée de dépôt
+? Une série de 10 m s'est déposée à 2 cm par millier d'années, sans lacune ni tassement. Combien de milliers d'années a duré le dépôt ?
+reponse: 500
+= 10 m = 1 000 cm, et 1 000 ÷ 2 = 500 milliers d'années. En réalité, le tassement et les lacunes rendent ce calcul approximatif.
 ```

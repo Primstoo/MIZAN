@@ -41,6 +41,19 @@ Les questions qui reviennent dans les contrôles du Pr Rhalmi (2015-2016, 2017-2
 
 > [!astuce] Pour une question de synthèse à 5 points, vise 5 idées : une par point, chacune avec un exemple.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles se ressemblent d'une année à l'autre : une série de définitions, puis des questions d'explication ou de synthèse. Les définitions de la fossilisation et les causes des crises sont les questions les plus sûres.
+
+```etapes
+Définitions :: 10 termes environ à 0,5 point : une phrase et un exemple chacun, 2 minutes par terme au plus
+Explication :: définir, puis développer avec deux exemples
+Synthèse sur 5 points :: cinq idées distinctes, chacune illustrée
+Relire :: un terme oublié coûte autant qu'un terme faux : réponds à tout, même brièvement
+```
+
+> [!astuce] En 1 h, garde 15 minutes pour les définitions et partage le reste entre les questions longues selon leur barème.
+
 ## QCM d'entraînement
 
 ```qcm
@@ -88,8 +101,8 @@ Les questions qui reviennent dans les contrôles du Pr Rhalmi (2015-2016, 2017-2
 
 ? L'actualisme sert à :
 + interpréter les fossiles par comparaison avec l'actuel
-- dater en années
-- classer les roches
+- dater une roche en années absolues
+- classer les roches selon leur dureté
 = Principe de Lyell.
 
 ? Le volcanisme des trapps est :
@@ -103,4 +116,18 @@ Les questions qui reviennent dans les contrôles du Pr Rhalmi (2015-2016, 2017-2
 - est fixé
 - vit dans le sédiment
 = Charognard.
+```
+
+## Pour viser 18+
+
+```exercice Valeur d'une définition
+? Au contrôle 2015-2016, cinq définitions valent 5 points. Combien vaut chaque définition ?
+reponse: 1
+= 5 points ÷ 5 termes = 1 point par terme. Une phrase précise et un exemple suffisent à l'obtenir en entier.
+```
+
+```exercice Idées pour une synthèse
+? Pour une question de synthèse notée sur 5 points, combien d'idées distinctes faut-il viser au minimum, selon la règle « une idée par point » ?
+reponse: 5
+= Une idée illustrée par point. Le correcteur compte les idées justes : 3 idées bien développées plafonnent souvent à 3 points.
 ```

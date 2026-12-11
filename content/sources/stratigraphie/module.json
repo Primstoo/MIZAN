@@ -8,6 +8,28 @@
   "resume": "Stratigraphie, lithostratigraphie, biostratigraphie, fossilisation et paléoécologie pour la filière BCG, avec les contrôles corrigés du Pr Rhalmi.",
   "conventions": "Module de la FST Béni Mellal, BCG S3, Département des Sciences de la Terre : demi-module Stratigraphie (chapitres 1 Stratigraphie, 2 Lithostratigraphie, 3 Biostratigraphie, 2020-2021) et demi-module Paléontologie et paléoécologie (Pr Mohamed Rhalmi). Les contrôles de paléontologie (1 h) demandent des définitions courtes et des questions de synthèse.",
   "intro": "Ce module suit **les chapitres de stratigraphie 2020-2021** et **le cours de paléontologie et paléoécologie**, puis **les contrôles du Pr Rhalmi corrigés** (2015 à 2021).\n\n**Comment l'utiliser**\n\n1. Apprends les définitions par cœur : elles valent la moitié des points.\n2. Pour les questions de synthèse, suis les étapes données dans chaque chapitre.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n\n**À vérifier** : plusieurs cours de paléontologie et l'examen 2022 sont des scans non lus ; les réponses des contrôles sont rédigées par nous.",
+  "examen": {
+    "source": "Contrôles de paléontologie BCG S3 section A (2015-2016 et 2019-2020), Pr Rhalmi",
+    "duree": "1 h",
+    "documents": "aucun",
+    "repartition": {
+      "définitions (fossilisation, vocabulaire)": 35,
+      "questions d'explication": 30,
+      "synthèse (biostratigraphie, paléoécologie, crises)": 35
+    },
+    "types": [
+      "définitions avec exemple",
+      "question d'explication",
+      "question de synthèse sur 5 points"
+    ],
+    "pieges": [
+      "définition sans exemple",
+      "perminéralisation confondue avec épigénie",
+      "fossile de faciès pris pour un fossile stratigraphique",
+      "crise Crétacé-Tertiaire réduite à la météorite"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-principes-stratigraphie.md",
     "02-lithostratigraphie.md",
