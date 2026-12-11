@@ -47,6 +47,14 @@ Dans la matrice mitochondriale, l'acide gras activé (acyl-CoA) est coupé de 2 
 
 Synthèse à partir d'acétyl-CoA ; étape limitante : **HMG-CoA réductase** (cible des statines). Le cholestérol libre intracellulaire : inhibe l'HMG-CoA réductase, réduit la synthèse des récepteurs LDL, stimule son estérification (stockage en stérides).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen 2020 : la question 13 (5 phrases) déroule la logique du jeûne, de l'oxaloacétate jusqu'aux corps cétoniques, et la question 14 (3 phrases) la régulation du cholestérol libre. Dans notre corrigé, les huit réponses de ces deux questions sont « oui » : connaître la logique suffit.
+
+> [!retenir] Le cholestérol libre intracellulaire fait trois choses : il **inhibe** l'HMG-CoA réductase, il **réduit** les récepteurs LDL, il **stimule** son estérification. Toute phrase qui dit qu'il stimule sa propre synthèse est fausse.
+
+> [!astuce] Un acide gras pair à n carbones donne n/2 acétyl-CoA en n/2 − 1 tours de β-oxydation : le dernier tour libère deux acétyl-CoA d'un coup.
+
 ## S'exercer
 
 ```exercice Application
@@ -129,4 +137,17 @@ Statines :: Inhibiteurs de l'HMG-CoA réductase.
 - la β-oxydation
 - la synthèse d'ADN
 = Fabrication de glucose.
+```
+
+## Pour viser 18+
+
+```exercice
+? Combien de tours de β-oxydation faut-il pour dégrader complètement le palmitate (16 carbones) ?
+indice: Chaque tour enlève 2 carbones, et le dernier tour coupe un fragment à 4 carbones en deux acétyl-CoA.
+reponse: 7
+= 16/2 − 1 = 7 tours. Ils produisent 7 NADH, 7 FADH₂ et 8 acétyl-CoA.
+? Combien d'acétyl-CoA donne la β-oxydation complète du palmitate ?
+indice: Un acétyl-CoA porte 2 carbones.
+reponse: 8
+= 16/2 = 8 acétyl-CoA. À jeun, faute d'oxaloacétate, une partie de ces acétyl-CoA part vers les corps cétoniques au lieu du cycle de Krebs.
 ```

@@ -46,6 +46,16 @@ Il faut reconnaître une fonction aldéhyde (−CHO), cétone (C=O dans la chaî
 
 L'ATP = adénine + ribose + 3 phosphates. Ses liaisons phosphoanhydride libèrent ≈ 30,5 kJ/mol à l'hydrolyse (ATP → ADP + Pi).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen de biochimie métabolique de septembre 2020 (1 h, réponses oui ou non) ne pose pas de question directe sur la structure des glucides et des lipides. Ce chapitre sert de vocabulaire pour tout le reste : acétyl-CoA, acides gras, cholestérol, ATP.
+
+> [!retenir] Les trois familles de lipides à reconnaître d'un coup d'œil : **triglycérides** (glycérol + 3 acides gras, réserve), **phospholipides** (membranes), **stérides et stérols** (cholestérol). Le cholestérol se stocke sous forme estérifiée.
+
+> [!astuce] Pour compter les stéréoisomères d'un ose, compte ses carbones asymétriques n : il y a 2 puissance n stéréoisomères. Un aldohexose (glucose) a 4 carbones asymétriques, donc 16 stéréoisomères.
+
+> [!piege] Confondre l'ATP, réserve d'énergie immédiate, et les triglycérides, réserve de long terme. L'ATP ne se stocke pas : il se renouvelle en permanence.
+
 ## S'exercer
 
 ```exercice Application
@@ -127,4 +137,17 @@ ATP → ADP + Pi :: ≈ −30,5 kJ/mol.
 - un lipide
 - une protéine
 = Carapaces, champignons.
+```
+
+## Pour viser 18+
+
+```exercice
+? Combien de stéréoisomères possède un aldohexose comme le glucose, qui a 4 carbones asymétriques ?
+indice: Chaque carbone asymétrique a deux configurations possibles.
+reponse: 16
+= 2 × 2 × 2 × 2 = 16 : 8 de la série D (dont le D-glucose) et 8 de la série L.
+? Combien de liaisons ester contient un triglycéride ?
+indice: Le glycérol porte trois fonctions alcool.
+reponse: 3
+= Chaque fonction alcool du glycérol est estérifiée par un acide gras : 3 liaisons ester. Les lipases les coupent pour libérer les acides gras à jeun.
 ```

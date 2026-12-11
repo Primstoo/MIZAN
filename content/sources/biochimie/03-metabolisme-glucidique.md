@@ -45,6 +45,16 @@ Il faut savoir que NAD⁺ capte des électrons et devient NADH.
 
 Phase claire (thylakoïdes) : la lumière produit ATP et NADPH, l'eau est oxydée et libère O₂. Cycle de Calvin (stroma) : le CO₂ est fixé en glucides. Elle produit la biomasse, régénère l'O₂ et consomme du CO₂. L'activité humaine augmente le CO₂ ; plus de végétation le diminue. Le trou de la couche d'ozone est dû surtout aux CFC, pas au CO₂.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen 2020 : la question 10 place la glycolyse (réponse : cytosol, pas mitochondrie), la question 12 porte sur les conditions du couplage énergétique et la question 15 sur la photosynthèse (6 phrases, dont le piège CO₂ et couche d'ozone).
+
+> [!retenir] Couplage : **ΔG global < 0** et une **enzyme spécifique** qui réalise les deux réactions ensemble. « Un produit indispensable » n'est pas une condition.
+
+> [!astuce] Pour un bilan, écris une ligne par compartiment : cytosol (glycolyse), matrice (pyruvate déshydrogénase, Krebs), membrane interne (chaîne respiratoire). La moitié des pièges oui/non jouent sur le lieu.
+
+> [!piege] Le trou de la couche d'ozone est causé surtout par les CFC ; le CO₂ est un gaz à effet de serre. L'examen 2020 mélange les deux dans une même question.
+
 ## S'exercer
 
 ```exercice Application
@@ -127,4 +137,13 @@ Ozone et CO₂ :: Le trou d'ozone vient surtout des CFC, pas du CO₂.
 - augmente le CO₂
 - n'a aucun effet
 = Puits de carbone.
+```
+
+## Pour viser 18+
+
+```exercice
+? Glucose + Pi → glucose-6-phosphate a un ΔG°' de +13,8 kJ/mol. On la couple à l'hydrolyse de l'ATP (ΔG°' = −30,5 kJ/mol). Quel est le ΔG°' global, en kJ/mol ?
+indice: Les ΔG°' des réactions couplées s'additionnent.
+reponse: -16.7 ~0.1
+= +13,8 − 30,5 = −16,7 kJ/mol : négatif, la réaction couplée (catalysée par l'hexokinase) devient possible. C'est l'exemple type de la condition « ΔG global < 0 ».
 ```

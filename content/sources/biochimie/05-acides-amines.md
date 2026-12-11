@@ -47,6 +47,14 @@ Glutamate déshydrogénase : α-cétoglutarate + NH₄⁺ + NAD(P)H ⇄ glutamat
 4. Le squelette carboné rejoint Krebs ou la néoglucogenèse.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2020 n'a pas de question sur les acides aminés. Le chapitre reste au programme : prépare les deux réactions qui se jugent facilement en oui/non, la transamination et le cycle de l'urée.
+
+> [!retenir] Transamination : le groupement amine passe d'un acide aminé à un acide α-cétonique, avec le **phosphate de pyridoxal** (vitamine B6) comme coenzyme. Rien n'est libéré sous forme d'ammoniac.
+
+> [!astuce] Une molécule d'urée évacue **deux** atomes d'azote : l'un vient de l'ammoniac (via le carbamyl-phosphate), l'autre de l'aspartate.
+
 ## S'exercer
 
 ```exercice TD
@@ -101,8 +109,8 @@ Coenzyme des aminotransférases :: Phosphate de pyridoxal (vitamine B6).
 
 ? Coenzyme des aminotransférases :
 + phosphate de pyridoxal
-- NAD⁺
-- ATP
+- NAD⁺ (dérivé de la vitamine B3)
+- biotine (vitamine B8)
 = Vitamine B6.
 
 ? L'ammoniac libre est :
@@ -128,4 +136,13 @@ Coenzyme des aminotransférases :: Phosphate de pyridoxal (vitamine B6).
 - le nombre de carbones
 - l'ADN
 = Échange NH₂ / C=O.
+```
+
+## Pour viser 18+
+
+```exercice
+? Combien d'atomes d'azote une molécule d'urée permet-elle d'éliminer ?
+indice: Formule de l'urée : CO(NH₂)₂.
+reponse: 2
+= Deux groupements NH₂, donc 2 atomes d'azote : un apporté par le carbamyl-phosphate, l'autre par l'aspartate dans le cycle de l'urée.
 ```

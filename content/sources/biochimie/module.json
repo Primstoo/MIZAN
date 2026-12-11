@@ -8,6 +8,36 @@
   "resume": "Biochimie de la filière BCG : glucides et lipides, enzymologie, bioénergétique et métabolisme glucidique, métabolisme des lipides, métabolisme des acides aminés, avec l'examen de septembre 2020 corrigé.",
   "conventions": "Modules Biochimie structurale et Biochimie métabolique (Pr N. Elabbadi), BCG S4, FST Béni Mellal, 2021. L'examen de biochimie métabolique (1 h) se répond par oui ou non. Notations : ΔG°', Km, Vmax, NAD⁺/NADH, FAD/FADH₂. Les cours au format PowerPoint et Word n'ont pas été lus ; le plan suit les PDF fournis.",
   "intro": "Ce module couvre **la biochimie structurale** (glucides, lipides) et **la biochimie métabolique** du Pr Elabbadi (enzymes, glucides, lipides, acides aminés), puis **l'examen de septembre 2020 corrigé**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et retiens le bilan de chaque voie : où, quoi au départ, quoi à l'arrivée, combien d'ATP.\n2. Pour les oui/non, une seule erreur dans la phrase la rend fausse.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n\n**À vérifier** : le cours est rédigé par nous ; les supports structuraux fournis sont surtout des scans et des diaporamas.",
+  "examen": {
+    "source": "sujet de Biochimie métabolique de septembre 2020 (Pr Elabbadi)",
+    "duree": "1 h",
+    "documents": "interdits",
+    "repartition": {
+      "enzymologie (propriétés, cinétique, inhibitions)": 39,
+      "photosynthèse et environnement": 21,
+      "jeûne et corps cétoniques": 18,
+      "couplage énergétique": 11,
+      "régulation du cholestérol": 11
+    },
+    "types": [
+      "juger par oui ou non une propriété des enzymes (ΔG, Kéq, Ea, structure)",
+      "effet d'un inhibiteur sur Km et Vmax",
+      "lieu d'une voie métabolique (cytosol ou mitochondrie)",
+      "conditions d'un couplage énergétique",
+      "enchaînement du jeûne : oxaloacétate, néoglucogenèse, corps cétoniques",
+      "effets du cholestérol libre intracellulaire",
+      "rôles de la photosynthèse et causes du trou de la couche d'ozone"
+    ],
+    "pieges": [
+      "croire qu'une enzyme change ΔG ou la constante d'équilibre",
+      "placer la glycolyse dans la mitochondrie",
+      "dire que le froid réduit l'énergie d'activation",
+      "exiger un ΔG global positif pour un couplage",
+      "attribuer le trou de la couche d'ozone au CO₂",
+      "croire que le cholestérol stimule sa propre synthèse"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-glucides-lipides.md",
     "02-enzymologie.md",

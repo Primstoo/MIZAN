@@ -54,6 +54,21 @@ v = Vmax·[S] / (Km + [S]). Km est la concentration de substrat qui donne la moi
 *Incompétitive, le complexe ES, diminue, diminue
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les questions 1 à 11 de l'examen 2020 portent sur ce chapitre : **11 réponses sur 28**, la plus grosse part du sujet. Ce sont des phrases à juger vraies ou fausses : « une enzyme change la constante d'équilibre », « un inhibiteur non compétitif change le Km »…
+
+```etapes Juger une phrase oui/non sur une enzyme
+Repère le mot clé :: ΔG, Kéq, Ea, Km, Vmax, structure.
+Compare à la grille :: l'enzyme change seulement la **vitesse** (Ea), jamais l'équilibre (ΔG, Kéq).
+Cherche le détail faux :: un seul mot (mitochondrie au lieu de cytosol, toujours au lieu de parfois) rend la phrase fausse.
+Réponds :: oui ou non, puis justifie en une ligne si l'énoncé le demande.
+```
+
+> [!retenir] Inhibition compétitive : **Km augmente**, Vmax inchangée. Non compétitive : Km inchangé, **Vmax diminue**. Incompétitive : les deux diminuent.
+
+> [!astuce] Avec Lineweaver-Burk (1/v en fonction de 1/[S]), l'ordonnée à l'origine vaut 1/Vmax et l'abscisse à l'origine vaut −1/Km. Les inhibiteurs compétitifs font tourner la droite autour de 1/Vmax : toutes les droites se croisent sur l'axe vertical.
+
 ## S'exercer
 
 ```exercice Examen 2020
@@ -115,6 +130,7 @@ Inhibition non compétitive :: Km inchangé, Vmax diminue.
 ? Une enzyme native a toujours une structure quaternaire :
 - oui
 + non
+- oui, dès qu'elle est catalytiquement active
 = Seulement si plusieurs sous-unités.
 
 ? À [S] très grand, v tend vers :
@@ -134,4 +150,21 @@ Inhibition non compétitive :: Km inchangé, Vmax diminue.
 - le gène de l'enzyme
 - le produit
 = Spécificité.
+```
+
+## Pour viser 18+
+
+```exercice
+? Une enzyme a Vmax = 100 µmol/min et Km = 2 mM. Quelle est la vitesse v, en µmol/min, pour [S] = 6 mM ?
+indice: v = Vmax × [S] / (Km + [S]).
+reponse: 75
+= v = 100 × 6 / (2 + 6) = 75 µmol/min. Repère : à [S] = Km, v = Vmax/2 ; à [S] = 3 Km, v = 3/4 de Vmax ; à [S] = 9 Km, v = 90 % de Vmax.
+? Même enzyme (Km = 2 mM). On ajoute un inhibiteur compétitif à [I] = 10 mM, avec Ki = 5 mM. Quel est le Km apparent, en mM ?
+indice: Km apparent = Km × (1 + [I] / Ki).
+reponse: 6
+= Km apparent = 2 × (1 + 10/5) = 6 mM : il faut trois fois plus de substrat pour atteindre Vmax/2. Vmax reste 100, car beaucoup de substrat chasse l'inhibiteur du site actif.
+? Sur une droite de Lineweaver-Burk, l'ordonnée à l'origine vaut 0,02 min/µmol. Quelle est la Vmax, en µmol/min ?
+indice: L'ordonnée à l'origine est 1/Vmax.
+reponse: 50
+= Vmax = 1 / 0,02 = 50 µmol/min. Si l'abscisse à l'origine vaut −0,5 mM⁻¹, alors Km = 1/0,5 = 2 mM.
 ```
