@@ -147,6 +147,21 @@ OK
 
 > [!retenir] printf : valeurs. scanf : adresses (`&`). `double` → `%lf` en lecture. getchar → `int`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] À l'examen blanc, l'exercice D demande ce qu'affiche un `printf` avec largeur, précision et alignement, et la question de cours demande pourquoi `&` dans `scanf`. Ce sont des points rapides si tu connais trois règles.
+
+```etapes
+Largeur :: `%5.2f` réserve 5 colonnes au total, point et décimales compris, alignement à droite
+Alignement à gauche :: le signe `-` (`%-3d`) colle le nombre à gauche et complète par des espaces
+Conversion :: `%c` avec un entier affiche le caractère de ce code, `%x` l'hexadécimal, `%o` l'octal
+scanf :: `&` devant les variables simples, rien devant un tableau ou une chaîne
+```
+
+> [!astuce] Pour un affichage à donner, écris la sortie case par case sous un quadrillage : un espace oublié se voit tout de suite.
+
+> [!attention] Ce qui coûte des points : `&` devant un nom de tableau dans `scanf("%s", ...)`, et `%f` dans `scanf` pour un `double` (il faut `%lf`).
+
 ## S'exercer
 
 ```exercice Prévoir un affichage
@@ -208,13 +223,13 @@ Que vaut EOF en général ? :: −1
 ? `printf("%x", 255)` affiche :
 - 377
 + ff
-- FF
-= %x : hexadécimal en minuscules.
+- 0xff
+= %x : hexadécimal en minuscules, sans préfixe 0x (il faut %#x pour l'avoir).
 
 ? Pourquoi `&` devant une variable dans scanf ?
-- Pour l'afficher
+- Pour afficher la variable après la lecture
 + scanf a besoin de son adresse pour y écrire
-- C'est facultatif
+- C'est facultatif, le compilateur l'ajoute
 = Le passage se fait par valeur : seule l'adresse permet de modifier la variable.
 
 ? Quel type de retour a getchar() ?
@@ -226,7 +241,7 @@ Que vaut EOF en général ? :: −1
 ? `printf("%c", 66)` affiche :
 - 66
 + B
-- b
+- b (en minuscule)
 = 66 est le code ASCII de 'B'.
 
 ? `printf("[%5.0f]", 100.123)` affiche :
@@ -240,4 +255,24 @@ Que vaut EOF en général ? :: −1
 + 15678
 - 1567
 = Le cours se trompe (615678) ; le bon produit est 15678.
+```
+
+## Pour viser 18+
+
+```exercice Valeur de printf
+? `int r = printf("abc");` Que vaut r ?
+reponse: 3
+= printf renvoie le nombre de caractères écrits : 3.
+```
+
+```exercice Octal
+? Qu'affiche `printf("%o", 8);` ?
+reponse: 10
+= 8 s'écrit 10 en base 8.
+```
+
+```exercice Largeur
+? Combien de caractères écrit `printf("%5.2f", 3.14159);` ?
+reponse: 5
+= « 3.14 » fait 4 caractères, complété à 5 par un espace à gauche : ` 3.14` (vérifié avec gcc).
 ```

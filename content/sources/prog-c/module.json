@@ -8,6 +8,35 @@
   "resume": "Le langage C du Pr Safi : types, opérateurs, tests et boucles, printf/scanf, fonctions, tableaux et pointeurs, avec TD 1-2, TP 2 à 5 et l'examen blanc corrigés.",
   "conventions": "Cours « Programmation en Langage C » du Pr Said Safi (S3, FSABM, 2025-2026), 7 chapitres : environnement et types, opérateurs, structures de contrôle, lecture/écriture (printf, scanf, getchar), fonctions et classes de variables, tableaux 1D/2D, pointeurs. Le prof écrit souvent main() ou void main() (style ancien) : dans les corrigés on écrit int main(void) avec return 0. Le cours suppose parfois int sur 2 octets (ancien Turbo C) : sur les compilateurs actuels (gcc, Code::Blocks) int fait 4 octets. Notations du prof : iCompteur, iSomme, fct, echange, fact, A[I], P = A, *(P+i), formalisme tableau / formalisme pointeur. Tous les programmes affichés ont été compilés avec gcc et exécutés. Les structures (struct) et l'allocation dynamique ne sont qu'évoquées dans le cours (malloc, free) mais demandées en TP3/TP4.",
   "intro": "Ce module suit **les 7 chapitres du polycopié du Pr Safi**, puis corrige les **TD 1 et 2**, les **TP 2 à 5** et son **examen blanc (1 h 30)**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre : chaque idée a un schéma ou un pas-à-pas.\n2. Recopie les programmes et compile-les (Code::Blocks, ou `gcc prog.c -o prog`). Lire du C ne suffit pas.\n3. Fais le QCM : **8/10 = chapitre maîtrisé**.\n4. Le tuteur (en bas à droite) répond à tes questions.\n\n**Ce qui est sûr** : le plan et les exemples viennent du cours ; tous les programmes ont été compilés et exécutés.\n**À vérifier** : le barème de l'examen. Le corrigé manuscrit du TD qui circule contient des erreurs : elles sont signalées au chapitre « TD et TP corrigés ».",
+  "examen": {
+    "source": "examen blanc distribué par le Pr Safi avec les TP (1 h 30, quatre exercices) ; aucun sujet officiel reçu",
+    "duree": "1 h 30",
+    "documents": "non précisé",
+    "repartition": {
+      "questions de cours (pointeur, = et ==, & dans scanf, statique et dynamique)": 25,
+      "fonction sur un tableau avec pointeurs (somme, minimum et maximum)": 25,
+      "chaînes sans strlen (voyelles et consonnes)": 25,
+      "fonction de comptage (occurrences) et son appel dans main": 25
+    },
+    "types": [
+      "différence entre pointeur et adresse",
+      "évaluer une expression avec ++, +=, %, && et l'opérateur ternaire",
+      "écrire une fonction sur un tableau et son appel depuis main",
+      "parcourir une chaîne jusqu'à '\\0' sans strlen",
+      "trace d'instructions sur un tableau avec *p++",
+      "affichage printf avec largeur, précision et alignement"
+    ],
+    "pieges": [
+      "void main au lieu de int main(void)",
+      "if (a = b) au lieu de if (a == b)",
+      "& devant un nom de tableau dans scanf",
+      "moyenne de deux int sans conversion en float",
+      "boucle jusqu'à i <= n qui lit une case de trop",
+      "maximum initialisé à 0",
+      "pointeur utilisé sans être initialisé"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-bases-types.md",
     "02-operateurs.md",

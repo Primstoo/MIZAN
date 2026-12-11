@@ -181,6 +181,21 @@ int main(void)
 
 > [!retenir] Prototype avant `main`, `return` arrête la fonction, passage par valeur (copie), `static` = mémoire permanente mais portée locale, récursivité = cas d'arrêt obligatoire.
 
+## Ce qui tombe à l'examen
+
+> [!prof] À l'examen blanc, les exercices II et IV demandent d'écrire une fonction sur un tableau (somme par pointeur, nombre d'occurrences) **et** l'appel depuis `main`. Le TP 2 ajoute `max2` et les statistiques. C'est la partie la plus payante de la copie.
+
+```etapes
+En-tête :: type de retour, nom, paramètres typés (`int t[], int n`)
+Corps :: variables locales initialisées, boucle, `return` du résultat
+Prototype :: placé avant `main` si la fonction est écrite après
+Appel :: dans `main`, avec les bons arguments et le résultat récupéré dans une variable
+```
+
+> [!astuce] Avant d'écrire une fonction, écris son appel : `int s = somme(t, n);`. L'appel te dit le type de retour et les paramètres, la fonction s'écrit ensuite toute seule.
+
+> [!attention] Ce qui coûte des points : oublier l'appel dans `main`, oublier `return`, et croire qu'une fonction peut modifier une variable passée par valeur (il faut un pointeur, chapitre 7).
+
 ## S'exercer
 
 ```exercice TP 2 · Exercice III
@@ -234,9 +249,9 @@ Condition indispensable d'une récursion ? :: Un cas d'arrêt
 = Comme les globales, les static sont initialisées à 0.
 
 ? Que fait `return` au milieu d'une fonction ?
-- Rien, on continue
+- Rien, la fonction continue jusqu'à la fin
 + Renvoie la valeur et quitte la fonction
-- Quitte le programme
+- Arrête tout le programme immédiatement
 = return interrompt la fonction.
 
 ? `float tirage(void)` est une fonction :
@@ -259,8 +274,8 @@ Condition indispensable d'une récursion ? :: Un cas d'arrêt
 
 ? Pourquoi `#include <math.h>` avant `sqrt` ?
 + Pour que le compilateur connaisse son prototype (double)
-- Pour accélérer le programme
-- Ce n'est pas utile
+- Pour que le programme s'exécute plus vite
+- Ce n'est pas utile, sqrt est dans le langage
 = Sans prototype, le compilateur suppose un résultat int.
 
 ? Une locale portant le même nom qu'une globale :
@@ -274,4 +289,30 @@ Condition indispensable d'une récursion ? :: Un cas d'arrêt
 + Converti en int
 - Laissé en float
 = Le prototype impose les conversions (ici dégradante).
+```
+
+## Pour viser 18+
+
+```exercice Récursivité
+? `int f(int n) { return n <= 1 ? 1 : n * f(n - 1); }` Que vaut `f(5)` ?
+reponse: 120
+= 5 × 4 × 3 × 2 × 1 = 120.
+```
+
+```exercice Variable statique
+? `int compte(void) { static int c = 0; return ++c; }` est appelée trois fois. Que renvoie le troisième appel ?
+reponse: 3
+= `static` garde c entre les appels : 1, 2, puis 3.
+```
+
+```exercice Passage par valeur
+? `void inc(int x) { x++; }` puis `int a = 4; inc(a);` Que vaut a ?
+reponse: 4
+= La fonction reçoit une copie : a ne change pas.
+```
+
+```exercice Fibonacci
+? `int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }` Que vaut `fib(7)` ?
+reponse: 13
+= 0, 1, 1, 2, 3, 5, 8, 13 : fib(7) = 13.
 ```

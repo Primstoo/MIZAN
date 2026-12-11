@@ -170,6 +170,21 @@ int main(void)
 
 > [!retenir] Nombre de tours connu → `for`. Condition testée avant → `while`. Saisie à contrôler (au moins une fois) → `do … while`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Sans annale officielle, les boucles tombent sous deux formes dans le TD 2 et l'examen blanc : calculer une somme ou une suite (méthode de Héron, somme des n premiers termes) et parcourir un tableau ou une chaîne. Une boucle juste sur papier vaut la majorité des points de l'exercice.
+
+```etapes
+Initialiser :: la somme à 0, le produit à 1, le compteur à 0, avant la boucle
+Choisir la boucle :: `for` si on connaît le nombre de tours, `while` sinon, `do while` si on doit passer au moins une fois (saisie contrôlée)
+Condition d'arrêt :: tester sur les deux bornes (premier et dernier tour)
+Tracer :: dérouler les 3 premiers tours à la main dans un tableau
+```
+
+> [!astuce] Pour une saisie contrôlée (« redemander tant que la valeur est négative »), le réflexe est `do { scanf(...); } while (x < 0);` : c'est la seule boucle qui lit au moins une fois.
+
+> [!attention] Ce qui coûte des points : un `;` après `for (...)` ou `while (...)` (la boucle tourne à vide), un `break` oublié dans un `switch`, et une somme non initialisée.
+
 ## S'exercer
 
 ```exercice TD 2 · Exercice I (signe d'un produit)
@@ -254,9 +269,9 @@ Que peut suivre `case` ? :: Une constante entière ou caractère
 = Sans accolades, le if ne contrôle qu'une instruction.
 
 ? `switch` peut tester :
-- Un intervalle comme 10..20
+- Un intervalle de valeurs comme 10..20
 + Des valeurs constantes entières ou caractères
-- Des chaînes de caractères
+- Des chaînes de caractères comparées avec ==
 = `case` n'accepte que des constantes entières.
 
 ? Que contient l'expression 2 de `for(e1; e2; e3)` ?
@@ -264,4 +279,36 @@ Que peut suivre `case` ? :: Une constante entière ou caractère
 + La condition de continuation
 - L'incrémentation
 = e2 est testée avant chaque tour ; c'est une condition de répétition, pas d'arrêt.
+```
+
+## Pour viser 18+
+
+```exercice Pas de 3
+? `int s = 0; for (int i = 1; i <= 10; i += 3) s += i;` Que vaut s ?
+reponse: 22
+= i prend 1, 4, 7, 10 : 1 + 4 + 7 + 10 = 22.
+```
+
+```exercice Condition de while
+? `int n = 0; while (n * n < 50) n++;` Que vaut n à la sortie ?
+reponse: 8
+= 7² = 49 < 50 donc on continue ; 8² = 64 arrête la boucle avec n = 8.
+```
+
+```exercice do while
+? `int i = 10; do i++; while (i < 5);` Que vaut i ?
+reponse: 11
+= Le corps s'exécute une fois avant le test : i = 11, puis 11 < 5 est faux.
+```
+
+```exercice switch sans break
+? `int x = 2, r = 0; switch (x) { case 1: r += 1; case 2: r += 2; case 3: r += 3; break; default: r += 10; }` Que vaut r ?
+reponse: 5
+= On entre au `case 2` et on continue jusqu'au `break` : r = 2 + 3 = 5.
+```
+
+```exercice continue
+? `int c = 0; for (int i = 0; i < 5; i++) { if (i == 3) continue; c++; }` Que vaut c ?
+reponse: 4
+= `continue` saute seulement le tour i = 3 : 4 tours comptés sur 5.
 ```

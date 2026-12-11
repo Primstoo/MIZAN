@@ -160,6 +160,21 @@ Avec un pointeur `char *p;` rien n'est réservé : il faut `p = (char*) malloc(x
 
 > [!retenir] Type + nom + `;` pour déclarer. Initialise toujours. Indices de 0 à n−1. Une chaîne finit par `'\0'`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Pas d'annale officielle reçue : on s'appuie sur l'examen blanc du Pr Safi et sur le TD 1 (exercice III, types et valeurs des constantes). Ce chapitre rapporte surtout dans les questions courtes : type d'une constante, format de printf, valeur d'une variable non initialisée.
+
+```etapes
+Constante :: lire le préfixe (0 octal, 0x hexadécimal) puis le suffixe (L, U, f) avant de donner type et valeur
+Déclaration :: une variable locale non initialisée contient n'importe quoi, l'écrire si on te le demande
+Programme :: toujours `int main(void)` et `return 0;`, même si le cours montre `void main()`
+Format :: `%d` int, `%f` float et double dans printf, `%c` caractère, `%s` chaîne
+```
+
+> [!astuce] Un zéro devant un entier change sa base : `017` vaut 15, pas 17. Si un QCM ou le TD te montre un nombre qui commence par 0, c'est presque toujours ce piège.
+
+> [!attention] Ce qui coûte des points : `void main()` sur la copie, une chaîne déclarée sans place pour `'\0'`, et `%d` pour afficher un double.
+
 ## S'exercer
 
 ```exercice TD 1 · Exercice I (identificateurs)
@@ -241,8 +256,8 @@ Règle d'un identificateur ? :: Lettre ou _ au début, puis lettres, chiffres, _
 = `%c` pour un caractère, `%s` pour une chaîne ; `%d` affiche son code ASCII.
 
 ? Que contient `int iSomme;` juste après sa déclaration (variable locale) ?
-- 0
-- 1
+- 0, comme toute variable
+- 1, la valeur par défaut d'un int
 + Une valeur indéterminée
 = Pas d'initialisation par défaut pour une variable locale.
 
@@ -253,9 +268,9 @@ Règle d'un identificateur ? :: Lettre ou _ au début, puis lettres, chiffres, _
 = Indices de 0 à n−1.
 
 ? Que représente `'\0'` ?
-- Le chiffre zéro
+- Le chiffre zéro, de code 48
 + Le caractère nul qui termine une chaîne
-- Un saut de ligne
+- Un saut de ligne en fin de texte
 = `'\0'` (code 0) marque la fin d'une chaîne ; le chiffre '0' a le code 48.
 
 ? Combien d'éléments a `int t[] = {4,5,8,12,-3};` ?
@@ -263,4 +278,30 @@ Règle d'un identificateur ? :: Lettre ou _ au début, puis lettres, chiffres, _
 + 5
 - 6
 = Sans taille, le compilateur compte les valeurs : 5.
+```
+
+## Pour viser 18+
+
+```exercice Valeur d'une constante octale
+? Qu'affiche `printf("%d", 017);` ?
+reponse: 15
+= `017` est écrit en octal : 1×8 + 7 = 15 (vérifié avec gcc).
+```
+
+```exercice Caractère et entier
+? Qu'affiche `printf("%d", 'A' + 2);` ?
+reponse: 67
+= `'A'` vaut 65 en ASCII, donc 67 (c'est le code de `'C'`).
+```
+
+```exercice Division entière
+? Que vaut `7 / 2 * 2` en C ?
+reponse: 6
+= `7 / 2` entre deux int vaut 3 (troncature), puis 3 × 2 = 6. Avec `7 / 2.0` tu obtiendrais 3.5.
+```
+
+```exercice Hexadécimal
+? Qu'affiche `printf("%d", 0x1F);` ?
+reponse: 31
+= 1×16 + 15 = 31.
 ```

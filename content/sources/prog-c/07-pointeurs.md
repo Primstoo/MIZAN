@@ -175,6 +175,21 @@ somme = 150
 
 > [!retenir] `&x` = adresse, `*p` = valeur pointée. Pour qu'une fonction modifie une variable : passe `&var` et écris `*p = …`. `A[i]` ≡ `*(A + i)`. malloc → vérifier NULL → free.
 
+## Ce qui tombe à l'examen
+
+> [!prof] À l'examen blanc, les pointeurs tombent trois fois : la question de cours « pointeur et adresse », la somme d'un tableau par pointeur (exercice II), et une trace du type `*p++ = 9; *p += 5;`. Le TP 4 est entièrement sur les pointeurs.
+
+```etapes
+Déclarer :: `int *p = &a;` ou `int *p = t;` (le nom d'un tableau est l'adresse de sa première case)
+Lire et écrire :: `*p` est la case pointée, `p + i` avance de i cases
+Fonction qui modifie :: paramètre `int *`, appel avec `&`
+Trace :: une ligne par instruction, avec la valeur de p et le contenu du tableau
+```
+
+> [!astuce] Lis `*p++` en deux temps : on utilise la case pointée, puis p avance. Pour augmenter la valeur pointée, il faut `(*p)++`.
+
+> [!attention] Ce qui coûte des points : `int *p; *p = 5;` (pointeur non initialisé), oublier `free` après `malloc`, et dire « un pointeur est une adresse » au lieu de « une variable qui contient une adresse ».
+
 ## S'exercer
 
 ```exercice TP 4 · Exercice IV
@@ -269,4 +284,42 @@ Format printf d'une adresse ? :: `%p`
 + La zone est rendue, p ne doit plus être déréférencé
 - Le contenu est conservé pour plus tard
 = p devient un pointeur « pendant » : ne plus l'utiliser.
+```
+
+## Pour viser 18+
+
+```exercice Avancer d'une case
+? `int t[] = {10, 20, 30}; int *p = t; p++;` Que vaut `*p + 1` ?
+reponse: 21
+= p pointe sur t[1] = 20, donc 21.
+```
+
+```exercice Formalisme pointeur
+? Même tableau. Que vaut `*(t + 2)` ?
+reponse: 30
+= C'est t[2].
+```
+
+```exercice Échange
+? `void echange(int *a, int *b)` échange les valeurs pointées. Après `int a = 3, b = 8; echange(&a, &b);`, que vaut a ?
+reponse: 8
+= Les adresses permettent à la fonction de modifier les variables de main.
+```
+
+```exercice Écrire par un pointeur
+? `int a = 5; int *p = &a; *p *= 3;` Que vaut a ?
+reponse: 15
+= `*p` est a : a = 15.
+```
+
+```exercice Différence de pointeurs
+? `int t[6];` Que vaut `&t[4] - &t[1]` ?
+reponse: 3
+= La différence de deux pointeurs se compte en cases, pas en octets.
+```
+
+```exercice Pas de 2
+? `int t[] = {1, 2, 3, 4}; int *p = t, s = 0; while (p < t + 4) { s += *p; p += 2; }` Que vaut s ?
+reponse: 4
+= p pointe sur t[0] puis t[2] : 1 + 3 = 4.
 ```

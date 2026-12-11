@@ -148,6 +148,21 @@ Conversions implicites : `char` et `short` deviennent `int` ; si un opérande es
 
 > [!retenir] Méthode pour évaluer : 1) remplace les variables par leur valeur ; 2) applique la priorité ; 3) note la valeur rendue ; 4) note les variables modifiées (`=`, `+=`, `++`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice d'évaluation est le plus sûr de l'examen blanc (exercice A, avec A = 4, B = 7, X = 3) et reprend le TD 1 (exercice IV, 14 expressions). Pour chaque expression : la valeur rendue **et** les variables modifiées.
+
+```etapes
+Priorité :: placer les parenthèses implicites (`*` `/` `%` avant `+` `-`, comparaisons avant `&&`, `&&` avant `||`)
+Effets de bord :: `x++` fournit l'ancienne valeur puis augmente, `++x` augmente d'abord
+Logique :: une comparaison ou un `&&` rend 0 ou 1, jamais autre chose
+Réponse :: écrire la valeur rendue puis l'état de chaque variable modifiée
+```
+
+> [!astuce] Le Pr Safi conseille les parenthèses : une parenthèse de trop ne coûte rien, une priorité mal lue coûte toute la question. Écris aussi chaque étape intermédiaire, le correcteur donne des points partiels.
+
+> [!attention] Ce qui coûte des points : oublier qu'une variable a changé à la ligne précédente, et écrire deux `++` sur la même variable dans une seule expression (comportement indéfini, aucune valeur juste n'existe).
+
 ## S'exercer
 
 ```exercice TD 1 · Exercice IV (A=20, B=5, C=-10, D=2, X=12, Y=15, valeurs remises à chaque ligne)
@@ -245,8 +260,46 @@ Seul opérateur ternaire du C ? :: `condition ? valeur_si_vrai : valeur_si_faux`
 = Conversion implicite de i vers float.
 
 ? Que fait `if (a = 0)` ?
-- Compare a à 0
+- Compare a à 0 sans le modifier
 + Met 0 dans a et le test est toujours faux
-- Erreur de compilation
+- Une erreur de compilation, = est interdit
 = `=` affecte ; la valeur de l'affectation (0) est fausse.
+```
+
+## Pour viser 18+
+
+```exercice Priorité arithmétique
+? Que vaut `7 % 3 * 2 + 1` ?
+reponse: 3
+= `%` et `*` ont la même priorité et se lisent de gauche à droite : `(7 % 3) * 2 + 1 = 1 * 2 + 1 = 3`.
+```
+
+```exercice Logique
+? Qu'affiche `printf("%d", 5 > 3 && 2 > 4 || 1);` ?
+reponse: 1
+= `&&` avant `||` : `(1 && 0) || 1 = 0 || 1 = 1`.
+```
+
+```exercice Décalage
+? Que vaut `13 >> 2` ?
+reponse: 3
+= 13 = 1101 en binaire ; deux décalages à droite donnent 11, soit 3 (c'est aussi 13 / 4 tronqué).
+```
+
+```exercice Ou exclusif
+? Que vaut `6 ^ 3` ?
+reponse: 5
+= 110 XOR 011 = 101, soit 5.
+```
+
+```exercice Post-incrémentation
+? `int a = 5; int b = a++ * 2;` Que vaut b ?
+reponse: 10
+= `a++` fournit 5 (ancienne valeur), donc b = 10, puis a passe à 6.
+```
+
+```exercice Affectations composées
+? `int x = 10; x -= 3; x *= 2;` Que vaut x ?
+reponse: 14
+= x = 7 puis x = 14.
 ```

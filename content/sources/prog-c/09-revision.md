@@ -190,7 +190,7 @@ Statique vs dynamique ? :: Taille à la compilation, libération auto / taille �
 
 ? Différence entre `=` et `==` ?
 + `=` affecte, `==` compare
-- Aucune
+- `=` compare, `==` affecte
 - `==` affecte deux fois
 = Question de cours de l'examen blanc.
 

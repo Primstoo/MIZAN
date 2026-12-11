@@ -131,6 +131,21 @@ trace=4, T occupe 1200 octets
 
 > [!retenir] Indices de 0 à N−1. Taille = N × sizeof(type). Une boucle par dimension. Initialisation partielle → le reste vaut 0. Trop de valeurs → erreur.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les tableaux sont dans tous les exercices de programmation de l'examen blanc (somme, occurrences) et du TP 3 (inverser, matrices). Le Pr Safi attend un tableau passé avec sa taille : `int t[], int n`.
+
+```etapes
+Déclarer :: taille constante, ou `malloc` si elle est lue au clavier
+Remplir :: boucle de 0 à n-1 avec `scanf("%d", &t[i])`
+Traiter :: une boucle, une variable résultat initialisée avant
+Afficher :: une boucle séparée, pour que chaque partie soit notée à part
+```
+
+> [!astuce] Pour chercher un maximum ou un minimum, initialise avec la première case du tableau, jamais avec 0 : un tableau de négatifs donnerait un faux maximum.
+
+> [!attention] Ce qui coûte des points : la boucle `for (i = 0; i <= n; i++)` qui lit une case de trop, et une chaîne parcourue avec `strlen` quand l'énoncé l'interdit (il faut s'arrêter sur `'\0'`).
+
 ## S'exercer
 
 ```exercice Taille
@@ -201,9 +216,9 @@ Lire T[I] au clavier ? :: `scanf("%d", &T[I]);`
 = Seule la première dimension peut être omise.
 
 ? Pour trouver le maximum, on initialise max avec :
-- 0
+- 0, la plus petite valeur utile
 + La première case du tableau
-- -1
+- -1, pour partir sous toutes les cases
 = Sinon un tableau de négatifs donne un faux résultat.
 
 ? `int B[] = {4, 5, 8};` : sizeof(B) avec int sur 4 octets ?
@@ -223,4 +238,36 @@ Lire T[I] au clavier ? :: `scanf("%d", &T[I]);`
 + Lit hors du tableau (comportement indéfini)
 - Renvoie 0
 = Le C ne vérifie pas les bornes.
+```
+
+## Pour viser 18+
+
+```exercice Initialisation partielle
+? `int t[5] = {1, 2};` Que vaut la somme des 5 cases ?
+reponse: 3
+= Les cases non données valent 0 : 1 + 2 + 0 + 0 + 0 = 3.
+```
+
+```exercice Matrice
+? `int m[2][3] = {{1, 2, 3}, {4, 5, 6}};` Que vaut `m[0][1] + m[1][0]` ?
+reponse: 6
+= m[0][1] = 2 et m[1][0] = 4.
+```
+
+```exercice Taille d'une chaîne
+? `char s[] = "Bonjour";` Que vaut `sizeof(s)` ?
+reponse: 8
+= 7 lettres plus le caractère nul `'\0'` (vérifié avec gcc).
+```
+
+```exercice Compter les négatifs
+? Combien de cases négatives compte une boucle correcte sur `int t[] = {3, -1, 4, -5, 9};` ?
+reponse: 2
+= -1 et -5.
+```
+
+```exercice Maximum
+? Même tableau. Que vaut le maximum trouvé avec `max = t[0]` puis la boucle de 1 à 4 ?
+reponse: 9
+= 3, puis 4, puis 9.
 ```

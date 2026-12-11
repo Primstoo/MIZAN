@@ -418,9 +418,9 @@ Inverser un tableau sur place ? :: Échanger a[i] et a[n−1−i] pour i < n/2
 = Elle regroupe les sous-intervalles deux par deux.
 
 ? L'erreur d'intégration numérique en double devient-elle exactement nulle ?
-- Oui pour n assez grand
+- Oui, dès que n dépasse quelques milliers
 + Non, elle stagne vers la précision machine
-- Oui dès n = 4 pour Simpson
+- Oui dès n = 4 avec la méthode de Simpson
 = Les arrondis flottants empêchent une erreur exactement nulle.
 
 ? Dans la méthode de Héron, u(n) tend vers :
