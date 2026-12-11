@@ -3131,14 +3131,14 @@
   },
   {
    "n": "lutte-antimicrobienne",
-   "q": "L'autoclave fonctionne à :",
+   "q": "La désinfection est aussi efficace que la stérilisation :",
    "o": [
-    "121 °C en chaleur humide",
-    "60 °C",
-    "300 °C sec"
+    "vrai",
+    "faux",
+    "vrai, si on la prolonge assez"
    ],
-   "a": 0,
-   "e": "Vapeur sous pression."
+   "a": 1,
+   "e": "La stérilisation détruit tout, spores comprises ; la désinfection élimine les germes pathogènes, mais les spores lui résistent."
   }
  ],
  "biochimie": [
@@ -3177,14 +3177,14 @@
   },
   {
    "n": "annale-2020",
-   "q": "Un couplage nécessite ΔG global :",
+   "q": "Une enzyme change la constante d'équilibre :",
    "o": [
-    "négatif",
-    "positif",
-    "nul"
+    "oui",
+    "non",
+    "oui, elle la déplace vers les produits"
    ],
-   "a": 0,
-   "e": "Spontanéité."
+   "a": 1,
+   "e": "Elle accélère dans les deux sens."
   },
   {
    "n": "glucides-lipides",
@@ -3227,21 +3227,21 @@
    "o": [
     "les couches les plus jeunes",
     "les plus anciennes",
-    "aucune couche"
+    "des couches du même âge que les flancs"
    ],
    "a": 0,
-   "e": "Définition."
+   "e": "Le synclinal se définit par l'âge : les couches les plus jeunes sont au cœur, quelle que soit la forme du pli."
   },
   {
    "n": "annale-2020",
    "q": "Un piège à pétrole structural typique :",
    "o": [
     "un anticlinal sous une couverture imperméable",
-    "un synclinal sans couverture",
-    "une plage"
+    "un synclinal sans couverture imperméable",
+    "une plage de sable littorale actuelle"
    ],
    "a": 0,
-   "e": "Le pétrole monte."
+   "e": "Le pétrole, plus léger que l'eau, monte et s'accumule sous la charnière de l'anticlinal si une couche imperméable le bloque."
   },
   {
    "n": "contraintes-deformation",

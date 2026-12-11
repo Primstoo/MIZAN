@@ -51,6 +51,16 @@ reponse: 8
 
 **Milieux de culture** : synthétiques (composition exacte connue) ou complexes (bouillon nutritif, extraits) ; ils doivent être stérilisés avant usage (sauf cas particuliers).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen 2020 : une affirmation sur le pH intérieur (fausse : il est régulé et reste différent du pH extérieur), la température des pathogènes (« tous mésophiles » : faux, Listeria pousse au froid) et les milieux de culture (stérilisés avant usage).
+
+> [!retenir] L'activité de l'eau (aw) **baisse** quand la pression osmotique monte : le sel et le sucre conservent les aliments parce qu'ils privent les bactéries d'eau disponible.
+
+> [!astuce] En phase exponentielle, N = N₀ × 2 puissance n, où n est le nombre de générations. Avec 2¹⁰ ≈ 1000, dix générations multiplient la population par environ mille.
+
+> [!piege] Croire qu'une bactérie pathogène ne pousse qu'à 37 °C. Listeria monocytogenes se multiplie au réfrigérateur : c'est pour cela qu'elle est dangereuse dans les aliments conservés au froid.
+
 ## S'exercer
 
 ```exercice Vrai ou faux
@@ -88,7 +98,8 @@ Aéro-anaérobie facultatif :: Vit avec ou sans O₂ (E. coli).
 ? Toutes les bactéries sont pathogènes :
 - vrai
 + faux
-= Microbiote, environnement.
+- vrai, sauf celles du sol
+= La grande majorité est inoffensive ou utile : microbiote intestinal, cycles du sol, fermentations alimentaires.
 
 ? La phase de latence correspond à :
 + l'adaptation au milieu
@@ -111,7 +122,8 @@ Aéro-anaérobie facultatif :: Vit avec ou sans O₂ (E. coli).
 ? Les bactéries peuvent modifier le pH de leur milieu :
 + vrai
 - faux
-= Fermentations.
+- faux, le pH est fixé par le milieu de culture
+= Les fermentations produisent des acides (lactique, acétique) qui font baisser le pH : c'est le principe du yaourt.
 
 ? Les mésophiles poussent idéalement vers :
 + 20 à 45 °C
@@ -130,4 +142,17 @@ Aéro-anaérobie facultatif :: Vit avec ou sans O₂ (E. coli).
 - photohétérotrophes
 - chimiohétérotrophes
 = Oxydation de NH₄⁺.
+```
+
+## Pour viser 18+
+
+```exercice
+? Un milieu contient 1000 bactéries en début de phase exponentielle. Le temps de génération est de 20 minutes. Combien y en a-t-il au bout de 2 heures ?
+indice: 2 heures = 120 minutes, soit 6 générations.
+reponse: 64000
+= N = 1000 × 2⁶ = 64 000 bactéries. Ce calcul ne vaut qu'en phase exponentielle : en phase stationnaire, la population ne double plus.
+? Une culture passe de 500 à 512 000 bactéries en phase exponentielle. Combien de générations se sont succédé ?
+indice: 512 000 / 500 = 1024, et 1024 est une puissance de 2.
+reponse: 10
+= 512 000 / 500 = 1024 = 2¹⁰ : 10 générations. Si cela a pris 200 minutes, le temps de génération est de 20 minutes.
 ```

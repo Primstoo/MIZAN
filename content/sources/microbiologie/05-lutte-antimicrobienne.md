@@ -50,6 +50,14 @@ Il faut distinguer « tuer » (-cide) et « empêcher de se multiplier » (-stat
 
 Mutation ou acquisition de gènes (plasmides R) : enzyme qui détruit l'antibiotique (β-lactamase), modification de la cible, pompe d'efflux. Le mauvais usage des antibiotiques sélectionne les résistants.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen 2020 : les spores résistent à la désinfection (affirmation 30), les pénicillines ciblent le peptidoglycane (affirmation 21) et les ribosomes bactériens sont 70S contre 80S chez nous (affirmation 28).
+
+> [!retenir] Stérilisation = tout est détruit, **spores comprises**. Désinfection = les germes pathogènes sont éliminés, pas forcément les spores.
+
+> [!astuce] Pour un milieu qui contient une molécule fragile à la chaleur (vitamine, antibiotique), pense filtration sur 0,22 µm : les bactéries restent sur le filtre.
+
 ## S'exercer
 
 ```exercice Application
@@ -75,7 +83,8 @@ Autoclave :: 121 °C, chaleur humide, 15 à 20 min.
 ? La désinfection est aussi efficace que la stérilisation :
 - vrai
 + faux
-= Les spores résistent.
+- vrai, si on la prolonge assez
+= La stérilisation détruit tout, spores comprises ; la désinfection élimine les germes pathogènes, mais les spores lui résistent.
 
 ? L'autoclave fonctionne à :
 + 121 °C en chaleur humide
@@ -109,15 +118,15 @@ Autoclave :: 121 °C, chaleur humide, 15 à 20 min.
 
 ? Bactériostatique signifie :
 + qui bloque la multiplication
-- qui tue
-- qui stimule
-= Statique.
+- qui tue les bactéries
+- qui stimule la croissance
+= Bactériostatique : la multiplication s'arrête, mais les bactéries survivent. Bactéricide : elles sont tuées.
 
 ? Les milieux de culture doivent être stérilisés avant usage :
 + en général oui
-- jamais
-- seulement les milieux solides
-= Éviter les contaminants.
+- non, la chaleur détruit leurs nutriments
+- les milieux solides, pas les liquides
+= On stérilise pour que seules les bactéries ensemencées poussent ; quelques milieux très sélectifs font exception.
 
 ? Les UV agissent sur :
 + l'ADN
@@ -130,4 +139,13 @@ Autoclave :: 121 °C, chaleur humide, 15 à 20 min.
 - le peptidoglycane
 - les ribosomes
 = ADN gyrase.
+```
+
+## Pour viser 18+
+
+```exercice
+? Pour aller plus loin : à 121 °C, le temps de réduction décimale D d'une spore vaut 2 minutes (chaque tranche de 2 minutes divise la population par 10). Combien de minutes faut-il pour passer de 10⁶ spores à 1 ?
+indice: De 10⁶ à 1, il faut 6 réductions décimales.
+reponse: 12
+= 6 × D = 6 × 2 = 12 minutes. Les autoclaves tiennent 15 à 20 minutes à 121 °C pour garder une marge de sécurité.
 ```

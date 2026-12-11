@@ -51,6 +51,16 @@ Il faut savoir qu'une bactérie a un chromosome circulaire et souvent des plasmi
 
 Un phage, en s'assemblant, emporte par erreur un morceau d'ADN bactérien et l'injecte dans une autre bactérie. Généralisée (n'importe quel gène, phage lytique) ou spécialisée (gènes voisins du site d'intégration d'un prophage). Une bactérie qui porte un prophage est dite **lysogène**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen 2020 : la transduction par un bactériophage (affirmation 9) et la souche Hfr (affirmation 11). Les affirmations testent toujours le même couple : quel vecteur, et y a-t-il contact entre les bactéries ?
+
+> [!retenir] Trois modes, trois vecteurs : transformation = ADN **libre**, conjugaison = **pilus** (contact), transduction = **phage**. Seule la conjugaison demande un contact entre bactéries.
+
+> [!astuce] Hfr veut dire « haute fréquence de recombinaison » : le facteur F intégré entraîne les gènes chromosomiques. Le transfert est rarement complet, si bien que le receveur reste le plus souvent F⁻.
+
+> [!piege] Penser qu'un receveur de souche Hfr devient F⁺. C'est le croisement F⁺ × F⁻ qui donne un receveur F⁺ ; avec une Hfr, le facteur F passe en dernier et n'arrive presque jamais.
+
 ## S'exercer
 
 ```exercice Vrai ou faux
@@ -117,19 +127,32 @@ Hfr :: Facteur F intégré au chromosome.
 
 ? Les transferts horizontaux favorisent la diffusion :
 + des résistances aux antibiotiques
-- des ribosomes
-- des spores
-= Plasmides R.
+- des ribosomes entre espèces
+- des spores de résistance
+= Les plasmides R, transmis par conjugaison, portent des gènes de résistance qui passent d'une bactérie à l'autre, même entre espèces.
 
 ? Transduction spécialisée :
 + gènes voisins du site d'intégration
-- n'importe quel gène
-- aucun gène
-= Prophage.
+- n'importe quel gène du chromosome
+- aucun gène bactérien, juste l'ADN du phage
+= Le prophage intégré emporte en s'excisant les gènes voisins de son site : la transduction généralisée, elle, peut transférer n'importe quel gène.
 
 ? La transformation nécessite :
 + une bactérie compétente
 - un pilus
 - un phage
 = Capable d'absorber l'ADN.
+```
+
+## Pour viser 18+
+
+```exercice
+? Expérience de conjugaison interrompue (pour aller plus loin) : une souche Hfr transfère le gène A au bout de 8 minutes et le gène B au bout de 20 minutes. Quelle est la distance entre A et B sur la carte, en minutes ?
+indice: Les gènes entrent dans l'ordre où ils sont placés sur le chromosome, à vitesse constante.
+reponse: 12
+= 20 − 8 = 12 minutes. La carte génétique d'E. coli se mesure ainsi en minutes de transfert. Cette méthode n'est pas au polycopié : c'est un approfondissement.
+? Quel mode de transfert reste possible si l'on ajoute une DNase qui détruit l'ADN libre du milieu et qu'on sépare les bactéries par un filtre que les phages traversent ? Écris T (transformation), C (conjugaison) ou D (transduction).
+indice: La DNase détruit l'ADN libre, le filtre empêche le contact, mais l'ADN protégé dans une capside passe.
+reponse: D
+= La transformation est bloquée par la DNase, la conjugaison par l'absence de contact. La transduction passe : l'ADN est protégé dans la capside du phage. C'est le principe de l'expérience de Zinder et Lederberg.
 ```

@@ -48,6 +48,21 @@ Polymère de chaînes de sucres aminés (N-acétylglucosamine et acide N-acétyl
 
 Capsule (protection contre la phagocytose), flagelles (mobilité : toutes les bactéries ne sont **pas** flagellées), pili (adhésion, conjugaison), spores (résistance), plasmides (gènes accessoires).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Examen du 2/9/2020 (1 h 15, vrai/faux) : la paroi revient dans plusieurs affirmations, par exemple « le peptidoglycane ne contient pas d'azote » (faux), « les Gram + ont deux membranes » (faux), « le peptidoglycane rend insensible aux pénicillines » (faux).
+
+```etapes Juger une affirmation sur la paroi
+Identifie le groupe :: Gram + ou Gram − ?
+Vérifie la grille :: épaisseur du peptidoglycane, membrane externe, LPS, acides teichoïques.
+Cherche le mot piège :: « toutes », « ne… pas », « deux membranes ».
+Conclus :: une seule inexactitude rend l'affirmation fausse.
+```
+
+> [!retenir] Le LPS (endotoxine) n'existe que chez les Gram − : il est dans leur membrane externe et il est immunogène.
+
+> [!astuce] Pour la coloration de Gram, retiens « **épais retient le violet** » : la paroi épaisse des Gram + garde le cristal violet malgré l'alcool, la paroi mince des Gram − le perd et prend la fuchsine rose.
+
 ## S'exercer
 
 ```exercice Vrai ou faux
@@ -90,14 +105,15 @@ Endotoxine :: LPS des Gram −, immunogène.
 
 ? Les pénicillines agissent sur :
 + la synthèse du peptidoglycane
-- les ribosomes
-- l'ADN
-= Paroi.
+- les ribosomes 70S (traduction)
+- l'ADN gyrase (réplication)
+= Les pénicillines bloquent les transpeptidases qui relient les chaînes du peptidoglycane : la paroi se fragilise et la bactérie éclate.
 
 ? Toutes les bactéries sont mobiles :
 - vrai
 + faux
-= Beaucoup n'ont pas de flagelle.
+- vrai, chacune possède un flagelle
+= Beaucoup de bactéries n'ont pas de flagelle (la plupart des coques). « Toutes » rend la phrase fausse.
 
 ? Les LPS sont :
 + des endotoxines immunogènes
@@ -128,4 +144,17 @@ Endotoxine :: LPS des Gram −, immunogène.
 - tout le génome essentiel
 - des protéines de paroi uniquement
 = Résistance aux antibiotiques, facteur F.
+```
+
+## Pour viser 18+
+
+```exercice
+? Une bactérie a une paroi mince, une membrane externe avec LPS et apparaît rose après coloration. Écris P si elle est Gram positif ou N si elle est Gram négatif.
+indice: Membrane externe et LPS : un seul des deux groupes en possède.
+reponse: N
+= Membrane externe, LPS et couleur rose : Gram négatif. Chaque indice suffit seul, mais les citer tous les trois montre au correcteur que tu maîtrises la grille.
+? Combien de membranes (plasmique et externe comprises) entourent une bactérie Gram négatif ?
+indice: La membrane plasmique, puis le peptidoglycane mince, puis…
+reponse: 2
+= Deux : la membrane plasmique et la membrane externe, avec le peptidoglycane mince entre elles (dans le périplasme). Les Gram + n'en ont qu'une.
 ```

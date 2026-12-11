@@ -8,6 +8,35 @@
   "resume": "Microbiologie générale de la filière BCG : la cellule bactérienne, nutrition et croissance, métabolisme énergétique, génétique bactérienne, lutte contre les microorganismes, avec l'examen 2020 corrigé.",
   "conventions": "Module Microbiologie générale, BCG S3-S4, Département des Sciences de la Vie, FST Béni Mellal (polycopié 2021). L'examen (1 h 15) est un long vrai/faux : chaque affirmation se juge seule, et les mots absolus (« toujours », « toutes ») rendent souvent la phrase fausse.",
   "intro": "Ce module suit **le polycopié de Microbiologie BCG 2021** de la FST Béni Mellal, puis **l'examen du 2/9/2020 corrigé** (vrai/faux).\n\n**Comment l'utiliser**\n\n1. Lis un chapitre et retiens les tableaux : Gram + et Gram −, types respiratoires, transferts de gènes.\n2. Méfie-toi des mots « toujours », « toutes », « jamais » dans les vrai/faux.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n\n**À vérifier** : le cours est rédigé par nous à partir du polycopié ; les comptes rendus de TP (photos) n'ont pas été exploités.",
+  "examen": {
+    "source": "sujet de Microbiologie générale du 2/9/2020 (34 premières affirmations lues)",
+    "duree": "1 h 15",
+    "documents": "interdits",
+    "repartition": {
+      "métabolisme et types respiratoires": 35,
+      "cellule bactérienne et paroi": 25,
+      "nutrition, croissance et milieux": 15,
+      "lutte antimicrobienne et antibiotiques": 15,
+      "génétique bactérienne": 10
+    },
+    "types": [
+      "juger vraie ou fausse une affirmation sur la paroi (Gram, peptidoglycane, LPS)",
+      "relier SOD et catalase au type respiratoire",
+      "bilan de la glycolyse et nombre de carbones du pyruvate",
+      "respiration anaérobie contre fermentation",
+      "vecteur d'un transfert de gènes (phage, pilus, ADN libre) et souche Hfr",
+      "stérilisation contre désinfection, cibles des antibiotiques"
+    ],
+    "pieges": [
+      "les mots absolus « toutes », « toujours », « ne… que » qui rendent l'affirmation fausse",
+      "croire que les anaérobies stricts ont la catalase",
+      "donner deux membranes aux Gram +",
+      "croire que la désinfection détruit les spores",
+      "croire que tous les pathogènes sont mésophiles (Listeria)",
+      "confondre respiration anaérobie et fermentation"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-cellule-bacterienne.md",
     "02-nutrition-croissance.md",
