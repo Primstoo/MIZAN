@@ -130,6 +130,19 @@ print(*tab)
 5 8 12 16 45
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Le module array (importé `import array as ar`) est propre à ce cours : on attend la création, l'ajout, la suppression, l'inversion et le tri.
+
+```etapes
+Importer :: `import array as ar`
+Créer :: `ar.array('i', [...])` pour des entiers, `'f'` ou `'d'` pour des réels
+Modifier :: `append`, `insert`, `remove`, `pop`, `reverse`
+Trier :: convertir en liste avec `sorted`, puis recréer le tableau
+```
+
+> [!astuce] Un array a un seul type : mettre 2.5 dans un tableau `'i'` lève une erreur. C'est la différence à citer avec une liste.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -167,9 +180,9 @@ Différence liste / array ? :: array impose un seul type d'éléments.
 = `as` donne un alias.
 
 ? `ar.array('i', [1, 2.5])` :
-- crée [1, 2]
+- crée [1, 2] en tronquant 2.5
 + provoque une erreur (TypeError)
-- crée [1, 2.5]
+- crée [1, 2.5] sans rien changer
 = Le code 'i' n'accepte que des entiers.
 
 ? `A = ar.array('i', [5, 6, 7])`, `A.pop(0)` ; A devient :
@@ -219,4 +232,12 @@ Différence liste / array ? :: array impose un seul type d'éléments.
 + [20, 30]
 - [20, 30, 40]
 = Indices 1 et 2, 3 exclu.
+```
+
+## Pour viser 18+
+
+```exercice Ajout puis inversion
+? `t = ar.array('i', [3, 1, 2])`, puis `t.append(5)` et `t.reverse()`. Que vaut `t[0]` ?
+reponse: 5
+= Après append : [3, 1, 2, 5] ; après reverse : [5, 2, 1, 3]. Le premier élément est 5.
 ```

@@ -168,6 +168,21 @@ La valeur 20 est trouvée à la position 6
 
 > [!attention] Sur la diapo, la ligne `arret = vrai` utilise `=` au lieu de `←`, et `arret=false` mélange français et anglais : lire `arret ← vrai` et `arret = faux`. Et `(id_min + id_max)/2` doit être une division **entière**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Une trace de tri (le tableau après chaque passe) et le nombre de tours d'une recherche dichotomique tombent dans la partie traces.
+
+```etapes
+Sélection :: chercher le minimum du reste, l'échanger avec la première case du reste
+Bulles :: comparer les voisins, échanger s'ils sont mal rangés ; le plus grand finit à la fin
+Insertion :: insérer chaque élément à sa place dans la partie déjà triée
+Dichotomie :: tableau trié obligatoire, milieu = (début + fin) div 2, garder la bonne moitié
+```
+
+> [!astuce] Écris le tableau entier après chaque passe, sur une ligne. Le correcteur suit ta trace et te donne des points même si une passe est fausse.
+
+> [!attention] Ce qui coûte des points : appliquer la dichotomie sur un tableau non trié, et confondre tri par sélection et tri à bulles dans une trace.
+
 ## S'exercer
 
 ```exercice Exercices du TD 3
@@ -214,7 +229,7 @@ Nombre de passes du tri par sélection pour N éléments ? :: N − 1
 ? Quelle recherche exige un tableau trié ?
 - Séquentielle
 + Dichotomique
-- Les deux
+- La recherche du maximum
 = La dichotomie élimine une moitié en comparant au milieu : ça n'a de sens que si c'est trié.
 
 ? Dans la permutation correcte, la dernière instruction est :
@@ -237,8 +252,8 @@ Nombre de passes du tri par sélection pour N éléments ? :: N − 1
 
 ? À quoi sert le booléen `inversion` ?
 + À arrêter le tri dès qu'une passe ne fait aucun échange
-- À trier en ordre décroissant
-- À compter les échanges
+- À trier le tableau en ordre décroissant
+- À compter les échanges faits pendant le tri
 = Pas d'échange = tableau trié.
 
 ? La recherche séquentielle du diapo, sur [7, 2, 7], cherchant 7, renvoie pos =
@@ -258,4 +273,12 @@ Nombre de passes du tri par sélection pour N éléments ? :: N − 1
 + le maximum
 - le milieu
 = On place le plus grand en tête.
+```
+
+## Pour viser 18+
+
+```exercice Première passe du tri à bulles
+? Sur [5, 1, 4, 2, 8], combien d'échanges fait la première passe du tri à bulles ?
+reponse: 3
+= 5 et 1, puis 5 et 4, puis 5 et 2 sont échangés ; 5 et 8 sont bien rangés. Après la passe : [1, 4, 2, 5, 8].
 ```

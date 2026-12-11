@@ -111,6 +111,19 @@ True False
 
 > [!retenir] `int(2.8)` vaut **2** : `int()` **tronque**, il n'arrondit pas. `int("3.5")` plante : la chaîne doit représenter un entier.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. On attend la traduction du pseudo-code en Python et la maîtrise des types et des conversions.
+
+```etapes
+Affectation :: `←` devient `=`
+Lire :: `int(input())` ou `float(input())`, car `input` renvoie toujours une chaîne
+Écrire :: `print(...)`
+Blocs :: deux-points puis indentation, à la place de finsi ou fin pour
+```
+
+> [!astuce] `int(3.9)` tronque vers zéro et donne 3, sans arrondir. Pour arrondir, c'est `round`.
+
 ## S'exercer
 
 ```exercice Petits exercices
@@ -200,4 +213,12 @@ set([1, 2, 2]) ? :: {1, 2} : les doublons disparaissent.
 + 2.0
 - 2j
 = imag renvoie la partie imaginaire sous forme de float.
+```
+
+## Pour viser 18+
+
+```exercice Conversions
+? Que vaut `int("7") + int(3.9)` ?
+reponse: 10
+= `int("7")` donne 7, `int(3.9)` tronque à 3 : 7 + 3 = 10.
 ```

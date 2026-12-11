@@ -79,6 +79,19 @@ somme : 50.0 moyenne : 10.0 min : 4.5
 
 > [!retenir] Pour le minimum, on initialise avec **tab[0]**, jamais avec 0 : si toutes les valeurs sont positives, 0 serait faux.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Presque tous les algorithmes à écrire passent par un tableau : remplir, parcourir, cumuler, chercher le minimum ou le maximum.
+
+```etapes
+Déclarer :: Tableau T[taille] : type, indices de 0 à taille − 1
+Remplir :: une boucle Pour avec Lire(T[i])
+Parcourir :: une boucle Pour avec un accumulateur initialisé avant la boucle
+Minimum :: initialiser avec T[0], jamais avec 0
+```
+
+> [!astuce] Le dernier indice d'un tableau de taille N est N − 1. Écris-le dans ta boucle (« jusqu'à N − 1 ») pour éviter la case qui n'existe pas.
+
 ## S'exercer
 
 ```exercice Exercices du TD 3
@@ -150,8 +163,8 @@ Pourquoi un tableau plutôt que 100 variables ? :: Un seul nom, et une boucle re
 
 ? Pour chercher le minimum, pourquoi ne pas initialiser min ← 0 ?
 + Si toutes les valeurs sont positives, le résultat serait 0, qui n'est pas dans le tableau
-- Parce que 0 est interdit dans un tableau
-- Ça ne change rien
+- Parce que 0 est une valeur interdite dans un tableau d'entiers
+- Ça ne change rien, le minimum sera trouvé quand même
 = On part d'une vraie valeur du tableau : tab[0].
 
 ? Le nombre d'occurrences de 7 dans {7, 2, 7, 7, 1} est :
@@ -171,4 +184,12 @@ Pourquoi un tableau plutôt que 100 variables ? :: Un seul nom, et une boucle re
 + 11
 - 15
 = 3 + 0 + 8 = 11.
+```
+
+## Pour viser 18+
+
+```exercice Dernier indice
+? Quel est le dernier indice valide d'un tableau déclaré T[8] ?
+reponse: 7
+= Les indices vont de 0 à 8 − 1 = 7. T[8] n'existe pas.
 ```

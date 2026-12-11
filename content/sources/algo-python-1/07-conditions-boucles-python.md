@@ -143,6 +143,21 @@ MIP BCG PC
 
 Le `else` n'a pas été affiché : la boucle a été cassée par `break`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Les programmes à écrire (nombre premier, moyenne, menu) reposent sur ce chapitre.
+
+```etapes
+Condition :: `if`, `elif`, `else`, chacun suivi de deux-points
+Boucle à compteur :: `for i in range(début, fin, pas)`, fin exclue
+Boucle à condition :: `while`, sans oublier de faire évoluer la variable testée
+Sortir :: `break` quitte la boucle, `continue` passe au tour suivant
+```
+
+> [!astuce] `range(a, b, p)` contient environ (b − a) ÷ p valeurs, arrondi au-dessus. Liste-les pour vérifier quand la question est un comptage.
+
+> [!attention] Ce qui coûte des points : oublier que la borne de `range` est exclue, et écrire `if x > 0` sans les deux-points.
+
 ## S'exercer
 
 ```exercice Exercices du TD 4 et 5
@@ -175,9 +190,9 @@ Rôle de pass ? :: Instruction vide pour un bloc qui ne doit rien faire.
 
 ```qcm
 ? Que manque-t-il à `if x > 0 print(x)` ?
-- Des parenthèses
+- Des parenthèses autour de la condition
 + Les deux-points et l'indentation
-- Le mot then
+- Le mot then après la condition
 = Syntaxe : `if x > 0:` puis bloc indenté.
 
 ? `list(range(1, 5))` vaut :
@@ -199,9 +214,9 @@ Rôle de pass ? :: Instruction vide pour un bloc qui ne doit rien faire.
 = À i = 3, on entre dans le tour puis on sort par break.
 
 ? Le `else` d'un `for` s'exécute :
-- toujours
+- à chaque tour de la boucle
 + si la boucle n'a pas été interrompue par break
-- seulement si la boucle est vide
+- quand la boucle s'est arrêtée par break
 = break saute le else.
 
 ? `res = 6 if 62 > 45 else 10` donne :
@@ -211,9 +226,9 @@ Rôle de pass ? :: Instruction vide pour un bloc qui ne doit rien faire.
 = La condition est vraie.
 
 ? Dans match-case, `case _:` correspond à :
-- la valeur `_`
+- la chaîne contenant le caractère `_`
 + tous les cas non traités avant
-- une erreur
+- une erreur de syntaxe à l'exécution
 = C'est le cas par défaut.
 
 ? Quelle version de Python introduit match-case ?
@@ -233,4 +248,12 @@ Rôle de pass ? :: Instruction vide pour un bloc qui ne doit rien faire.
 - 10, 7, 4, 1, -2
 - 10, 7, 4
 = On descend de 3, 0 exclu.
+```
+
+## Pour viser 18+
+
+```exercice Compter les tours
+? Combien de valeurs contient `range(2, 20, 3)` ?
+reponse: 6
+= 2, 5, 8, 11, 14, 17 : 6 valeurs. 20 est exclu.
 ```

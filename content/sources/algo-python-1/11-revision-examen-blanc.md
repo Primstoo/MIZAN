@@ -109,6 +109,17 @@ moyenne : 10.9 validées : 3
 sacs 2
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Notre examen blanc suit le format probable : questions de cours sur 4 points, traces sur 5 points, algorithmes et programmes sur 11 points, en 2 h sans document. Les programmes pèsent plus de la moitié de la note.
+
+```etapes
+Commencer par les traces :: rapides et sûres si tu fais un tableau
+Puis les programmes :: d'abord en pseudo-code au brouillon, puis au propre
+Questions de cours :: courtes, à la fin si le temps manque
+Relire :: indentation, deux-points, conversions des input
+```
+
 ## Flashcards
 
 ```cartes
@@ -155,7 +166,7 @@ Erreur de la permutation ? :: b ← a au lieu de b ← temp.
 
 ? `"BM".lower() * 2` vaut :
 + 'bmbm'
-- 'BMBM'
+- 'bm'
 - Erreur
 = * répète une chaîne.
 
@@ -182,4 +193,12 @@ Erreur de la permutation ? :: b ← a au lieu de b ← temp.
 - {'a': 1}
 - une erreur
 = Les clés sont uniques : la dernière valeur l'emporte.
+```
+
+## Pour viser 18+
+
+```exercice Trace avec continue
+? `x = 0`, puis `for i in range(1, 10):` avec `if i % 3 == 0: continue` et `x += i`. Que vaut x ?
+reponse: 27
+= On saute 3, 6 et 9 : 1 + 2 + 4 + 5 + 7 + 8 = 27.
 ```

@@ -214,6 +214,19 @@ print(d)
 {'Amine': 5, 'Souad': 5, 'Youssef': 7}
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Les six TD couvrent tout le programme : ils sont la meilleure préparation à la partie programmes de l'examen.
+
+```etapes
+Refaire sans regarder :: écrire chaque solution sur papier avant de lire le corrigé
+Pseudo-code puis Python :: s'entraîner à passer de l'un à l'autre
+Tester à la main :: dérouler son programme sur un petit exemple
+Noter la méthode :: une ligne par exercice, pour la fiche de révision
+```
+
+> [!astuce] Pour tester si n est premier, il suffit de chercher un diviseur entre 2 et la racine de n. Le correcteur valorise cette remarque.
+
 ## S'exercer
 
 ```exercice À refaire seul
@@ -303,4 +316,12 @@ Inverser un tableau sur place ? :: Échanger T[i] et T[n-1-i] pour i de 0 à n//
 - [2, 3]
 - {2: 'ab', 3: 'cde'}
 = Clé = le nom, valeur = sa longueur.
+```
+
+## Pour viser 18+
+
+```exercice Nombres premiers
+? Combien de nombres premiers y a-t-il strictement en dessous de 20 ?
+reponse: 8
+= 2, 3, 5, 7, 11, 13, 17, 19 : 8 nombres premiers (vérifié en Python).
 ```

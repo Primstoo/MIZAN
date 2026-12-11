@@ -1862,9 +1862,9 @@
    "n": "conditions-boucles-python",
    "q": "Que manque-t-il à if x > 0 print(x) ?",
    "o": [
-    "Des parenthèses",
+    "Des parenthèses autour de la condition",
     "Les deux-points et l'indentation",
-    "Le mot then"
+    "Le mot then après la condition"
    ],
    "a": 1,
    "e": "Syntaxe : if x > 0: puis bloc indenté."

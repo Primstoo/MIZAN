@@ -129,6 +129,21 @@ Le prof insiste : le contenu de chaque `si`, `pour`, `tantque` est **décalé ve
 
 > [!prof] « Toutes vos instructions doivent être commentées » : un code commenté est plus facile à modifier plus tard.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Les traces de boucles valent beaucoup de points : à l'examen blanc, la partie traces compte 5 points sur 20.
+
+```etapes
+Tableau de trace :: une colonne par variable, plus une colonne pour la condition
+Tester d'abord :: pour TantQue, évaluer la condition avant chaque tour
+Mettre à jour :: dans l'ordre exact des instructions du corps
+S'arrêter :: noter le tour où la condition devient fausse, puis lire le résultat
+```
+
+> [!astuce] Pour une boucle Pour de 1 jusqu'à n, le corps s'exécute exactement n fois. Pour un TantQue, compte les tours dans le tableau : c'est là que naissent les erreurs d'un tour en trop.
+
+> [!attention] Ce qui coûte des points : oublier d'incrémenter le compteur dans un TantQue (boucle infinie), et confondre la condition de Répéter (on s'arrête quand elle devient vraie) avec celle de TantQue.
+
 ## S'exercer
 
 ```exercice Exercices du TD 2
@@ -227,9 +242,9 @@ Rôle de « sinon si » ? :: Tester plusieurs conditions en cascade ; la premiè
 = Sans `i ← i + 1`, la condition reste vraie pour toujours.
 
 ? Quelle structure remplace une longue cascade de « sinon si » sur les valeurs d'une variable ?
-- Répéter
+- La boucle Répéter … jusqu'à
 + La structure à choix multiples (Selon)
-- La boucle Pour
+- La boucle Pour avec un pas
 = Selon compare une variable à une liste de valeurs.
 
 ? `S ← 0 ; pour i ← 1 jusqu'à 4 faire S ← S + i fin pour`. S vaut :
@@ -237,4 +252,12 @@ Rôle de « sinon si » ? :: Tester plusieurs conditions en cascade ; la premiè
 + 10
 - 15
 = 1 + 2 + 3 + 4 = 10.
+```
+
+## Pour viser 18+
+
+```exercice Somme des carrés
+? Que vaut S après : S ← 0 ; pour i ← 1 jusqu'à 5 faire S ← S + i * i fin pour ?
+reponse: 55
+= 1 + 4 + 9 + 16 + 25 = 55.
 ```

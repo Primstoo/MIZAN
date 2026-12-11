@@ -175,6 +175,19 @@ Fin
 
 > [!piege] Toujours un `Ecrire` **avant** chaque `Lire` : sinon l'utilisateur voit un écran vide et ne sait pas quoi taper.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Ce chapitre fournit les questions de cours (caractéristiques d'un algorithme, structure en-tête et corps) et les premières traces d'affectation.
+
+```etapes
+Structure :: en-tête (Algorithme Nom), déclarations (Variables, Constantes), puis Début … Fin
+Déclarer :: chaque variable avec son type avant de l'utiliser
+Affecter :: `←` range la valeur de droite dans la variable de gauche ; `=` compare
+Tracer :: un tableau avec une colonne par variable, une ligne par instruction
+```
+
+> [!astuce] Pour une trace d'affectations, ne garde que la dernière valeur de chaque variable dans ta colonne : l'ancienne valeur est perdue dès la nouvelle affectation.
+
 ## S'exercer
 
 ```exercice Exercices du TD 1
@@ -256,8 +269,8 @@ Variable ou constante ? :: Une variable peut changer pendant l'exécution ; une 
 
 ? En pseudo-langage, `a = b`…
 + compare a et b et vaut vrai ou faux
-- range b dans a
-- range a dans b
+- range la valeur de b dans a
+- range la valeur de a dans b
 = L'affectation s'écrit `←`. Le `=` est une comparaison.
 
 ? « vrai OU faux » vaut :
@@ -285,8 +298,16 @@ Variable ou constante ? :: Une variable peut changer pendant l'exécution ; une 
 = Les guillemets en font un texte, pas un nombre.
 
 ? Que fait `Lire(x)` ?
-- Affiche x à l'écran
+- Affiche la valeur de x à l'écran
 + Attend une saisie au clavier et la range dans x
-- Efface x
+- Efface le contenu de x en mémoire
 = Lire est l'instruction d'entrée ; Ecrire est l'instruction de sortie.
+```
+
+## Pour viser 18+
+
+```exercice Trace d'affectations
+? Que vaut a après : a ← 5 ; b ← a + 2 ; a ← b * 2 ?
+reponse: 14
+= b vaut 7, puis a reçoit 7 × 2 = 14. L'ancienne valeur 5 de a est perdue.
 ```

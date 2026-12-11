@@ -143,6 +143,19 @@ Apogee : 55847
 
 > [!piege] `etudiant["Apogee"]` sur une clé absente lève `KeyError`. `get(cle, défaut)` évite l'erreur.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. On attend de choisir la bonne collection et de connaître ses méthodes de base.
+
+```etapes
+Liste :: ordonnée, modifiable, `append`, `insert`, `remove`, `pop`
+Tuple :: ordonné, non modifiable
+Ensemble :: sans doublons ni ordre, `add`, `discard`
+Dictionnaire :: clé vers valeur, `d[cle] = valeur`, `keys`, `values`, `items`
+```
+
+> [!astuce] Pour compter des occurrences (étudiants par filière, lettres d'un mot), pense dictionnaire : `d[x] = d.get(x, 0) + 1`.
+
 ## S'exercer
 
 ```exercice Exercices du TD 6
@@ -233,4 +246,12 @@ Intersection de deux ensembles ? :: A & B (ou A.intersection(B))
 + [2, 3]
 - 2
 = L'étoile récupère le reste dans une liste.
+```
+
+## Pour viser 18+
+
+```exercice Effectifs par filière
+? `d = {"MIP": 120, "BCG": 80}`, puis `d["PC"] = 60`. Que vaut `sum(d.values())` ?
+reponse: 260
+= On ajoute la clé PC : 120 + 80 + 60 = 260.
 ```

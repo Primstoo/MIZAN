@@ -125,6 +125,19 @@ MIP@usms.ac.ma
 
 `sep` remplace l'espace entre les valeurs, `end` remplace le retour à la ligne final.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Madani n'a été fournie. Le format le plus probable, celui de l'examen blanc du dernier chapitre : des questions de cours, des traces d'exécution (pseudo-code et Python), puis des algorithmes et programmes à écrire, sur papier et sans document. Les TD sans corrigé officiel donnent les exercices types. Les QCM et traces adorent les chaînes : découpage, méthodes, division entière et modulo.
+
+```etapes
+Indexer :: le premier caractère est à l'indice 0, le dernier à −1
+Découper :: `s[a:b]` va de a inclus à b exclu
+Opérateurs :: `//` division entière, `%` reste, `**` puissance
+Afficher :: `print` sépare ses arguments par une espace
+```
+
+> [!astuce] `s[a:b]` contient b − a caractères. Pour `"FSABM S1"[1:5]`, c'est 4 caractères : `SABM`.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -217,4 +230,12 @@ Type renvoyé par input() ? :: str : il faut convertir avec int() ou float().
 - '0.66'
 - '0.6666'
 = Arrondi à deux décimales.
+```
+
+## Pour viser 18+
+
+```exercice Division entière et reste
+? Que vaut `7 // 2 + 7 % 2` ?
+reponse: 4
+= `7 // 2` = 3 et `7 % 2` = 1 : 3 + 1 = 4. On a toujours 7 = 2 × 3 + 1.
 ```
