@@ -2117,8 +2117,8 @@
    "n": "applications",
    "q": "$h : \\mathbb R \\to \\mathbb R,\\ x \\mapsto x^2$ est :",
    "o": [
-    "injective",
-    "surjective",
+    "injective mais pas surjective",
+    "surjective mais pas injective",
     "ni injective ni surjective"
    ],
    "a": 2,

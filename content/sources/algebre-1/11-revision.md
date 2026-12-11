@@ -56,6 +56,21 @@ indice: Pour l'inverse, multiplie par le conjugué x − y√3.
 $\frac{1}{P} = \frac{1}{9(X+2)} - \frac{1}{9(X-1)} + \frac{1}{3(X-1)^2}$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Fais l'examen blanc de ce chapitre en 2 heures, sur papier, puis corrige-toi avec le barème.
+
+```etapes
+Lire tout le sujet :: 5 minutes, en notant les questions faciles
+Commencer par ton point fort :: arithmétique ou polynômes, souvent les plus mécaniques
+Gérer le temps :: environ 20 minutes par exercice
+Relire :: les négations et les conclusions de récurrence
+```
+
+> [!astuce] Une question ratée au milieu ne bloque pas la suite : admets le résultat (« on admet que… ») et continue. Le correcteur note les questions suivantes.
+
+> [!attention] Ce qui coûte des points : passer 40 minutes sur une question difficile, et rendre une copie sans phrase de conclusion.
+
 ## Flashcards
 
 ```cartes
@@ -125,8 +140,22 @@ Ordre de rédaction d'une récurrence :: Initialisation, hérédité, conclusion
 = Ses éléments sont de module 1 ; $0 \notin \mathbb U$.
 
 ? « $\forall n \in \mathbb N,\ (n$ pair ou $n$ impair$)$ » et « ($\forall n$, $n$ pair) ou ($\forall n$, $n$ impair) » :
-- sont équivalentes
+- sont équivalentes, car $\forall$ se distribue sur « ou »
 + ne sont pas équivalentes : la première est vraie, la seconde fausse
-- sont toutes deux fausses
+- sont toutes deux fausses, car un entier ne peut être les deux
 = On ne distribue pas $\forall$ sur « ou ».
+```
+
+## Pour viser 18+
+
+```exercice Somme des entiers
+? Calcule $\sum_{k=1}^{100} k$.
+reponse: 5050
+= $\frac{100 \times 101}{2} = 5050$, formule prouvée par récurrence dans l'examen blanc.
+```
+
+```exercice Racines distinctes
+? Combien de racines complexes **distinctes** a $X^3 - 3X + 2$ ?
+reponse: 2
+= $X^3 - 3X + 2 = (X - 1)^2(X + 2)$ : 1 est racine double, $-2$ racine simple. Deux racines distinctes.
 ```

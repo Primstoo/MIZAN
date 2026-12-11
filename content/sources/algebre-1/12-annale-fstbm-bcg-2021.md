@@ -83,6 +83,21 @@ reponse: 3
 reponse: -2.5
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Ce sujet de 1 h 30 est le plus proche d'un vrai examen dont on dispose : logique et récurrence, complexes, polynôme et fraction, système de Gauss. Les complexes et les systèmes ne figurent pas dans le polycopié d'Algèbre 1 du Pr El Omari ; tout le reste y est.
+
+```etapes
+Chronométrer :: 1 h 30, sans le corrigé
+Barème :: repérer les points de chaque question avant de commencer
+Corriger :: comparer la rédaction, pas seulement le résultat
+Noter :: les questions ratées, à retravailler dans leur chapitre
+```
+
+> [!astuce] Les exercices de récurrence et de polynômes de ce sujet sont exactement du niveau attendu. Refais-les deux fois, à une semaine d'intervalle.
+
+> [!attention] Ce qui coûte des points : perdre du temps sur les parties hors de ton programme. Traite-les en dernier.
+
 ## QCM du sujet
 
 ```qcm
@@ -117,9 +132,9 @@ reponse: -2.5
 = Partie réelle et imaginaire égales et positives.
 
 ? 1 est racine de multiplicité 3 de P si :
-- $P(1) = P'(1) = 0$
+- $P(1) = P'(1) = 0$, sans condition sur $P''$
 + $P(1) = P'(1) = P''(1) = 0$ et $P'''(1) \ne 0$
-- $P'''(1) = 0$
+- $P(1) = 0$ et $P'''(1) = 0$
 = La multiplicité est l'ordre de la première dérivée non nulle.
 
 ? $X^2 + 2X + 3$ dans $\mathbb R$ :

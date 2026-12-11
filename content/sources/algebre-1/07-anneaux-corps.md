@@ -73,6 +73,21 @@ Lois :: $\frac ab + \frac{a'}{b'} = \frac{ab' + a'b}{bb'}$ et $\frac ab \cdot \f
 
 > [!attention] Le polycopié prend les couples dans $A \times A^*$ en notant $A^*$… alors que $A^*$ désigne aussi les inversibles. Il faut lire $A \times (A \setminus \{0\})$, et supposer $A$ **commutatif et intègre** (sinon la relation n'est pas transitive).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Les anneaux arrivent surtout par $\mathbb Z/n\mathbb Z$ : trouver un inverse, repérer un diviseur de zéro, dire si c'est un corps.
+
+```etapes
+Inversible :: $\bar a$ est inversible dans $\mathbb Z/n\mathbb Z$ si et seulement si $a \wedge n = 1$
+Trouver l'inverse :: un couple de Bézout $au + nv = 1$ donne l'inverse $\bar u$
+Diviseur de zéro :: $\bar a \bar b = \bar 0$ avec $\bar a$ et $\bar b$ non nuls
+Corps :: $\mathbb Z/n\mathbb Z$ est un corps si et seulement si $n$ est premier
+```
+
+> [!astuce] Pour un petit $n$, teste les produits $a \times 1, a \times 2, \dots$ jusqu'à trouver 1 modulo $n$ : c'est plus rapide que Bézout.
+
+> [!attention] Ce qui coûte des points : utiliser le binôme de Newton sans vérifier que $a$ et $b$ commutent, et dire qu'un anneau intègre est forcément un corps ($\mathbb Z$ est intègre mais pas un corps).
+
 ## S'exercer
 
 ```exercice Exercices du TD 3
@@ -122,9 +137,9 @@ Pourquoi $(A, \times)$ n'est jamais un groupe ? :: $0$ n'est pas inversible (ann
 = $3 \times 3 = 9 \equiv 1$ ; 2 est diviseur de zéro.
 
 ? La formule du binôme est valable dans un anneau quand :
-+ $ab = ba$
-- toujours
-- jamais
++ $a$ et $b$ commutent ($ab = ba$)
+- dans tout anneau, sans condition
+- quand l'anneau est un corps
 = Il faut pouvoir regrouper $ab$ et $ba$.
 
 ? Dans un corps, $xy = 0$ implique :
@@ -162,4 +177,12 @@ Pourquoi $(A, \times)$ n'est jamais un groupe ? :: $0$ n'est pas inversible (ann
 + $\mathbb Q$
 - $\mathbb Z$ lui-même
 = On construit $\mathbb Q$ par les classes de couples $(a, b)$.
+```
+
+## Pour viser 18+
+
+```exercice Inverse modulo 7
+? Dans $\mathbb Z/7\mathbb Z$, quel est le représentant entre 0 et 6 de l'inverse de $\bar 3$ ?
+reponse: 5
+= $3 \times 5 = 15 = 2 \times 7 + 1$, donc $\bar 3 \cdot \bar 5 = \bar 1$.
 ```

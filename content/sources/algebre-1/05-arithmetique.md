@@ -73,6 +73,21 @@ $p$ est premier si $p \ge 2$ et ses seuls diviseurs positifs sont 1 et $p$. Tout
 
 > [!attention] Propriété 7.1 du polycopié : « $n \mid a$ ou bien $n \nmid a$ » est une tautologie. L'énoncé voulu : si $p$ est premier, alors $p \mid a$ **ou** $p \wedge a = 1$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Exercice type : PGCD par l'algorithme d'Euclide, couple de Bézout en remontant, puis résolution de $ax + by = c$ dans $\mathbb Z^2$.
+
+```etapes
+Euclide :: enchaîner les divisions jusqu'au reste nul ; le PGCD est le dernier reste non nul
+Remonter :: exprimer le PGCD comme combinaison de $a$ et $b$
+Condition :: $ax + by = c$ a des solutions si et seulement si le PGCD divise $c$
+Solution générale :: diviser par le PGCD, puis appliquer Gauss pour obtenir $x = x_0 + b'k$, $y = y_0 - a'k$
+```
+
+> [!astuce] Vérifie toujours ta solution particulière en la remplaçant dans l'équation : une erreur de signe en remontant Euclide est la faute la plus fréquente, et elle se voit en 10 secondes.
+
+> [!attention] Ce qui coûte des points : oublier « avec $k \in \mathbb Z$ » dans la solution générale, et appliquer Gauss sans écrire que les deux nombres sont premiers entre eux.
+
 ## S'exercer
 
 ```exercice Exercices du TD 2
@@ -163,4 +178,25 @@ Pourquoi une infinité de premiers ? :: Si $n$ était le plus grand, un diviseur
 + non
 - seulement si l'entier est pair
 = Les carrés modulo 5 sont 0, 1 ou 4.
+```
+
+## Pour viser 18+
+
+```exercice Euclide
+? Calcule $\mathrm{PGCD}(462, 1071)$.
+reponse: 21
+= $1071 = 2 \times 462 + 147$ ; $462 = 3 \times 147 + 21$ ; $147 = 7 \times 21$. Le PGCD est 21.
+```
+
+```exercice Congruences
+? Quel est le reste de la division de $7^{100}$ par 5 ?
+reponse: 1
+indice: 7 ≡ 2 modulo 5, et 2⁴ = 16.
+= $7 \equiv 2$ et $2^4 = 16 \equiv 1$ modulo 5. Comme $100 = 4 \times 25$, $7^{100} \equiv (2^4)^{25} \equiv 1$.
+```
+
+```exercice Nombre de diviseurs
+? Combien l'entier 360 a-t-il de diviseurs positifs ?
+reponse: 24
+= $360 = 2^3 \times 3^2 \times 5$ : $(3+1)(2+1)(1+1) = 24$ diviseurs.
 ```

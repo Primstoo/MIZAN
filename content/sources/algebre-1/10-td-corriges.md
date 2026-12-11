@@ -132,6 +132,21 @@ indice: f(x) = 2^k f(x / 2^k).
 (4) $X = (0, 1)$ : $X^2 = (0 + 2, 0) = (2, 0) = 2$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Le prof reprend souvent ses exercices de TD à l'examen, à peine modifiés. Refais chaque TD sans regarder le corrigé, en temps limité.
+
+```etapes
+Lire :: repérer le bloc du cours (logique, application, arithmétique, structure)
+Méthode :: écrire la méthode type du bloc avant de calculer
+Rédiger :: une phrase de conclusion par question
+Vérifier :: remplacer la solution dans l'énoncé
+```
+
+> [!astuce] Garde pour chaque TD une fiche d'une demi-page : l'énoncé en une ligne, l'idée clé, le piège. La veille de l'examen, tu relis 3 fiches au lieu de 30 pages.
+
+> [!attention] Ce qui coûte des points : apprendre le corrigé par cœur sans la méthode. Un chiffre change, et tout s'écroule.
+
 ## Flashcards
 
 ```cartes
@@ -141,4 +156,48 @@ $\mathrm{PGCD}(n-7, n+19)$ :: $\mathrm{PGCD}(n - 7, 26)$.
 Morphismes de $(\mathbb Q, +)$ dans $(\mathbb Z, +)$ :: Seulement le morphisme nul.
 Inverse de $1 - ba$ :: $1 + b(1 - ab)^{-1}a$.
 Dans un anneau de Boole, $x + x$ vaut… :: $0$.
+```
+
+## Pour viser 18+ : révision rapide des TD
+
+```exercice PGCD
+? Calcule $\mathrm{PGCD}(84, 60)$.
+reponse: 12
+= $84 = 60 + 24$ ; $60 = 2 \times 24 + 12$ ; $24 = 2 \times 12$. PGCD $= 12$.
+```
+
+```exercice Congruence linéaire
+? Résous $7x \equiv 3 \pmod{10}$. Donne la solution entre 0 et 9.
+reponse: 9
+= L'inverse de 7 modulo 10 est 3 ($21 \equiv 1$). Donc $x \equiv 9$. Vérification : $63 \equiv 3$.
+```
+
+```exercice Bijections
+? Combien y a-t-il de bijections de $\{1, 2, 3, 4\}$ dans lui-même ?
+reponse: 24
+= $4 \times 3 \times 2 \times 1 = 4! = 24$.
+```
+
+```exercice Diviseurs de zéro
+? Combien d'éléments non nuls de $\mathbb Z/6\mathbb Z$ sont des diviseurs de zéro ?
+reponse: 3
+= $\bar 2 \cdot \bar 3 = \bar 0$ et $\bar 4 \cdot \bar 3 = \bar 0$ : ce sont $\bar 2$, $\bar 3$ et $\bar 4$. $\bar 1$ et $\bar 5$ sont inversibles.
+```
+
+```exercice Puissance modulo 7
+? Quel est le reste de la division de $2^{2026}$ par 7 ?
+reponse: 2
+= $2^3 = 8 \equiv 1$ modulo 7, et $2026 = 3 \times 675 + 1$. Donc $2^{2026} \equiv 2$.
+```
+
+```exercice Inversibles modulo 15
+? Combien d'éléments de $\mathbb Z/15\mathbb Z$ sont inversibles ?
+reponse: 8
+= Les $a$ premiers avec 15 entre 1 et 14 : 1, 2, 4, 7, 8, 11, 13, 14. Il y en a 8.
+```
+
+```exercice Division euclidienne d'un négatif
+? Quel est le reste de la division euclidienne de $-17$ par 5 ?
+reponse: 3
+= $-17 = 5 \times (-4) + 3$, avec $0 \le 3 < 5$. Le reste n'est jamais négatif, donc pas $-2$.
 ```

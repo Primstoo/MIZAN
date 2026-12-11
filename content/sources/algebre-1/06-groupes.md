@@ -74,6 +74,21 @@ $f : (G_1, \star) \to (G_2, \cdot)$ est un morphisme si $f(x \star y) = f(x) \cd
 
 > [!piege] $(ab)^n = a^n b^n$ n'est vrai que si $a$ et $b$ commutent (remarque 39).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Exercice type : montrer qu'une partie est un sous-groupe, ou qu'une loi donnée définit un groupe (neutre, inverse, associativité).
+
+```etapes
+Inclusion :: la partie est incluse dans le groupe
+Non vide :: le neutre du groupe est dans la partie
+Stable :: le produit de deux éléments de la partie y reste
+Inverse :: l'inverse de chaque élément y reste (ou d'un coup : $x y^{-1}$ reste dans la partie)
+```
+
+> [!astuce] Pour une loi du type $a \star b = a + b - 3$, cherche le neutre en résolvant $a \star e = a$, puis l'inverse en résolvant $a \star b = e$. Deux équations du premier degré, et la moitié de l'exercice est faite.
+
+> [!attention] Ce qui coûte des points : oublier de vérifier que le neutre est dans la partie, et supposer la loi commutative sans le prouver.
+
 ## S'exercer
 
 ```exercice Exercices du polycopié et du TD 3
@@ -141,9 +156,9 @@ Pourquoi $2\mathbb Z + 1$ n'est pas un sous-groupe ? :: Il ne contient pas le ne
 = La loi de départ est $+$, celle d'arrivée $\times$.
 
 ? $(\mathbb Z, \times)$ :
-- est un groupe
+- est un groupe, de neutre $1$ et d'inverse $1/n$
 + n'est pas un groupe : seuls $1$ et $-1$ sont inversibles
-- n'a pas de neutre
+- n'a pas de neutre, donc n'est pas un groupe
 = $2$ n'a pas d'inverse dans $\mathbb Z$.
 
 ? La loi $(x,y)\star(x',y') = (xx'-yy', xy'+yx')$ a pour neutre :
@@ -153,14 +168,28 @@ Pourquoi $2\mathbb Z + 1$ n'est pas un sous-groupe ? :: Il ne contient pas le ne
 = C'est le produit des complexes ; le neutre est $1 = (1, 0)$.
 
 ? Dans un groupe non abélien, $(ab)^2$ vaut :
-- toujours $a^2 b^2$
+- $a^2 b^2$, comme dans les réels
 + $abab$, différent de $a^2b^2$ en général
-- $e$
+- $baba$, par associativité
 = $a^2b^2 = abab$ équivaut à $ab = ba$.
 
 ? Le neutre d'un magma, s'il existe, est :
 + unique
-- jamais unique
-- unique seulement si la loi est commutative
+- pas forcément unique
+- unique à condition que la loi soit commutative
 = Si $e$ et $e'$ sont neutres, $e = e \star e' = e'$.
+```
+
+## Pour viser 18+
+
+```exercice Neutre d'une loi
+? Sur $\mathbb Z$, on pose $a \star b = a + b - 3$. Quel est le neutre ?
+reponse: 3
+= $a \star e = a + e - 3 = a$ donne $e = 3$, et la loi est commutative.
+```
+
+```exercice Inverse pour cette loi
+? Pour la même loi, quel est l'inverse de 5 ?
+reponse: 1
+= $5 \star b = 5 + b - 3 = 3$ donne $b = 1$. En général, l'inverse de $a$ est $6 - a$.
 ```

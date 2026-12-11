@@ -62,6 +62,21 @@ Résultat :: $F = \frac{5}{9(X+2)} + \frac{4}{9(X-1)} + \frac{2}{3(X-1)^2}$ (vé
 
 Sur $\mathbb C$, tout se décompose en $\frac{c}{(X-a)^p}$ ; sur $\mathbb R$, on regroupe les pôles conjugués : $\frac{-1/2}{X - i} + \frac{-1/2}{X + i} = \frac{-X}{X^2 + 1}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Exercice type : décomposer une fraction en éléments simples, souvent avec un pôle double comme dans l'examen blanc.
+
+```etapes
+Partie entière :: si le degré du numérateur est au moins celui du dénominateur, diviser d'abord
+Forme a priori :: un terme par pôle simple, deux termes pour un pôle double
+Pôles simples :: multiplier par $(X - a)$ et évaluer en $a$
+Coefficient restant :: évaluer en une valeur simple (0 souvent) ou regarder la limite de $xF(x)$
+```
+
+> [!astuce] Vérifie ta décomposition en remplaçant $X$ par une valeur non utilisée, par exemple 2 ou 3 : les deux côtés doivent donner le même nombre.
+
+> [!attention] Ce qui coûte des points : oublier la partie entière, et écrire un seul terme pour un pôle double.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -151,4 +166,12 @@ Si $\deg F < 0$, la partie entière vaut… :: $0$.
 - $-2$
 - $0$
 = On obtient $\frac{1 + 1}{1 + 2} = \frac23$.
+```
+
+## Pour viser 18+
+
+```exercice Pôles simples
+? $\frac{3X + 1}{(X - 1)(X + 1)} = \frac{a}{X - 1} + \frac{b}{X + 1}$. Que vaut $a$ ?
+reponse: 2
+= On multiplie par $X - 1$ et on évalue en 1 : $a = \frac{3 + 1}{1 + 1} = 2$. De même $b = \frac{-3 + 1}{-1 - 1} = 1$. Vérification en $X = 3$ : $\frac{10}{8} = 1 + \frac14$.
 ```

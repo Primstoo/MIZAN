@@ -81,6 +81,21 @@ $$\left(-\tfrac{1}{10}X^2 + \tfrac12 X - \tfrac12\right)P + \left(\tfrac1{10}X^2
 
 Gauss : si $P \mid QR$ et $P \wedge Q = 1$, alors $P \mid R$. Tout polynôme non nul est produit (unique) d'une constante et d'irréductibles unitaires.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Exercice type (présent dans le sujet de 2021) : montrer qu'un nombre est racine multiple, puis factoriser sur $\mathbb R$ et sur $\mathbb C$.
+
+```etapes
+Multiplicité :: calculer $P(a)$, $P'(a)$, $P''(a)$… jusqu'à la première valeur non nulle
+Factoriser :: diviser $P$ par $(X - a)^m$
+Sur C :: chercher les racines du facteur restant
+Sur R :: regrouper les racines conjuguées en facteurs de degré 2 à discriminant négatif
+```
+
+> [!astuce] Reste de la division de $P$ par $X - a$ : c'est simplement $P(a)$. Pas besoin de poser la division.
+
+> [!attention] Ce qui coûte des points : conclure « racine double » sans vérifier que $P''(a) \neq 0$, et laisser un facteur de degré 2 non irréductible dans la factorisation sur $\mathbb R$.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -139,13 +154,13 @@ $\deg(PQ)$ :: $\deg P + \deg Q$ (pour $P, Q$ non nuls).
 ? Un polynôme de degré 3 à coefficients réels a toujours :
 + au moins une racine réelle
 - trois racines réelles
-- aucune racine réelle
+- une racine réelle double
 = Les racines non réelles vont par paires conjuguées : il en reste au moins une réelle.
 
 ? $X^2 + 1$ est :
-- scindé sur $\mathbb R$
+- scindé sur $\mathbb R$, car son discriminant est positif
 + scindé sur $\mathbb C$ mais pas sur $\mathbb R$
-- scindé sur $\mathbb Q$
+- irréductible sur $\mathbb C$ comme sur $\mathbb R$
 = $X^2 + 1 = (X - i)(X + i)$.
 
 ? Le reste de la division de $P$ par $X - a$ est :
@@ -171,4 +186,18 @@ $\deg(PQ)$ :: $\deg P + \deg Q$ (pour $P, Q$ non nuls).
 - $(X^2 + 1)^2$
 - il est irréductible
 = $(X^2 + 1)^2 - X^2$, différence de deux carrés.
+```
+
+## Pour viser 18+
+
+```exercice Reste par X − 2
+? Quel est le reste de la division de $X^5 + 1$ par $X - 2$ ?
+reponse: 33
+= Le reste est $P(2) = 2^5 + 1 = 33$.
+```
+
+```exercice Multiplicité
+? Quelle est la multiplicité de 1 comme racine de $X^4 - 2X^3 + 2X - 1$ ?
+reponse: 3
+= $P(1) = 0$, $P'(1) = 4 - 6 + 2 = 0$, $P''(1) = 12 - 12 = 0$, $P'''(1) = 24 - 12 = 12 \neq 0$. Donc $P = (X - 1)^3(X + 1)$.
 ```

@@ -77,6 +77,21 @@ $f(A) = \{f(x) \mid x \in A\}$ (dans $F$) et $f^{-1}(B) = \{x \in E \mid f(x) \i
 
 > [!attention] Le contre-exemple du polycopié (remarque 21) prend $A = [-\frac\pi2, -\frac{3\pi}2]$, intervalle mal écrit (bornes inversées). L'exemple ci-dessus le remplace.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Question type : « Montre que $f$ est bijective et calcule $f^{-1}$ », souvent avec une fonction homographique comme dans l'examen blanc.
+
+```etapes
+Injective :: supposer $f(x) = f(x')$ et en déduire $x = x'$
+Surjective :: prendre $y$ quelconque dans l'arrivée et résoudre $y = f(x)$
+Vérifier :: que le $x$ trouvé est bien dans l'ensemble de départ
+Conclure :: bijective, et $f^{-1}(y)$ est le $x$ trouvé
+```
+
+> [!astuce] Résoudre $y = f(x)$ d'un coup prouve les deux à la fois : si chaque $y$ a **exactement un** antécédent, $f$ est bijective et tu as déjà $f^{-1}$.
+
+> [!attention] Ce qui coûte des points : oublier de vérifier que l'antécédent est dans le départ (par exemple $x \neq 1$), et parler de « $f$ bijective » sans préciser les ensembles de départ et d'arrivée.
+
 ## S'exercer
 
 ```exercice Exercices du polycopié
@@ -108,15 +123,15 @@ Involution :: $f \circ f = \mathrm{id}_E$ ; elle est bijective et $f^{-1} = f$ (
 
 ```qcm
 ? $h : \mathbb R \to \mathbb R,\ x \mapsto x^2$ est :
-- injective
-- surjective
+- injective mais pas surjective
+- surjective mais pas injective
 + ni injective ni surjective
 = $h(-1) = h(1)$ et $-1$ n'a pas d'antécédent.
 
 ? $\exp : \mathbb R \to ]0 ; +\infty[$ est :
-- injective seulement
+- injective mais pas surjective
 + bijective
-- surjective seulement
+- surjective mais pas injective
 = Strictement croissante et d'image $]0;+\infty[$ ; sa réciproque est $\ln$.
 
 ? $f$ est surjective si et seulement si :
@@ -138,9 +153,9 @@ Involution :: $f \circ f = \mathrm{id}_E$ ; elle est bijective et $f^{-1} = f$ (
 = On défait d'abord $g$, puis $f$.
 
 ? La notation $f^{-1}(B)$ (image réciproque) a un sens :
-- seulement si $f$ est bijective
+- quand $f$ est bijective
 + pour toute application $f$
-- seulement si $f$ est injective
+- quand $f$ est injective
 = C'est l'ensemble $\{x \mid f(x) \in B\}$.
 
 ? Toujours vrai :
@@ -162,8 +177,28 @@ Involution :: $f \circ f = \mathrm{id}_E$ ; elle est bijective et $f^{-1} = f$ (
 = $f \circ f = \mathrm{id}$, donc bijective et égale à sa réciproque.
 
 ? Deux applications sont égales si :
-- elles ont la même formule
+- elles s'écrivent avec la même formule, quel que soit le domaine
 + elles ont même départ, même arrivée et mêmes images
-- elles ont le même ensemble image
+- elles ont le même départ et le même ensemble image
 = C'est la définition du cours (§2.1.5).
+```
+
+## Pour viser 18+
+
+```exercice Nombre d'applications
+? Combien y a-t-il d'applications de $\{1, 2, 3\}$ dans $\{a, b\}$ ?
+reponse: 8
+= Chaque élément de départ a 2 images possibles : $2^3 = 8$.
+```
+
+```exercice Surjections
+? Parmi ces 8 applications, combien sont surjectives ?
+reponse: 6
+= Seules les 2 applications constantes ne sont pas surjectives : $8 - 2 = 6$.
+```
+
+```exercice Injections
+? Combien y a-t-il d'injections de $\{1, 2, 3\}$ dans $\{1, 2, 3, 4, 5\}$ ?
+reponse: 60
+= Images distinctes : 5 choix, puis 4, puis 3, soit $5 \times 4 \times 3 = 60$.
 ```

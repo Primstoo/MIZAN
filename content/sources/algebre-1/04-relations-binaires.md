@@ -73,6 +73,21 @@ Un **ordre** est réflexif, antisymétrique, transitif. Il est **total** si deux
 
 > [!piege] Pour un ordre partiel, la négation de $x \le y$ n'est **pas** $x > y$ : $x$ et $y$ peuvent être non comparables.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Question type : montrer qu'une relation est une relation d'équivalence, puis décrire la classe d'un élément.
+
+```etapes
+Réflexive :: $x \mathcal R x$ pour tout $x$
+Symétrique :: $x \mathcal R y \Rightarrow y \mathcal R x$
+Transitive :: $x \mathcal R y$ et $y \mathcal R z \Rightarrow x \mathcal R z$
+Classe :: $\mathrm{Cl}(a) = \{x \mid x \mathcal R a\}$, à résoudre comme une équation
+```
+
+> [!astuce] Si la relation s'écrit $g(x) = g(y)$ pour une fonction $g$, les trois propriétés sont immédiates. Repère cette forme : $x^2 - x = y^2 - y$ en est un exemple.
+
+> [!attention] Ce qui coûte des points : prouver la transitivité sur un exemple, et oublier qu'une relation d'ordre demande l'antisymétrie, pas la symétrie.
+
 ## S'exercer
 
 ```exercice Exercices du polycopié
@@ -115,7 +130,7 @@ Nombre de classes modulo $n$ dans $\mathbb Z$ :: $n$ : celles de $0, 1, \dots, n
 ? « $x - y \in 2\mathbb Z$ » sur $\mathbb Z$ est :
 + une relation d'équivalence
 - une relation d'ordre
-- ni l'une ni l'autre
+- antisymétrique mais pas réflexive
 = Réflexive, symétrique, transitive (exemple 13).
 
 ? $17$ et $2$ sont-ils dans la même classe modulo 5 ?
@@ -149,9 +164,9 @@ Nombre de classes modulo $n$ dans $\mathbb Z$ :: $n$ : celles de $0, 1, \dots, n
 = Antisymétrique n'est pas la négation de symétrique.
 
 ? Dans un ordre partiel, la négation de $x \le y$ est :
-- $x > y$
+- $x > y$, comme dans un ordre total
 + $x$ et $y$ non comparables, ou $y < x$
-- $x = y$
+- $x = y$ ou $x$ et $y$ non comparables
 = Remarque 22 du polycopié.
 
 ? L'ordre lexicographique correct sur $\mathbb R^2$ est :
@@ -159,4 +174,12 @@ Nombre de classes modulo $n$ dans $\mathbb Z$ :: $n$ : celles de $0, 1, \dots, n
 + $x < x'$ ou ($x = x'$ et $y \le y'$)
 - $x \le x'$ et $y \le y'$
 = Avec $x \le x'$, on aurait $(0,1) \le (0,0)$ et $(0,0) \le (0,1)$ : pas antisymétrique. La troisième est l'ordre produit, partiel.
+```
+
+## Pour viser 18+
+
+```exercice Classes modulo 3
+? Sur $\mathbb Z$, $x \mathcal R y \iff 3$ divise $x - y$. Combien y a-t-il de classes d'équivalence ?
+reponse: 3
+= Les classes sont celles des restes 0, 1 et 2 de la division par 3 : elles forment une partition de $\mathbb Z$.
 ```

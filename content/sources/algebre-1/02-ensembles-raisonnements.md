@@ -92,6 +92,21 @@ Analyse : soit f une solution, on trouve sa forme -> Construction : on pose les 
 
 > [!prof] Le symbole $\forall n$ ne doit figurer **que dans la conclusion**. Et si ton hérédité n'utilise pas l'hypothèse de récurrence, la récurrence était inutile.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. La récurrence est l'exercice le plus probable de ce chapitre (le sujet de 2021 en contient une), avec une égalité d'ensembles à démontrer par double inclusion.
+
+```etapes
+Initialisation :: vérifier la propriété au premier rang, en l'écrivant
+Hérédité :: « Supposons $P(n)$ vraie pour un $n$ fixé, montrons $P(n+1)$ »
+Utiliser l'hypothèse :: montrer clairement où elle sert dans le calcul
+Conclure :: « Par récurrence, $P(n)$ est vraie pour tout $n \ge n_0$ »
+```
+
+> [!astuce] Pour une égalité $A = B$ d'ensembles, écris d'abord « Montrons $A \subset B$ : soit $x \in A$… », puis l'autre sens. Le correcteur repère tout de suite la structure et donne les points de méthode.
+
+> [!attention] Ce qui coûte des points : écrire « supposons $P(n)$ vraie pour tout $n$ » dans l'hérédité (c'est ce qu'on veut prouver), oublier l'initialisation, et oublier la synthèse dans une analyse-synthèse.
+
 ## S'exercer
 
 ```exercice Exercices du polycopié
@@ -156,12 +171,12 @@ $\mathrm{card}(E \times F)$ :: $\mathrm{card}(E) \times \mathrm{card}(F)$.
 ? Pour la suite $u_{n+2} = u_{n+1} + u_n$, quelle récurrence est naturelle ?
 - simple
 + d'ordre 2
-- aucune
+- par l'absurde
 = Le rang $n+2$ dépend des **deux** rangs précédents.
 
 ? Lors d'une analyse-synthèse, la synthèse sert à :
 - trouver la forme des solutions
-+ vérifier que les candidats trouvés sont bien solutions
++ vérifier que les candidats conviennent
 - prouver l'unicité par l'absurde
 = L'analyse ne donne que des conditions nécessaires ; la synthèse vérifie qu'elles suffisent.
 
@@ -182,4 +197,25 @@ $\mathrm{card}(E \times F)$ :: $\mathrm{card}(E) \times \mathrm{card}(F)$.
 + 12
 - 81
 = On forme $3 \times 4$ couples.
+```
+
+## Pour viser 18+
+
+```exercice Parties d'un ensemble
+? $E$ a 4 éléments. Combien d'éléments a $\mathcal P(E)$ ?
+reponse: 16
+= Chaque élément est dans la partie ou non : $2^4 = 16$ parties, en comptant $\emptyset$ et $E$.
+```
+
+```exercice Produit cartésien
+? $A = \{1, 2, 3\}$ et $B = \{2, 3, 4, 5\}$. Combien d'éléments a $A \times B$ ?
+reponse: 12
+= $\mathrm{Card}(A \times B) = 3 \times 4 = 12$. Les éléments communs à $A$ et $B$ ne changent rien : ce sont des couples.
+```
+
+```exercice Suite et récurrence
+? $u_0 = 1$ et $u_{n+1} = 2u_n + 1$. Calcule $u_4$.
+reponse: 31
+indice: Calcule u1, u2, u3, puis devine une formule.
+= $u_1 = 3$, $u_2 = 7$, $u_3 = 15$, $u_4 = 31$. On conjecture $u_n = 2^{n+1} - 1$, et la récurrence le prouve : $2(2^{n+1} - 1) + 1 = 2^{n+2} - 1$.
 ```

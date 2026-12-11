@@ -96,6 +96,21 @@ Exemple :: La négation de $\forall x > 0,\ e^x > 1$ est $\exists x > 0,\ e^x \l
 
 Résultat 5 du polycopié : « $\forall x,\ (P(x) \vee Q(x))$ » n'équivaut **pas** à « $(\forall x,\ P(x)) \vee (\forall x,\ Q(x))$ ». Contre-exemple : tout entier est pair ou impair, mais tous les entiers ne sont pas pairs, ni tous impairs.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr El Omari n'est encore disponible ici : ce qui suit vient de son polycopié, de ses TD 1 à 3 et du sujet d'algèbre FST Béni Mellal 2021 (dernier chapitre). Attends-toi à un examen de 1 h 30 à 2 h où chaque exercice touche un bloc du cours : logique et récurrence, applications et relations, arithmétique, structures, polynômes et fractions. En algèbre, la rédaction rapporte autant que le résultat. Ce chapitre fournit presque toujours la première question : écrire la négation d'une phrase quantifiée, ou dire si une proposition est vraie et le prouver.
+
+```etapes
+Recopier :: la phrase avec ses quantificateurs, dans l'ordre
+Nier :: chaque $\forall$ devient $\exists$, chaque $\exists$ devient $\forall$, et la propriété finale est niée
+Implication :: la négation de $P \Rightarrow Q$ est $P$ et non $Q$
+Vrai ou faux :: pour un $\forall$ faux, un seul contre-exemple suffit ; pour un $\exists$ vrai, un seul exemple suffit
+```
+
+> [!astuce] Pour nier sans erreur, lis la phrase à voix haute en remplaçant « pour tout » par « il existe ». La partie après la virgule se nie en dernier, et un $<$ devient $\ge$, jamais $>$.
+
+> [!attention] Ce qui coûte des points : permuter l'ordre des quantificateurs en niant, nier $P \Rightarrow Q$ en $\text{non }P \Rightarrow \text{non }Q$, et donner un « contre-exemple » sans vérifier qu'il contredit bien la phrase.
+
 ## S'exercer
 
 ```exercice Exercices du polycopié
@@ -161,7 +176,7 @@ Lois de De Morgan :: $\neg(A\wedge B) \equiv \neg A \vee \neg B$ et $\neg(A \vee
 ? « $\exists x \in \mathbb R,\ \forall y \in \mathbb R,\ 2x = y$ » est :
 - vraie
 + fausse
-- équivalente à la question précédente
+- non définie, car $y$ n'est pas fixé
 = Un seul $x$ fixé donne une seule valeur $2x$ ; $y = 2x + 1$ est un contre-exemple. Permuter $\forall$ et $\exists$ change le sens.
 
 ? « Pour que $x \ge 1$, il suffit que $x > 2$ ». Ici $x > 2$ est :
@@ -187,4 +202,24 @@ Lois de De Morgan :: $\neg(A\wedge B) \equiv \neg A \vee \neg B$ et $\neg(A \vee
 - exclusif : une seule des deux doit être vraie
 - vrai seulement si les deux sont vraies
 = Le cours précise que « ou » n'est pas exclusif.
+```
+
+## Pour viser 18+
+
+```exercice Taille d'une table de vérité
+? Combien de lignes compte la table de vérité d'une proposition qui dépend de trois propositions $P$, $Q$ et $R$ ?
+reponse: 8
+= Chaque proposition est vraie ou fausse : $2 \times 2 \times 2 = 2^3 = 8$ lignes.
+```
+
+```exercice Lignes vraies de l'implication
+? Dans la table de $P \Rightarrow Q$ (4 lignes), combien de lignes rendent l'implication vraie ?
+reponse: 3
+= $P \Rightarrow Q$ n'est fausse que si $P$ est vraie et $Q$ fausse : 3 lignes vraies sur 4.
+```
+
+```exercice Équivalence
+? Dans la table de $P \Leftrightarrow Q$, combien de lignes sont vraies ?
+reponse: 2
+= L'équivalence est vraie quand $P$ et $Q$ ont la même valeur : (V, V) et (F, F).
 ```
