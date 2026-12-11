@@ -12,7 +12,7 @@ Il faut savoir qu'un tableau se lit ligne par ligne.
 ```exercice Vérifie ton prérequis
 ? Un tableau de 3 lignes et 4 colonnes contient combien de cellules ?
 reponse: 12
-= $3\times4$.
+= 3 × 4.
 ```
 
 ## Comment aborder ce chapitre
@@ -73,6 +73,21 @@ Ligne 3 :: 3 cellules normales.
 ```
 
 > [!retenir] Chaque ligne doit couvrir **le même nombre de colonnes**, en comptant les colspan et les rowspan venus d'au-dessus.
+
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Question type : reproduire un tableau dessiné, avec des cellules fusionnées par rowspan et colspan.
+
+```etapes
+Compter :: le nombre de lignes et de colonnes de la grille complète
+Lignes :: un `<tr>` par ligne, `<th>` pour les en-têtes et `<td>` pour les données
+Fusionner :: `colspan` sur une ligne, `rowspan` sur plusieurs lignes
+Retirer :: dans les lignes suivantes, une cellule de moins par cellule fusionnée en hauteur
+```
+
+> [!astuce] Dessine la grille au crayon et barre chaque case déjà couverte par une fusion. Chaque ligne de code a autant de cellules que de cases non barrées.
+
+> [!attention] Ce qui coûte des points : oublier qu'une cellule en rowspan occupe déjà une case de la ligne suivante, ce qui décale tout le tableau.
 
 ## S'exercer
 

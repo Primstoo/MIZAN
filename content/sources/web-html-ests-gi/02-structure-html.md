@@ -83,6 +83,22 @@ reponse: 4
 HTML (1991, Tim Berners-Lee) -> HTML 2 à 4 (IETF puis W3C) -> XHTML (2000-2006, basé sur XML) -> HTML5 (depuis 2007)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Question presque certaine : écrire la structure minimale d'une page HTML5.
+
+```etapes
+DOCTYPE :: `<!DOCTYPE html>` en première ligne
+Racine :: `<html lang="fr">` qui contient tout
+En-tête :: `<head>` avec `<meta charset="utf-8">` et `<title>`
+Corps :: `<body>` avec le contenu visible
+Fermer :: chaque balise ouverte, dans l'ordre inverse
+```
+
+> [!astuce] Écris d'abord toutes les balises ouvrantes et fermantes de la structure, puis remplis l'intérieur. Tu ne peux plus oublier une fermeture.
+
+> [!attention] Ce qui coûte des points : des balises croisées comme `<b><i>texte</b></i>`, et un contenu visible placé dans le head.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -139,9 +155,9 @@ Imbrication :: on ferme d'abord la dernière balise ouverte.
 = `<p class="x">`.
 
 ? `<meta charset="utf-8">` sert à…
-- donner un titre
+- donner le titre affiché dans l'onglet
 + indiquer l'encodage des caractères
-- insérer une image
+- choisir la police de toute la page
 = Accents et alphabets.
 
 ? La déclaration HTML5 est…

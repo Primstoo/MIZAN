@@ -85,6 +85,21 @@ clic sur <a href="#terre"> -> le navigateur cherche id="terre" -> la page défil
 
 > [!attention] Le TP utilise `<A NAME="terre">` pour l'ancre : en HTML5, on met `id="terre"` sur l'élément visé.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Exercice type des TP : une liste imbriquée numérotée, un lien vers une ancre de la même page, une image avec son texte alternatif.
+
+```etapes
+Liste :: `<ol>` numérotée ou `<ul>` à puces, chaque élément dans un `<li>`
+Imbriquer :: la sous-liste se place à l'intérieur du `<li>` parent
+Ancre :: un `id` sur la cible, puis `<a href="#id">`
+Image :: `<img src="..." alt="...">`, avec un alt qui décrit l'image
+```
+
+> [!astuce] Une sous-liste va toujours dans le `<li>` parent, avant sa fermeture. Indente ton code d'un cran par niveau : l'erreur d'imbrication saute aux yeux.
+
+> [!attention] Ce qui coûte des points : une sous-liste placée hors du `<li>`, et les balises obsolètes du cours (`<font>`, `<center>`) au lieu du CSS.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -129,21 +144,21 @@ Centrer un paragraphe en HTML5 :: `style="text-align: center"`.
 = Imbrication correcte.
 
 ? `<a href="#terre">` mène…
-- à la page terre.html
+- à la page terre.html du même dossier
 + à l'élément d'id « terre » de la même page
-- à un site externe
+- à un site externe nommé terre
 = Lien interne.
 
 ? En HTML5, `<font color="red">` est…
-- recommandé
+- recommandé pour colorer un texte court
 + obsolète (remplacé par CSS)
-- obligatoire
+- obligatoire dans un paragraphe coloré
 = Utiliser `style="color: red"`.
 
 ? L'attribut `alt` d'une image…
 + décrit l'image si elle ne s'affiche pas
-- donne sa taille
-- fait un lien
+- donne sa largeur et sa hauteur
+- fait un lien vers l'image agrandie
 = Accessibilité.
 
 ? `<h1>` est…
@@ -159,9 +174,9 @@ Centrer un paragraphe en HTML5 :: `style="text-align: center"`.
 = href.
 
 ? Pour mettre un fond d'écran image en HTML5…
-- `<body background="ciel.jpg">`
-+ `style="background-image: url(ciel.jpg)"`
-- `<img background>`
+- l'attribut background de `<body>`, hérité de HTML 4
++ du CSS : `style="background-image: url(ciel.jpg)"`
+- une balise `<img>` placée tout en haut de la page
 = CSS.
 
 ? `<br>` produit…

@@ -59,6 +59,21 @@ L'**URL** (Uniform Resource Locator) dit **où** trouver une ressource ; c'est u
 | FTP | transfert de fichiers (port 21) |
 | FTPS / SFTP | transfert de fichiers chiffré |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Questions de cours probables : définir Internet, le Web, une URL, le protocole HTTP, un serveur et un navigateur.
+
+```etapes
+Internet :: le réseau mondial qui relie les machines
+Web :: un service d'Internet, fait de pages reliées par des liens
+URL :: l'adresse d'une ressource : protocole, nom de domaine, chemin
+HTTP :: le protocole qui transporte les pages entre serveur et navigateur
+```
+
+> [!astuce] Décompose une URL réelle dans ta réponse, par exemple https://www.exemple.ma/cours/index.html : protocole, domaine, chemin. Un exemple découpé vaut mieux qu'une définition récitée.
+
+> [!attention] Ce qui coûte des points : dire qu'Internet et le Web sont la même chose, et confondre le serveur (il envoie les pages) et le navigateur (il les affiche).
+
 ## S'exercer
 
 ```exercice Exercices types

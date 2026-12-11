@@ -82,6 +82,21 @@ Lien interne :: `<a href="#terre">` en haut, `id="terre"` sur le titre Terre.
 
 > [!attention] L'énoncé contient des fautes de frappe (« arirhmétique », « centerale ») : corrige-les dans ta page.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Refais les TP corrigés et l'examen blanc sur papier, sans éditeur, puis tape ton code pour vérifier le rendu.
+
+```etapes
+Structure :: commencer par la page minimale
+Contenu :: titres, paragraphes, listes, liens
+Tableau et formulaire :: les exercices les plus longs, à garder pour la fin
+Relire :: chaque balise fermée et bien imbriquée
+```
+
+> [!astuce] Après l'entraînement sur papier, colle ton code dans un fichier .html et ouvre-le dans le navigateur : chaque erreur de fermeture se voit à l'écran.
+
+> [!attention] Ce qui coûte des points : du code non indenté et illisible, et des attributs sans guillemets.
+
 ## S'exercer
 
 ```exercice Examen blanc (1 h)

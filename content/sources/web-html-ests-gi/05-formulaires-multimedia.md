@@ -75,6 +75,22 @@ Le cours présente `<frameset>` et `<frame>` pour découper la fenêtre en plusi
 
 > [!attention] `<frameset>` et `<frame>` sont **supprimés** en HTML5. Pour afficher une page dans une autre, on utilise `<iframe src="page.html">` ; pour la mise en page, le CSS (flexbox, grid).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour ce module : ce qui suit s'appuie sur les TP de la filière. Attends-toi à quelques définitions (Internet, Web, URL, HTTP) puis surtout à écrire du code HTML à la main : structure d'une page, listes, liens, tableau avec fusions, formulaire. Sur papier, chaque balise mal fermée se voit et coûte des points. Exercice type : écrire un formulaire d'inscription (nom, e-mail, mot de passe, sexe, pays, bouton).
+
+```etapes
+Formulaire :: `<form action="..." method="post">`
+Champs :: `<input>` avec le bon type (text, email, password, radio, checkbox)
+Étiquettes :: un `<label>` relié à chaque champ
+Choix :: `<select>` et `<option>` pour une liste déroulante
+Envoi :: un bouton de type submit
+```
+
+> [!astuce] Donne le même name à tous les boutons radio d'un même choix, et un name différent à chaque autre champ. C'est ce qui permet au serveur de recevoir les réponses.
+
+> [!attention] Ce qui coûte des points : des champs sans name, et des boutons radio avec des name différents (on peut alors tous les cocher).
+
 ## S'exercer
 
 ```exercice Exercices types
