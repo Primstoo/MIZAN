@@ -68,6 +68,21 @@ Conclusion :: La transformation est irréversible : jamais l'eau à 50 °C ne se
 
 Dans le diagramme $T$–$S$, la chaleur réversible est l'aire sous la courbe : $Q = \int T\,dS$. Une isotherme est une droite horizontale, une isentropique une droite verticale. Le cours donne, à $P$ constante, $T = K e^{S/(mc_p)}$ : une isobare est une exponentielle.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Questions types : calculer une variation d'entropie, et dire si une transformation est réversible.
+
+```etapes
+Bilan :: $\Delta S = S_{échange} + S_{créée}$
+Entropie échangée :: $S_{échange} = \frac{Q}{T_{ext}}$ pour un échange avec un thermostat
+Entropie créée :: $S_{créée} \geq 0$, nulle seulement si la transformation est réversible
+Gaz parfait isotherme :: $\Delta S = nR \ln\frac{V_2}{V_1}$
+```
+
+> [!astuce] Pour juger de la réversibilité, calcule $S_{créée} = \Delta S - S_{échange}$. Un résultat strictement positif signe une transformation irréversible, sans autre argument.
+
+> [!attention] Ce qui coûte des points : dire que l'entropie d'un système ne peut pas diminuer, et diviser par une température en °C.
+
 ## S'exercer
 
 ```exercice Exercices types

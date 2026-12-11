@@ -72,6 +72,21 @@ reponse: 2.8 ~0.1
 = $COP_{Carnot} = 280/(380 - 280) = 2{,}8$. Le COP réel (4) dépasse la limite de Carnot : l'énoncé est **incohérent**. Repère ce genre de contradiction : un COP réel est toujours inférieur au COP de Carnot entre les mêmes températures. (Sujet piège volontaire.)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Fais l'examen blanc en 1 h 30, sans document, puis compare ta copie au corrigé.
+
+```etapes
+Lire :: tout le sujet et nommer chaque transformation
+Convertir :: températures en kelvins, volumes en m³, pressions en Pa
+Rédiger :: formule, application numérique, unité, phrase de conclusion
+Vérifier :: les signes de $W$ et $Q$ avec le sens physique
+```
+
+> [!astuce] Note dans la marge le nom de la transformation avant chaque calcul. La moitié des erreurs viennent d'une formule d'isotherme appliquée à une adiabatique.
+
+> [!attention] Ce qui coûte des points : un résultat sans unité, et une conclusion qui ne dit pas si le gaz reçoit ou fournit l'énergie.
+
 ## Flashcards
 
 ```cartes

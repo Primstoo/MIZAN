@@ -89,6 +89,21 @@ $$\eta = 1 - \frac{1}{a^{\gamma - 1}}$$
 
 > [!attention] La formule $\eta = 1 - a^{1-\gamma}$ est le résultat classique du cycle modèle ; les diapositives du cours présentent ce cycle sous forme d'images que nous n'avons pas pu lire en entier.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Exercice type : calculer le rendement d'un moteur ou l'efficacité d'une machine frigorifique, et le comparer à la limite de Carnot.
+
+```etapes
+Bilan sur un cycle :: $W + Q_c + Q_F = 0$
+Rendement d'un moteur :: $\eta = \frac{-W}{Q_c}$
+Limite de Carnot :: $\eta_{Carnot} = 1 - \frac{T_F}{T_c}$
+Frigorifique :: $COP = \frac{Q_F}{W}$, au plus $\frac{T_F}{T_c - T_F}$
+```
+
+> [!astuce] Vérifie qu'un rendement réel reste inférieur à celui de Carnot. S'il le dépasse, une température est en °C ou un signe est faux.
+
+> [!attention] Ce qui coûte des points : des températures en °C dans Carnot, et un rendement supérieur à 1.
+
 ## S'exercer
 
 ```exercice Exercices types

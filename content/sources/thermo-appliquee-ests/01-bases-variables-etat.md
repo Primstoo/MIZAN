@@ -111,6 +111,21 @@ Convention du cours, **le système est le banquier** :
 
 > [!retenir] Tout ce qui **entre** dans le système est **positif**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Questions types : distinguer variables intensives et extensives, appliquer l'équation d'état du gaz parfait, et calculer une différentielle.
+
+```etapes
+Système :: dire s'il est ouvert, fermé ou isolé
+Variables :: intensives ($P$, $T$) ou extensives ($V$, $n$, $U$)
+Gaz parfait :: $PV = nRT$, avec $P$ en Pa, $V$ en m³, $T$ en K
+Convertir :: $T(\mathrm{K}) = \theta(°\mathrm{C}) + 273{,}15$ et 1 L $= 10^{-3}$ m³
+```
+
+> [!astuce] Pour savoir si une variable est extensive, coupe le système en deux par la pensée : si la variable est divisée par deux, elle est extensive ; si elle ne change pas, elle est intensive.
+
+> [!attention] Ce qui coûte des points : une température en °C dans $PV = nRT$, et un volume laissé en litres.
+
 ## S'exercer
 
 ```exercice Exercices types

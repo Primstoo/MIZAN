@@ -90,6 +90,21 @@ Le **cycle de Rankine** est le frigo « à l'envers » : une pompe comprime l'ea
 
 $$\eta = \frac{-(w_{turbine} + w_{pompe})}{q_{chaudière}}$$
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Exercice type (TP R134a) : faire le bilan d'une machine frigorifique à partir des enthalpies lues aux différents états.
+
+```etapes
+Évaporateur :: le fluide reçoit $Q_F$, égal à la différence d'enthalpies à la sortie et à l'entrée
+Compresseur :: le fluide reçoit $W$, différence d'enthalpies entre la sortie et l'entrée
+Condenseur :: le fluide cède $Q_c$
+Détendeur :: isenthalpique, l'enthalpie de sortie est égale à celle d'entrée
+```
+
+> [!astuce] Repère d'abord le détendeur : deux états ont la même enthalpie, ce qui te donne une valeur gratuite. Le reste du bilan s'enchaîne ensuite.
+
+> [!attention] Ce qui coûte des points : se tromper de numérotation des états (les diapos en utilisent une autre), et un COP calculé avec $Q_c$ au lieu de $Q_F$.
+
 ## S'exercer
 
 ```exercice Exercices types

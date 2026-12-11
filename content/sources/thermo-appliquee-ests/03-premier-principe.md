@@ -89,6 +89,21 @@ Vérification :: $\Delta U = nC_v\Delta T \approx 262$ J, et $W + Q = -105 + 367
 - **Joule-Gay-Lussac** : le gaz se détend dans le vide, récipients calorifugés et rigides. $W = 0$, $Q = 0$, donc **$\Delta U = 0$** (isoénergétique). Pour un gaz parfait, $T$ ne change pas.
 - **Joule-Thomson** : le gaz traverse lentement un tampon poreux dans une conduite calorifugée. **$\Delta H = 0$** (isenthalpique). C'est ce qui se passe dans le détendeur d'un frigo.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Exercice type : appliquer le premier principe à une transformation d'un gaz parfait et calculer $Q$, $W$, $\Delta U$ et $\Delta H$.
+
+```etapes
+Premier principe :: $\Delta U = W + Q$
+Gaz parfait :: $\Delta U = n C_{v,m} \Delta T$ et $\Delta H = n C_{p,m} \Delta T$
+Isobare :: $Q = \Delta H$
+Adiabatique :: $Q = 0$, donc $\Delta U = W$
+```
+
+> [!astuce] Calcule toujours $\Delta U$ en premier : il ne dépend que des températures. Il te reste ensuite une seule inconnue entre $W$ et $Q$.
+
+> [!attention] Ce qui coûte des points : confondre adiabatique et isotherme, et utiliser $C_p$ à la place de $C_v$ dans $\Delta U$.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -113,6 +113,21 @@ $L_f$ (fusion), $L_v$ (vaporisation), $L_s$ (sublimation). Pendant le changement
 
 **Expérience de Joule** (cours) : une résistance $R$ parcourue par $I$ pendant $t$ chauffe l'eau et le calorimètre : $(m + m_0)\,c\,(T_2 - T_1) = R I^2 t$, où $m_0$ est l'équivalent en eau du calorimètre.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours du Pr Ramadan : le format ci-dessous est déduit des exercices du cours (environ 30 % de cours, 70 % d'exercices, 1 h 30 supposée). Le correcteur attend la transformation nommée, la formule écrite, les températures en kelvins et le signe de chaque échange justifié. Exercice type : calculer le travail reçu par un gaz entre deux états, par trois chemins différents (isobare puis isochore, isotherme, etc.).
+
+```etapes
+Formule :: $\delta W = -P_{ext}\, dV$
+Isochore :: $W = 0$
+Isobare :: $W = -P\,(V_2 - V_1)$
+Isotherme d'un gaz parfait :: $W = -nRT \ln\frac{V_2}{V_1}$
+```
+
+> [!astuce] Contrôle le signe avec le sens physique : une compression ($V$ diminue) donne $W > 0$, le gaz reçoit du travail. Si ton calcul dit l'inverse, cherche le signe moins oublié.
+
+> [!attention] Ce qui coûte des points : le signe moins oublié, et conclure que le travail ne dépend pas du chemin (c'est $\Delta U$ qui n'en dépend pas).
+
 ## S'exercer
 
 ```exercice Exercices types
