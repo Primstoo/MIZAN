@@ -55,6 +55,21 @@ $Q = 4\pi R^2\sigma$. À l'intérieur, $Q_{\text{int}} = 0$ donc **$E = 0$** et 
 
 Le champ croît linéairement à l'intérieur, est maximal en r = R, puis décroît en $1/r^2$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen du Pr Bentachfine (17 février 2021, 1 h 30) suit le plan du module : un exercice d'analyse vectorielle, un d'électrostatique (anneau chargé), un d'électrocinétique (Kirchhoff puis Thévenin et Norton) et un de magnétostatique. Le dernier chapitre le corrige. Gauss s'applique quand la symétrie est forte (sphère, cylindre, plan). On attend la surface de Gauss justifiée et le champ dans chaque région.
+
+```etapes
+Symétrie :: sphérique, cylindrique ou plane, donc direction et dépendance du champ
+Surface de Gauss :: une sphère ou un cylindre qui passe par M
+Flux :: $E(r) \times$ aire de la surface
+Charge intérieure :: calculer $Q_{int}$ selon que M est dedans ou dehors, puis $E = \frac{Q_{int}}{\varepsilon_0 \times \text{aire}}$
+```
+
+> [!astuce] À l'extérieur d'une sphère chargée, le champ est celui d'une charge ponctuelle placée au centre. Tu peux donc vérifier ton résultat en une ligne.
+
+> [!attention] Ce qui coûte des points : oublier de traiter l'intérieur (champ nul pour une charge en surface), et prendre la charge totale au lieu de la charge intérieure.
+
 ## S'exercer
 
 ```exercice Série 2, ex. IV et V
@@ -122,6 +137,7 @@ Hors de la sphère :: Tout se passe comme si la charge était au centre.
 ? V est continu à la traversée d'une surface chargée :
 + oui
 - non
+- seulement si la surface est conductrice
 = C'est E qui peut sauter.
 
 ? Le maximum de E pour la sphère en volume est en :
@@ -135,4 +151,12 @@ Hors de la sphère :: Tout se passe comme si la charge était au centre.
 - vaut $1/\varepsilon_0$
 - est infini
 = Les lignes qui entrent ressortent.
+```
+
+## Pour viser 18+
+
+```exercice Sphère chargée en surface
+? Une sphère de rayon 10 cm porte 1 nC en surface. Quel est le champ, en V/m, à 30 cm du centre ? (k = 9·10⁹ SI)
+reponse: 100
+= Dehors, tout se passe comme si la charge était au centre : $E = k\frac{Q}{r^2} = 9 \cdot 10^9 \times \frac{10^{-9}}{0{,}09} = 100$ V/m. À l'intérieur, le champ est nul.
 ```

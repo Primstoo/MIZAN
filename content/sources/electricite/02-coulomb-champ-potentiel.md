@@ -48,6 +48,21 @@ $\vec E = -\overrightarrow{\operatorname{grad}}\,V$. La circulation de $\vec E$ 
 
 > [!retenir] Fil infini : $E = \dfrac{\lambda}{2\pi\varepsilon_0 a}$ à la distance a. Anneau de rayon R sur son axe : $E_z = \dfrac{\lambda R z}{2\varepsilon_0 (R^2+z^2)^{3/2}}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen du Pr Bentachfine (17 février 2021, 1 h 30) suit le plan du module : un exercice d'analyse vectorielle, un d'électrostatique (anneau chargé), un d'électrocinétique (Kirchhoff puis Thévenin et Norton) et un de magnétostatique. Le dernier chapitre le corrige. Au sujet 2021, l'anneau chargé valait un exercice entier : champ sur l'axe, puis potentiel. C'est le modèle de toutes les distributions continues.
+
+```etapes
+Symétries :: dire quelles composantes du champ s'annulent au point M
+Élément de charge :: $dq = \lambda\,dl$, $\sigma\,dS$ ou $\rho\,d\tau$
+Champ élémentaire :: projeter sur la seule direction qui reste
+Intégrer :: puis vérifier que $\vec E = -\overrightarrow{\operatorname{grad}} V$
+```
+
+> [!astuce] Calcule souvent le potentiel d'abord (c'est un scalaire, sans projection), puis dérive-le pour obtenir le champ. C'est plus court et moins risqué.
+
+> [!attention] Ce qui coûte des points : intégrer des vecteurs sans projeter, et oublier de justifier par les symétries pourquoi une seule composante reste.
+
 ## S'exercer
 
 ```exercice Série 2
@@ -134,4 +149,18 @@ Champ d'un fil infini :: $\frac{\lambda}{2\pi\varepsilon_0 a}$.
 + la permittivité du vide
 - un potentiel
 = $8{,}85\cdot10^{-12}$ F/m.
+```
+
+## Pour viser 18+
+
+```exercice Force de Coulomb
+? Deux charges de 1 µC et 2 µC sont à 30 cm l'une de l'autre. Quelle est l'intensité de la force, en newtons ? (k = 9·10⁹ SI)
+reponse: 0.2 ~0.001
+= $F = k\frac{q_1 q_2}{r^2} = 9 \cdot 10^9 \times \frac{2 \cdot 10^{-12}}{0{,}09} = 0{,}2$ N.
+```
+
+```exercice Potentiel d'une charge ponctuelle
+? Quel est le potentiel, en volts, à 10 cm d'une charge de 1 nC ? (k = 9·10⁹ SI)
+reponse: 90
+= $V = k\frac{q}{r} = 9 \cdot 10^9 \times \frac{10^{-9}}{0{,}1} = 90$ V. Le champ y vaut $\frac{V}{r} = 900$ V/m.
 ```

@@ -59,6 +59,21 @@ Le flux d'un champ à travers une surface fermée égale l'intégrale de sa dive
 4. Intégrale : $3 \times \frac43\pi R^3 = 4\pi R^3$. Les deux côtés sont égaux.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen du Pr Bentachfine (17 février 2021, 1 h 30) suit le plan du module : un exercice d'analyse vectorielle, un d'électrostatique (anneau chargé), un d'électrocinétique (Kirchhoff puis Thévenin et Norton) et un de magnétostatique. Le dernier chapitre le corrige. L'exercice d'analyse vectorielle demande un gradient et un rotationnel en coordonnées sphériques ou cylindriques ; les formules sont données dans le sujet.
+
+```etapes
+Identifier les composantes :: écrire $V_r$, $V_\theta$, $V_\varphi$ (ou $V_r$, $V_\theta$, $V_z$), même celles qui sont nulles
+Recopier la formule :: celle du sujet, composante par composante
+Dériver :: une dérivée partielle à la fois, en gardant les autres variables fixes
+Évaluer :: remplacer par le point demandé seulement à la fin
+```
+
+> [!astuce] Avant de calculer un rotationnel, regarde de quelle variable dépend chaque composante : une dérivée par rapport à une variable absente vaut 0, et la moitié des termes disparaît.
+
+> [!attention] Ce qui coûte des points : oublier les facteurs $\frac1r$ et $\frac{1}{r\sin\theta}$ des formules sphériques, et remplacer le point avant de dériver.
+
 ## S'exercer
 
 ```exercice Série 1
@@ -136,6 +151,7 @@ Green-Ostrogradski :: Flux à travers une surface fermée = intégrale de la div
 ? $\operatorname{div}\vec E_1 = 8$ pour $\vec E_1 = (2x+y, 2y+x, 4z)$ :
 + vrai
 - faux
+- vrai seulement à l'origine
 = 2 + 2 + 4.
 
 ? Green-Ostrogradski relie :
@@ -143,4 +159,12 @@ Green-Ostrogradski :: Flux à travers une surface fermée = intégrale de la div
 + flux et divergence
 - gradient et potentiel
 = La circulation et le rotationnel, c'est Stokes.
+```
+
+## Pour viser 18+
+
+```exercice Rotationnel d'un champ tournant
+? Pour $\vec V = (-y, x, 0)$ en cartésien, que vaut la composante selon $\vec e_z$ de $\overrightarrow{\operatorname{rot}}\,\vec V$ ?
+reponse: 2
+= $\frac{\partial V_y}{\partial x} - \frac{\partial V_x}{\partial y} = 1 - (-1) = 2$. Ce champ tourne autour de Oz : son rotationnel est vertical.
 ```

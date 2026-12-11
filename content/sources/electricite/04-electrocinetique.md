@@ -62,6 +62,21 @@ reponse: 20
 *Norton (MEN), I_N = courant de court-circuit = E_th/R_th ; R_N = R_th
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen du Pr Bentachfine (17 février 2021, 1 h 30) suit le plan du module : un exercice d'analyse vectorielle, un d'électrostatique (anneau chargé), un d'électrocinétique (Kirchhoff puis Thévenin et Norton) et un de magnétostatique. Le dernier chapitre le corrige. L'exercice d'électrocinétique enchaîne trois étapes : lois de Kirchhoff, tension $U_{AB}$, puis modèles de Thévenin et de Norton.
+
+```etapes
+Orienter :: choisir un sens pour chaque courant et chaque maille, et s'y tenir
+Écrire :: nœuds − 1 lois des nœuds, puis les mailles indépendantes
+Résoudre :: substitution ou Cramer ; un courant négatif circule simplement dans l'autre sens
+Thévenin :: $E_{th}$ = tension à vide, $R_{th}$ = résistance vue sources éteintes ; Norton : $I_N = \frac{E_{th}}{R_{th}}$
+```
+
+> [!astuce] Éteindre une source de tension, c'est la remplacer par un fil ; éteindre une source de courant, c'est l'ouvrir.
+
+> [!attention] Ce qui coûte des points : des conventions de signe qui changent en cours de calcul, et un $R_{th}$ calculé sans éteindre les sources.
+
 ## S'exercer
 
 ```exercice Série 3
@@ -141,7 +156,15 @@ Lien Thévenin-Norton :: $I_N = E_{th}/R_{th}$, même résistance.
 
 ? La loi des mailles traduit :
 + la conservation de l'énergie (le potentiel revient à sa valeur)
-- la conservation de la charge
-- la loi d'Ohm
+- la conservation de la charge électrique aux nœuds
+- la loi d'Ohm appliquée à chaque résistance
 = La loi des nœuds traduit la conservation de la charge.
+```
+
+## Pour viser 18+
+
+```exercice Norton d'un diviseur
+? Une source de 12 V alimente $R_1 = 4\,\Omega$ en série avec $R_2 = 2\,\Omega$ ; A et B sont aux bornes de $R_2$. Que vaut le courant de Norton $I_N$, en ampères ?
+reponse: 3
+= $E_{th} = 12 \times \frac{2}{6} = 4$ V ; $R_{th} = \frac{4 \times 2}{6} = \frac43\,\Omega$ ; $I_N = \frac{4}{4/3} = 3$ A. C'est aussi le courant de court-circuit $\frac{12}{4}$.
 ```

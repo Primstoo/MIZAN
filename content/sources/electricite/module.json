@@ -9,6 +9,30 @@
   "resume": "Module Électricité de la filière BCG : analyse vectorielle, électrostatique (Coulomb, champ, potentiel, Gauss), électrocinétique (Kirchhoff, diviseurs, Thévenin et Norton), magnétostatique (Biot-Savart, Ampère, Laplace), avec l'examen 2021 corrigé.",
   "conventions": "Cours et TD du Pr S. Bentachfine, module Électricité, parcours BCG section B, FST Béni Mellal, 2020-2021. Séries de TD : 1 analyse vectorielle, 2 électrostatique, 3 électrocinétique, 4 magnétostatique. Coordonnées cylindriques (r, θ, z) et sphériques (r, θ, φ) avec bases (e_r, e_θ, e_φ). k = 1/(4πε₀) ≈ 9·10⁹ SI. MET = modèle équivalent de Thévenin, MEN = modèle équivalent de Norton. Toujours exploiter les symétries avant de calculer un champ.",
   "intro": "Ce module suit **les 4 séries de TD du Pr Bentachfine** (analyse vectorielle, électrostatique, électrocinétique, magnétostatique) et se termine par **l'examen de février 2021 corrigé**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre, puis refais l'exemple sur papier.\n2. Pour chaque champ : symétries d'abord, calcul ensuite.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n\n**À vérifier** : les figures des circuits des TD ne sont pas dans les fichiers fournis ; les exercices de circuits sont traités par la méthode générale.",
+  "examen": {
+    "source": "Examen du Pr Bentachfine, session normale du 17 février 2021 (BCG section B, FST Béni Mellal)",
+    "duree": "1 h 30",
+    "documents": "formulaire des opérateurs en coordonnées curvilignes donné dans le sujet",
+    "repartition": {
+      "analyse vectorielle": 25,
+      "électrostatique (distribution continue)": 25,
+      "électrocinétique (Kirchhoff, Thévenin, Norton)": 25,
+      "magnétostatique": 25
+    },
+    "types": [
+      "gradient et rotationnel en sphériques",
+      "champ et potentiel d'un anneau",
+      "circuit à trois branches puis MET et MEN",
+      "champ magnétique à partir du potentiel vecteur"
+    ],
+    "pieges": [
+      "facteurs 1/r et 1/(r sin θ) oubliés",
+      "vecteurs intégrés sans projection",
+      "sources non éteintes pour R_th",
+      "point remplacé avant de dériver"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-analyse-vectorielle.md",
     "02-coulomb-champ-potentiel.md",

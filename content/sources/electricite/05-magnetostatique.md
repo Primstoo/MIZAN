@@ -53,6 +53,19 @@ Sur l'axe d'une spire, B est maximal au centre ($\frac{\mu_0 I}{2R}$) et décro�
 
 $d\vec F = I\,d\vec l \wedge \vec B$. Deux fils parallèles à la distance d : force par unité de longueur $\dfrac{F}{L} = \dfrac{\mu_0 I_1I_2}{2\pi d}$, **attractive** si les courants sont de même sens, répulsive sinon.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen du Pr Bentachfine (17 février 2021, 1 h 30) suit le plan du module : un exercice d'analyse vectorielle, un d'électrostatique (anneau chargé), un d'électrocinétique (Kirchhoff puis Thévenin et Norton) et un de magnétostatique. Le dernier chapitre le corrige. En magnétostatique, on attend Biot-Savart ou Ampère selon la symétrie, et parfois un rotationnel de potentiel vecteur comme en 2021.
+
+```etapes
+Choisir l'outil :: Ampère si la symétrie est forte (fil infini, solénoïde), sinon Biot-Savart
+Direction :: règle de la main droite, $\vec B$ orthoradial autour d'un fil
+Contour d'Ampère :: un cercle centré sur le fil, $B \times 2\pi r = \mu_0 I_{enlacé}$
+Laplace :: $d\vec F = I\,d\vec l \wedge \vec B$ ; deux courants de même sens s'attirent
+```
+
+> [!astuce] Retiens $\frac{\mu_0}{2\pi} = 2 \cdot 10^{-7}$ SI : le champ d'un fil infini devient $B = 2 \cdot 10^{-7}\frac{I}{r}$, calculable de tête.
+
 ## S'exercer
 
 ```exercice Série 4
@@ -138,4 +151,18 @@ Deux courants de même sens :: Les fils s'attirent.
 - le volt
 - le weber par mètre
 = T.
+```
+
+## Pour viser 18+
+
+```exercice Champ d'un fil infini
+? Un fil infini parcouru par 10 A. Quel est le champ magnétique, en microteslas, à 5 cm du fil ?
+reponse: 40
+= $B = \frac{\mu_0 I}{2\pi r} = 2 \cdot 10^{-7} \times \frac{10}{0{,}05} = 4 \cdot 10^{-5}$ T = 40 µT.
+```
+
+```exercice Force entre deux fils
+? Deux fils parallèles à 10 cm l'un de l'autre sont parcourus chacun par 10 A. Quelle est la force par mètre, en millinewtons ?
+reponse: 0.2 ~0.001
+= $\frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d} = 2 \cdot 10^{-7} \times \frac{100}{0{,}1} = 2 \cdot 10^{-4}$ N/m = 0,2 mN/m.
 ```
