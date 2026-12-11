@@ -160,6 +160,16 @@ NaN
 
 > [!attention] Une diapo qualifie le hoisting de « comportement asynchrone ». Le mot est mal choisi : le hoisting vient de la phase de **création** (le moteur lit les déclarations avant d'exécuter). Cela n'a rien à voir avec l'asynchronisme (Event Loop, chapitre 5).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice 2 de l'examen 2025 demandait d'**écrire des fonctions sur un tableau**. Les boucles et les fonctions de ce chapitre en sont la base : savoir écrire une fonction qui parcourt, compte, cherche un maximum.
+
+> [!retenir] Une fonction d'examen bien notée : un **nom explicite**, des **paramètres** (pas de variables globales), un **return** (pas de console.log à la place), et un cas limite traité (tableau vide).
+
+> [!astuce] Avant d'écrire la boucle, écris sur ta copie un appel et son résultat attendu : `moyenne([12, 15, 9])` → 12. Tu sais alors exactement ce que doit renvoyer ta fonction, et le correcteur voit que tu as testé.
+
+> [!piege] Confondre `return` et `console.log`. Une fonction qui affiche au lieu de renvoyer ne peut pas être réutilisée dans une autre : le correcteur retire des points.
+
 ## S'exercer
 
 ```exercice Exercices type TD 1 et TP 1
@@ -201,9 +211,9 @@ maFonction vs maFonction() :: Sans () : la fonction elle-même. Avec () : on l'e
 = Une chaîne non vide est vraie, même si elle contient "0".
 
 ? Dans un `switch` sans `break`, que se passe-t-il quand un `case` correspond ?
-- Seul ce case s'exécute
-+ Ce case et tous les suivants s'exécutent
-- Erreur de syntaxe
+- Seul ce case s'exécute, puis on sort
++ Ce case puis tous les suivants s'exécutent
+- Une erreur de syntaxe est levée
 = C'est le fall-through.
 
 ? Quelle boucle exécute son bloc **au moins une fois** ?
@@ -213,9 +223,9 @@ maFonction vs maFonction() :: Sans () : la fonction elle-même. Avec () : on l'e
 = La condition est testée à la fin du tour.
 
 ? Peut-on arrêter un `forEach` avec `break` ?
-- Oui
-+ Non, c'est une erreur de syntaxe ou c'est ignoré
-- Oui, avec return
+- Oui, comme dans un for classique
++ Non, break y est une erreur de syntaxe
+- Oui, avec un return dans le callback
 = `forEach` parcourt toujours tout. `return` ne fait que passer à l'élément suivant.
 
 ? `for (const i in ["a", "b"])` donne `i` de type :
@@ -238,8 +248,8 @@ maFonction vs maFonction() :: Sans () : la fonction elle-même. Avec () : on l'e
 
 ? Une fonction déclarée avec `function nom() {}` peut être appelée :
 + avant sa ligne de définition (hoisting)
-- seulement après sa définition
-- seulement dans un bloc
+- après sa définition, pas avant
+- dans le bloc où elle est écrite, pas ailleurs
 = Les déclarations de fonction sont hissées entièrement.
 
 ? `const r = age >= 18 ? "Majeur" : "Mineur";` avec age = 16 donne :

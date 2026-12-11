@@ -113,6 +113,17 @@ en parallèle | dès qu'il est téléchargé | ~non | analytique, pubs
 
 **DevTools** (F12 ou Ctrl+Maj+J) : la **console** (`console.log`, la sortie standard), l'onglet **Sources** pour poser des **points d'arrêt** et avancer pas à pas, en lisant la **Call Stack** et le **Scope**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice 1 de l'examen 2025 était fait de **questions de cours courtes**. Ce chapitre en fournit deux classiques : à quoi sert JavaScript côté client, et où placer la balise script (avec defer).
+
+> [!retenir] Trois réponses à savoir écrire en une ligne :
+> - JavaScript est **interprété** par le moteur du navigateur (V8 dans Chrome, SpiderMonkey dans Firefox) et normalisé par l'**ECMA** (ECMAScript) ;
+> - `<script src="app.js" defer>` dans le head : le script se télécharge en parallèle et s'exécute **après** la construction du DOM ;
+> - le code inline (`onclick="…"`) mélange contenu et comportement : on lui préfère addEventListener.
+
+> [!piege] Écrire que JavaScript « est une version simplifiée de Java ». Les deux langages n'ont que le nom en commun.
+
 ## S'exercer
 
 ```exercice Questions de cours
@@ -149,9 +160,9 @@ Mono-thread, conséquence :: Une seule Call Stack : une boucle lourde fige toute
 = Créé en 1995 par Brendan Eich (d'abord « Mocha », puis « LiveScript »). V8 date de 2008.
 
 ? Quel organisme standardise le langage ?
-- Le W3C
-+ L'ECMA (norme ECMAScript)
-- L'IETF
+- Le W3C (World Wide Web)
++ L'ECMA, norme ECMAScript
+- L'IETF (normes réseau)
 = JavaScript suit la spécification ECMAScript (ES6 en 2015, etc.).
 
 ? Quel moteur utilise Node.js ?
@@ -191,9 +202,9 @@ Mono-thread, conséquence :: Une seule Call Stack : une boucle lourde fige toute
 = `defer` télécharge en parallèle et exécute après le parsing, dans l'ordre des balises.
 
 ? Pourquoi bannir le code inline (`onclick="..."`) ?
-- Il est plus lent à télécharger
-+ Il mélange HTML et logique, et ouvre la porte aux failles XSS
-- Il ne fonctionne pas dans Chrome
+- Il rend la page plus lente à télécharger
++ Il mélange HTML et logique, et favorise le XSS
+- Il ne fonctionne pas dans le navigateur Chrome
 = Il casse la séparation des préoccupations et il est difficile à maintenir.
 
 ? Dans les DevTools, où regarde-t-on la pile d'appels pendant un point d'arrêt ?

@@ -154,6 +154,23 @@ const $ligne = $bouton.closest("tr");      // remonte jusqu'au <tr>, quelle que 
 $ligne.classList.add("en-maintenance");
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice 3 de l'examen 2025 était une **todo-list en DOM** : sélectionner la liste, créer un li, l'insérer, le supprimer ou le barrer au clic. C'est le schéma à savoir écrire de mémoire.
+
+```etapes Ajouter une tâche à la liste
+Sélectionner :: const $liste = document.querySelector("#liste");
+Créer :: const $li = document.createElement("li");
+Remplir :: $li.textContent = texte; (pas innerHTML, pour éviter le XSS)
+Insérer :: $liste.append($li);
+```
+
+> [!retenir] textContent pour du texte venu de l'utilisateur, innerHTML seulement pour du HTML que tu as écrit toi-même.
+
+> [!astuce] Le prof préfixe par $ les variables qui contiennent un élément du DOM (`$liste`, `$li`). Fais pareil sur ta copie : le correcteur voit d'un coup d'œil ce qui est un élément et ce qui est une donnée.
+
+> [!piege] Oublier l'insertion : un élément créé avec createElement n'existe qu'en mémoire tant qu'on ne l'a pas inséré avec append ou prepend.
+
 ## S'exercer
 
 ```exercice Exercices type TD 3
@@ -225,9 +242,9 @@ Convention $ du prof :: Préfixer les variables qui contiennent un élément du 
 = JS change l'état (classe), le CSS décide du rendu.
 
 ? Un élément créé par `createElement` est visible :
-- tout de suite
-+ seulement après insertion (append, prepend…)
-- après un rechargement
+- tout de suite, dès sa création
++ après insertion (append, prepend…)
+- après un rechargement de la page
 = Il n'existe d'abord qu'en mémoire.
 
 ? Pour insérer 100 `<li>` avec un seul accès au DOM visible :
@@ -247,4 +264,21 @@ Convention $ du prof :: Préfixer les variables qui contiennent un élément du 
 - firstElementChild
 - children[0]
 = Les sauts de ligne du HTML sont des nœuds texte.
+```
+
+## Pour viser 18+
+
+```exercice Prédire l'état du DOM
+? La page contient <ul id="l"><li>A</li><li>B</li></ul>. Que vaut document.querySelectorAll("#l li").length ?
+reponse: 2
+= **2**. querySelectorAll renvoie une NodeList, qui a une propriété length.
+? On exécute ensuite document.querySelector("#l").append(document.createElement("li")); Combien de li contient la liste ?
+reponse: 3
+= **3** : le nouveau li (vide) est ajouté à la fin.
+? $p.textContent = "<b>Hi</b>"; Combien d'éléments enfants a $p (valeur de $p.children.length) ?
+reponse: 0
+= **0** : textContent affiche les chevrons comme du texte. Avec innerHTML, $p aurait 1 enfant, une balise b.
+? Que renvoie le deuxième appel consécutif de $p.classList.toggle("x") (true ou false) ?
+reponse: false
+= **false** : le premier appel ajoute la classe et renvoie true, le second la retire et renvoie false.
 ```

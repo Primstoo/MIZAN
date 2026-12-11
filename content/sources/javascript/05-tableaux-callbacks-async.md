@@ -179,6 +179,18 @@ B - Nettoyage de la mémoire terminé
 
 > [!attention] Une diapo dit que l'Event Loop est « intégrée au moteur ». Plus précisément, elle est fournie par le **runtime** (navigateur ou Node.js), pas par V8 lui-même, comme les Web APIs.
 
+## Ce qui tombe à l'examen
+
+> [!prof] C'est le cœur de l'exercice 2 de 2025 : **fonctions sur un tableau**. On attend filter, reduce et sort bien choisis (éléments inférieurs à 100, nombres pairs, somme, tri décroissant). L'Event Loop est une question de cours probable.
+
+> [!retenir] Choisir la bonne méthode en lisant le verbe de l'énoncé : « transformer chaque » → **map** ; « garder ceux qui » → **filter** ; « trouver le premier » → **find** ; « calculer un total, une moyenne » → **reduce** ; « afficher chacun » → **forEach**.
+
+> [!astuce] Avec reduce, donne **toujours** la valeur initiale (`reduce((s, x) => s + x, 0)`). Sans elle, un tableau vide lève une TypeError et le correcteur le sait.
+
+> [!piege] Trier l'original : sort modifie le tableau sur place. Pour garder T1 intact, trie une copie : `[...t].sort((a, b) => b - a)`.
+
+> [!attention] Ordre d'exécution : le code synchrone d'abord, puis les promesses (microtâches), puis les setTimeout (tâches), même avec un délai de 0.
+
 ## S'exercer
 
 ```exercice Exercices type examen 2025 et TD 2

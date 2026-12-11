@@ -206,6 +206,23 @@ all a échoué : b en panne
 
 > [!prof] Examen 2025, ex. 4 : trois serveurs identiques, prendre **le plus rapide qui répond**, même si certains sont en panne. C'est `Promise.any` (corrigé complet au chapitre 11).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice 4 de l'examen 2025 portait sur **fetch vers trois serveurs**. Il faut savoir les interroger **en parallèle** avec Promise.all, vérifier `res.ok`, et gérer l'erreur avec try/catch.
+
+```etapes Interroger trois serveurs en parallèle
+Lancer :: const reponses = await Promise.all(urls.map((u) => fetch(u)));
+Vérifier :: if (reponses.some((r) => !r.ok)) throw new Error("serveur en erreur");
+Lire :: const donnees = await Promise.all(reponses.map((r) => r.json()));
+Protéger :: tout entourer d'un try { … } catch (e) { … } dans une fonction async
+```
+
+> [!retenir] Promise.all échoue dès qu'**une** promesse échoue ; Promise.allSettled attend tout et donne le statut de chacune ; Promise.race renvoie la **première terminée** ; Promise.any la **première réussie**.
+
+> [!astuce] Temps total : en parallèle (Promise.all) = le **plus lent** des serveurs ; en séquence (trois await l'un après l'autre) = la **somme**. C'est souvent la question piège de l'exercice.
+
+> [!piege] fetch ne rejette **pas** sur une erreur 404 ou 500 : la promesse est tenue avec res.ok à false. Sans test de res.ok, ton code continue comme si tout allait bien.
+
 ## S'exercer
 
 ```exercice Exercices type examen et TD 4
@@ -245,9 +262,9 @@ Codes HTTP 2xx, 4xx, 5xx :: Succès ; erreur du client ; erreur du serveur.
 = GET lit, POST crée, PUT/PATCH modifie, DELETE supprime.
 
 ? Un code 404 signifie :
-- erreur du serveur
-+ ressource introuvable (erreur du client)
-- succès
+- une erreur du serveur
++ ressource introuvable (côté client)
+- un succès sans contenu
 = Les 4xx sont des erreurs côté client.
 
 ? Combien de fois une promesse peut-elle changer d'état final ?
@@ -257,8 +274,8 @@ Codes HTTP 2xx, 4xx, 5xx :: Succès ; erreur du client ; erreur du serveur.
 = Le premier appel verrouille l'état.
 
 ? `fetch` reçoit une réponse 500. La promesse est :
-+ tenue (fulfilled), avec res.ok === false
-- rejetée
++ tenue, avec res.ok à false
+- rejetée, on passe au catch
 - en attente pour toujours
 = Seul un échec réseau la rejette.
 
@@ -269,9 +286,9 @@ Codes HTTP 2xx, 4xx, 5xx :: Succès ; erreur du client ; erreur du serveur.
 = D'où le second then ou le second await.
 
 ? `await` peut s'utiliser :
-- n'importe où
-+ dans une fonction async (ou au niveau supérieur d'un module)
-- seulement dans un then
+- n'importe où dans un script
++ dans une fonction async ou un module
+- seulement dans un callback de then
 = Hors fonction async, c'est une erreur de syntaxe dans un script classique.
 
 ? Pour envoyer un objet en JSON avec fetch, le body doit être :
@@ -297,4 +314,24 @@ Codes HTTP 2xx, 4xx, 5xx :: Succès ; erreur du client ; erreur du serveur.
 - then
 + finally
 = finally s'exécute dans tous les cas.
+```
+
+## Pour viser 18+
+
+```exercice Ordre et durée des promesses
+? console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4); Dans quel ordre s'affichent les chiffres ? (écris-les à la suite)
+reponse: 1432
+= **1, 4, 3, 2** : le code synchrone (1, 4), puis la microtâche de la promesse (3), puis la tâche du setTimeout (2).
+? Trois serveurs répondent en 300 ms, 500 ms et 200 ms. Combien de millisecondes dure await Promise.all([...]) ?
+reponse: 500
+= **500 ms**, la durée du plus lent : les trois requêtes partent en même temps.
+? Et avec trois await écrits l'un après l'autre ?
+reponse: 1000
+= **1000 ms** = 300 + 500 + 200 : chaque requête attend la fin de la précédente.
+? Promise.race avec trois promesses qui se terminent en 300 ms ("A"), 100 ms ("B") et 200 ms ("C"). Quelle valeur obtient-on ?
+reponse: B
+= **"B"**, la première promesse terminée.
+? Quel code HTTP renvoie un serveur REST après la création réussie d'une ressource par un POST ?
+reponse: 201
+= **201 Created**. 200 = OK, 204 = pas de contenu, 400 = requête mal formée, 404 = introuvable, 500 = erreur serveur.
 ```

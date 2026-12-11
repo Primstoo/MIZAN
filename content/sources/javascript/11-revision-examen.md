@@ -141,6 +141,14 @@ indice: Le plus rapide qui RÉUSSIT : ni all, ni race.
 `Promise.any` prend la première réussite ; `race` pourrait renvoyer un échec rapide ; `all` attendrait les trois et échouerait si un seul est en panne. `textContent` évite le XSS.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Format de 2025 : **1 h 30, 4 exercices**, sans documents ni ordinateur : (1) questions de cours, (2) fonctions sur un tableau, (3) DOM sur une todo-list, (4) fetch sur trois serveurs. Le barème n'a pas été publié : demande-le au prof.
+
+> [!retenir] Répartition conseillée du temps : 15 min pour les questions de cours, 25 min par exercice de code, 10 min de relecture (`===`, `const`, `res.ok`, `preventDefault`, `return`).
+
+> [!astuce] Commence par l'exercice que tu maîtrises le mieux, pas forcément le premier : des points sûrs en début d'épreuve enlèvent la pression pour la suite.
+
 ## Flashcards
 
 ```cartes
@@ -210,8 +218,19 @@ Pourquoi copier avant sort ? :: sort modifie le tableau d'origine : [...t].sort(
 = any ignore les échecs tant qu'une promesse peut réussir.
 
 ? Un fetch reçoit un 404 : sans test de `res.ok`, le code :
-- part dans catch
+- part dans le bloc catch
 + continue comme si tout allait bien
-- s'arrête net
+- s'arrête net sur une exception
 = fetch ne rejette que sur une panne réseau.
+```
+
+## Pour viser 18+
+
+```exercice Mini todo-list
+? taches = [{ fait: true }, { fait: false }, { fait: true }]. Que vaut taches.filter((t) => !t.fait).length ?
+reponse: 1
+= **1** tâche restante. C'est le compteur « reste à faire » de l'exercice 3.
+? Avec le même tableau, que vaut taches.every((t) => t.fait) (true ou false) ?
+reponse: false
+= **false** : every n'est vrai que si toutes les tâches sont faites. some((t) => t.fait) vaudrait true.
 ```

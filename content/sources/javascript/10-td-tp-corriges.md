@@ -298,6 +298,12 @@ document.querySelector("#todo-list").addEventListener("click", (event) => {
 
 Le corrigé complet (bouton, `fetch` sur `https://jsonplaceholder.typicode.com/users`, `response.ok`, affichage des noms dans un paragraphe, `try/catch/finally`) est dans le chapitre 9, Idée 4.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les quatre exercices de l'examen 2025 reprennent les TD : fonctions sur tableau (TD 2), DOM (TD 3), formulaire, délégation et promesses (TD 4). Refaire ces corrigés à la main, sans ordinateur, est le meilleur entraînement.
+
+> [!astuce] Entraîne-toi sur papier puis vérifie dans la console (F12). Note chaque erreur que la console révèle : ce sont exactement celles qui te coûteraient des points le jour de l'examen.
+
 ## Flashcards
 
 ```cartes
@@ -323,7 +329,7 @@ TP 2 : valeur totale du stock :: this.vehicules.reduce((s, v) => s + v.prix, 0)
 ? TD 2 : `"  aLi ".trim().toUpperCase()` donne :
 + "ALI"
 - "  ALI "
-- "Ali"
+- "Ali" (initiale en majuscule)
 = trim enlève les espaces aux extrémités.
 
 ? TD 2 : `Math.random()` renvoie un nombre dans :
@@ -373,4 +379,15 @@ TP 2 : valeur totale du stock :: this.vehicules.reduce((s, v) => s + v.prix, 0)
 - event.currentTarget
 - this.children[0]
 = currentTarget serait le `<ul>` lui-même.
+```
+
+## Pour viser 18+
+
+```exercice Résultats des TD
+? (TD 2) Que vaut "  aLi ".trim().length ?
+reponse: 3
+= **3** : trim retire les espaces au début et à la fin, il reste "aLi".
+? (TD 2) Que vaut [3, 8, 1, 6].reduce((s, x) => s + x, 0) ?
+reponse: 18
+= **18** = 3 + 8 + 1 + 6, en partant de la valeur initiale 0.
 ```

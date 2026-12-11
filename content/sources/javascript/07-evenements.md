@@ -165,6 +165,16 @@ Dans la page, le prof diffuse sur `window` : `window.dispatchEvent(eventAchat)`.
 
 **Cycle de vie** : attends `DOMContentLoaded` avant de chercher des éléments (sinon `querySelector` renvoie `null`). `load` attend en plus les images. `MutationObserver` surveille les changements du DOM sans `setInterval`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dans la todo-list de 2025, chaque clic sur une tâche devait la barrer ou la supprimer. Les correcteurs regardent si tu utilises la **délégation** (un écouteur sur la liste) plutôt qu'un écouteur par li.
+
+> [!retenir] Délégation en 3 lignes : un écouteur sur le parent, puis `e.target.closest("li")` pour retrouver l'élément cliqué, puis l'action. Ça marche aussi pour les tâches ajoutées après coup.
+
+> [!astuce] Dans un formulaire, la première ligne de l'écouteur submit est toujours `e.preventDefault();` sinon la page se recharge et ta liste disparaît.
+
+> [!piege] Retirer un écouteur avec une fléchée écrite sur place : `removeEventListener("click", () => f())` ne retire rien, ce n'est pas la même fonction.
+
 ## S'exercer
 
 ```exercice Exercices type TD 4, TP 3 et examen
@@ -209,9 +219,9 @@ e.isTrusted :: true si l'action vient d'un humain, false si simulée par script.
 = On annule l'action native du navigateur.
 
 ? Pourquoi `btn.removeEventListener("click", () => f())` échoue-t-il ?
-- removeEventListener n'existe pas
-+ La fléchée est une nouvelle fonction, différente de celle attachée
-- Il faut passer once: true
+- removeEventListener n'existe pas sur un bouton
++ Cette fléchée n'est pas la fonction attachée
+- Il faut d'abord passer once: true
 = Il faut la même référence de fonction.
 
 ? Ordre des phases d'un événement :
@@ -233,9 +243,9 @@ e.isTrusted :: true si l'action vient d'un humain, false si simulée par script.
 = Utile contre les doubles paiements.
 
 ? Intérêt principal de la délégation :
-+ Un seul écouteur, qui marche aussi pour les éléments ajoutés plus tard
-- Elle bloque le bouillonnement
-- Elle évite le DOM
++ Un écouteur unique, valable pour les ajouts futurs
+- Elle bloque le bouillonnement de l'événement
+- Elle évite de passer par le DOM
 = Elle repose justement sur le bouillonnement.
 
 ? Pour un jeu, quelle propriété vise la même touche physique en AZERTY et QWERTY ?
@@ -251,8 +261,22 @@ e.isTrusted :: true si l'action vient d'un humain, false si simulée par script.
 = On attend que l'utilisateur ait fini de taper.
 
 ? Quelle API permet de créer son propre événement avec des données ?
-- new Event("x", data)
-+ new CustomEvent("x", { detail: {...} }) puis dispatchEvent
-- addEventListener("custom")
+- new Event("x", data) puis dispatchEvent
++ new CustomEvent("x", { detail }) puis dispatchEvent
+- addEventListener("custom", data)
 = Les données passent dans detail.
+```
+
+## Pour viser 18+
+
+```exercice Propagation des événements
+? Un div contient un bouton. Chacun a un écouteur click qui écrit un message. On clique sur le bouton : combien de messages s'affichent ?
+reponse: 2
+= **2** : celui du bouton, puis celui du div, car l'événement remonte (bouillonnement).
+? Même situation, mais l'écouteur du bouton appelle aussi e.stopPropagation(). Combien de messages ?
+reponse: 1
+= **1** : l'événement ne remonte plus jusqu'au div.
+? Un bouton a un écouteur ajouté avec { once: true } qui incrémente n (parti de 0). On clique trois fois. Que vaut n ?
+reponse: 1
+= **1** : avec once, l'écouteur se retire tout seul après le premier déclenchement.
 ```

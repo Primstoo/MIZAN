@@ -169,6 +169,16 @@ SyntaxError
 | `SyntaxError` | code ou JSON mal écrit |
 | `RangeError` | valeur hors limites (taille de tableau négative) |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Pour que la todo-list survive au rechargement, on l'enregistre dans localStorage. À l'examen, on attend le couple **JSON.stringify** à l'écriture et **JSON.parse** à la lecture, avec un try/catch autour de la lecture.
+
+> [!retenir] localStorage ne stocke que des **chaînes**. Écriture : `localStorage.setItem("taches", JSON.stringify(taches))`. Lecture : `JSON.parse(localStorage.getItem("taches")) ?? []`.
+
+> [!astuce] Le `?? []` en fin de lecture règle le premier lancement : quand rien n'est encore enregistré, getItem renvoie null, JSON.parse(null) vaut null, et tu repars d'un tableau vide sans erreur.
+
+> [!piege] JSON perd ce qui n'est pas une donnée : les fonctions et les valeurs undefined disparaissent, et une Date redevient une chaîne.
+
 ## S'exercer
 
 ```exercice Exercices type TD 4 et cours
@@ -212,15 +222,15 @@ Les 4 erreurs natives du cours :: ReferenceError, TypeError, SyntaxError, RangeE
 = Les fonctions sont supprimées.
 
 ? `localStorage.setItem("c", { a: 1 })` enregistre :
-- l'objet
+- l'objet { a: 1 } tel quel
 + la chaîne "[object Object]"
-- rien
+- rien, l'appel est ignoré
 = Le Storage convertit en chaîne. Il fallait JSON.stringify.
 
 ? Quel stockage disparaît à la fermeture de l'onglet ?
 + sessionStorage
 - localStorage
-- les deux
+- les cookies de session
 = localStorage n'a pas d'expiration.
 
 ? Capacité approximative du Web Storage selon le cours :
@@ -258,4 +268,18 @@ Les 4 erreurs natives du cours :: ReferenceError, TypeError, SyntaxError, RangeE
 + throw new Error("…")
 - console.log("erreur")
 = throw interrompt et laisse l'appelant gérer avec catch.
+```
+
+## Pour viser 18+
+
+```exercice JSON et stockage
+? Combien de clés a l'objet JSON.parse(JSON.stringify({ d: undefined, n: 1, f() {} })) ?
+reponse: 1
+= **1** : seule n survit. JSON ignore les propriétés undefined et les fonctions.
+? localStorage.setItem("n", 5); Que renvoie typeof localStorage.getItem("n") ?
+reponse: string
+= **"string"** : tout est converti en chaîne. Il faut Number(…) ou JSON.parse pour récupérer le nombre 5.
+? Que renvoie typeof JSON.parse(JSON.stringify({ d: new Date(0) })).d ?
+reponse: string
+= **"string"** : la date devient "1970-01-01T00:00:00.000Z". Pour retrouver une Date : new Date(obj.d).
 ```

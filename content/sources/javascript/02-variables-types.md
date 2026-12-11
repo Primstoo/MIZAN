@@ -166,6 +166,16 @@ false 0
 
 Conventions de nommage vues en cours : `camelCase` (variables, fonctions), `PascalCase` (classes), `SNAKE_CASE` majuscule (constantes, ex. `TAUX_TVA`), `kebab-case` (classes CSS, pas d'identifiant JS car `-` est une soustraction).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les questions de cours de 2025 portaient sur des points comme let/const/var, typeof et les conversions automatiques. Une question type : « que vaut cette expression ? ».
+
+> [!retenir] La conversion automatique suit une règle simple : avec **+**, s'il y a une chaîne, tout devient chaîne (`"5" + 3` = "53") ; avec **−, *, /**, tout devient nombre (`"5" - 3` = 2).
+
+> [!astuce] Pour prédire `typeof`, retiens les deux exceptions et le reste suit le bon sens : `typeof null` vaut "object" (bug historique du langage) et `typeof NaN` vaut "number".
+
+> [!piege] Utiliser `==` sur la copie : `0 == ""` et `null == undefined` sont vrais. À l'examen, écris toujours `===` et justifie-le d'un mot (« égalité stricte, sans conversion »).
+
 ## S'exercer
 
 ```exercice Exercices type TD 1
@@ -205,9 +215,9 @@ let b = obj (objet) copie quoi ? :: Seulement la référence : les deux variable
 = `var` ne respecte pas les accolades d'un `if` ou d'un `for` : elle « fuit » dans toute la fonction.
 
 ? Que fait `const x = 1; x = 2;` ?
-- x vaut 2
-+ TypeError : assignation à une constante
-- ReferenceError
+- x vaut 2, sans erreur
++ TypeError : constante réassignée
+- ReferenceError : x n'existe pas
 = `const` verrouille l'identifiant : toute réassignation lève une TypeError.
 
 ? `console.log(n); var n = 3;` affiche :
@@ -241,9 +251,9 @@ let b = obj (objet) copie quoi ? :: Seulement la référence : les deux variable
 = Égalité stricte : types différents, donc false.
 
 ? `const t = [1, 2]; t.push(3);` est-il valide ?
-+ Oui : const interdit la réassignation, pas la modification du contenu
-- Non : TypeError
-- Non : ReferenceError
++ Oui : const bloque la variable, pas le contenu
+- Non : TypeError, t est constant
+- Non : ReferenceError sur push
 = La variable pointe toujours vers le même tableau ; seul son contenu change.
 
 ? `typeof null` renvoie :
@@ -257,4 +267,21 @@ let b = obj (objet) copie quoi ? :: Seulement la référence : les deux variable
 + n'est pas appelée (court-circuit)
 - provoque une erreur
 = Le résultat est déjà connu (faux), la suite n'est pas évaluée.
+```
+
+## Pour viser 18+
+
+```exercice Que vaut l'expression ?
+? Que vaut "5" + 3 ?
+reponse: 53
+= **"53"** (une chaîne) : avec +, la présence d'une chaîne transforme tout en concaténation.
+? Que vaut "5" - 3 ?
+reponse: 2
+= **2** (un nombre) : − n'existe que pour les nombres, donc "5" est converti.
+? Que vaut typeof null ?
+reponse: object
+= **"object"**, un bug de la première version du langage jamais corrigé pour ne pas casser le web.
+? Que vaut 0.1 + 0.2 === 0.3 (true ou false) ?
+reponse: false
+= **false** : 0.1 + 0.2 vaut 0.30000000000000004 à cause du codage binaire des décimaux. Pour comparer des prix, compare des centimes entiers ou utilise une marge.
 ```

@@ -206,6 +206,16 @@ ALI
 - `Math` est **statique** : `new Math()` lève une TypeError. `Date` s'instancie avec `new`.
 - `Date` stocke un **timestamp** : millisecondes depuis le 1er janvier 1970 UTC (`getTime()`). Pour une API, envoie `toISOString()` (format ISO 8601, en UTC).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les objets reviennent partout à l'examen : les éléments de la todo-list et les réponses de fetch sont des objets. Une question de cours sur la syntaxe d'un membre privé (`#secret`) figure dans l'examen blanc inspiré de 2025.
+
+> [!retenir] Copier un objet ne crée pas un nouvel objet : `const q = p` copie la **référence**. Le spread `{ ...p }` copie le premier niveau seulement ; `structuredClone(p)` copie tout en profondeur.
+
+> [!astuce] Pour une classe, vérifie trois choses sur ta copie : `constructor` initialise **this.**attribut, les méthodes n'ont pas le mot function, et un compteur commun à toutes les instances est **static**.
+
+> [!piege] Appeler `new Math()` ou `new JSON()` : ce sont des objets outils, pas des classes.
+
 ## S'exercer
 
 ```exercice Exercices type TD 2 et examen
@@ -274,26 +284,43 @@ Copie profonde :: Recréer chaque objet imbriqué à une nouvelle adresse (const
 = Les mois commencent à 0.
 
 ? `new Math()` :
-- crée un objet Math
-+ lève une TypeError : Math n'est pas un constructeur
-- renvoie undefined
+- crée un nouvel objet Math vide
++ lève une TypeError (pas un constructeur)
+- renvoie undefined sans erreur
 = Math est une boîte à outils statique.
 
 ? Après `const s = "abc"; s.toUpperCase();`, `s` vaut :
-+ "abc"
-- "ABC"
-- undefined
++ "abc", la chaîne d'origine
+- "ABC", modifiée en place
+- undefined, la méthode vide s
 = Les chaînes sont immuables : la méthode renvoie une nouvelle chaîne.
 
 ? `structuredClone` / constructeur de copie servent à :
-- copier la référence
-+ faire une copie profonde, indépendante de l'original
-- supprimer un objet
+- copier la référence vers l'objet
++ faire une copie profonde et indépendante
+- supprimer l'objet d'origine
 = Modifier la copie ne touche plus l'original.
 
 ? Pour une méthode d'objet littéral, il faut éviter :
-- la syntaxe courte nom() {}
-- function()
-+ la fonction fléchée, qui n'a pas son propre this
+- la syntaxe courte nom() {}, trop récente
+- function(), qui ne voit pas l'objet
++ la fléchée, qui n'a pas son propre this
 = Le prof l'appelle un anti-pattern.
+```
+
+## Pour viser 18+
+
+```exercice Références, copies et classes
+? const p = { nom: "Ali" }; const q = p; q.nom = "Sara"; Que vaut p.nom ?
+reponse: Sara
+= **"Sara"** : p et q désignent le même objet. Pour une copie indépendante : `const q = { ...p }`.
+? const a = { x: { y: 1 } }; const b = { ...a }; b.x.y = 5; Que vaut a.x.y ?
+reponse: 5
+= **5** : le spread ne copie que le premier niveau, a.x et b.x restent le même objet. Seul structuredClone(a) aurait laissé 1.
+? class Compte { static n = 0; constructor() { Compte.n++; } } On crée trois comptes avec new. Que vaut Compte.n ?
+reponse: 3
+= **3** : un attribut static appartient à la classe, il est partagé par toutes les instances.
+? Que vaut Math.max(...[3, 9, 4]) ?
+reponse: 9
+= **9** : le spread transforme le tableau en arguments séparés. Sans lui, Math.max([3, 9, 4]) renvoie NaN.
 ```
