@@ -90,6 +90,17 @@ S comme Simple :: Intuitif, pour débutants et experts.
 
 > [!prof] En examen, « citez les avantages d'un CMS » attend la **liste des cinq**, chacun avec une courte explication. Ne te contente pas des titres.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale vue. Le cours du Pr Falih est fait de définitions et de listes : attends-toi à « Définissez un CMS » et « Citez ses avantages », en début de sujet.
+
+- **Définition** : reprends les trois verbes et la condition (créer, gérer, modifier, sans connaissances techniques spécialisées). Une définition sans « sans connaissances techniques » perd la moitié des points.
+- **Les cinq avantages** : séparation contenu / conception, autorisations d'accès, gratuit ou peu coûteux, référencement, simple et intuitif. Donne un exemple pour chacun si on te demande d'« expliquer ».
+
+> [!astuce] Mnémotechnique des cinq avantages : **S-A-G-R-S** (Séparation, Autorisations, Gratuit, Référencement, Simple). Écris les cinq lettres dans la marge en début d'épreuve, puis développe.
+
+> [!piege] Écrire « tous les CMS sont gratuits ». Le cours dit « gratuit **ou peu coûteux** », et le chapitre suivant présente des CMS propriétaires payants.
+
 ## S'exercer
 
 ```exercice Trois questions types
@@ -126,15 +137,15 @@ Un CMS, c'est un site web ? :: Non. C'est le logiciel qui sert à créer et gér
 = En français : système de gestion de contenu.
 
 ? Selon le cours, un CMS permet de gérer le contenu d'un site :
-- uniquement si l'on maîtrise PHP
-+ sans connaissances techniques spécialisées en développement web
-- uniquement pour les sites de e-commerce
+- à condition de savoir écrire du code PHP
++ sans savoir programmer un site web
+- pour les boutiques en ligne, et pas pour les blogs
 = C'est le cœur de la définition : créer, gérer, modifier, sans être développeur.
 
 ? Quel est l'intérêt de la séparation entre contenu et conception ?
-- Le site se charge plus vite
-+ On peut changer le design sans toucher au contenu, et l'inverse
-- Le contenu est automatiquement traduit
+- Le site se charge plus vite chez les visiteurs
++ On change le design sans toucher au contenu
+- Le contenu est traduit dans d'autres langues
 = C'est le premier avantage cité par le prof.
 
 ? Lequel de ces profils n'est PAS cité dans le cours comme profil d'utilisateur d'un CMS ?
@@ -156,9 +167,9 @@ Un CMS, c'est un site web ? :: Non. C'est le logiciel qui sert à créer et gér
 = Le cours parle de « champs intégrés directement dans la plateforme ».
 
 ? « Gratuit ou peu coûteux » : que dit précisément le cours ?
-- Tous les CMS sont gratuits, sans exception
-+ On peut réaliser un site sans aucun frais, avec une large variété de thèmes gratuits
-- Seul l'hébergement est payant, jamais le CMS
+- Tous les CMS sont gratuits, sans exception, y compris les licences
++ On peut faire un site sans frais, avec de nombreux thèmes gratuits
+- Seul l'hébergement est payant, jamais le CMS ni ses extensions
 = Attention à « tous » : le chapitre suivant montre qu'il existe des CMS propriétaires payants.
 
 ? Selon la troisième définition du cours, le CMS permet à l'utilisateur de se concentrer sur :
@@ -174,8 +185,22 @@ Un CMS, c'est un site web ? :: Non. C'est le logiciel qui sert à créer et gér
 = Le CMS est l'outil ; le site est le résultat.
 
 ? « Simple et intuitif à utiliser » signifie, d'après le cours, que le CMS est utilisable :
-- seulement par les débutants
-- seulement par les experts du web
+- par les débutants, mais pas par les experts
+- par les experts du web, après une formation
 + par les débutants et par les experts du web
 = L'interface est simple à comprendre, sans exclure les utilisateurs avancés.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? Que signifie le sigle CMS en anglais ? Donne les trois mots.
+reponse: Content Management System
+= **Content Management System**, système de gestion de contenu.
+? Combien d'avantages du CMS le cours cite-t-il ?
+reponse: 5 | cinq
+= **5** : séparation contenu / conception, autorisations d'accès, gratuit ou peu coûteux, référencement, simple et intuitif.
+? Un restaurant change le thème de son site sans retoucher sa carte. Quel avantage du CMS est illustré ? Donne le mot-clé.
+reponse: separation | séparation | séparation contenu conception | separation du contenu et de la conception
+= La **séparation** entre contenu et conception : le design change, le contenu reste.
 ```

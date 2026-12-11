@@ -670,9 +670,9 @@
    "n": "proprietaire-libre",
    "q": "Qu'est-ce qui définit un CMS propriétaire ?",
    "o": [
-    "Il est toujours plus rapide qu'un CMS libre",
-    "Son code source appartient à une entreprise et n'est pas disponible publiquement",
-    "Il ne fonctionne que sur Windows"
+    "Il est plus rapide qu'un CMS libre dans tous les cas",
+    "Son code appartient à une entreprise et n'est pas public",
+    "Il ne s'installe que sur des serveurs Windows"
    ],
    "a": 1,
    "e": "La propriété du code est le point de départ de toutes les autres différences."
@@ -692,9 +692,9 @@
    "n": "org-com-prerequis",
    "q": "Que trouve-t-on sur WordPress.org ?",
    "o": [
-    "Un service d'hébergement payant",
-    "Le logiciel WordPress à télécharger gratuitement",
-    "Une boutique de noms de domaine"
+    "Un service d'hébergement payant, clé en main",
+    "Le logiciel WordPress, à télécharger gratuitement",
+    "Une boutique qui vend des noms de domaine"
    ],
    "a": 1,
    "e": "On l'installe ensuite sur l'hébergement de son choix."

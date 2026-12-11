@@ -100,6 +100,20 @@ Conclusion :: Un CMS libre comme WordPress coche les cinq cases : c'est le choix
 
 > [!attention] Le cas de la boutique de tapis est un exemple ajouté par ToumaiLearn pour s'entraîner. Les cinq critères et leur contenu viennent du cours.
 
+## Ce qui tombe à l'examen
+
+> [!prof] « Citez les critères de choix d'un CMS » est une question de liste typique de ce cours. Le prof attend les cinq, dans son ordre, avec un exemple chacun.
+
+| Critère | Exemple à citer |
+|---|---|
+| 1. Le prix | grand public gratuit + options, professionnel par abonnement, premium avec essai gratuit |
+| 2. La facilité d'utilisation | glisser-déposer |
+| 3. Le fond du CMS | multilingue, référencement, Google Analytics, intégration CRM et Mailchimp |
+| 4. L'assistance | support, documentation, communauté |
+| 5. Développer des fonctionnalités | code enrichissable, CMS headless |
+
+> [!astuce] Retiens l'ordre avec la phrase « **P**our **F**aire **F**ortune, **A**ssure ton **D**éveloppement » : Prix, Facilité, Fond, Assistance, Développement.
+
 ## S'exercer
 
 ```exercice Questions types
@@ -137,9 +151,9 @@ CMS headless :: Back et front séparés : grande liberté, mais développement n
 = Prix, facilité, fond, assistance, développement de fonctionnalités.
 
 ? Un CMS « grand public » propose en général :
-+ une formule gratuite enrichie d'options payantes
-- uniquement un abonnement annuel
-- une licence à vie sans option
++ une formule gratuite et des options payantes
+- un abonnement annuel, sans formule gratuite
+- une licence à vie, sans aucune option
 = Les CMS « professionnels », eux, sont payants, souvent par abonnement.
 
 ? À quoi sert la version d'essai gratuite d'un CMS premium ?
@@ -167,9 +181,9 @@ CMS headless :: Back et front séparés : grande liberté, mais développement n
 = Les quatre points : multilingue, référencement, fonctions spécifiques, intégration.
 
 ? Mailchimp est cité dans le cours comme exemple de :
-- CMS propriétaire
-+ outil de marketing à intégrer au CMS
-- hébergeur web
+- CMS propriétaire payant
++ outil de marketing intégrable
+- hébergeur de sites web
 = Il illustre la capacité d'intégration, avec les CRM.
 
 ? Quelle forme d'assistance n'est PAS citée dans le cours ?
@@ -179,14 +193,28 @@ CMS headless :: Back et front séparés : grande liberté, mais développement n
 = Le cours cite e-mail ou formulaire, téléphone et chat, communauté.
 
 ? Qu'est-ce qu'un CMS headless ?
-- Un CMS sans base de données
-+ Un CMS dont le back et le front sont séparés
-- Un CMS sans administrateur
+- Un CMS qui n'utilise pas de base de données
++ Un CMS dont l'administration et l'affichage sont séparés
+- Un CMS qui fonctionne sans aucun administrateur
 = Il offre une grande liberté mais demande du développement.
 
 ? Selon le cinquième critère, un bon CMS doit être :
-- fermé, pour éviter les modifications
-+ assez flexible pour enrichir le code et l'adapter à ses besoins
-- limité aux fonctions de base
+- fermé, pour éviter que l'on modifie son code
++ assez flexible pour enrichir et adapter le code
+- limité aux fonctions de base, pour rester simple
 = C'est ce qui permet de se démarquer sur le marché.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? Combien de critères de choix d'un CMS le cours donne-t-il ?
+reponse: 5 | cinq
+= **5** : prix, facilité d'utilisation, fond du CMS, assistance, développement de fonctionnalités.
+? Quel est le premier critère de la liste du cours ?
+reponse: prix | le prix
+= **Le prix**, puis la facilité d'utilisation.
+? Comment appelle-t-on un CMS dont l'administration (back) et l'affichage (front) sont séparés ?
+reponse: headless | CMS headless
+= Un CMS **headless** : grande liberté, mais il demande du développement.
 ```

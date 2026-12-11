@@ -119,6 +119,19 @@ openssl x509 -req -days 365 -in /path/to/xampp/apache/conf/ssl.csr/server.csr -s
 
 > [!retenir] HTTPS passe par le port **443**. `SSLCertificateFile` pointe vers le **certificat** (.crt), `SSLCertificateKeyFile` vers la **clé privée** (.key).
 
+## Ce qui tombe à l'examen
+
+> [!prof] « Comment sécuriser un site WordPress avec SSL ? » appelle les quatre étapes du cours, dans l'ordre, avec un outil par étape.
+
+| Étape | Outil ou geste à citer |
+|---|---|
+| 1. Acheter et installer le certificat | Let's Encrypt (gratuit), Comodo, DigiCert ; OpenSSL en local |
+| 2. Configurer WordPress | Réglages, Général : URL en https ; règle de redirection dans .htaccess |
+| 3. Vérifier les éléments mixtes | plugin Really Simple SSL |
+| 4. Tester la configuration | cadenas dans le navigateur, SSL Labs |
+
+> [!astuce] Explique la règle .htaccess ligne par ligne : on active la réécriture, on teste si la requête n'est pas en HTTPS, et on redirige vers la même adresse en https avec un code **301** (redirection permanente).
+
 ## S'exercer
 
 ```exercice Questions types
@@ -189,9 +202,9 @@ Que signifie R=301 dans la règle .htaccess ? :: Redirection permanente.
 = On y ajoute une règle RewriteRule avec R=301.
 
 ? À quoi sert le plugin Really Simple SSL ?
-- À acheter un nom de domaine
-+ À faciliter la transition vers HTTPS et éviter le contenu mixte
-- À sauvegarder la base de données
+- À acheter un nom de domaine pour le site
++ À passer en HTTPS sans contenu mixte
+- À sauvegarder la base de données du site
 = Il vérifie que tous les éléments du site sont chargés en HTTPS.
 
 ? Qu'est-ce qu'un avertissement de contenu mixte ?
@@ -219,8 +232,22 @@ Que signifie R=301 dans la règle .htaccess ? :: Redirection permanente.
 = Puis on redémarre Apache.
 
 ? Dans la règle `.htaccess`, que signifie `RewriteCond %{HTTPS} off` ?
-- HTTPS est désactivé sur tout le serveur
-+ La règle s'applique seulement si la requête n'est pas en HTTPS
-- Le certificat a expiré
+- HTTPS est désactivé sur tout le serveur Apache
++ La règle s'applique si la requête arrive en HTTP
+- Le certificat SSL du site a expiré
 = C'est la condition : on ne redirige que les requêtes arrivées en HTTP.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? Combien d'étapes compte la sécurisation SSL dans le cours ?
+reponse: 4 | quatre
+= **4** : certificat, configuration de WordPress, éléments mixtes, test.
+? Quel code de redirection la règle .htaccess du cours utilise-t-elle ?
+reponse: 301
+= **301**, une redirection permanente (R=301).
+? Quel fournisseur délivre des certificats SSL gratuits ?
+reponse: Let's Encrypt | Lets Encrypt | letsencrypt
+= **Let's Encrypt**.
 ```

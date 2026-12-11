@@ -114,6 +114,14 @@ Les quatre avantages :
 
 > [!astuce] Pourquoi « wp-content » ? C'est le dossier où WordPress range les thèmes, les extensions et les images. Presque toutes les pages d'un site WordPress y font référence. (Explication ajoutée par ToumaiLearn.)
 
+## Ce qui tombe à l'examen
+
+> [!prof] Sur WooCommerce, trois questions : le présenter (extension gratuite de WordPress, 2011, rachetée par Automattic en 2015), citer ses caractéristiques, et dire comment reconnaître un site WordPress.
+
+> [!retenir] Les six caractéristiques dans l'ordre d'une vente : produits, paiements, expédition, commandes, personnalisation, rapports. Les trois méthodes pour reconnaître WordPress : chercher « wp-content » dans le code, BuiltWith (site web), Wappalyzer (extension du navigateur).
+
+> [!piege] Écrire « WooCommerce est un CMS ». C'est une **extension** de WordPress.
+
 ## S'exercer
 
 ```exercice Questions types
@@ -205,8 +213,22 @@ Deux outils pour savoir si un site est fait avec WordPress :: BuiltWith (site we
 = Ctrl+Maj+I pour ouvrir le code, puis Ctrl+F.
 
 ? Wappalyzer est :
-- un thème WordPress
-- un hébergeur
-+ une extension de navigateur qui détecte les technologies d'un site
+- un thème WordPress pour les boutiques
+- un hébergeur spécialisé dans WordPress
++ une extension qui détecte les technologies d'un site
 = BuiltWith fait la même chose depuis un site web.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? En quelle année WooCommerce a-t-il été lancé ?
+reponse: 2011
+= En **septembre 2011**, par deux développeurs de WooThemes.
+? Quelle société a racheté WooCommerce en 2015 ?
+reponse: Automattic
+= **Automattic**, en mai 2015.
+? Quel mot cherche-t-on dans le code source d'une page pour savoir si le site est fait avec WordPress ?
+reponse: wp-content
+= **wp-content**, le dossier des thèmes, extensions et médias de WordPress.
 ```

@@ -127,9 +127,9 @@ Les 9 menus de contenu et d'administration du tableau de bord :: Articles, Médi
 = C'est la ligne « Support et maintenance » du tableau comparatif.
 
 ? Quel critère de choix d'un CMS mentionne Google Analytics et le live chat ?
-- Le prix
-+ La vérification du fond du CMS (fonctions spécifiques)
-- L'assistance
+- Le prix et la formule d'abonnement
++ La vérification du fond du CMS
+- L'assistance et le support technique
 = Ce sont des exemples de fonctions spécifiques à pouvoir installer.
 
 ? WordPress repose sur :
@@ -147,7 +147,7 @@ Les 9 menus de contenu et d'administration du tableau de bord :: Articles, Médi
 ? Sur quelle formule l'utilisateur est-il responsable de la sécurité et des mises à jour ?
 + WordPress.org
 - WordPress.com
-- Les deux
+- L'hébergeur, quelle que soit la formule
 = Sur .com, c'est le service qui les gère.
 
 ? « Puissance et contrôle, mais plus cher » décrit :
@@ -175,9 +175,9 @@ Les 9 menus de contenu et d'administration du tableau de bord :: Articles, Médi
 = Apparence concerne les thèmes.
 
 ? Que règle le sous-menu Réglages, Commentaires ?
-+ La modération, les notifications et les avatars
-- Les tailles des images
-- La structure des URL
++ La modération et les avatars
+- Les tailles des images envoyées
+- La structure des URL des articles
 = Les tailles d'images sont dans Médias, les URL dans Permaliens.
 
 ? Quel plugin facilite le passage d'un site en HTTPS ?
@@ -197,4 +197,29 @@ Les 9 menus de contenu et d'administration du tableau de bord :: Articles, Médi
 - Utiliser Wappalyzer
 + Tester le site sur SSL Labs
 = SSL Labs teste la configuration SSL, pas la technologie du site.
+```
+
+## Examen blanc
+
+> [!prof] Pas d'annale du Pr Falih sous la main : cet examen blanc reprend les types de questions du cours (définitions, listes, comparaisons). Durée conseillée **1 heure**, sans document. Barème sur 20 dans chaque corrigé.
+
+> [!astuce] Commence par les listes que tu connais par cœur (avantages, critères, étapes) : elles rapportent vite. Garde les comparaisons en tableau pour la fin, elles demandent de la place.
+
+```exercice Examen blanc · corrigé et barème
+? **Q1 (2 pts).** Définissez un CMS.
+= Un logiciel qui aide les utilisateurs à créer, gérer et modifier le contenu d'un site web sans connaissances techniques spécialisées en développement web. 1 pt pour les trois verbes, 1 pt pour la condition.
+? **Q2 (3 pts).** Citez les cinq avantages d'un CMS.
+= Séparation contenu / conception, autorisations d'accès, gratuit ou peu coûteux, référencement, simple et intuitif. 0,5 pt par avantage, 0,5 pt pour un exemple.
+? **Q3 (4 pts).** Comparez CMS propriétaire et CMS libre en un tableau de quatre lignes, avec deux exemples de chaque.
+= Licence et coûts (payante / gratuite), code source (fermé / public), support (vendeur / communauté), personnalisation (limitée / totale). Exemples : Wix, Shopify / WordPress, Drupal. 0,75 pt par ligne, 1 pt pour les exemples.
+? **Q4 (3 pts).** Citez les cinq critères de choix d'un CMS, dans l'ordre du cours.
+= Prix, facilité d'utilisation, fond du CMS, assistance, développement de fonctionnalités. 0,5 pt par critère, 0,5 pt pour l'ordre.
+? **Q5 (4 pts).** Donnez les étapes d'installation de WordPress en local avec XAMPP et le rôle de wp-config.php.
+= Les 9 étapes (XAMPP, démarrer Apache et MySQL, base dans phpMyAdmin, télécharger WordPress, htdocs, wp-config.php, localhost, informations du site, connexion) : 3 pts. wp-config.php relie WordPress à sa base (DB_NAME, DB_USER, DB_PASSWORD, DB_HOST) : 1 pt.
+? **Q6 (2 pts).** Différence entre WordPress.org et WordPress.com.
+= .org : logiciel gratuit à installer sur son hébergement, contrôle total, technique à sa charge. .com : service hébergé par Automattic, clé en main, plus limité. 1 pt chacun.
+? **Q7 (2 pts).** Comment reconnaître qu'un site est fait avec WordPress ? Trois méthodes.
+reponse: wp-content
+indice: Donne d'abord le mot à chercher dans le code.
+= Chercher **wp-content** dans le code source (Ctrl+Maj+I puis Ctrl+F), utiliser BuiltWith ou l'extension Wappalyzer. 0,5 pt par méthode, 0,5 pt pour le détail.
 ```

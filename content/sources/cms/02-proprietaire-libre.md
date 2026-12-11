@@ -93,6 +93,16 @@ Qui choisit quoi, d'après le cours :
 
 Pour la formation, le prof tranche : on **opte pour un CMS libre**, et le plus intéressant est **WordPress**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le tableau comparatif propriétaire / libre est le cœur du chapitre : il peut tomber en entier (« Comparez… ») ou en classement d'exemples.
+
+**Méthode pour « Comparez » :** un tableau à trois colonnes (critère, propriétaire, libre) et au moins quatre lignes : licence et coûts, code source, support, personnalisation. Un tableau se corrige plus vite qu'un paragraphe, et le correcteur voit tout de suite les lignes justes.
+
+> [!astuce] Pour classer un CMS inconnu, cherche s'il faut créer un compte chez une entreprise pour s'en servir (Wix, Shopify, Squarespace : propriétaires) ou si on peut télécharger le code et l'installer chez soi (WordPress, Joomla, Drupal, PrestaShop : libres).
+
+> [!piege] Confondre « libre » et « gratuit pour toujours » : l'hébergement, le développement sur mesure et le support restent à payer.
+
 ## S'exercer
 
 ```exercice Classer et justifier
@@ -125,9 +135,9 @@ Inconvénient du CMS libre :: Manque de contrôle du code d'origine : des copies
 
 ```qcm
 ? Qu'est-ce qui définit un CMS propriétaire ?
-- Il est toujours plus rapide qu'un CMS libre
-+ Son code source appartient à une entreprise et n'est pas disponible publiquement
-- Il ne fonctionne que sur Windows
+- Il est plus rapide qu'un CMS libre dans tous les cas
++ Son code appartient à une entreprise et n'est pas public
+- Il ne s'installe que sur des serveurs Windows
 = La propriété du code est le point de départ de toutes les autres différences.
 
 ? Lequel de ces CMS est libre (open source) ?
@@ -143,9 +153,9 @@ Inconvénient du CMS libre :: Manque de contrôle du code d'origine : des copies
 = PrestaShop et Magento sont classés libres dans le cours.
 
 ? Un CMS libre peut quand même entraîner des coûts. Lesquels, selon le cours ?
-- L'achat obligatoire d'une licence
-+ L'hébergement, le développement personnalisé et le support technique
-- Une taxe sur chaque visiteur
+- L'achat d'une licence d'utilisation chaque année
++ L'hébergement, le développement sur mesure et le support
+- Une redevance payée pour chaque visiteur du site
 = Le logiciel est gratuit ; ce qui gravite autour ne l'est pas forcément.
 
 ? Qui fournit les mises à jour d'un CMS propriétaire ?
@@ -155,21 +165,21 @@ Inconvénient du CMS libre :: Manque de contrôle du code d'origine : des copies
 = Le vendeur fournit mises à jour et correctifs, ce qui garantit une certaine fiabilité.
 
 ? Sur la personnalisation, le cours dit que le CMS propriétaire est :
-- sans aucune limite
-+ généralement limité, avec parfois des frais supplémentaires
-- impossible à personnaliser
+- personnalisable sans limite, gratuitement
++ limité, avec parfois des frais en plus
+- impossible à personnaliser, même en payant
 = « Généralement limitée » : pas impossible, mais encadrée et parfois payante.
 
 ? Laquelle de ces caractéristiques n'appartient PAS au CMS libre ?
-- Accès au code source
-- Communauté active
-+ Licence d'utilisation à acheter obligatoirement
+- Un accès libre au code source
+- Une communauté active de contributeurs
++ Une licence d'utilisation à acheter
 = L'achat d'une licence est la marque du CMS propriétaire.
 
 ? Quel est l'inconvénient d'un code source fermé, d'après le cours ?
-- Il est forcément piraté
-+ On ne peut pas connaître la qualité du code
-- Il empêche le référencement
+- Il est plus souvent piraté que le code libre
++ On ne peut pas juger la qualité du code
+- Il empêche le référencement du site sur Google
 = Personne d'extérieur ne peut l'évaluer : il faut faire confiance au propriétaire.
 
 ? Quel avantage le cours attribue-t-il au CMS libre ?
@@ -183,4 +193,18 @@ Inconvénient du CMS libre :: Manque de contrôle du code d'origine : des copies
 + Un CMS libre, et plus précisément WordPress
 - Aucun CMS : tout est codé à la main
 = « Opter pour un CMS libre », et « le CMS libre le plus intéressant : WordPress ».
+```
+
+## Pour viser 18+
+
+```exercice Classer en un mot
+? Wix est-il un CMS propriétaire ou libre ?
+reponse: proprietaire | propriétaire
+= **Propriétaire** : son code appartient à l'entreprise Wix, on l'utilise sur sa plateforme.
+? Drupal est-il un CMS propriétaire ou libre ?
+reponse: libre | open source
+= **Libre** (open source) : le code est public et une communauté le développe.
+? Quel type de CMS impose l'achat d'une licence d'utilisation ?
+reponse: proprietaire | propriétaire | CMS propriétaire
+= Le CMS **propriétaire**. Un CMS libre a une licence open source qui autorise l'utilisation, la modification et la distribution.
 ```

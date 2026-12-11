@@ -132,6 +132,22 @@ Je veux un nouveau look :: **Apparence, Thèmes**.
 Je veux un formulaire de contact :: C'est une nouvelle fonction : **Extensions, Ajouter**.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le tableau de bord donne des questions « Dans quel menu fait-on… ? » et les deux différences classiques : article / page et catégorie / étiquette.
+
+| Je veux… | Menu |
+|---|---|
+| écrire une actualité datée | Articles, Ajouter |
+| créer une page « Contact » ou « À propos » | Pages |
+| changer de thème | Apparence, Thèmes |
+| ajouter une fonction (formulaire, boutique) | Extensions |
+| créer un compte pour un rédacteur | Comptes |
+| changer la structure des URL | Réglages, Permaliens |
+| régler la taille des images | Réglages, Médias |
+
+> [!astuce] Article = journal (daté, classé, dans le flux du blog). Page = panneau fixe (contact, à propos, mentions légales). Catégorie = rayon de bibliothèque. Étiquette = mot-clé collé sur le livre.
+
 ## S'exercer
 
 ```exercice Où se trouve...
@@ -181,9 +197,9 @@ Réglages, Général :: Titre, description, adresse e-mail, fuseau horaire.
 = Les étiquettes, elles, sont des mots-clés qui décrivent les articles en détail.
 
 ? Les étiquettes (tags) sont :
-+ des mots-clés qui décrivent les articles en détail
-- des groupes d'utilisateurs
-- des tailles d'images
++ des mots-clés qui décrivent un article
+- des groupes d'utilisateurs du site
+- des tailles d'images de la médiathèque
 = Catégorie = groupe ; étiquette = mot-clé.
 
 ? Où règle-t-on la structure des URL du site ?
@@ -239,4 +255,18 @@ Réglages, Général :: Titre, description, adresse e-mail, fuseau horaire.
 + Les tailles des images téléversées
 - La modération des commentaires
 = La modération des commentaires se règle dans Réglages, Commentaires.
+```
+
+## Pour viser 18+
+
+```exercice Dans quel menu ?
+? Dans quel menu installe-t-on une nouvelle fonction comme un formulaire de contact ?
+reponse: Extensions | extension | plugins
+= **Extensions** (Plugins).
+? Dans quel menu change-t-on le thème du site ?
+reponse: Apparence
+= **Apparence**, sous-menu Thèmes.
+? Dans quel sous-menu de Réglages change-t-on la structure des URL ?
+reponse: Permaliens
+= **Permaliens**.
 ```

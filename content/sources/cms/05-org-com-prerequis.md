@@ -105,6 +105,16 @@ Les quatre types de serveur :
 
 En TP, on travaille avec un **serveur local** : XAMPP. C'est le sujet du chapitre suivant.
 
+## Ce qui tombe à l'examen
+
+> [!prof] La comparaison WordPress.org / WordPress.com et les trois prérequis (nom de domaine, serveur, hébergeur) sont des questions de cours classiques de ce module.
+
+**Méthode pour « Comparez .org et .com » :** tableau à trois colonnes avec au moins cinq lignes : description, hébergement, coût, personnalisation et extensions, sécurité et mises à jour. Termine par une phrase « pour qui » : .org pour qui sait ou peut gérer la technique, .com pour qui veut du clé en main.
+
+> [!astuce] .org finit comme « organisation » : la communauté te donne le logiciel. .com finit comme « commercial » : une entreprise, Automattic, te vend un service.
+
+> [!piege] Dire que WordPress.com est un autre logiciel. C'est le même WordPress, hébergé et géré par Automattic.
+
 ## S'exercer
 
 ```exercice Questions types
@@ -142,9 +152,9 @@ Serveur local : à quoi sert-il ? :: Aux tests, à la formation et au travail en
 
 ```qcm
 ? Que trouve-t-on sur WordPress.org ?
-- Un service d'hébergement payant
-+ Le logiciel WordPress à télécharger gratuitement
-- Une boutique de noms de domaine
+- Un service d'hébergement payant, clé en main
++ Le logiciel WordPress, à télécharger gratuitement
+- Une boutique qui vend des noms de domaine
 = On l'installe ensuite sur l'hébergement de son choix.
 
 ? Qui gère le service WordPress.com ?
@@ -166,15 +176,15 @@ Serveur local : à quoi sert-il ? :: Aux tests, à la formation et au travail en
 = Tu trouves et tu paies ton propre hébergement.
 
 ? Sur quel point WordPress.com est-il plus limité que WordPress.org ?
-- La facilité d'utilisation
-+ La personnalisation, les extensions et la monétisation
-- La gestion des mises à jour
+- La facilité d'utilisation pour un débutant
++ La personnalisation, les extensions, la monétisation
+- La gestion des mises à jour et de la sécurité
 = Surtout dans les plans gratuits.
 
 ? À qui le cours conseille-t-il WordPress.org ?
-- À ceux qui ne veulent rien gérer
-+ À ceux qui ont des compétences techniques ou les ressources pour gérer la technique
-- Uniquement aux grandes entreprises
+- À ceux qui ne veulent rien gérer eux-mêmes
++ À ceux qui peuvent gérer la technique, seuls ou aidés
+- Aux grandes entreprises qui ont un service informatique
 = Plus de liberté et de contrôle, en échange de la gestion technique.
 
 ? Qu'est-ce qu'un nom de domaine ?
@@ -200,4 +210,18 @@ Serveur local : à quoi sert-il ? :: Aux tests, à la formation et au travail en
 + hébergeurs
 - registraires de thèmes
 = Des entreprises qui louent de l'espace pour héberger des sites web.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? Quelle société gère WordPress.com ?
+reponse: Automattic
+= **Automattic**, la société fondée par l'un des co-créateurs de WordPress.
+? Sur quelle formule installe-t-on soi-même les extensions sans limite : .org ou .com ?
+reponse: org | .org | wordpress.org
+= **WordPress.org** : contrôle total, mais la technique est à ta charge.
+? Combien de prérequis le cours donne-t-il pour mettre un site WordPress en ligne ?
+reponse: 3 | trois
+= **3** : un nom de domaine, un serveur et un hébergeur.
 ```

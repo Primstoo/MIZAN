@@ -102,6 +102,16 @@ Les versions :: Le premier chiffre suit presque les événements : 0.7, 2.5, 3.0
 Le mot à ne pas oublier :: **Gutenberg** = l'éditeur par blocs arrivé avec la version 5.0.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Trois questions reviennent sur WordPress : pourquoi le choisir (six raisons), comment il est fait (PHP, MySQL, open source, gratuit) et son historique (2003, 2014, 2018).
+
+> [!retenir] Fiche d'identité en une ligne : WordPress, CMS **gratuit** et **open source**, écrit en **PHP**, base **MySQL**, lancé en **2003**, n° 1 mondial depuis **2014** (version 4.0), éditeur **Gutenberg** en **2018** (version 5.0), plus de **43 %** de parts de marché.
+
+> [!astuce] Pour les six raisons, pense à un étudiant qui choisit une filière : beaucoup de monde (communauté), facile, on peut ajouter des options (extensions) et changer de look (thèmes), c'est le leader (part de marché), et ça embauche (emploi).
+
+> [!piege] Mélanger les deux pourcentages du cours (30 % des sites, 43 % de parts de marché). Cite celui de la diapo « Part de marché » quand on te demande la part de marché.
+
 ## S'exercer
 
 ```exercice Questions types
@@ -154,9 +164,9 @@ Téléchargements de WordPress : 2008, 2010, 2012 :: Presque 5 millions, 10 mill
 = Version 0.7, en 2003.
 
 ? Que s'est-il passé en 2014 avec la version 4.0 ?
-- WordPress est devenu payant
-+ WordPress est devenu numéro 1 mondial des plateformes de gestion de contenu
-- WordPress a abandonné PHP
+- WordPress est devenu payant pour les entreprises
++ WordPress est devenu le CMS n° 1 dans le monde
+- WordPress a abandonné PHP pour un autre langage
 = Le cours parle d'« explosion » de WordPress.
 
 ? Quel est le nom de l'éditeur par blocs arrivé avec la version 5.0 ?
@@ -178,15 +188,15 @@ Téléchargements de WordPress : 2008, 2010, 2012 :: Presque 5 millions, 10 mill
 = Joomla et Drupal occupent respectivement 3 % et 4 %.
 
 ? Pourquoi la communauté est-elle un argument pour WordPress ?
-- Elle rend WordPress payant
-+ Une aide est toujours accessible et la maintenance coûte moins cher
-- Elle interdit les extensions non officielles
+- Elle finance WordPress en le rendant payant
++ On trouve de l'aide facilement, et la maintenance coûte moins cher
+- Elle interdit les extensions qui ne sont pas officielles
 = Plus il y a d'utilisateurs, plus il est facile de trouver une solution.
 
 ? Que veut dire « WordPress est un début de site Internet » ?
-- Il ne permet de créer que la page d'accueil
-+ Il faut le compléter avec des extensions, des thèmes et des développements personnalisés
-- Il est encore en version d'essai
+- Il ne permet de créer que la page d'accueil du site
++ On le complète avec des thèmes, des extensions et du code
+- Il est encore en version d'essai, pas en version finale
 = WordPress fournit la base ; le reste s'ajoute.
 
 ? Combien de fois WordPress avait-il été téléchargé en 2012, depuis 2003 ?
@@ -194,4 +204,18 @@ Téléchargements de WordPress : 2008, 2010, 2012 :: Presque 5 millions, 10 mill
 - 10 millions
 + 50 millions
 = 5 millions en 2008, 10 millions en 2010, 50 millions en 2012.
+```
+
+## Pour viser 18+
+
+```exercice Dates et chiffres
+? En quelle année WordPress a-t-il été lancé ?
+reponse: 2003
+= **2003**. Il servait d'abord à faire des blogs.
+? En quel langage WordPress est-il écrit ?
+reponse: PHP
+= En **PHP**, avec une base de données MySQL.
+? Comment s'appelle l'éditeur de blocs arrivé avec WordPress 5.0 en 2018 ?
+reponse: Gutenberg
+= **Gutenberg**, l'éditeur par blocs.
 ```

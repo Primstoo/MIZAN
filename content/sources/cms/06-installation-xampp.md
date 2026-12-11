@@ -97,6 +97,20 @@ define('DB_HOST', 'localhost');  // Hôte de la base, généralement 'localhost'
 
 Une fois l'installation finie, le site est prêt : tu peux le personnaliser, ajouter des thèmes et des plugins, et créer du contenu.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'installation locale est le chapitre le plus « TP » du cours : à l'écrit, attends-toi à « Donnez les étapes d'installation de WordPress avec XAMPP » et à « Que contient wp-config.php ? ».
+
+```etapes Réciter les 9 étapes sans en oublier
+Préparer le serveur :: Installer XAMPP, démarrer Apache et MySQL, créer la base dans phpMyAdmin.
+Poser WordPress :: Télécharger WordPress, le copier dans htdocs, configurer wp-config.php.
+Lancer l'installateur :: Ouvrir http://localhost/wordpress, saisir titre, identifiant, mot de passe et e-mail, puis se connecter.
+```
+
+> [!retenir] Les quatre lignes de wp-config.php : **DB_NAME** (nom de la base), **DB_USER** (root par défaut), **DB_PASSWORD** (vide par défaut sous XAMPP), **DB_HOST** (localhost).
+
+> [!astuce] Si on te demande « pourquoi rien ne s'affiche ? » sur localhost, la réponse attendue est presque toujours : Apache ou MySQL n'est pas démarré dans le panneau XAMPP.
+
 ## S'exercer
 
 ```exercice Questions types
@@ -191,4 +205,21 @@ Informations demandées à l'étape 8 :: Titre du site, nom d'utilisateur, mot d
 - L'adresse e-mail
 + Le nom de la base de données
 = Le nom de la base est donné avant, dans wp-config.php. L'étape 8 demande titre, nom d'utilisateur, mot de passe et e-mail.
+```
+
+## Pour viser 18+
+
+```exercice Réponses courtes
+? Dans quel dossier de XAMPP copie-t-on les fichiers de WordPress ?
+reponse: htdocs
+= Dans **htdocs** (C:\xampp\htdocs sous Windows).
+? Quel fichier faut-il renommer en wp-config.php ?
+reponse: wp-config-sample.php
+= **wp-config-sample.php**, puis on y renseigne les informations de la base.
+? Quelle est la valeur par défaut de DB_USER sous XAMPP ?
+reponse: root
+= **root**, avec un mot de passe vide.
+? Que signifie le A de XAMPP ?
+reponse: Apache
+= **Apache**, le serveur web.
 ```
