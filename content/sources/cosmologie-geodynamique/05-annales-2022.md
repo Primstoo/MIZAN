@@ -57,6 +57,19 @@ Les deux contrôles 2022 sont des QCM à réponses multiples. Voici les question
 = Justes : **ondes longitudinales P**, **vitesse jusqu'à ≈ 14 km/s**. Faux : ondes S, ne traversent pas les liquides.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux contrôles 2022 comptent 6 et 7 questions à réponses multiples. Le barème n'est pas fourni ; la consigne l'est : toute rature annule la réponse.
+
+```etapes
+Premier passage :: répondre aux questions sûres au brouillon
+Pour chaque proposition :: vrai ou faux, en cherchant le mot qui la rend fausse (manteau, océanique, trilobites)
+Deuxième passage :: revenir aux questions hésitantes avec l'élimination
+Report final :: cocher proprement, une seule fois, sans rature
+```
+
+> [!astuce] Une proposition qui ajoute une précision fausse à une idée juste est fausse : « le champ magnétique protège des météorites » ressemble à « il dévie le vent solaire », mais il faut le laisser.
+
 ## QCM d'entraînement
 
 ```qcm
@@ -73,9 +86,9 @@ Les deux contrôles 2022 sont des QCM à réponses multiples. Voici les question
 = Piège de notation.
 
 ? Le champ magnétique est fossilisé dans :
-+ les minéraux ferromagnétiques des roches magmatiques
-- les fossiles
-- les glaciers
++ la magnétite des basaltes
+- les fossiles des calcaires
+- la glace des calottes polaires
 = Magnétite.
 
 ? La croûte de 7 km d'épaisseur est :
@@ -117,6 +130,20 @@ Les deux contrôles 2022 sont des QCM à réponses multiples. Voici les question
 ? Dans ces QCM, une question peut avoir :
 + plusieurs bonnes réponses
 - une seule bonne réponse
-- aucune réponse
+- zéro bonne proposition
 = Consigne du module.
+```
+
+## Pour viser 18+
+
+```exercice Temps de trajet d'une onde P
+? Une onde P parcourt 300 km dans la croûte à 6 km/s. Temps de trajet, en secondes ?
+reponse: 50 ~0.5
+= 300 / 6 = 50 s. Une onde S à 3,5 km/s mettrait environ 86 s : l'écart sert à localiser le séisme.
+```
+
+```exercice Âge maximal de la croûte océanique
+? La croûte océanique la plus vieille a environ 180 Ma. Combien de fois la Terre (4 560 Ma) est-elle plus âgée ?
+reponse: 25.33 ~0.5
+= 4 560 / 180 ≈ 25. La croûte océanique est sans cesse recyclée par la subduction, contrairement à la croûte continentale.
 ```

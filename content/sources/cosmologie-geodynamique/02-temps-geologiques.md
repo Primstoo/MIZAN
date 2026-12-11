@@ -48,6 +48,21 @@ reponse: 0.25
 
 Âge : t = (1/λ) × ln(1 + F/P), avec F atomes fils et P atomes pères. Couples usuels : U/Pb (roches très anciennes), K/Ar, Rb/Sr, ¹⁴C (moins de ≈ 50 000 ans).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022 du module G116 sont des QCM à réponses multiples : une question peut avoir plusieurs bonnes réponses, et toute rature annule la réponse. Chaque question porte sur un objet précis (l'âge de la Terre, la limite K-T, une fosse océanique) et mélange des affirmations justes et des affirmations presque justes. L'échelle des temps a donné deux questions en 2022 : les périodes du Mésozoïque, et la limite K-T.
+
+```etapes
+Placer la période :: la situer dans son ère (Trias, Jurassique, Crétacé pour le Mésozoïque)
+Associer l'événement :: crise Permien-Trias (trilobites), limite K-T (dinosaures, ammonites, iridium)
+Appliquer un principe :: superposition, recoupement, inclusion, en nommant le principe utilisé
+Choisir le chronomètre :: ¹⁴C pour moins de 50 000 ans, K/Ar ou U/Pb pour les roches anciennes
+```
+
+> [!astuce] Mnémotechnique pour le Paléozoïque : « Camille Ordonne Six Dévoreurs de Carbone Permanent » (Cambrien, Ordovicien, Silurien, Dévonien, Carbonifère, Permien). Le Mésozoïque se retient en « TJC », comme « Trias, Jurassique, Crétacé ».
+
+> [!attention] Ce qui coûte des points : placer l'extinction des trilobites à la limite K-T (elle date de la fin du Permien), et oublier que le principe de superposition suppose une série non renversée.
+
 ## S'exercer
 
 ```exercice Application
@@ -121,7 +136,7 @@ Disparition des trilobites :: Fin du Permien (crise Permien-Trias).
 ? Le principe de superposition dit :
 + la couche du dessus est plus récente
 - la couche du dessus est plus ancienne
-- toutes les couches ont le même âge
+- les couches ont un même âge partout
 = Si la série n'est pas renversée.
 
 ? Paléozoïque est l'ancien nom de l'ère :
@@ -129,4 +144,24 @@ Disparition des trilobites :: Fin du Permien (crise Permien-Trias).
 - secondaire
 - tertiaire
 = Mésozoïque = secondaire.
+```
+
+## Pour viser 18+
+
+```exercice Durée du Mésozoïque
+? Le Mésozoïque va de 252 Ma à 66 Ma. Combien de millions d'années dure-t-il ?
+reponse: 186 ~1
+= 252 − 66 = 186 Ma.
+```
+
+```exercice Radiochronologie
+? Une roche contient autant d'atomes fils que d'atomes pères (F/P = 1), pour un couple de demi-vie 1,25 Ga. Son âge, en Ga ?
+reponse: 1.25 ~0.01
+= F = P signifie que la moitié des atomes pères s'est désintégrée : une demi-vie, soit 1,25 Ga. La formule t = (1/λ) × ln(1 + F/P) donne ln 2 / λ, la même chose.
+```
+
+```exercice Trois demi-vies
+? Il ne reste que 1/8 des atomes pères initiaux d'un couple de demi-vie 1,25 Ga. Âge de la roche, en Ga ?
+reponse: 3.75 ~0.01
+= 1/8 = (1/2)³ : trois demi-vies, 3 × 1,25 = 3,75 Ga.
 ```

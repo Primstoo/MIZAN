@@ -49,6 +49,21 @@ Il faut savoir que la lithosphère est rigide et découpée en plaques.
 
 Un panache venu du manteau profond perce la plaque : volcanisme intraplaque. La plaque se déplace au-dessus d'un point fixe : chaîne d'îles de plus en plus vieilles (Hawaï).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022 du module G116 sont des QCM à réponses multiples : une question peut avoir plusieurs bonnes réponses, et toute rature annule la réponse. Chaque question porte sur un objet précis (l'âge de la Terre, la limite K-T, une fosse océanique) et mélange des affirmations justes et des affirmations presque justes. La tectonique a fourni en 2022 les questions sur la Pangée, les points chauds, les fosses océaniques et le champ magnétique fossilisé.
+
+```etapes
+Identifier la frontière :: divergente, convergente ou transformante
+Associer le relief :: dorsale, fosse et volcans, chaîne de collision, faille
+Associer la preuve :: anomalies magnétiques symétriques, âge des fonds, séismes
+Rejeter les mélanges :: une fosse n'est jamais une zone d'accrétion, une dorsale n'est jamais une subduction
+```
+
+> [!astuce] Pour le champ magnétique, retiens la chaîne complète : produit par le noyau externe liquide, fossilisé dans les minéraux ferromagnétiques (magnétite) des basaltes, symétrique autour des dorsales. Chaque maillon est une case du QCM.
+
+> [!attention] Ce qui coûte des points : cocher « une fosse est associée à une dorsale » ou « le champ naît dans le manteau », deux faux classiques des sujets 2022.
+
 ## S'exercer
 
 ```exercice Application
@@ -102,9 +117,9 @@ Pangée :: Supercontinent unique, fin du Paléozoïque au Jurassique.
 = Inde contre Asie.
 
 ? Les anomalies magnétiques des fonds océaniques sont :
-+ symétriques par rapport à la dorsale
-- aléatoires
-- absentes
++ symétriques autour de la dorsale
+- réparties au hasard sur le fond
+- limitées aux fosses océaniques
 = Preuve de l'expansion.
 
 ? La croûte océanique la plus ancienne a :
@@ -126,8 +141,22 @@ Pangée :: Supercontinent unique, fin du Paléozoïque au Jurassique.
 = Elle est peu dense.
 
 ? Le mot accrétion océanique désigne :
-+ la création de croûte océanique à la dorsale
-- la disparition d'un océan
-- l'érosion des côtes
++ la création de croûte à la dorsale
+- la disparition d'un océan par subduction
+- l'érosion des côtes par la houle
 = Frontière divergente.
+```
+
+## Pour viser 18+
+
+```exercice Vitesse d'une plaque au-dessus d'un point chaud
+? Une île volcanique datée de 4 Ma est à 400 km du point chaud actif. Vitesse moyenne de la plaque, en cm par an ?
+reponse: 10 ~0.1
+= 400 km = 4·10⁷ cm, en 4·10⁶ ans : 10 cm/an. C'est l'ordre de grandeur de la plaque Pacifique.
+```
+
+```exercice Âge d'un fond océanique
+? Une dorsale s'ouvre à 2 cm par an de chaque côté. Âge du plancher situé à 1 000 km de l'axe, en Ma ?
+reponse: 50 ~0.5
+= 1 000 km = 10⁸ cm, à 2 cm/an : 5·10⁷ ans, soit 50 Ma.
 ```

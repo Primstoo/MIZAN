@@ -56,6 +56,22 @@ Une **hodochrone** est la courbe du temps d'arrivée des ondes en fonction de la
 
 La **lithosphère** (croûte + manteau supérieur rigide, ≈ 100 km) glisse sur l'**asthénosphère** (manteau ductile). Le **gradient géothermique** moyen est ≈ **30 °C/km** près de la surface.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022 du module G116 sont des QCM à réponses multiples : une question peut avoir plusieurs bonnes réponses, et toute rature annule la réponse. Chaque question porte sur un objet précis (l'âge de la Terre, la limite K-T, une fosse océanique) et mélange des affirmations justes et des affirmations presque justes. La structure interne revient à chaque session : hodochrone, ondes P, composition du noyau, croûte continentale contre croûte océanique, gradient géothermique.
+
+```etapes
+Repérer l'enveloppe :: croûte, manteau, noyau externe ou graine
+Associer la discontinuité :: Moho, Gutenberg (2 900 km) ou Lehmann (5 150 km)
+Associer l'état :: le noyau externe est le seul liquide, d'où l'arrêt des ondes S
+Associer la composition :: granite (Sial), basalte, péridotite, fer et nickel
+Vérifier les chiffres :: 7 km pour l'océanique, 30 à 70 km pour la continentale, 30 °C/km
+```
+
+> [!astuce] Une seule règle explique la moitié du chapitre : les ondes S ne traversent pas les liquides. Elle donne le noyau externe liquide, la discontinuité de Gutenberg et la zone d'ombre des ondes S.
+
+> [!attention] Ce qui coûte des points : attribuer l'épaisseur de 7 km à la croûte continentale, et confondre hodochrone (temps d'arrivée des ondes) et chronologie des roches.
+
 ## S'exercer
 
 ```exercice Application
@@ -137,4 +153,24 @@ Gradient géothermique :: ≈ 30 °C/km en moyenne.
 - plus dense que la croûte océanique
 - basaltique
 = Granitique, peu recyclée.
+```
+
+## Pour viser 18+
+
+```exercice Gradient géothermique
+? Au fond d'une mine à 3 km de profondeur, quelle température attendre si la surface est à 15 °C (gradient moyen 30 °C/km) ?
+reponse: 105 ~1
+= 15 + 3 × 30 = 105 °C.
+```
+
+```exercice Épaisseur du noyau externe
+? Gutenberg est à 2 900 km et Lehmann à 5 150 km. Épaisseur du noyau externe liquide, en km ?
+reponse: 2250 ~5
+= 5 150 − 2 900 = 2 250 km.
+```
+
+```exercice Distance de l'épicentre
+? Une station enregistre les ondes S 20 s après les ondes P. Avec vP = 6 km/s et vS = 3,5 km/s, à combien de kilomètres est l'épicentre ?
+reponse: 168 ~1
+= d/vS − d/vP = 20 s, donc d = 20 × (6 × 3,5) / (6 − 3,5) = 168 km. C'est le principe de la localisation d'un séisme à partir de trois stations.
 ```

@@ -46,6 +46,21 @@ L'Univers est né il y a environ **13,8 Ga**. Trois preuves : l'expansion (fuite
 
 **4,56 Ga**, obtenu par **radiochronologie** sur des **météorites**. Les plus vieilles roches terrestres connues sont des **gneiss d'Acasta** (nord du Canada), **≈ 4,03-4,04 Ga**, dans la **croûte continentale**. Des cristaux de zircon d'Australie atteignent 4,4 Ga.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022 du module G116 sont des QCM à réponses multiples : une question peut avoir plusieurs bonnes réponses, et toute rature annule la réponse. Chaque question porte sur un objet précis (l'âge de la Terre, la limite K-T, une fosse océanique) et mélange des affirmations justes et des affirmations presque justes. Ce chapitre fournit la question « âge de la Terre » des deux sessions 2022 : valeur, méthode, et sur quoi on l'a mesurée.
+
+```etapes
+Lire chaque proposition seule :: la juger vraie ou fausse sans regarder les autres
+Vérifier le chiffre et l'unité :: 4,56·10⁹ ans et 4560·10⁶ ans sont la même valeur, donc deux cases à cocher
+Vérifier l'objet :: météorites pour l'âge de la Terre, croûte continentale pour les plus vieilles roches
+Cocher sans rature :: décider au brouillon, puis cocher une seule fois
+```
+
+> [!astuce] Retiens trois nombres et leur objet : 13,8 Ga (Univers), 4,56 Ga (Terre et système solaire, météorites), 4,03 Ga (plus vieilles roches, gneiss d'Acasta). La moitié des pièges consiste à les échanger.
+
+> [!attention] Ce qui coûte des points : ne cocher qu'une case quand deux propositions donnent la même valeur dans des unités différentes.
+
 ## S'exercer
 
 ```exercice Application
@@ -99,9 +114,9 @@ Planètes telluriques :: Mercure, Vénus, Terre, Mars.
 = Recyclage de la croûte océanique.
 
 ? L'accrétion est :
-+ l'agglomération de matière en corps plus gros
-- la destruction d'une planète
-- la fusion nucléaire
++ l'agglomération de poussières
+- la destruction d'une planète par impact
+- la fusion nucléaire du Soleil
 = Planétésimaux → planètes.
 
 ? Les planètes proches du Soleil sont :
@@ -127,4 +142,12 @@ Planètes telluriques :: Mercure, Vénus, Terre, Mars.
 - 4,56 Ga
 - 180 Ma
 = Nord du Canada.
+```
+
+## Pour viser 18+
+
+```exercice Écart entre deux âges
+? Combien de millions d'années séparent la formation de la Terre (4,56 Ga) des plus vieilles roches connues (4,03 Ga) ?
+reponse: 530 ~5
+= 4 560 − 4 030 = 530 Ma. Les roches de cette période ont été recyclées par la tectonique : c'est pourquoi on date la Terre sur des météorites.
 ```

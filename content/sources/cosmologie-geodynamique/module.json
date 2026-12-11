@@ -8,6 +8,34 @@
   "resume": "Module G116 de la filière BCG : l'Univers et le système solaire, le temps géologique et la datation, la structure interne de la Terre par la sismologie, la tectonique des plaques, avec les contrôles 2022 corrigés.",
   "conventions": "Module G116 « Cosmologie & Géodynamique interne », parcours BCG, Département des Sciences de la Terre, FST Béni Mellal. Les contrôles sont des QCM à réponses multiples (une question peut avoir plusieurs bonnes réponses ; toute rature annule la réponse). Âges en Ga (milliards d'années) ou Ma. Vitesses sismiques en km/s.",
   "intro": "Ce module suit **le polycopié du module G116** (cosmologie, introduction à la géologie, géodynamique interne) et se termine par **les contrôles 2022 corrigés** (normale et rattrapage).\n\n**Comment l'utiliser**\n\n1. Lis un chapitre ; retiens les chiffres en gras (âges, profondeurs, vitesses) : ils tombent dans les QCM.\n2. À l'examen, plusieurs réponses peuvent être justes : lis chaque proposition seule.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n\n**À vérifier** : les fichiers des contrôles corrigés ne contiennent pas les cases cochées ; les réponses sont rédigées par nous.",
+  "examen": {
+    "source": "contrôles du 21/01/2022 (normal) et du 11/02/2022 (rattrapage), corrigés dans le dernier chapitre ; cases cochées et barème non fournis",
+    "duree": "non connue",
+    "documents": "non autorisés (QCM)",
+    "repartition": {
+      "Univers, système solaire et âge de la Terre": 20,
+      "temps géologiques, datation et grandes crises": 20,
+      "structure interne et sismologie": 35,
+      "tectonique des plaques et champ magnétique": 25
+    },
+    "types": [
+      "QCM à réponses multiples sur un objet précis (âge de la Terre, limite K-T, fosse océanique)",
+      "périodes d'une ère géologique",
+      "hodochrone et ondes P et S",
+      "composition et état des enveloppes du globe",
+      "point chaud, Pangée et preuves de la tectonique",
+      "champ magnétique terrestre : origine et fossilisation"
+    ],
+    "pieges": [
+      "une seule case cochée quand deux propositions donnent la même valeur",
+      "extinction des trilobites placée à la limite K-T",
+      "7 km attribués à la croûte continentale",
+      "champ magnétique né dans le manteau",
+      "fosse océanique confondue avec une zone d'accrétion",
+      "rature qui annule la réponse"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-univers-systeme-solaire.md",
     "02-temps-geologiques.md",
