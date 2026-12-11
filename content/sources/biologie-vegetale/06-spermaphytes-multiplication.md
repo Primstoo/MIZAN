@@ -48,6 +48,21 @@ Il faut savoir qu'une graine contient un embryon, des réserves et un tégument 
 
 Reproduction asexuée à partir d'un organe végétatif : stolons (fraisier), rhizomes (iris), tubercules (pomme de terre), bulbes (oignon), drageons, et en horticulture bouturage, marcottage, greffage. Les descendants forment un **clone**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Ce chapitre fournit les questions sur le xylème, la double fécondation, les fruits (TD) et la multiplication végétative.
+
+```etapes
+Comparer :: ovules nus ou dans un ovaire, cônes ou fleurs, fruit ou non
+Fécondation :: simple chez les Gymnospermes, double chez les Angiospermes (embryon 2n et albumen 3n)
+Classer un fruit :: charnu (baie ou drupe) ou sec (déhiscent ou indéhiscent)
+Multiplication :: stolon, rhizome, tubercule, bulbe, drageon, bouture, marcotte, greffe : les descendants forment un clone
+```
+
+> [!astuce] Pour l'olive : noyau dur, donc drupe, même si on l'appelle « olive à noyau » au quotidien. La tomate n'a pas de noyau : c'est une baie. Le grain de blé est un caryopse, le « grain » de tournesol un akène.
+
+> [!attention] Ce qui coûte des points : dire que toutes les Gymnospermes ont un xylème homogène (les Gnétophytes ont des vaisseaux), et oublier que l'albumen est triploïde.
+
 ## S'exercer
 
 ```exercice Application
@@ -129,4 +144,18 @@ Multiplication végétative :: Reproduction asexuée, descendants clonés.
 - charnu
 - sec indéhiscent
 = Elle s'ouvre.
+```
+
+## Pour viser 18+
+
+```exercice L'albumen
+? Chez le blé tendre, n vaut 21. Combien de chromosomes ont les cellules de l'albumen ?
+reponse: 63
+= L'albumen naît de la fusion d'un gamète mâle (n) avec les deux noyaux polaires (n + n) : 3n = 3 × 21 = 63. L'embryon, lui, a 2n = 42.
+```
+
+```exercice La double fécondation
+? Lors de la double fécondation d'un ovule, combien de gamètes mâles interviennent ?
+reponse: 2
+= Un gamète mâle féconde l'oosphère (embryon 2n), l'autre fusionne avec les deux noyaux polaires (albumen 3n).
 ```

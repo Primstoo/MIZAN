@@ -59,6 +59,19 @@ Deux vrais contrôles de la FST Béni Mellal. Le premier (Thallophytes) note −
 = **a** (zoïdogamie) et **b** (oogamie).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Deux formats à connaître : le vrai ou faux du contrôle Thallophytes (réponse fausse = −0,5 point) et le QCM à réponses multiples du contrôle Embryophytes, où il faut cocher toutes les bonnes propositions.
+
+```etapes
+Lire le mot fort :: « toujours », « tous », « jamais », « uniquement » rendent souvent l'affirmation fausse
+Vérifier le détail :: réserve, ploïdie, nom de l'organe (rhizoïde, crampon, propagule)
+Doser le risque :: au vrai ou faux pénalisé, une réponse au hasard ne rapporte en moyenne que 0,25 point et peut faire baisser ta note : réponds quand tu as un indice
+QCM multiple :: juger chaque proposition seule, comme un vrai ou faux
+```
+
+> [!astuce] Au vrai ou faux à −0,5, répondre au hasard rapporte en moyenne 0,5 × 1 − 0,5 × 0,5 = 0,25 point par question. Ce n'est rentable que si tu as un vrai indice ; sinon le risque de baisser ta note est réel.
+
 ## QCM d'entraînement
 
 ```qcm
@@ -88,7 +101,7 @@ Deux vrais contrôles de la FST Béni Mellal. Le premier (Thallophytes) note −
 
 ? Le xylème homogène se trouve chez :
 + certains Conifères
-- toutes les Angiospermes
+- la plupart des Angiospermes
 - les algues
 = Trachéides seules.
 
@@ -121,4 +134,18 @@ Deux vrais contrôles de la FST Béni Mellal. Le premier (Thallophytes) note −
 - non vasculaires
 - des algues
 = Plantes à fleurs.
+```
+
+## Pour viser 18+
+
+```exercice Le pari du hasard
+? Au vrai ou faux (juste = +1, faux = −0,5), un étudiant répond au hasard à 8 questions et en réussit 4. Combien de points gagne-t-il au total sur ces 8 questions ?
+reponse: 2
+= 4 × 1 − 4 × 0,5 = 2 points. En moyenne c'est positif, mais avec 3 justes seulement il gagnerait 0,5, et avec 2 justes il perdrait 1.
+```
+
+```exercice Organiser un QCM multiple
+? Une question propose 4 affirmations a, b, c, d. Combien de vrai ou faux indépendants dois-tu trancher pour y répondre ?
+reponse: 4
+= Une affirmation = un vrai ou faux. Les juger une par une évite de cocher seulement la première bonne réponse trouvée.
 ```

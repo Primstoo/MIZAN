@@ -51,6 +51,21 @@ Il faut distinguer haploïde (n chromosomes) et diploïde (2n).
 *Haplodiplophasique, alternance de deux générations, mousses (n dominante), fougères (2n dominante)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). La classification sert de grille de lecture pour toutes les autres questions : avant de répondre, demande-toi dans quel groupe est l'organisme cité.
+
+```etapes
+Situer :: thalle ou cormus ? vaisseaux ou non ? spores ou graines ?
+Nommer :: Thallophytes, Bryophytes, Cryptogames vasculaires, Gymnospermes, Angiospermes
+Cycle :: dire quelle phase domine et où a lieu la méiose
+Vérifier :: les mots « toujours », « jamais », « tous » rendent souvent une affirmation fausse
+```
+
+> [!astuce] Pour le cycle, cherche où a lieu la méiose. Juste après la fécondation : haplophasique. Juste avant la formation des gamètes : diplophasique. Au moment de former des spores : haplodiplophasique.
+
+> [!attention] Ce qui coûte des points : ranger les champignons parmi les plantes vasculaires, et confondre Embryophytes (Bryophytes compris) et Trachéophytes (avec vaisseaux).
+
 ## S'exercer
 
 ```exercice Application
@@ -105,8 +120,8 @@ Cycle haplodiplophasique :: Alternance d'un gamétophyte n et d'un sporophyte 2n
 
 ? Les plantes dites « à spores » :
 + Thallophytes, Bryophytes, Cryptogames vasculaires
-- Gymnospermes
-- Angiospermes
+- Gymnospermes, Angiospermes et Gnétophytes
+- Angiospermes et Gymnospermes seulement
 = Cryptogames.
 
 ? Un cycle diplophasique :
@@ -132,4 +147,12 @@ Cycle haplodiplophasique :: Alternance d'un gamétophyte n et d'un sporophyte 2n
 - un embryophyte
 - un champignon
 = Autotrophe.
+```
+
+## Pour viser 18+
+
+```exercice Phases d'un cycle
+? Chez une espèce où n vaut 12 chromosomes, combien de chromosomes compte une cellule du sporophyte ?
+reponse: 24
+= Le sporophyte est diploïde (2n) : 2 × 12 = 24. Les spores qu'il produit par méiose en ont 12.
 ```

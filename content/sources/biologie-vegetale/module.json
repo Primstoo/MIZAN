@@ -8,6 +8,27 @@
   "resume": "Biologie végétale de la filière BCG : classification, algues, champignons, bryophytes, cryptogames vasculaires, gymnospermes et angiospermes, multiplication végétative, avec les contrôles corrigés (thallophytes et embryophytes).",
   "conventions": "Module Biologie végétale, BCG S3, Département des Sciences de la Vie, FST Béni Mellal. Deux parties : Thallophytes (algues = Phycophytes, champignons = Mycota) et Embryophytes (Bryophytes, Cryptogames vasculaires, Spermaphytes). Contrôles en vrai/faux (réponse fausse = −0,5 point) et QCM à réponses multiples. Toujours préciser le cycle (haplophasique, diplophasique, haplodiplophasique).",
   "intro": "Ce module suit **le cours de Biologie végétale de la FST Béni Mellal** (BCG S3) : des algues aux plantes à fleurs, puis **les contrôles corrigés**.\n\n**Comment l'utiliser**\n\n1. Retiens d'abord la classification du chapitre 1 : tout le reste s'y range.\n2. Pour chaque groupe, apprends : appareil végétatif, conduction, reproduction, cycle.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.** Attention : au contrôle, une réponse fausse retire des points.\n\n**À vérifier** : le cours est rédigé par nous à partir des chapitres fournis ; les réponses des contrôles ne figurent pas dans les fichiers.",
+  "examen": {
+    "source": "Contrôles BCG S3 de la FST Béni Mellal : Thallophytes (2019-2020) et Embryophytes (2020-2021)",
+    "duree": "non précisée dans les sujets",
+    "documents": "aucun",
+    "repartition": {
+      "Thallophytes (algues, champignons)": 50,
+      "Embryophytes (Bryophytes, Cryptogames vasculaires, Spermaphytes)": 50
+    },
+    "types": [
+      "vrai ou faux avec pénalité de 0,5 point par réponse fausse",
+      "QCM à réponses multiples"
+    ],
+    "pieges": [
+      "glycogène et non amidon chez les champignons",
+      "rhizoïdes et non racines chez les Bryophytes",
+      "crampons et non racines chez les algues",
+      "zygospore diploïde",
+      "xylème homogène chez certains Conifères seulement"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-classification.md",
     "02-algues.md",

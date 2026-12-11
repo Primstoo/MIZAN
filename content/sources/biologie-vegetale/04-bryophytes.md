@@ -39,6 +39,21 @@ Trois groupes : Mousses (Bryopsida), Hépatiques (Marchantiophyta, souvent thall
 
 Propagules (chez Marchantia, groupées dans des **corbeilles à propagules**), fragmentation, bulbilles. C'est une reproduction **asexuée**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Les Bryophytes sont le groupe le plus interrogé du contrôle Embryophytes : organisation (pas de racines, pas de vaisseaux lignifiés), cycle et multiplication végétative.
+
+```etapes
+Organisation :: rhizoïdes et non racines ; hadrome et leptome non lignifiés ; mousses feuillées ou hépatiques thalloïdes
+Cycle :: haplodiplophasique, gamétophyte n dominant, sporophyte 2n qui en dépend
+Fécondation :: dans l'eau, anthérozoïdes flagellés (zoïdogamie) et oosphère immobile (oogamie)
+Multiplication :: propagules, souvent en corbeilles chez Marchantia, fragmentation : c'est asexué
+```
+
+> [!astuce] Pour la mousse, retiens « la plante verte est n ». La capsule sur sa soie est le sporophyte 2n, qui vit en parasite sur elle.
+
+> [!attention] Ce qui coûte des points : parler de racines, dire que la plante feuillée est diploïde, et classer les propagules dans la reproduction sexuée.
+
 ## S'exercer
 
 ```exercice Contrôle 2020-21
@@ -98,8 +113,9 @@ Propagules :: Organes de multiplication végétative (corbeilles chez Marchantia
 = Stade juvénile.
 
 ? Les Bryophytes ont des vaisseaux lignifiés :
-- oui
-+ non
+- oui, comme les fougères
++ non, seulement hadrome et leptome non lignifiés
+- oui, mais seulement dans la capsule
 = Cryptogames non vasculaires.
 
 ? Marchantia est :
@@ -119,4 +135,18 @@ Propagules :: Organes de multiplication végétative (corbeilles chez Marchantia
 - est indépendant
 - est haploïde
 = Il en dépend pour sa nutrition.
+```
+
+## Pour viser 18+
+
+```exercice Ploïdie de la mousse
+? Chez une mousse où n vaut 10, combien de chromosomes a une cellule de la feuille de la plante verte ?
+reponse: 10
+= La plante feuillée est le gamétophyte, haploïde : n = 10. Seul le sporophyte (soie et capsule) a 2n = 20.
+```
+
+```exercice Spores d'une capsule
+? Une capsule contient 500 cellules mères qui subissent toutes la méiose. Combien de spores produit-elle ?
+reponse: 2000
+= Chaque méiose donne 4 spores haploïdes : 500 × 4 = 2 000 spores.
 ```

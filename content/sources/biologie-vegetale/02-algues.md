@@ -47,6 +47,21 @@ Il faut savoir que la chlorophylle a est présente chez tous les organismes phot
 - **Asexuée** : spores (zoospores flagellées ou aplanospores), fragmentation.
 - **Sexuée** : isogamie (gamètes semblables), hétérogamie, oogamie (gros gamète femelle immobile). La **cystogamie** (fusion du contenu de deux cellules) existe chez des algues filamenteuses comme Spirogyra.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Sur les algues, les questions portent sur les pigments, les réserves, les types de thalles et le vocabulaire de la reproduction.
+
+```etapes
+Pigments :: chlorophylle a chez toutes ; b chez les vertes ; c et fucoxanthine chez les brunes ; phycoérythrine chez les rouges
+Réserve :: amidon dans le plaste (vertes), laminarine et mannitol (brunes), amidon floridéen hors du plaste (rouges)
+Thalle :: unicellulaire, colonie ou cénobe, filament (némathothalle), siphon, tissus
+Fixation :: une algue se fixe par des crampons, jamais par des racines
+```
+
+> [!astuce] « Vert = comme les plantes » : les algues vertes ont chlorophylle a et b et de l'amidon dans le plaste, comme les plantes terrestres, qui en descendent.
+
+> [!attention] Ce qui coûte des points : dire qu'un cénobe est un filament (c'est une colonie à nombre fixe de cellules), et prêter des vaisseaux aux grandes algues brunes.
+
 ## S'exercer
 
 ```exercice Application
@@ -128,4 +143,12 @@ Cénobe :: Colonie au nombre de cellules fixé dès sa formation.
 - la pollinisation
 - la germination de graines
 = Fusion de deux cellules.
+```
+
+## Pour viser 18+
+
+```exercice Calcul d'une note avec pénalité
+? Dans un vrai ou faux, une réponse juste vaut 1 point et une fausse retire 0,5 point. Un étudiant a 12 réponses justes et 4 fausses. Quelle est sa note ?
+reponse: 10
+= 12 − 4 × 0,5 = 10. S'il n'avait pas répondu aux 4 questions douteuses, il aurait eu 12 : ne réponds que si tu es sûr.
 ```

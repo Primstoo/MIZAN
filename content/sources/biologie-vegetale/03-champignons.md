@@ -45,6 +45,21 @@ Thalle : mycélium fait d'hyphes (cloisonnées ou non) ; les levures sont unicel
 3. Symbiotes : mycorhizes (avec les racines), lichens (avec une algue).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Les champignons tombent beaucoup en vrai ou faux : réserve, paroi, ploïdie des spores, embranchements et modes de vie.
+
+```etapes
+Nutrition :: hétérotrophes, sans chlorophylle ; réserve de glycogène ; paroi de chitine
+Embranchement :: hyphes cloisonnées ou non, puis type de spore sexuée (zygospore, asque, baside)
+Spores :: la zygospore est diploïde ; ascospores et basidiospores sont haploïdes
+Mode de vie :: saprophyte, parasite (biotrophe ou nécrotrophe), symbiote (mycorhize, lichen)
+```
+
+> [!astuce] Les hyphes non cloisonnées vont avec les groupes « inférieurs » (Chytridiomycota, Zygomycota). Les hyphes cloisonnées vont avec les « supérieurs » (Ascomycota, Basidiomycota, Deutéromycota).
+
+> [!attention] Ce qui coûte des points : écrire « amidon » au lieu de glycogène, dire la zygospore haploïde, et confondre caryogamie (fusion des noyaux) et plasmogamie (fusion des cytoplasmes).
+
 ## S'exercer
 
 ```exercice Application
@@ -99,14 +114,14 @@ Deutéromycota :: Champignons imparfaits, reproduction sexuée inconnue, conidio
 
 ? Les champignons sont :
 + des thallophytes hétérotrophes
-- autotrophes
-- vasculaires
+- des végétaux autotrophes chlorophylliens
+- des plantes vasculaires sans fleurs
 = Pas de chlorophylle.
 
 ? Un champignon nécrotrophe :
 + peut vivre sur matière vivante puis morte
-- ne vit que sur des roches
-- fait la photosynthèse
+- ne vit que sur des roches nues
+- fabrique sa matière par photosynthèse
 = Il tue les tissus.
 
 ? Le lichen associe :
@@ -126,4 +141,12 @@ Deutéromycota :: Champignons imparfaits, reproduction sexuée inconnue, conidio
 - des plantes
 - des algues rouges
 = Chitine.
+```
+
+## Pour viser 18+
+
+```exercice Ascospores
+? Un asque contient 8 ascospores. Combien de mitoses suivent la méiose pour passer de 4 noyaux à 8 ?
+reponse: 1
+= La méiose donne 4 noyaux haploïdes, puis une mitose les double : 4 × 2 = 8 ascospores.
 ```
