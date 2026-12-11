@@ -118,6 +118,21 @@ int main(void)
 1 5 9 | 3 5 7 
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercice type (diapo 21) : remplir une matrice, l'afficher, calculer une somme ou une moyenne, puis travailler sur une ligne, une colonne ou une diagonale.
+
+```etapes
+Déclarer :: int m[L][C];
+Parcourir :: deux boucles imbriquées, i pour les lignes et j pour les colonnes
+Une ligne ou une colonne :: une seule boucle, l'autre indice reste fixe
+Diagonales :: m[i][i] pour la principale, m[i][n - 1 - i] pour la secondaire
+```
+
+> [!astuce] Pour afficher une matrice en forme de tableau, mets le printf("\n") après la boucle des colonnes, dans la boucle des lignes. Le correcteur vérifie souvent ce détail.
+
+> [!attention] Ce qui coûte des points : inverser i et j, et oublier la division réelle (6.0) pour une moyenne.
+
 ## S'exercer
 
 ```exercice Exercices types

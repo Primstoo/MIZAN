@@ -12,7 +12,7 @@ Aucun prérequis en programmation. Il faut juste savoir ce que fait une division
 ```exercice Vérifie ton prérequis
 ? Reste de la division de 17 par 5 ?
 reponse: 2
-= $17 = 3 \times 5 + 2$.
+= 17 = 3 × 5 + 2.
 ```
 
 ## Comment aborder ce chapitre
@@ -29,7 +29,7 @@ reponse: 2
 Pré-analyse : comprendre le problème -> Analyse : rassembler les données -> Élaboration : écrire l'algorithme
 ```
 
-**Exemple : $ax + b = 0$.** Données $a$, $b$. Si $a \ne 0$, une solution $x = -b/a$ ; sinon, cas particulier.
+**Exemple : ax + b = 0.** Données a, b. Si a ≠ 0, une solution x = -b/a ; sinon, cas particulier.
 
 ```etapes Structure d'un algorithme
 Entête :: `ALGORITHME Nom`.
@@ -90,12 +90,27 @@ Choix multiple :: `Selon couleur : 'vert' : Écrire("passer") … Sinon Écrire(
 
 **Exemple (diapo 20).** `Pour i de 0 à 27 pas = 3` affiche 0, 3, 6, …, 27, soit 10 valeurs.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercice type : écrire en pseudo-code un algorithme qui lit des données, fait un test ou une boucle, puis affiche un résultat.
+
+```etapes
+Données :: lister les variables avec leur type, dans une partie Variables
+Entrées :: Lire chaque donnée, en annonçant à l'utilisateur ce qu'il doit taper
+Traitement :: affectations avec ←, tests Si…Sinon, une boucle adaptée
+Sorties :: Écrire le résultat avec un message clair
+```
+
+> [!astuce] Choisis la boucle avec une seule question : connais-tu le nombre de tours à l'avance ? Si oui, Pour. Si non, TantQue, ou Répéter quand il faut faire au moins un tour (une saisie contrôlée).
+
+> [!attention] Ce qui coûte des points : une variable utilisée sans être déclarée ni initialisée, et une boucle TantQue dont la condition ne change jamais.
+
 ## S'exercer
 
 ```exercice Exercices types
 ? Que vaut `23 div 4` ?
 reponse: 5
-= $23 = 5 \times 4 + 3$.
+= 23 = 5 × 4 + 3.
 
 ? Que vaut `23 mod 4` ?
 reponse: 3
@@ -103,7 +118,7 @@ reponse: 3
 
 ? Combien de valeurs affiche `Pour i de 0 à 27 pas = 3` ?
 reponse: 10
-= 0, 3, …, 27 : $27/3 + 1 = 10$.
+= 0, 3, …, 27 : 27/3 + 1 = 10.
 
 ? Après `A ← 5 ; B ← A + 2 ; A ← B * 2`, que vaut A ?
 reponse: 14

@@ -110,6 +110,21 @@ Nombre d'occurrences de 4 : 3
 
 > [!prof] Au tableau, le tableau est déclaré `int t[n];` après avoir lu `n` : c'est un tableau à taille variable, autorisé depuis C99. Il ne peut pas être initialisé avec `{…}`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercices types : remplir un tableau au clavier puis calculer une somme, une moyenne, un maximum, ou chercher une valeur.
+
+```etapes
+Déclarer :: int t[N]; avec N la taille annoncée
+Remplir :: for (i = 0; i < N; i++) scanf("%d", &t[i]);
+Parcourir :: même boucle, avec une variable de cumul initialisée avant (somme = 0, max = t[0])
+Afficher :: le résultat après la boucle, pas dedans
+```
+
+> [!astuce] Pour un maximum, initialise avec t[0] et pas avec 0 : si toutes les valeurs sont négatives, 0 donnerait un faux maximum.
+
+> [!attention] Ce qui coûte des points : i <= N au lieu de i < N, et une moyenne calculée avec une division entière.
+
 ## S'exercer
 
 ```exercice Exercices types

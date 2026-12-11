@@ -144,6 +144,21 @@ negatif
 nul
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercices types (diapos 21 et 22) : écrire une fonction qui renvoie une valeur, une procédure void qui affiche, puis les appeler depuis main.
+
+```etapes
+Signature :: type de retour, nom, paramètres avec leur type
+Corps :: le calcul, puis return valeur; (rien pour une fonction void)
+Prototype :: la signature suivie d'un point-virgule, avant main si la fonction est écrite après
+Appel :: résultat = fonction(arguments); dans main, avec des arguments du bon type
+```
+
+> [!astuce] Demande-toi si la fonction doit calculer ou afficher. Calculer donne une fonction avec return, et c'est main qui affiche. C'est presque toujours ce qu'attend le correcteur.
+
+> [!attention] Ce qui coûte des points : un printf à la place du return, un prototype sans point-virgule, et une variable locale utilisée hors de sa fonction.
+
 ## S'exercer
 
 ```exercice Exercices types

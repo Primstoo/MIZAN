@@ -122,6 +122,21 @@ int main(void)
 
 > [!attention] La diapo 31 écrit « 1 → 2 → 3 → 4 → arrêt » pour `break`. Précision : `i` prend bien la valeur 5 (c'est là que le test `i == 5` est vrai), puis la boucle s'arrête ; après la boucle, `i` vaut 5.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercices types : afficher une suite de valeurs avec for, et faire une saisie contrôlée avec do...while.
+
+```etapes
+Choisir :: for si le nombre de tours est connu, while sinon, do...while pour une saisie contrôlée
+Écrire l'en-tête :: initialisation, condition, évolution de la variable
+Écrire le corps :: ce qui se répète à chaque tour
+Vérifier à la main :: dérouler le premier et le dernier tour pour contrôler les bornes
+```
+
+> [!astuce] Pour une saisie contrôlée (une note entre 0 et 20), écris toujours do { scanf } while (note < 0 || note > 20); : la question revient tant que la valeur est hors limites.
+
+> [!attention] Ce qui coûte des points : un point-virgule juste après for (...) ou while (...), qui vide la boucle, et une erreur d'une unité sur les bornes.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -123,6 +123,21 @@ attention
 
 > [!piege] Dans un `switch`, oublier `break` fait « tomber » dans les cas suivants : tous les `printf` qui suivent s'exécutent.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Exercice type : traduire un petit algorithme en C complet, avec la saisie, un test et l'affichage.
+
+```etapes
+En-tête :: #include <stdio.h> puis int main() {
+Déclarations :: une variable par donnée, avec le bon type (int, float, char)
+Saisie :: scanf avec le bon format (%d, %f, %c) et le & devant la variable
+Test et affichage :: if, else ou switch, puis printf, et return 0; avant l'accolade finale
+```
+
+> [!astuce] Garde une table de correspondance en tête : ← devient =, = devient ==, ET devient &&, OU devient ||, Écrire devient printf. Tu traduis alors ligne par ligne sans réfléchir.
+
+> [!attention] Ce qui coûte des points : = à la place de == dans un if, le & oublié dans scanf, et le break oublié dans un switch.
+
 ## S'exercer
 
 ```exercice Exercices types

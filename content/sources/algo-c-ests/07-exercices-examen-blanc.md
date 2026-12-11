@@ -143,6 +143,21 @@ Ex4 : 15
 
 **Exercice 1 en pseudo-code.** `Répéter Lire(N) Jusqu'à (N > 0) ; S ← 0 ; Pour i de 1 à N Faire S ← S + i FinPour ; Écrire(S)`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours de Hafsa Harrak : ce qui suit s'appuie sur les exercices des diapos. L'épreuve se fait sur papier, sans compilateur : chaque point-virgule, chaque & et chaque indice compte, et le correcteur lit ton code comme une machine. Fais l'examen blanc en 1 h 30, sur papier, puis tape ton code pour le tester.
+
+```etapes
+Lire :: tout le sujet, et noter pour chaque exercice s'il demande du pseudo-code ou du C
+Commencer :: par l'exercice le plus sûr pour prendre des points vite
+Rédiger :: code indenté, déclarations en haut, une instruction par ligne
+Relire :: points-virgules, & dans scanf, bornes des boucles, == dans les tests
+```
+
+> [!astuce] Pour « qu'affiche ce programme ? », fais un tableau avec une colonne par variable et une ligne par tour de boucle. C'est la méthode qui évite les erreurs de calcul de tête.
+
+> [!attention] Ce qui coûte des points : du code illisible ou non indenté, et un programme sans int main() ou sans return 0;.
+
 ## S'exercer
 
 ```exercice Refais le sujet
@@ -152,7 +167,7 @@ reponse: 22
 
 ? Somme des entiers de 1 à 10 ?
 reponse: 55
-= $\frac{10 \times 11}{2}$.
+= (10 × 11) / 2.
 
 ? Nombre de 3 dans `{3, 1, 3, 3, 2, 5, 3}` ?
 reponse: 4
