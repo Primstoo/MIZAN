@@ -97,6 +97,21 @@ Le cours cite des **vues complémentaires** : vue auxiliaire, coupe, section, vu
 
 > [!attention] Ce chapitre ne détaille ni la vue auxiliaire, ni la coupe, ni la section : elles sont seulement nommées. La vue partielle est traitée au chapitre suivant, avec la demi-vue, la vue interrompue et le détail.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les diapositives de la Pr El Hadouti ne donnent ni annale ni barème. En dessin industriel, un contrôle sur la projection orthogonale demande presque toujours deux choses : des questions de cours courtes (définitions, place des vues, règles de correspondance) et une épreuve graphique (compléter ou construire des vues à partir d'une perspective ou de deux vues). Le choix des vues tombe en question de cours (critères) et en fin d'épreuve graphique (« garde le minimum de vues et justifie »).
+
+```etapes
+Choisir la vue de face :: celle qui montre le mieux la forme, avec le moins d'arêtes cachées
+Ajouter une vue :: seulement si elle donne une information absente des autres
+Éliminer :: toute vue redondante, en gardant celle qui a le moins d'arêtes cachées
+Justifier :: une phrase par vue gardée, avec l'information qu'elle apporte
+```
+
+> [!astuce] Pose-toi la question « que perdrait le fabricant sans cette vue ? ». Si la réponse est « rien », la vue part.
+
+> [!attention] Ce qui coûte des points : garder trois vues par habitude, et choisir comme vue de face une vue pleine d'arêtes cachées.
+
 ## S'exercer
 
 ```exercice Trois exercices types
@@ -155,13 +170,13 @@ Les vues complémentaires citées par le cours :: Vue auxiliaire, coupe, section
 ? Deux vues donnent la même information. La première n'a aucune arête cachée, la seconde en a cinq. On garde :
 + la première
 - la seconde
-- les deux
+- la seconde, puis la première
 = On limite les arêtes cachées et on supprime la vue redondante.
 
 ? Lequel n'est PAS un critère de choix des vues du cours ?
 - limiter les arêtes cachées
 - supprimer les vues redondantes
-+ placer le plus de vues possible sur la feuille
++ placer un maximum de vues
 = On cherche au contraire le minimum de vues.
 
 ? Selon le cours, le nombre de vues dépend :
@@ -187,4 +202,13 @@ Les vues complémentaires citées par le cours :: Vue auxiliaire, coupe, section
 - quatre vues
 - six vues
 = « 1 vue : pour un objet simple, symétrique ou d'épaisseur constante. »
+```
+
+## Pour viser 18+
+
+```exercice Minimum de vues de la pièce en L
+? La pièce en L a un profil en L constant sur toute sa profondeur. Combien de vues suffisent à la définir ?
+indice: La vue de face donne le profil ; il ne manque que la profondeur.
+reponse: 2
+= Deux : la vue de face (le profil en L) et une vue qui donne la profondeur, la vue de dessus ou la vue de gauche. La troisième serait redondante.
 ```

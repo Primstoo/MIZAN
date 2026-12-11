@@ -118,6 +118,21 @@ Chaque dimension apparaît dans **deux** vues, et chaque vue en ignore une. C'es
 
 > [!attention] Le tableau ci-dessus est notre façon de résumer. Les diapositives disent la même chose dans le bilan du chapitre : face et dessus partagent les largeurs, face et droite les hauteurs, dessus et droite les profondeurs.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les diapositives de la Pr El Hadouti ne donnent ni annale ni barème. En dessin industriel, un contrôle sur la projection orthogonale demande presque toujours deux choses : des questions de cours courtes (définitions, place des vues, règles de correspondance) et une épreuve graphique (compléter ou construire des vues à partir d'une perspective ou de deux vues). Ici, on attend la définition exacte de la projection orthogonale et ses cinq éléments, puis la lecture des dimensions visibles dans chaque vue.
+
+```etapes
+Définir :: projection sur un plan par des droites parallèles entre elles et perpendiculaires au plan
+Citer les cinq éléments :: objet, plan de projection, direction d'observation, lignes de projection, vue
+Lire une vue :: dire quelles deux dimensions elle montre (largeur, profondeur ou hauteur)
+Vérifier :: chaque dimension de la pièce apparaît dans au moins deux vues
+```
+
+> [!astuce] Associe chaque vue à la dimension qu'elle perd : la vue de face perd la profondeur, la vue de dessus perd la hauteur, la vue de côté perd la largeur. Tu retrouves les deux autres sans réfléchir.
+
+> [!attention] Ce qui coûte des points : dire qu'une vue « déforme » les dimensions (elle les montre en vraie grandeur pour les faces parallèles au plan), et oublier la direction d'observation dans la liste des éléments.
+
 ## S'exercer
 
 ```exercice Trois exercices types
@@ -209,6 +224,20 @@ Combien de dimensions montre une vue ? :: Deux sur trois. Il faut donc souvent p
 ? Pourquoi a-t-on souvent besoin de plusieurs vues ?
 - parce que la norme impose toujours six vues
 - parce qu'une vue déforme les dimensions
-+ parce que chaque vue apporte des informations complémentaires sur les faces, les arêtes et les détails
++ parce que chaque vue ne montre que deux dimensions
 = Une vue ne déforme rien, mais elle ne montre que deux dimensions. Les vues se complètent.
+```
+
+## Pour viser 18+
+
+```exercice Hauteur de la vue de face
+? La pièce en L mesure 60 × 40 × 50 (largeur × profondeur × hauteur, en mm). Quelle est la hauteur, en mm, du rectangle qui entoure sa vue de face ?
+reponse: 50
+= 50 mm. La vue de face montre la largeur (60) et la hauteur (50) ; la profondeur disparaît.
+```
+
+```exercice Vue de dessous
+? Même pièce. Quelle est la largeur, en mm, du rectangle qui entoure sa vue de dessous ?
+reponse: 60
+= 60 mm. Vue de dessous et vue de dessus montrent les mêmes dimensions (largeur et profondeur), avec des arêtes vues et cachées différentes.
 ```

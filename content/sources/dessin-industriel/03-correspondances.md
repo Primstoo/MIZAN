@@ -134,6 +134,22 @@ Repasse les contours :: Arêtes vues en trait continu fort, arêtes cachées en 
 
 > [!attention] La dernière étape (« repasse les contours ») est ajoutée par nous : les diapositives s'arrêtent au transfert des profondeurs. Elle reprend simplement les conventions de traits de l'idée 3.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les diapositives de la Pr El Hadouti ne donnent ni annale ni barème. En dessin industriel, un contrôle sur la projection orthogonale demande presque toujours deux choses : des questions de cours courtes (définitions, place des vues, règles de correspondance) et une épreuve graphique (compléter ou construire des vues à partir d'une perspective ou de deux vues). Les correspondances sont la clé de l'épreuve graphique : on donne deux vues, il faut construire la troisième. Le correcteur regarde les lignes de rappel, la droite à 45° et le type de trait de chaque arête.
+
+```etapes
+Tracer les lignes de rappel :: verticales entre face et dessus, horizontales entre face et côté
+Placer la droite à 45° :: depuis le point O, à l'intersection des axes entre les vues
+Transférer les profondeurs :: de la vue de dessus vers la droite à 45°, puis vers la vue de côté
+Choisir le trait :: arête vue en continu fort, arête cachée en interrompu fin
+Effacer :: les traits de construction restent fins, jamais repassés en fort
+```
+
+> [!astuce] Contrôle en dix secondes : mets ta règle à l'horizontale sur une arête de la vue de face, elle doit toucher la même arête dans la vue de côté. Fais pareil à la verticale avec la vue de dessus.
+
+> [!attention] Ce qui coûte des points : reporter une profondeur à l'envers (la face avant de la pièce est du côté de la vue de face dans la vue de dessus), et dessiner une arête cachée en trait continu.
+
 ## S'exercer
 
 ```exercice Quatre exercices types
@@ -222,8 +238,8 @@ Les trois erreurs de représentation du cours :: Vues mal placées, non-correspo
 
 ? Dans la méthode de la droite à 45°, quelle est la première étape ?
 - reporter les points vers la vue de gauche
-+ tracer les lignes de projection à partir des éléments de la vue de dessus
-- repasser les contours en trait fort
++ tracer les rappels depuis la vue de dessus
+- repasser tous les contours en trait fort
 = On part de la vue de dessus, on va jusqu'à la droite à 45°, puis on reporte vers la vue de côté.
 
 ? Laquelle n'est PAS une erreur de représentation citée par le cours ?
@@ -237,4 +253,19 @@ Les trois erreurs de représentation du cours :: Vues mal placées, non-correspo
 - non, une arête est toujours vue
 - non, une arête cachée l'est dans toutes les vues
 = La visibilité dépend de ce qui se trouve devant l'arête quand on regarde depuis cette direction.
+```
+
+## Pour viser 18+
+
+```exercice Transférer une profondeur
+? Dans la vue de dessus, un trou est à 15 mm de la face avant de la pièce. Dans la vue de gauche, à quelle distance (en mm) de l'arête qui représente la face avant se trouve-t-il ?
+indice: La droite à 45° conserve les profondeurs.
+reponse: 15
+= 15 mm. La droite à 45° transporte la profondeur sans la modifier : seule l'orientation change (verticale dans la vue de dessus, horizontale dans la vue de côté).
+```
+
+```exercice Arête cachée de la vue de gauche
+? Une pièce a 30 mm de haut. Dans la vue de face, une rainure part du bord droit à 12 mm de hauteur. Dans la vue de gauche, à quelle hauteur (en mm) trace-t-on son arête ?
+reponse: 12
+= 12 mm, par une ligne de rappel horizontale depuis la vue de face. Depuis la gauche, la rainure est cachée par la matière : trait interrompu fin.
 ```

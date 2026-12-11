@@ -119,6 +119,20 @@ reponse: 1
 = Une seule vue, avec l'indication de l'épaisseur : c'est un objet d'épaisseur constante. Comme il est symétrique, une demi-vue est même possible.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Sans annale du cours, l'examen blanc de ce chapitre reprend le format le plus courant en dessin industriel : une partie de questions de cours, une partie graphique sur la pièce en L, et une partie sur le choix des vues. Le vrai sujet peut différer.
+
+```etapes
+Questions de cours :: réponses courtes, avec les mots du cours (premier dièdre, lignes de rappel, droite à 45°)
+Épreuve graphique :: commencer par les lignes de rappel et la droite à 45°, avant de repasser les traits
+Traits :: continu fort pour les arêtes vues, interrompu fin pour les cachées, fin pour la construction
+Choix des vues :: une phrase de justification par vue gardée
+Relecture :: vérifier les alignements à la règle et la présence du symbole de disposition
+```
+
+> [!astuce] Garde 5 minutes pour repasser les contours en trait fort à la fin : une construction juste mais pâle perd des points de présentation.
+
 ## Flashcards
 
 ```cartes
@@ -138,8 +152,8 @@ Les quatre idées du bilan du cours :: La projection représente précisément u
 = Ce qu'on voit d'en haut se dessine en bas.
 
 ? Les trois vues de face, de dessus et de droite doivent :
-- avoir toutes la même taille
-+ représenter le même objet et respecter les correspondances géométriques
+- avoir une même taille sur la feuille
++ respecter les correspondances
 - être séparées par exactement 10 mm
 = C'est la phrase finale du bilan. L'espace entre les vues, lui, s'adapte à la mise en page.
 
@@ -190,4 +204,12 @@ Les quatre idées du bilan du cours :: La projection représente précisément u
 - représenter un objet tel que l'œil le voit, avec la perspective
 - représenter un objet sans avoir besoin de plusieurs vues
 = Elle est précise parce qu'elle ne déforme pas. Mais il faut souvent plusieurs vues, complémentaires.
+```
+
+## Pour viser 18+
+
+```exercice Hauteur de la marche dans la vue de droite
+? Pièce en L : semelle de 20 mm de haut, montant à gauche. Dans la vue de droite, à quelle hauteur (en mm) trace-t-on l'arête de la marche ?
+reponse: 20
+= 20 mm, la hauteur de la semelle. Depuis la droite, la marche est devant le montant : son arête est vue, en trait continu fort (elle était cachée dans la vue de gauche).
 ```

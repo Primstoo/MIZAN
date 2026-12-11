@@ -91,6 +91,21 @@ Le cours ajoute trois remarques sur la mise en page :
 
 > [!attention] Dans ce module, nos schémas portent le nom des vues, pour t'aider à apprendre. Sur ta copie, ne les écris pas : la position de chaque vue suffit à la reconnaître.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les diapositives de la Pr El Hadouti ne donnent ni annale ni barème. En dessin industriel, un contrôle sur la projection orthogonale demande presque toujours deux choses : des questions de cours courtes (définitions, place des vues, règles de correspondance) et une épreuve graphique (compléter ou construire des vues à partir d'une perspective ou de deux vues). La place des vues en premier dièdre est la question de cours la plus probable, et l'erreur de disposition est la plus coûteuse dans l'épreuve graphique : une vue mal placée fausse toutes les correspondances.
+
+```etapes
+Placer la vue de face :: au centre, elle porte le plus d'informations
+Appliquer la règle de l'opposé :: chaque vue va du côté opposé à celui d'où on regarde
+Aligner :: vues de côté sur la même ligne horizontale, vues de dessus et de dessous sur la même colonne
+Annoncer la disposition :: dessiner le symbole du premier dièdre dans le cartouche
+```
+
+> [!astuce] Pour retrouver la règle sous stress, pense à une lampe : tu te places à droite de la pièce avec une lampe, et l'ombre de la pièce tombe sur le mur d'en face, à gauche. En premier dièdre, la vue se dessine là où tomberait cette ombre.
+
+> [!attention] Ce qui coûte des points : placer la vue de dessus au-dessus de la vue de face (c'est la disposition américaine, troisième dièdre), et oublier le symbole de disposition.
+
 ## S'exercer
 
 ```exercice Trois exercices types
@@ -155,7 +170,7 @@ Faut-il écrire le nom des vues sur un dessin ? :: Non, jamais.
 ? Le dépliage du cube de projection consiste à :
 - découper la pièce en six morceaux
 - tourner la pièce pour la regarder sous six angles
-+ rabattre les faces du cube autour de leurs arêtes pour ramener les vues dans un même plan
++ rabattre les faces du cube dans un plan
 = Ce sont les faces du cube qu'on rabat, pas la pièce qu'on tourne.
 
 ? Sur un dessin technique, le nom des vues :
@@ -165,9 +180,9 @@ Faut-il écrire le nom des vues sur un dessin ? :: Non, jamais.
 = C'est une remarque explicite du cours. La position des vues suffit à les identifier.
 
 ? Selon le cours, la vue arrière se place :
-- obligatoirement au-dessus de la vue de dessous
-+ à droite ou à gauche, selon la disposition choisie
-- obligatoirement sous la vue de dessus
+- au-dessus de la vue de dessous
++ à droite ou à gauche, au choix
+- sous la vue de dessus
 = Elle se met au bout de la ligne horizontale des vues, d'un côté ou de l'autre.
 
 ? Combien de directions d'observation une vue représente-t-elle ?
@@ -181,4 +196,25 @@ Faut-il écrire le nom des vues sur un dessin ? :: Non, jamais.
 - sous la vue de face
 + au-dessus de la vue de face
 = Ce qu'on voit d'en bas se dessine en haut.
+```
+
+## Pour viser 18+
+
+```exercice Placer la vue de gauche
+? Sur la feuille, la vue de face de la pièce en L (60 mm de large) commence à x = 100 mm. On laisse 20 mm entre les vues. À quel x (en mm) commence la vue de gauche ?
+indice: En premier dièdre, la vue de gauche se place à droite de la vue de face.
+reponse: 180
+= La vue de face va de 100 à 160 mm ; on ajoute 20 mm d'écart : la vue de gauche commence à 180 mm, à droite de la vue de face.
+```
+
+```exercice Placer la vue de dessus
+? Le bas de la vue de face est à y = 150 mm (y compté vers le bas). Écart de 20 mm. La vue de dessus montre la profondeur de 40 mm verticalement. À quel y (en mm) se trouve le bas de la vue de dessus ?
+reponse: 210
+= Elle se place sous la vue de face : elle commence à 150 + 20 = 170 mm et s'arrête à 170 + 40 = 210 mm.
+```
+
+```exercice Compter les vues
+? Combien de vues principales le cube de projection permet-il d'obtenir ?
+reponse: 6
+= Six : face, arrière, dessus, dessous, droite et gauche. En pratique, on en garde le minimum.
 ```

@@ -101,6 +101,21 @@ Une vue partielle ou une vue interrompue s'arrête quelque part. Cette limite se
 
 > [!retenir] Demi-vue : **symétrie**. Vue partielle : **une partie**. Vue interrompue : **pièce longue**. Détail : **agrandissement**. Limite : trait fin, à main levée ou en zigzag.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les diapositives de la Pr El Hadouti ne donnent ni annale ni barème. En dessin industriel, un contrôle sur la projection orthogonale demande presque toujours deux choses : des questions de cours courtes (définitions, place des vues, règles de correspondance) et une épreuve graphique (compléter ou construire des vues à partir d'une perspective ou de deux vues). Les vues particulières tombent en question de cours : nommer chacune et donner son cas d'emploi. Sur une pièce symétrique ou longue, on peut aussi te demander de choisir la bonne.
+
+```etapes
+Pièce symétrique :: demi-vue, limitée par l'axe de symétrie
+Une seule zone utile :: vue partielle, limitée par un trait fin ondulé
+Pièce longue et constante :: vue interrompue, la partie du milieu supprimée
+Petit détail illisible :: détail agrandi, repéré par une lettre et une échelle
+```
+
+> [!astuce] Les quatre vues particulières répondent à quatre défauts : trop symétrique (demi-vue), trop grande pour rien (partielle), trop longue (interrompue), trop petite (détail).
+
+> [!attention] Ce qui coûte des points : confondre vue partielle et détail (le détail est agrandi, la vue partielle non), et oublier l'indication de l'échelle d'un détail.
+
 ## S'exercer
 
 ```exercice Quatre exercices types
@@ -143,8 +158,8 @@ Vue partielle ou vue interrompue ? :: Partielle : on garde un seul morceau. Inte
 = On ne dessine qu'une moitié, l'autre étant identique en miroir.
 
 ? La vue interrompue s'utilise pour :
-+ un objet long de forme constante ou répétitive
-- un objet symétrique
++ un objet long et constant
+- un objet symétrique par un axe
 - un objet d'épaisseur constante
 = On supprime une partie intermédiaire pour réduire la longueur de la représentation.
 
@@ -157,7 +172,7 @@ Vue partielle ou vue interrompue ? :: Partielle : on garde un seul morceau. Inte
 ? La vue partielle représente :
 - une moitié de la pièce, jusqu'à l'axe de symétrie
 + uniquement la partie nécessaire de l'objet
-- les deux extrémités de la pièce, sans le milieu
+- les extrémités de la pièce, sans le milieu
 = Une moitié : c'est la demi-vue. Les deux bouts sans le milieu : c'est la vue interrompue.
 
 ? La limite d'une vue partielle peut être tracée par :
@@ -185,14 +200,28 @@ Vue partielle ou vue interrompue ? :: Partielle : on garde un seul morceau. Inte
 = Une zone trop petite se montre agrandie, dans un détail.
 
 ? On utilise les vues particulières quand :
-- on veut dessiner les six vues
-+ les vues principales ne représentent pas simplement et clairement certaines caractéristiques
+- on veut dessiner les six vues principales
++ les vues principales sont peu claires
 - la pièce est dessinée en troisième dièdre
 = Elles simplifient la représentation de certaines géométries.
 
 ? Dans une vue interrompue, on supprime :
 - une moitié de la pièce
-- les deux extrémités
+- les extrémités de la pièce
 + une partie intermédiaire
 = On garde les extrémités et on enlève le milieu, là où la forme ne change pas.
+```
+
+## Pour viser 18+
+
+```exercice Vue interrompue à l'échelle
+? Une barre de 1 200 mm est dessinée à l'échelle 1:10 en vue interrompue. On supprime 800 mm réels au milieu. Quelle longueur, en mm, occupe-t-elle sur la feuille ?
+reponse: 40
+= Il reste 1 200 − 800 = 400 mm réels, soit 400 / 10 = 40 mm sur la feuille. La cote inscrite reste 1 200 : on cote toujours la vraie dimension.
+```
+
+```exercice Détail agrandi
+? Une gorge de 2 mm de large est représentée dans un détail à l'échelle 5:1. Sa largeur sur la feuille, en mm ?
+reponse: 10
+= 2 × 5 = 10 mm. La cote inscrite reste 2.
 ```
