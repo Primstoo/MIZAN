@@ -100,6 +100,21 @@ Mouradi,Amine,19,M,15
 > - Le résultat du `sort` affiche une ligne « Nom,Age » qui n'existe pas dans le fichier trié ; avec une ligne d'en-tête dans le fichier, elle serait triée avec les autres (en dernier avec `-k5nr`).
 > - Le résultat de `paste` est écrit en minuscules (« maroc:rabat ») alors que le fichier contient « Morocco:Rabat » : paste ne modifie pas le texte.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Exercice type : enchaîner des filtres sur un fichier (cut, sort, uniq, tr, wc) et rediriger la sortie ou les erreurs.
+
+```etapes
+Rediriger la sortie :: > écrase, >> ajoute
+Rediriger les erreurs :: 2> fichier, ou > fichier 2>&1 pour tout envoyer au même endroit
+Pipe :: la sortie d'une commande devient l'entrée de la suivante
+Filtres :: cut -d -f pour une colonne, sort, uniq après sort, tr pour remplacer des caractères
+```
+
+> [!astuce] Construis un pipe étape par étape : écris la première commande, imagine sa sortie, puis ajoute le filtre suivant. Une chaîne de quatre commandes se lit alors sans erreur.
+
+> [!attention] Ce qui coûte des points : uniq sans sort (il n'enlève que les doublons consécutifs), et 2>&1 placé avant la redirection de la sortie.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -79,6 +79,21 @@ Avantages cités par le cours : coût, personnalisation, code source ouvert, com
 
 > [!retenir] Configuration → `/etc` ; utilisateurs → `/home` ; journaux → `/var/log` ; temporaire → `/tmp` ; administrateur → `/root`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Questions de cours probables : noyau, distribution, shell, et rôle des grands répertoires de l'arborescence.
+
+```etapes
+Noyau :: gère le matériel, la mémoire et les processus
+Shell :: interprète les commandes tapées par l'utilisateur
+Distribution :: noyau plus outils plus logiciels (Ubuntu, Debian)
+Arborescence :: /bin, /etc, /home, /root, /tmp, /var, /dev, chacun avec son rôle
+```
+
+> [!astuce] Associe chaque répertoire à une question : où sont les commandes (/bin) ? la configuration (/etc) ? mes fichiers (/home) ? les journaux (/var/log) ? Tu retrouves le rôle en une seconde.
+
+> [!attention] Ce qui coûte des points : dire que Linux est un système complet (c'est le noyau), et confondre /root (dossier de l'administrateur) avec / (la racine).
+
 ## S'exercer
 
 ```exercice Exercices types

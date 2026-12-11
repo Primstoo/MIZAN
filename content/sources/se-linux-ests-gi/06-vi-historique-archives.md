@@ -95,6 +95,21 @@ Extraire ailleurs :: tar xvf repert1.tar -C /tmp home/$USER/repert1/f1.
 
 Une seule commande pour archiver et compresser : `tar -czvf repert1.tar.gz repert1` ; pour extraire : `tar -xzvf repert1.tar.gz`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Questions probables : les modes de vi et leurs touches, rappeler une commande avec l'historique, créer et extraire une archive.
+
+```etapes
+vi :: i pour insérer, Échap pour revenir au mode commande, :wq pour enregistrer et quitter
+Historique :: history, puis !n pour relancer la commande numéro n
+Archiver :: tar -cvf archive.tar dossier
+Compresser :: tar -czvf archive.tar.gz dossier ; extraire avec -xzvf
+```
+
+> [!astuce] Pour tar, retiens c = créer, x = extraire, z = gzip, v = afficher, f = nom du fichier. L'option f se met toujours en dernier, juste avant le nom.
+
+> [!attention] Ce qui coûte des points : croire que tar compresse seul, et oublier le mode commande de vi avant :wq.
+
 ## S'exercer
 
 ```exercice Exercices types

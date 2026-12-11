@@ -92,6 +92,21 @@ Agir :: find . -name "*.tmp" -exec rm {} \; supprime chaque fichier trouvé ({} 
 
 > [!attention] La diapo sur `wc` liste `-c` (octets) et `-m` (caractères) : ils diffèrent dès qu'il y a des accents (en UTF-8, « é » = 2 octets mais 1 caractère).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Question type : sur un fichier donné, écrire la commande qui affiche certaines lignes ou cherche un motif.
+
+```etapes
+Afficher :: cat (tout), head -n et tail -n (début et fin), less (page par page)
+Chercher dans le contenu :: grep motif fichier, avec -i, -v, -c, -n selon la question
+Chercher des fichiers :: find chemin -name "motif"
+Compter :: wc -l pour les lignes
+```
+
+> [!astuce] Pour afficher la ligne 5 d'un fichier, enchaîne head -n 5 fichier puis tail -n 1. Ce réflexe règle beaucoup de questions « affiche la ligne n ».
+
+> [!attention] Ce qui coûte des points : confondre grep (dans le contenu) et find (des fichiers), et oublier les guillemets autour d'un motif avec *.
+
 ## S'exercer
 
 ```exercice Exercices types

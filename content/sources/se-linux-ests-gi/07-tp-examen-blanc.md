@@ -106,6 +106,21 @@ Archiver :: cd ~ puis tar -czvf tp.tar.gz tp
 
 > [!retenir] Dans (b), `sort -t, -k3nr` trie sur le 3e champ (la note) en numérique décroissant : 17 (Chraibi), 15 (Elfassi), 14… ; `head -n 2` garde les deux premiers ; `cut -d, -f1` garde le nom.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Refais l'examen blanc sur papier, puis teste chacune de tes commandes dans un terminal.
+
+```etapes
+Commandes :: une ligne par question, avec toutes les options
+Droits :: écrire l'octal et la forme rwx
+Filtres :: construire chaque pipe étape par étape
+Vérifier :: taper tes réponses dans un terminal après l'entraînement
+```
+
+> [!astuce] Tester tes réponses dans un vrai terminal transforme chaque erreur en souvenir : tu ne referas pas la même le jour de l'examen.
+
+> [!attention] Ce qui coûte des points : une option oubliée ou inventée, et des motifs sans guillemets.
+
 ## S'exercer
 
 ```exercice Exercices types

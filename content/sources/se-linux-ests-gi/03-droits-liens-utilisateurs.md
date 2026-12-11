@@ -120,6 +120,21 @@ Rétablir :: ln lien1 fichier1 recrée le nom : le lien symbolique refonctionne.
 
 > [!attention] La diapo 27 dit qu'à la suppression de l'original « tous les liens physiques sont rompus ». C'est **faux**, et la diapo 28 dit d'ailleurs le contraire : le lien physique **continue de fonctionner**. Autres différences : un lien physique ne peut pas viser un répertoire ni un autre système de fichiers ; un lien symbolique le peut. Dans le TP, le fichier s'appelle « fiche1 » puis « fichier1 » : c'est le même.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Questions types : lire une ligne de ls -l, écrire un chmod en octal, distinguer lien physique et lien symbolique.
+
+```etapes
+Lire ls -l :: type, droits (propriétaire, groupe, autres), nombre de liens, propriétaire, groupe, taille, date, nom
+Octal :: r = 4, w = 2, x = 1, à additionner par groupe de trois
+chmod :: chmod 750 fichier donne rwxr-x---
+Liens :: ln crée un lien physique (même inode), ln -s un lien symbolique (un raccourci)
+```
+
+> [!astuce] Calcule l'octal groupe par groupe : rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, --- = 0. Puis vérifie dans l'autre sens avant d'écrire ta réponse.
+
+> [!attention] Ce qui coûte des points : dire qu'un lien physique disparaît quand on supprime l'original (il survit, même inode), et lire les droits dans le mauvais ordre.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -112,6 +112,21 @@ fichier
 
 Dans le TP 3, exercice 1 : `cd /` puis `touch file2` donne « Permission denied » (un utilisateur normal n'écrit pas à la racine), alors que `cd /tmp` puis `touch file2` fonctionne. `$USER` est une **variable d'environnement** qui contient ton nom d'utilisateur : `mkdir /home/$USER/repert2` crée repert2 dans ton dossier personnel.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le module du Pr Toufik : ce qui suit s'appuie sur les diapos et les TP 1 à 3. Attends-toi à écrire, sur papier, la commande qui fait une action donnée, à lire une ligne de ls -l, à convertir des droits en octal, et à enchaîner des filtres sur un petit fichier. Une commande juste à une option près vaut souvent zéro : la précision compte. Exercice type du TP 1 : créer une arborescence donnée, s'y déplacer et y copier ou déplacer des fichiers, avec des chemins absolus et relatifs.
+
+```etapes
+Où suis-je :: pwd
+Créer :: mkdir -p pour plusieurs niveaux d'un coup
+Se déplacer :: cd avec un chemin absolu (commence par /) ou relatif (.. pour remonter)
+Copier, déplacer, supprimer :: cp, mv, rm, avec -r pour un répertoire
+```
+
+> [!astuce] Dessine l'arborescence en arbre avant d'écrire les commandes, et note à chaque ligne le répertoire courant. La plupart des erreurs de chemin relatif viennent d'un cd oublié.
+
+> [!attention] Ce qui coûte des points : rmdir sur un répertoire non vide, et oublier que le joker * ne prend pas les fichiers cachés.
+
 ## S'exercer
 
 ```exercice Exercices types
