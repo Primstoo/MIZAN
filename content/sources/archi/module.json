@@ -180,6 +180,38 @@
       "chapitre": "L14"
     }
   ],
+  "examen": {
+    "source": "aucun sujet du Pr Zouina disponible ; TD et TP 2025-2026 (Pr Zouina) et TD 1 à 5 du cours, examen blanc construit sur ce modèle",
+    "duree": "1 h 30",
+    "documents": "interdits, sans calculatrice",
+    "repartition": {
+      "complément à 2 et opérations signées": 20,
+      "algèbre de Boole et Karnaugh": 20,
+      "conversions entre bases": 15,
+      "réels (format simplifié et IEEE 754)": 15,
+      "processeur 8086 et mémoire": 15,
+      "assembleur": 15
+    },
+    "types": [
+      "conversions entre les bases 2, 8, 10 et 16, avec le détail",
+      "coder en Ca2 et calculer une soustraction, juger le dépassement",
+      "coder et décoder un réel en IEEE 754 ou dans un format simplifié",
+      "table de vérité, formes canoniques et simplification par Karnaugh",
+      "réaliser une fonction avec des NAND, des MUX ou un DEMUX",
+      "taille du CO et du RI, adresse physique segment:offset, modes d'adressage",
+      "déclarer des variables et suivre les registres et les drapeaux d'un programme 8086",
+      "traduire for, while et switch en assembleur"
+    ],
+    "pieges": [
+      "écrire 256 au lieu de 255 pour le plus grand entier sur 8 bits",
+      "confondre retenue (CF) et dépassement (OF)",
+      "écrire le 1 implicite dans la mantisse IEEE 754",
+      "oublier le groupe des quatre coins dans un Karnaugh à 4 variables",
+      "confondre compteur ordinal et code opération",
+      "oublier que MUL r8 écrase AH et que DIV r8 range le reste dans AH"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-L1.md",
     "02-L2.md",
