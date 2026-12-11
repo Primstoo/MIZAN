@@ -144,6 +144,16 @@ Exemple d'ambiguïté du cours : avec `essai(int, double)` et `essai(double, int
 
 Une fonction **en ligne** (`inline`) demande au compilateur de recopier son corps à l'endroit de l'appel : plus rapide pour les fonctions courtes.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets de 2016 à 2023 ne posent pas de question isolée sur ce chapitre, mais ils l'utilisent partout : valeurs par défaut dans les constructeurs (Commande, Individu), surdéfinition, cout. Une erreur ici coûte des points dans chaque exercice.
+
+> [!retenir] Les arguments par défaut se mettent **une seule fois**, dans la déclaration (le prototype), et **en partant de la droite** : `int somme(int a, int b = 2, int c = 3)` est valide, `int somme(int a = 1, int b, int c)` ne l'est pas.
+
+> [!astuce] Pour savoir quelle version surdéfinie est appelée, cherche d'abord une correspondance exacte, puis une **promotion** (char → int, float → double), puis une conversion. `f('a')` choisit f(int), `f(2.5f)` choisit f(double).
+
+> [!piege] Écrire `main()` sans `int` comme dans certaines diapos : g++ le refuse. Sur ta copie, écris `int main()`.
+
 ## S'exercer
 
 ```exercice Exercices du TD1
@@ -177,9 +187,9 @@ truc(int) et truc(const int) :: Même signature : erreur de compilation.
 
 ```qcm
 ? Dans la formule C++ = C + E + S + P, que désigne P ?
-- Les pointeurs
-+ Les possibilités de programmation orientée objet
-- Les prototypes
+- Les pointeurs et leur arithmétique
++ Les possibilités de la programmation objet
+- Les prototypes obligatoires des fonctions
 = E = écarts, S = spécificités hors objet, P = POO.
 
 ? En C++, une fonction sans argument se déclare plutôt :
@@ -197,7 +207,7 @@ truc(int) et truc(const int) :: Même signature : erreur de compilation.
 ? Avec `void* gen; int* adi;`, laquelle est acceptée en C++ sans cast ?
 + `gen = adi;`
 - `adi = gen;`
-- Aucune des deux
+- `adi = (gen);`
 = Seule la conversion vers void* est implicite.
 
 ? Quel fichier d'en-tête pour cout et cin ?
@@ -235,4 +245,18 @@ truc(int) et truc(const int) :: Même signature : erreur de compilation.
 + `void chose(int&);` et `void chose(const int&);`
 - `int g(int);` et `double g(int);`
 = Le const sur une valeur copiée ne change pas la signature, le type de retour non plus ; const sur une référence, si.
+```
+
+## Pour viser 18+
+
+```exercice Surdéfinition et arguments par défaut
+? Avec int somme(int a, int b = 2, int c = 3), que vaut somme(1) ?
+reponse: 6
+= **6** = 1 + 2 + 3 : b et c prennent leur valeur par défaut.
+? Et somme(1, 5) ?
+reponse: 9
+= **9** = 1 + 5 + 3 : les arguments fournis remplissent les paramètres de gauche à droite, c garde sa valeur par défaut.
+? On a void f(int) et void f(double). Quel type de paramètre choisit l'appel f('a') (écris int ou double) ?
+reponse: int
+= **int** : char → int est une promotion, prioritaire sur la conversion char → double.
 ```

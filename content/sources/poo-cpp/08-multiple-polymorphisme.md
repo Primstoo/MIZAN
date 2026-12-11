@@ -233,6 +233,19 @@ surface : 3.14
 
 > [!retenir] Tableau de pointeurs vers la base + méthode virtuelle = **polymorphisme** : la même boucle traite des objets de classes différentes. C'est l'exercice type du TD4 (Personne, Etudiant, Employe).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dans les sujets à hiérarchie (2017-2018, 2018-2019, 2020-2021, 2021-2022), on range des objets dérivés dans un **tableau de pointeurs vers la base** et on les affiche dans une boucle. Sans `virtual`, c'est l'affichage de la base qui s'exécute : le correcteur le vérifie toujours.
+
+> [!retenir] Trois mots-clés, trois effets :
+> - `virtual` sur une méthode → la version du **type réel** de l'objet est appelée via un pointeur ou une référence de base ;
+> - `= 0` → méthode virtuelle **pure**, la classe devient **abstraite** et ne peut pas être instanciée ;
+> - destructeur `virtual` dans la base → `delete` sur un pointeur de base détruit tout l'objet.
+
+> [!astuce] Losange (D hérite de B et C, qui héritent tous deux de A) : sans `virtual`, D contient **deux** copies de A et `d.v` est ambigu. Avec `class B : virtual public A`, il n'en reste qu'une, et c'est D qui appelle le constructeur de A.
+
+> [!piege] Croire qu'un tableau `Employe t[10]` peut contenir des Responsable : il ne garde que la partie Employe (découpage). Il faut `Employe* t[10]` (ou `Employe**`).
+
 ## S'exercer
 
 ```exercice Exercices du TD4
@@ -293,7 +306,7 @@ Peut-on déclarer un constructeur virtuel ? :: Non (ni une méthode statique).
 ? Avec `virtual void print() const` dans Graphic, le même appel donne :
 - Graphic::print
 + Bouton::print
-- Les deux
+- Graphic::print puis Bouton::print
 = Liaison dynamique : type réel.
 
 ? `Graphic *og = new Fenetre; delete og;` sans destructeur virtuel :
@@ -325,4 +338,21 @@ Peut-on déclarer un constructeur virtuel ? :: Non (ni une méthode statique).
 - Devient non virtuelle
 - Provoque une erreur
 = Le caractère virtuel se transmet.
+```
+
+## Pour viser 18+
+
+```exercice Liaison dynamique et losange
+? Graphic* g = new Bouton; print() est redéfinie dans Bouton mais n'est pas virtual dans Graphic. Quelle classe affiche g->print() ?
+reponse: Graphic
+= **Graphic** : sans virtual, le choix se fait sur le type du pointeur, à la compilation.
+? Même situation avec virtual void print() const dans Graphic. Quelle classe s'affiche ?
+reponse: Bouton
+= **Bouton** : avec virtual, le choix se fait à l'exécution, sur le type réel de l'objet.
+? struct A { int v; }; struct B : A {}; struct C : A {}; struct D : B, C {}; Combien de membres v contient un objet D ?
+reponse: 2
+= **2** : un par chemin (D::B::A::v et D::C::A::v). Avec `virtual A` dans B et C, il n'y en aurait plus qu'un.
+? Peut-on écrire `Forme f;` si Forme a une méthode virtual double aire() const = 0 ? (oui ou non)
+reponse: non
+= **Non** : une classe qui a une méthode virtuelle pure est abstraite. On peut en revanche déclarer `Forme* p = new Cercle(2);`.
 ```

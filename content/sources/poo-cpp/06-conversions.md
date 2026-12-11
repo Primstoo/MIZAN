@@ -155,6 +155,14 @@ int main() {
 
 > [!piege] Ne définis pas **les deux** (cast dans A et constructeur dans B) pour la même conversion : le compilateur ne saura pas lequel choisir (ambiguïté).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le sujet 2016-2017 (normale) pose une question de cast entre point et pointcol, et le rattrapage 2016-2017 une conversion complexe ↔ point. On attend de savoir **quelle fonction** réalise la conversion.
+
+> [!retenir] Deux outils, deux sens : un **constructeur à un argument** dans la classe cible convertit vers cette classe (`point(int)` : int → point) ; un **opérateur de cast** dans la classe source convertit depuis elle (`operator double()` dans point : point → double).
+
+> [!astuce] `explicit` devant un constructeur à un argument interdit la conversion implicite. Si l'énoncé te demande d'empêcher `a = 12;`, c'est le mot à écrire.
+
 ## S'exercer
 
 ```exercice S'entraîner
@@ -197,9 +205,9 @@ Classe A → classe B, deux solutions :: `operator B()` dans A, ou constructeur 
 = Le cours l'impose : fonction membre.
 
 ? Avec `point(int abs=0, int ord=0)`, l'instruction `a = 12;` :
-- Est refusée
-+ Crée un point(12, 0) temporaire puis l'affecte
-- Met x et y à 12
+- Est refusée par le compilateur
++ Crée un point(12, 0) temporaire, affecté à a
+- Met x et y à 12 tous les deux
 = Le constructeur sert de conversion implicite.
 
 ? Avec `explicit point(int);`, laquelle est acceptée ?
@@ -221,9 +229,9 @@ Classe A → classe B, deux solutions :: `operator B()` dans A, ou constructeur 
 = Conversion implicite par le constructeur.
 
 ? Pour convertir un point en complexe, on peut :
-- Seulement surdéfinir =
-+ Écrire `operator complexe()` dans point, ou `complexe(point)` dans complexe
-- Écrire `operator point()` dans complexe
+- Surdéfinir = dans complexe, rien d'autre
++ `operator complexe()` dans point, ou `complexe(point)`
+- Écrire `operator point()` dans la classe complexe
 = Un cast dans la classe source ou un constructeur dans la classe cible.
 
 ? Pourquoi `point::operator complexe()` est-il déclaré ami de complexe ?

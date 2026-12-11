@@ -302,15 +302,15 @@ reponse: 2
 
 ```qcm
 ? Dans le TD1 (ex. 1.8), pourquoi décrémenter le compteur dans le destructeur ?
-+ Pour compter les objets existants, et pas seulement ceux créés
-- Parce que static l'impose
-- Pour libérer la mémoire du compteur
++ Pour compter les objets encore en vie
+- Parce que le mot static l'impose
+- Pour libérer la mémoire du compteur nb
 = Sans nb-- dans le destructeur, le compteur ne ferait qu'augmenter.
 
 ? TD2 : avec `friend point operator+(point, point)`, `a = 6 + b;` :
-+ Compile : 6 est converti en point(6, 0)
-- Est refusé
-- Additionne 6 à x et à y
++ Compile : 6 devient point(6, 0)
+- Est refusé par le compilateur
+- Ajoute 6 à x et à y de b
 = L'amie accepte une conversion sur ses deux arguments.
 
 ? TD2 : avec `+` en fonction membre, quelle affectation est refusée ?
@@ -338,9 +338,9 @@ reponse: 2
 = `class Etudiant : virtual public Personne`, idem pour Employe.
 
 ? TD4 : pourquoi Personne a-t-elle un destructeur virtuel ?
-- Pour pouvoir l'appeler explicitement
-+ Parce qu'on détruit des objets dérivés via des Personne*
-- Parce que la classe est abstraite
+- Pour pouvoir l'appeler soi-même avec delete
++ On détruit des dérivés via des Personne*
+- Parce que la classe Personne est abstraite
 = Sinon delete tab[i] n'appellerait que ~Personne.
 
 ? TP1 : quel prototype permet l'affichage `< 1, 2, 3 >` sans modifier l'objet ?

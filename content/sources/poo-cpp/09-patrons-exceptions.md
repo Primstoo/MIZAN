@@ -212,6 +212,16 @@ runtime_error | erreur détectée à l'exécution
 overflow_error | dépassement arithmétique
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les patrons et les exceptions apparaissent surtout en questions de cours et dans le TD. Une question type : « écris un patron de fonction minimum » ou « que se passe-t-il après un throw ? ».
+
+> [!retenir] Après un `throw`, l'exécution saute au premier `catch` **du bon type** ; les objets locaux des fonctions quittées sont détruits ; le programme reprend **après le dernier catch** du bloc, jamais juste après le throw.
+
+> [!astuce] Un patron se déclare comme une fonction normale précédée de `template <class T>`. Pour un patron de classe, n'oublie pas le type entre chevrons à l'utilisation : `pile<int> p;`.
+
+> [!piege] Appeler un patron `T minimum(T, T)` avec deux types différents (`minimum(4, 2.5)`) : ça ne compile pas. Il faut `minimum<double>(4, 2.5)`.
+
 ## S'exercer
 
 ```exercice S'entraîner
@@ -249,9 +259,9 @@ Exception non attrapée :: La fonction terminate est appelée.
 = template, puis la liste des paramètres de type entre chevrons.
 
 ? `minimum(4, 2.5)` avec `template <class T> T minimum(T, T)` :
-- Renvoie 2.5
-+ Ne compile pas : T ne peut pas être à la fois int et double
-- Renvoie 2
+- Renvoie 2.5, converti en double
++ Ne compile pas : T serait int et double
+- Renvoie 2, converti en int
 = Le patron exige deux arguments du même type.
 
 ? Que faut-il pour appliquer minimum à des objets vect ?
@@ -267,7 +277,7 @@ Exception non attrapée :: La fonction terminate est appelée.
 = Fonction ordinaire exacte d'abord, puis patron exact.
 
 ? Comment déclare-t-on un point de coordonnées float avec le patron point ?
-- `point a(2.5, 5.25);`
+- `point a(2.5f, 5.25f);`
 + `point<float> a(2.5, 5.25);`
 - `template point<float> a;`
 = Pour un patron de classe, on précise le type.

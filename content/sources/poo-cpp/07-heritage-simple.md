@@ -152,6 +152,16 @@ L'inverse (`b = a;`, `adpc = adp;`) est refusé : un point n'a pas de couleur.
 
 Recopie et affectation : si la dérivée **ne définit pas** son constructeur de recopie (ou son =), la version par défaut appelle celle de la base pour la partie héritée. Si elle **en définit un**, c'est à elle de traiter la partie base : `pointcol(const pointcol &p) : point(p) {...}`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'héritage est dans la moitié des sujets : Personne et Employé (2018-2019), Personnel et Patron (2017-2018), Employe, Responsable et Commercial (2020-2021), Individu, Etudiant et Enseignant (2021-2022). Toujours le même schéma : constructeur dérivé, redéfinition de l'affichage, attributs protected.
+
+> [!retenir] Ordre des appels : constructeur de la **base** d'abord, puis celui de la dérivée ; destructeurs dans l'ordre **inverse**. Le constructeur dérivé appelle celui de la base dans sa liste d'initialisation : `Etudiant(...) : Individu(n, p, m), promo(pr) {}`.
+
+> [!astuce] Pour réutiliser l'affichage de la base dans la redéfinition, écris `Individu::Affiche();` puis ajoute les attributs propres. Moins de code, et le correcteur voit que tu maîtrises la portée.
+
+> [!piege] Dans le constructeur de recopie d'une dérivée, oublier `: Personne(e)` : la partie base est construite par le constructeur **par défaut**, et le nom de l'employé copié est perdu (sujet 2018-2019).
+
 ## S'exercer
 
 ```exercice Exercices du TD3
@@ -227,7 +237,7 @@ Ce qui n'est pas hérité :: Constructeurs, destructeur, opérateur =.
 ? Avec `point a; pointcol b;`, quelle affectation est légale ?
 + `a = b;`
 - `b = a;`
-- Aucune
+- `b = (pointcol) a;` sans constructeur adapté
 = Conversion dérivée → base seulement.
 
 ? `point *adp = &pc;` (pc est un pointcol), sans virtual, `adp->affiche()` appelle :
@@ -237,8 +247,19 @@ Ce qui n'est pas hérité :: Constructeurs, destructeur, opérateur =.
 = Le choix suit le type du pointeur.
 
 ? Qu'est-ce qui est hérité par la classe dérivée ?
-- Le constructeur de la base
-- L'opérateur = de la base
-+ Les fonctions membres publiques ordinaires
+- Le constructeur de la classe de base
+- L'opérateur = de la classe de base
++ Les fonctions membres ordinaires
 = Constructeurs, destructeur et = ne sont pas hérités.
+```
+
+## Pour viser 18+
+
+```exercice Ordre de construction
+? pointcol hérite de point, et chaque constructeur affiche son nom. Dans `pointcol c;`, quel constructeur s'affiche en premier (point ou pointcol) ?
+reponse: point
+= **point** : la partie base est construite avant la partie dérivée. À la destruction, ~pointcol passe avant ~point.
+? point compte ses objets dans un static ctr (+1 par constructeur). On déclare pointcol t[3]; Combien de fois le constructeur de point est-il appelé ?
+reponse: 3
+= **3** : chaque pointcol du tableau construit d'abord sa partie point.
 ```

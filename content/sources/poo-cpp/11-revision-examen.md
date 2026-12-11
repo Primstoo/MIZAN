@@ -196,6 +196,14 @@ Amal : 8000 DH
 Karim : 6000 DH
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dix sujets corrigés dans ce module (2016-2017 à 2022-2023, normale et rattrapage, de 1 h à 2 h) suivent le même plan : (1) une classe complète, souvent avec un pointeur ; (2) des opérateurs ou une conversion ; (3) une hiérarchie d'héritage, ou une classe qui contient un tableau d'objets.
+
+> [!retenir] La classe « complète » attendue dans presque tous les sujets : constructeur avec valeurs par défaut, constructeur de recopie, destructeur si pointeur, accesseurs et mutateurs, affichage const, operator=. Écris-la d'abord, sans attendre que l'énoncé demande chaque méthode : la suite du sujet s'en sert.
+
+> [!astuce] Gestion du temps sur 1 h 30 : 30 min pour la classe complète (le plus de points pour le moins de risque), 30 min pour l'héritage ou la composition, 20 min pour les opérateurs, 10 min de relecture des const, des & et des delete[].
+
 ## Flashcards de révision
 
 ```cartes
@@ -260,7 +268,7 @@ Préfixé ou postfixé : lequel a un int fictif ? :: Le postfixé : `T operator+
 
 ? `template <class T> class pile` : comment déclarer une pile d'entiers ?
 + `pile<int> p;`
-- `pile p<int>;`
+- `pile(int) p;`
 - `template pile<int> p;`
 = Le type se précise entre chevrons après le nom.
 
@@ -269,4 +277,15 @@ Préfixé ou postfixé : lequel a un int fictif ? :: Le postfixé : `T operator+
 + La fonction terminate est appelée
 - L'exception est ignorée
 = Le programme s'arrête.
+```
+
+## Pour viser 18+
+
+```exercice Traces d'exécution chiffrées
+? point a un compteur static ctr (+1 dans chaque constructeur, recopie comprise, −1 dans le destructeur). Avec void g(point p) {} : point a; g(a); point b = a; Que vaut ctr à la fin de ces trois lignes ?
+reponse: 2
+= **2** : a et b existent. La copie créée pour g a été construite (+1) puis détruite (−1) à la sortie de g.
+? Même classe, mais sans constructeur de recopie écrit : celui que fournit le compilateur n'incrémente pas ctr. Même code. Que vaut ctr à la fin ?
+reponse: 0
+= **0**, alors que deux objets existent : a fait +1, la copie passée à g fait 0 puis −1 à sa destruction, b (construit par recopie) fait 0. C'est pourquoi un compteur d'objets doit être incrémenté dans **tous** les constructeurs.
 ```

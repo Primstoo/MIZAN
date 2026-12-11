@@ -171,6 +171,20 @@ membre centre -> corps de cercle -> ... -> ~cercle -> ~point
 
 > [!retenir] Les objets membres sont **construits avant** le corps du constructeur englobant et **détruits après** son destructeur. La liste d'initialisation sert aussi pour les membres simples : `point(int abs=0, int ord=0) : x(abs), y(ord) {}`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] C'est **le thème qui revient le plus** dans les sujets de 2016 à 2023 : une classe avec un **pointeur** (char* nom, tableau dynamique vectd, Tuple de Polynome, rationnel à pointeurs) exige destructeur, constructeur de recopie et operator=. Les questions « quels résultats fournira ce programme ? » comptent les appels au constructeur de recopie.
+
+> [!retenir] Les trois situations qui appellent le **constructeur de recopie** : `point b = a;` (ou `point b(a);`), le passage **par valeur** à une fonction, et le retour par valeur (souvent supprimé par le compilateur). L'affectation `c = a;` entre objets **déjà construits** appelle **operator=**, pas la recopie.
+
+```etapes Écrire la recopie profonde d'une classe à pointeur
+Copier les tailles :: nb = v.nb;
+Allouer une zone neuve :: adr = new int[nb];
+Recopier les valeurs :: for (int i = 0; i < nb; i++) adr[i] = v.adr[i];
+```
+
+> [!piege] Recopier le pointeur (`adr = v.adr`) : les deux objets partagent la même zone, qui sera libérée deux fois à la destruction. Le programme plante ou corrompt la mémoire.
+
 ## S'exercer
 
 ```exercice S'entraîner
@@ -214,9 +228,9 @@ Ordre : objet membre ou objet englobant ? :: Membre construit d'abord, détruit 
 = Pour deux objets existants, c'est l'opérateur =.
 
 ? Quand la recopie par défaut pose-t-elle problème ?
-- Quand la classe a des membres int
-+ Quand la classe contient un pointeur vers une zone allouée dynamiquement
-- Jamais
+- Quand la classe a plusieurs membres int
++ Quand un membre pointe vers une zone allouée par new
+- Quand la classe a un membre static
 = Elle copie l'adresse, pas la zone pointée.
 
 ? `void fct(point p)` appelée avec `fct(a)` : combien de destructeurs s'exécutent à la fin de main ?
@@ -226,9 +240,9 @@ Ordre : objet membre ou objet englobant ? :: Membre construit d'abord, détruit 
 = Celui de la copie p (en sortant de fct) et celui de a.
 
 ? Dans un constructeur de recopie profonde de vect, on doit :
-+ Allouer un nouveau tableau et recopier les éléments
-- Copier le pointeur adr
-- Appeler delete[] v.adr
++ Allouer un tableau neuf et recopier les éléments
+- Copier le pointeur adr de l'original
+- Appeler delete[] v.adr puis copier adr
 = On crée une zone propre au nouvel objet.
 
 ? Comment initialiser l'objet membre centre dans cercle ?
@@ -250,9 +264,9 @@ Ordre : objet membre ou objet englobant ? :: Membre construit d'abord, détruit 
 = Un objet dynamique n'a pas de durée de vie fixée d'avance.
 
 ? Que crée `a = point(1, 2);` ?
-+ Un objet temporaire, affecté à a puis détruit
-- Un nouvel objet nommé point
-- Rien, c'est une erreur
++ Un temporaire, affecté à a puis détruit
+- Un nouvel objet nommé point, durable
+- Rien, c'est une erreur de syntaxe
 = Appel explicite du constructeur : objet temporaire.
 
 ? Pourquoi un compilateur moderne peut-il afficher moins de recopies que les diapos pour un retour par valeur ?
@@ -260,4 +274,15 @@ Ordre : objet membre ou objet englobant ? :: Membre construit d'abord, détruit 
 + Parce qu'il supprime la copie inutile (élision de copie)
 - Parce que les objets locaux ne sont jamais copiés en C++
 = C++17 autorise, et parfois impose, cette optimisation.
+```
+
+## Pour viser 18+
+
+```exercice Compter les recopies
+? Avec void g(point p) {} et dans main : point a; g(a); g(a); point b = a; point c; c = a; Combien de fois le constructeur de recopie est-il appelé ?
+reponse: 3
+= **3** : deux passages par valeur à g, plus `point b = a`. La ligne `c = a` appelle operator=, car c existe déjà.
+? Une classe vect a un pointeur adr vers new int[5], un destructeur avec delete[] adr, mais pas de constructeur de recopie. On écrit vect b = a; Combien de fois la même zone sera-t-elle libérée à la fin du programme ?
+reponse: 2
+= **2** fois : a et b pointent vers la même zone, chacun la libère dans son destructeur. Comportement indéfini, souvent un plantage « double free ».
 ```

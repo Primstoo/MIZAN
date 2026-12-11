@@ -161,6 +161,19 @@ Valeur: 100
 
 > [!retenir] Chaque `new` a son `delete`, chaque `new[]` a son `delete[]`. Un oubli = **fuite de mémoire**. Par défaut, un new qui échoue lève `std::bad_alloc` ; `new(nothrow)` renvoie `nullptr`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les références sont partout dans les sujets : paramètres `const Client&`, retour `Client&` de operator=, `operator[]` qui renvoie une référence. Le rattrapage 2018-2019 piège aussi un passage **par valeur** qui ne modifie que la copie (Crediter un Compte).
+
+> [!retenir] Règle de choix du paramètre, à appliquer à chaque fonction que tu écris :
+> - l'objet doit être **modifié** → `T&` ;
+> - l'objet est **lu** seulement → `const T&` (pas de copie, et accepte les temporaires) ;
+> - petit type de base (int, double) → par valeur.
+
+> [!astuce] new et delete vont par paire, et la forme doit correspondre : `new T` ↔ `delete p`, `new T[n]` ↔ `delete[] p`. Entoure chaque new de ta copie et cherche son delete : c'est ce que fait le correcteur.
+
+> [!piege] Renvoyer une référence vers une variable locale : elle est détruite à la sortie de la fonction, la référence ne désigne plus rien.
+
 ## S'exercer
 
 ```exercice Exercices du TD1
@@ -210,9 +223,9 @@ Après delete p, bonne pratique :: `p = nullptr;`
 = Seule une référence à une constante peut être liée à une constante (via un temporaire).
 
 ? Avec `void fct(const int &);` et `float x;`, l'appel `fct(x)` :
-- Est refusé
-+ Crée un int temporaire contenant la conversion de x
-- Modifie x
+- Est refusé par le compilateur
++ Passe un int temporaire converti depuis x
+- Modifie x à travers la référence
 = const int& accepte une conversion grâce à un temporaire.
 
 ? Après `int n = 1, q = 7; int &p = n; p = q;`, que se passe-t-il ?

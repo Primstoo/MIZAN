@@ -195,6 +195,16 @@ Remarque la « dissymétrie » de `coincide` : `pt.x` est le x de l'argument, `x
 
 > [!attention] Les diapos écrivent `void affiche(char *message)` puis appellent `affiche("Point b - ")`. En C++ moderne, une chaîne littérale est constante : écris `const char *message`, sinon g++ signale l'erreur (ou un avertissement).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Chaque sujet de 2016 à 2023 commence par **écrire une classe complète** : attributs privés, constructeur (souvent avec valeurs par défaut), accesseurs et mutateurs, une méthode d'affichage **const**. Les membres **static** (compteur d'objets) reviennent dans le TD1 et le sujet vectd de 2016-2017.
+
+> [!retenir] Les quatre points que le correcteur vérifie sur une classe : attributs en **private**, accesseurs marqués **const**, constructeur avec **liste d'initialisation**, membre static **défini hors de la classe** (`int point::ctr = 0;`).
+
+> [!astuce] Pour un compteur d'objets « vivants », incrémente dans **chaque** constructeur (y compris celui de recopie) et décrémente dans le destructeur. Oublier le constructeur de recopie fausse le compte dès qu'un objet est passé par valeur.
+
+> [!piege] Oublier const sur Affiche() : l'appel sur un objet constant ne compile plus. C'est la question Q6 du sujet 2022-2023.
+
 ## S'exercer
 
 ```exercice Exercices du TD1 (classe point)
@@ -257,9 +267,9 @@ this :: Pointeur sur l'objet qui a appelé la méthode.
 = Un membre statique est partagé par toute la classe.
 
 ? Où initialise-t-on `static int ctr;` ?
-- Dans le constructeur
+- Dans le constructeur de point
 + Hors de la classe : `int point::ctr = 0;`
-- Dans main
+- Au début de la fonction main
 = C'est une définition à part, hors de la déclaration de classe.
 
 ? Une fonction membre statique :
@@ -269,9 +279,9 @@ this :: Pointeur sur l'objet qui a appelé la méthode.
 = Elle ne dépend d'aucun objet, donc pas de this.
 
 ? Sur un objet `const point c;`, on peut appeler :
-- Toutes les méthodes publiques
+- Chaque méthode publique de point
 + Seulement les méthodes déclarées const
-- Aucune méthode
+- Pas une seule méthode : l'objet est figé
 = Une méthode const promet de ne pas modifier l'objet.
 
 ? Que vaut `this` dans une méthode ?
@@ -285,4 +295,15 @@ this :: Pointeur sur l'objet qui a appelé la méthode.
 + Recopie x et y de a dans b
 - Fait de b une référence à a
 = L'affectation par défaut recopie tous les membres, même privés.
+```
+
+## Pour viser 18+
+
+```exercice Compteur d'objets
+? point a un compteur static ctr, +1 dans chaque constructeur, −1 dans le destructeur. Dans main : point a, b; { point c; } point d; Que vaut point::ctr juste après la déclaration de d ?
+reponse: 3
+= **3** : a, b et d existent. c a été détruit à la sortie de son bloc, ce qui a décrémenté le compteur.
+? point a deux attributs int x et y, et un membre static int ctr. Que vaut sizeof(point) avec g++ sur un PC 64 bits ?
+reponse: 8
+= **8** octets : deux int de 4 octets. Le membre static n'est pas stocké dans chaque objet, il existe une seule fois pour toute la classe.
 ```

@@ -228,6 +228,23 @@ copie de 4 elements
 
 > [!attention] Les diapos libèrent avec `delete adr;` une zone allouée par `new int[...]` : la forme correcte est `delete[] adr;`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] La surdéfinition d'opérateurs tombe dans environ la moitié des sujets : complexe (2016-2017, 2017-2018), rationnel (2017-2018, 2019-2020), Polynome (2020-2021), operator= dans presque tous. Le TD2 demande quand `6 + b` compile.
+
+> [!retenir] Membre ou amie ? Si l'opérande de **gauche** peut être autre chose qu'un objet de la classe (`6 + p`, `cout << p`), l'opérateur doit être une fonction **amie** (ou libre). Sinon, une fonction membre suffit.
+
+```etapes operator= sans faute
+Se protéger :: if (this != &v) {
+Libérer l'ancien :: delete[] adr;
+Copier en profondeur :: nb = v.nb; adr = new int[nb]; recopie des éléments }
+Renvoyer :: return *this; (type de retour : T&)
+```
+
+> [!astuce] operator[] doit renvoyer une **référence** (`int& operator[](int i)`) pour qu'on puisse écrire `v[2] = 7`. Ajoute une version const (`int operator[](int i) const`) pour les objets constants.
+
+> [!piege] Prendre les paramètres d'un opérateur ami par `point&` : `b + 6` ne compile plus, la référence non constante refuse le temporaire point(6). Écris `const point&`.
+
 ## S'exercer
 
 ```exercice Exercices du cours et du TD2
@@ -302,9 +319,9 @@ Test au début de operator= :: `if (this != &v)` pour gérer l'auto-affectation.
 = Il faut une référence vers l'élément.
 
 ? Pourquoi tester `this != &v` dans operator= ?
-- Pour accélérer le programme
-+ Pour éviter de détruire la zone qu'on veut copier lors de `c = c`
-- Parce que C++ l'impose
+- Pour accélérer l'affectation des grands objets
++ Pour ne pas détruire la zone à copier si c = c
+- Parce que le compilateur l'impose
 = Sans ce test, delete[] adr détruirait aussi v.adr.
 
 ? Pourquoi operator= renvoie-t-il `*this` par référence ?
@@ -314,8 +331,8 @@ Test au début de operator= :: `if (this != &v)` pour gérer l'auto-affectation.
 = b = c renvoie b, qui est ensuite affecté à a.
 
 ? `friend point operator+(point &, point &);` et l'appel `b + 6` :
-- Correct
-+ Refusé : le temporaire point(6) ne peut pas se lier à point&
-- Correct mais 6 est ignoré
+- Correct : 6 devient point(6, 0)
++ Refusé : point& ne prend pas le temporaire
+- Correct, mais 6 est ignoré dans la somme
 = Il faut const point& pour accepter un temporaire.
 ```
