@@ -59,6 +59,21 @@ $$\rho = \frac{Z\,M}{N_A\,V_{\text{maille}}} \qquad C = \frac{Z\cdot\frac43\pi r
 *Tétraédrique [4], 8, centres des 8 petits cubes, 0,225 r
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. Le contrôle corrigé demande exactement ce chapitre sur le cobalt HC : paramètres $a$ et $c$, nombre d'atomes par maille, masse volumique, et la comparaison avec la variété CFC (même compacité 0,74).
+
+```etapes
+Contact :: écrire la condition de contact (CFC : $a\sqrt2 = 4r$ ; CC : $a\sqrt3 = 4r$ ; HC : $a = 2r$)
+Motifs :: $Z$ = 4 (CFC), 2 (CC), 2 par maille hexagonale élémentaire ou 6 par prisme
+Masse volumique :: $\rho = Z M / (N_A V)$, avec $V$ en cm³
+Sites :: octaédrique $r_o = 0{,}414\,r$ et tétraédrique $r_t = 0{,}225\,r$ en CFC
+```
+
+> [!astuce] Contrôle express : un métal usuel a une masse volumique entre 2 et 22 g/cm³. Si tu trouves 0,008 ou 8 000, c'est une conversion d'Å en cm ratée ($1$ Å $= 10^{-8}$ cm, donc $a^3$ prend $10^{-24}$).
+
+> [!attention] Ce qui coûte des points : la condition de contact du CC écrite sur l'arête au lieu de la grande diagonale, et le nombre de sites octaédriques du CFC (4, pas 8) confondu avec les tétraédriques (8).
+
 ## S'exercer
 
 ```exercice Application
@@ -142,4 +157,24 @@ Sites du CFC :: 4 octaédriques, 8 tétraédriques.
 - 12
 - 4
 = 8 voisins aux sommets.
+```
+
+## Pour viser 18+
+
+```exercice Fer α
+? Le fer α est CC avec $a = 2{,}87$ Å et $M = 55{,}85$ g/mol. Masse volumique, en g/cm³ (deux décimales) ?
+reponse: 7.85 ~0.02
+= $Z = 2$ : $\rho = \dfrac{2 \times 55{,}85}{6{,}022\cdot10^{23} \times (2{,}87\cdot10^{-8})^3} \approx 7{,}85$ g/cm³.
+```
+
+```exercice Site octaédrique
+? Dans un CFC d'atomes de rayon $r$, quel est le rapport $r_o / r$ maximal d'un atome inséré dans un site octaédrique (trois décimales) ?
+reponse: 0.414 ~0.001
+= Sur l'arête : $2r + 2r_o = a = 2\sqrt2\,r$, donc $r_o = (\sqrt2 - 1)\,r \approx 0{,}414\,r$.
+```
+
+```exercice Compacité du CFC
+? Compacité d'un empilement CFC (deux décimales) ?
+reponse: 0.74 ~0.005
+= $C = \dfrac{4 \times \tfrac43\pi r^3}{a^3}$ avec $a = 2\sqrt2\,r$ : $C = \pi/(3\sqrt2) \approx 0{,}74$, la même que le HC.
 ```

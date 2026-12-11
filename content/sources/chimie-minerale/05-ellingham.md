@@ -51,6 +51,21 @@ Si (4) = a·(1) + b·(2), alors $\Delta_rG°_4 = a\,\Delta_rG°_1 + b\,\Delta_rG
 
 **Exemple.** $6MO + O_2 \to 2M_3O_4$ (2) et $2M + O_2 \to 2MO$ (1). Pour $\frac32M + O_2 \to \frac12M_3O_4$ (4) : (4) = ¾·(1) + ¼·(2), donc $\Delta_rG°_4 = \frac34\Delta_rG°_1 + \frac14\Delta_rG°_2$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. La partie B de l'examen BCG est un diagramme d'Ellingham d'un métal à trois oxydes : écrire les équilibres pour 1 mol de O₂, trouver la température où un oxyde intermédiaire se dismute, et combiner des réactions.
+
+```etapes
+Équilibrer :: toujours pour **1 mol de O₂**, c'est la convention du diagramme
+Droite :: $\Delta G° = \Delta H° - T\Delta S°$, pente $-\Delta S°$
+Intersection :: $T_i = (\Delta H°_1 - \Delta H°_2)/(\Delta S°_1 - \Delta S°_2)$
+Stabilité :: un oxyde intermédiaire n'est stable que du côté où sa droite permet les deux équilibres, sinon il se dismute
+```
+
+> [!astuce] Pour combiner, écris la réaction cherchée comme somme pondérée des réactions connues **avant** de toucher aux $\Delta G°$ : les mêmes coefficients s'appliquent ensuite aux $\Delta H°$, $\Delta S°$ et $\Delta G°$.
+
+> [!attention] Ce qui coûte des points : des $\Delta S°$ en J/K mélangés à des $\Delta H°$ en kJ, une réaction écrite pour 1 mol de métal au lieu de 1 mol de O₂, et le sens de la dismutation inversé.
+
 ## S'exercer
 
 ```exercice Application
@@ -106,8 +121,8 @@ Convention :: Toujours 1 mol de O₂.
 
 ? Une dismutation transforme :
 + un oxyde intermédiaire en un oxyde supérieur et un inférieur
-- un métal en gaz
-- un oxyde en métal seul
+- un métal en son oxyde le plus oxydé
+- un oxyde en métal seul, avec dégagement de O₂
 = Ex. 4MO → M + M₃O₄.
 
 ? Changement de pente sur une droite d'Ellingham :
@@ -124,8 +139,8 @@ Convention :: Toujours 1 mol de O₂.
 
 ? ΔG° < 0 signifie que la réaction est :
 + favorisée dans le sens direct
-- impossible
-- à l'équilibre
+- impossible dans le sens direct
+- à l'équilibre, sans évolution possible
 = K > 1.
 
 ? Le carbone réduit beaucoup d'oxydes à haute T car sa droite C/CO :
@@ -133,4 +148,18 @@ Convention :: Toujours 1 mol de O₂.
 - monte très vite
 - est horizontale
 = 2C + O₂ → 2CO : un gaz se forme, ΔS° > 0.
+```
+
+## Pour viser 18+
+
+```exercice Température d'inversion
+? $\Delta H° = -700$ kJ/mol et $\Delta S° = -200$ J/(mol·K). À quelle température $\Delta G°$ s'annule-t-il, en K ?
+reponse: 3500
+= $T = \Delta H° / \Delta S° = 700\,000 / 200 = 3500$ K. En dessous, $\Delta G° < 0$ et l'oxyde est stable.
+```
+
+```exercice Intersection de deux droites
+? Droite 1 : $\Delta H° = -1000$ kJ, $\Delta S° = -300$ J/K. Droite 2 : $\Delta H° = -800$ kJ, $\Delta S° = -150$ J/K. Température d'intersection, en K (arrondie à l'unité) ?
+reponse: 1333 ~1
+= $T_i = \dfrac{-1\,000\,000 + 800\,000}{-300 + 150} = \dfrac{-200\,000}{-150} \approx 1333$ K. Convertis tout en J avant de diviser.
 ```

@@ -72,6 +72,21 @@ $$2\,d_{hkl}\sin\theta = n\lambda$$
 
 **Exemple.** Réseau P, a = 3,98 Å, λ = 1,541 Å : $d_{100} = 3{,}98$ Å, $\sin\theta = \frac{1{,}541}{7{,}96}$, θ ≈ 11,2°, **2θ ≈ 22,3°**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. La diffraction tombe à la fin de la partie A de l'examen : réseau de Bravais, premier pic, distance $d$ et angle $2\theta$. Le comptage des nœuds sert dans toutes les questions de masse volumique.
+
+```etapes
+Réseau :: P, I ou F, d'après le nombre de motifs par maille ($Z$ = 1, 2 ou 4 en cubique)
+Premier pic :: P → (100), I → (110), F → (111) : ce sont les plus petits $h^2 + k^2 + l^2$ permis
+Distance :: $d_{hkl} = a / \sqrt{h^2 + k^2 + l^2}$
+Angle :: Bragg $2d\sin\theta = \lambda$, puis donner $2\theta$, qui est ce qu'on lit sur le diffractogramme
+```
+
+> [!astuce] Les règles d'extinction du cubique en une phrase : en I, $h + k + l$ pair ; en F, $h, k, l$ tous pairs ou tous impairs. Si ton premier pic en F est (100) ou (110), tu as oublié l'extinction.
+
+> [!attention] Ce qui coûte des points : donner $\theta$ au lieu de $2\theta$, mélanger pm, Å et cm dans un même calcul, et oublier de dire quel pic est le premier avant de calculer.
+
 ## S'exercer
 
 ```exercice Application
@@ -155,4 +170,18 @@ Premier pic en F :: (111).
 - un ensemble désordonné
 - un seul atome
 = Définition.
+```
+
+## Pour viser 18+
+
+```exercice Distance réticulaire
+? Réseau cubique de paramètre $a = 4{,}00$ Å : que vaut $d_{220}$, en Å (deux décimales) ?
+reponse: 1.41 ~0.01
+= $d = a/\sqrt{4 + 4 + 0} = 4/\sqrt8 \approx 1{,}41$ Å.
+```
+
+```exercice Premier pic du cuivre
+? Le cuivre est CFC avec $a = 3{,}61$ Å. Angle $2\theta$ du premier pic avec $\lambda = 1{,}541$ Å, en degrés (une décimale) ?
+reponse: 43.4 ~0.1
+= Premier pic (111) : $d = 3{,}61/\sqrt3 \approx 2{,}084$ Å, $\sin\theta = 1{,}541 / (2 \times 2{,}084)$, donc $2\theta \approx 43{,}4°$.
 ```

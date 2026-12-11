@@ -52,6 +52,21 @@ reponse: 6
 
 **Exemple (NaCl).** a = 564 pm, M = 58,44 g/mol, Z = 4 : $\rho = \frac{4\times58{,}44}{6{,}02\cdot10^{23}\times(5{,}64\cdot10^{-8})^3} \approx 2{,}16$ g/cm³.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. La partie A de l'examen BCG est entièrement sur ce chapitre : trouver $Z$ à partir de $\rho$ et $a$, en déduire la structure (CsCl, NaCl ou ZnS), la justifier par le rapport des rayons, puis passer à la diffraction.
+
+```etapes
+Calculer Z :: $Z = \rho\,a^3 N_A / M$, arrondi à l'entier (1 → CsCl, 4 → NaCl ou ZnS)
+Départager :: rapport $r^+/r^-$ : au-dessus de 0,732 coordinence 8, entre 0,414 et 0,732 coordinence 6, entre 0,225 et 0,414 coordinence 4
+Contact :: CsCl sur la grande diagonale, NaCl sur l'arête, ZnS sur le quart de la grande diagonale
+Conclure :: structure, coordinence et réseau de Bravais, avec une phrase de justification
+```
+
+> [!astuce] Le correcteur donne des points à la méthode même si les données sont incohérentes (c'est le cas dans l'examen BCG). Écris toujours les deux critères, $Z$ **et** le rapport des rayons, puis signale l'écart si les deux ne collent pas.
+
+> [!attention] Ce qui coûte des points : dire que CsCl est cubique centré (c'est un cubique **P** avec deux ions différents), et oublier que $Z$ compte des **groupements** AB, pas des ions.
+
 ## S'exercer
 
 ```exercice Application
@@ -135,4 +150,18 @@ Seuils de r⁺/r⁻ :: 0,225 ; 0,414 ; 0,732.
 - il n'a pas d'ion au centre
 - il est hexagonal
 = Réseau P avec un motif de deux ions.
+```
+
+## Pour viser 18+
+
+```exercice Masse volumique de NaCl
+? NaCl : $a = 5{,}64$ Å, $M = 58{,}44$ g/mol. Masse volumique, en g/cm³ (deux décimales) ?
+reponse: 2.16 ~0.02
+= $Z = 4$ groupements NaCl : $\rho = \dfrac{4 \times 58{,}44}{6{,}022\cdot10^{23} \times (5{,}64\cdot10^{-8})^3} \approx 2{,}16$ g/cm³.
+```
+
+```exercice Limite de la coordinence 8
+? Au-dessus de quelle valeur de $r^+/r^-$ attend-on la structure CsCl (trois décimales) ?
+reponse: 0.732 ~0.001
+= Contact sur la grande diagonale sans contact des anions sur l'arête : $r^+/r^- \geq \sqrt3 - 1 \approx 0{,}732$.
 ```

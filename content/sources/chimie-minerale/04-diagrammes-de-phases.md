@@ -56,6 +56,19 @@ $$\frac{m_1}{m_2} = \frac{x_2 - x_0}{x_0 - x_1}$$
 4. Au palier eutectique : le liquide restant cristallise en A + B à T constante (palier horizontal).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. Aucun des deux sujets reçus ne porte sur les diagrammes binaires : le chapitre reste au programme, mais il pèse moins que la cristallochimie et Ellingham. Quand il tombe, on attend la lecture d'un diagramme à eutectique, la variance et la règle des moments.
+
+```etapes
+Lire :: repérer liquidus, solidus, palier eutectique et domaines (liquide, solide + liquide, deux solides)
+Variance :: $v = c + 1 - \varphi$ à pression fixée
+Moments :: sur l'horizontale, fraction d'une phase = longueur du segment **opposé** sur longueur totale
+Refroidissement :: décrire la courbe : pente, rupture de pente au liquidus, palier à l'eutectique
+```
+
+> [!astuce] Pour la règle des moments, vérifie toujours que la phase la plus abondante est celle dont la composition est la **plus proche** du point global. Si c'est l'inverse, tu as pris le mauvais segment.
+
 ## S'exercer
 
 ```exercice Application
@@ -118,8 +131,8 @@ Règle des moments :: Chaque phase est proportionnelle au segment opposé.
 
 ? Un mélange de composition eutectique :
 + fond à température constante, comme un corps pur
-- ne fond jamais
-- fond sur un intervalle
+- ne fond jamais à pression atmosphérique
+- fond sur un intervalle de température, comme tout mélange
 = Palier unique.
 
 ? Pour un binaire à P fixée, la variance maximale est :
@@ -139,4 +152,12 @@ Règle des moments :: Chaque phase est proportionnelle au segment opposé.
 - deux températures
 - deux pressions
 = Conode.
+```
+
+## Pour viser 18+
+
+```exercice Fraction de liquide
+? Un mélange global $x_0 = 0{,}30$ est partagé entre du solide A pur ($x = 0$) et un liquide $x = 0{,}40$. Fraction de liquide ?
+reponse: 0.75 ~0.01
+= Segment opposé au liquide sur segment total : $(0{,}30 - 0)/(0{,}40 - 0) = 0{,}75$. Le liquide domine car sa composition est la plus proche de $x_0$.
 ```
