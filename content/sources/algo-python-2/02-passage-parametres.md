@@ -121,6 +121,21 @@ print(L, nom)
 
 > [!retenir] **Mutable + modifié sur place = visible dehors.** Tout le reste est invisible dehors.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Les QCM de type « que vaut L après l'appel ? » viennent presque tous de ce chapitre.
+
+```etapes
+Repérer :: le paramètre est-il mutable (liste, dict, set, dataclass) ou non (int, str, tuple) ?
+Modification sur place :: `L.append`, `L[0] = …`, `d[k] = …` : visible à l'extérieur
+Réaffectation :: `L = [0]` dans la fonction crée un nouveau nom local : l'original ne change pas
+Conclure :: écrire la valeur finale en justifiant par l'une des deux règles
+```
+
+> [!astuce] Retiens la phrase : « on modifie l'objet, ça se voit ; on réaffecte le nom, ça ne se voit pas ».
+
+> [!attention] Ce qui coûte des points : dire que Python passe « par valeur » ou « par adresse » sans nuance. Le prof attend « par affectation d'objet » (on passe une référence).
+
 ## S'exercer
 
 ```exercice Prédire l'affichage
@@ -165,8 +180,8 @@ Risque du passage par adresse :: Effets de bord : modifier les données par erre
 = La liste est modifiée sur place via sa référence.
 
 ? Comment le prof qualifie-t-il le passage des paramètres en Python ?
-- toujours par valeur
-- toujours par adresse
+- par valeur, avec une copie de chaque argument
+- par adresse, comme un pointeur en C
 + par affectation d'objet (valeur de référence)
 = Python passe une référence vers l'objet.
 
@@ -178,14 +193,14 @@ Risque du passage par adresse :: Effets de bord : modifier les données par erre
 
 ? Un inconvénient du passage par valeur ?
 + La copie de grosses structures coûte mémoire et temps
-- Il modifie les données par erreur
-- Il est imprévisible
+- Il modifie les données de l'appelant par erreur
+- Son résultat change d'un appel à l'autre
 = Copier coûte cher pour les grandes structures.
 
 ? Un inconvénient du passage par adresse ?
-- Il copie tout
+- Il copie toute la structure à chaque appel
 + Risque de modifier l'original par erreur (effet de bord)
-- Il est impossible en Python
+- Il ne fonctionne qu'avec des entiers
 = C'est le revers de son efficacité.
 
 ? `def f(L): L = [7]`, puis `A = [1]`, `f(A)`. Que vaut `A` ?
@@ -211,4 +226,18 @@ Risque du passage par adresse :: Effets de bord : modifier les données par erre
 + `-> None`
 - `-> int`
 = Sans `return`, la fonction renvoie `None` : c'est une procédure.
+```
+
+## Pour viser 18+
+
+```exercice Modifier sur place
+? `def ajoute(L): L.append(4)` puis `L = [1, 2, 3]` et `ajoute(L)`. Que vaut `len(L)` ?
+reponse: 4
+= `append` modifie l'objet liste lui-même, celui que l'appelant voit aussi.
+```
+
+```exercice Réaffecter
+? `def change(L): L = [0]` puis `L = [1, 2, 3]` et `change(L)`. Que vaut `len(L)` ?
+reponse: 3
+= `L = [0]` lie le nom local à une nouvelle liste ; la liste de l'appelant n'est pas touchée.
 ```

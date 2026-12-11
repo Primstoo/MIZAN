@@ -144,6 +144,21 @@ Ajoute 1 à la bonne clé :: `compte[x] = compte.get(x, 0) + 1` (get évite la K
 Résultat :: pour `L = ["a", "b", "a"]`, `compte = {'a': 2, 'b': 1}`
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Les QCM sur les méthodes (`remove` et `discard`, `pop` et `popitem`, `get`) sont des points faciles si tu connais le comportement exact de chacune.
+
+```etapes
+Liste :: ordonnée, modifiable, doublons permis
+Tuple :: ordonné, non modifiable, sert de clé de dictionnaire
+Ensemble :: sans ordre ni doublons, test d'appartenance rapide
+Dictionnaire :: paires clé-valeur, clés uniques, `get(k, défaut)` sans erreur
+```
+
+> [!astuce] Pour supprimer les doublons d'une liste en une ligne : `len(set(L))` compte les valeurs distinctes.
+
+> [!attention] Ce qui coûte des points : confondre `remove` (erreur si absent) et `discard` (rien si absent), et croire que `d[k]` renvoie None pour une clé absente (c'est `KeyError`).
+
 ## S'exercer
 
 ```exercice Manipuler les collections
@@ -244,4 +259,18 @@ Ensemble vide :: `set()` (car `{}` est un dictionnaire vide).
 - (10, 20)
 - 20
 = C'est le déballage d'un tuple.
+```
+
+## Pour viser 18+
+
+```exercice Valeurs distinctes
+? Que vaut `len(set([1, 2, 2, 3, 3, 3]))` ?
+reponse: 3
+= L'ensemble garde 1, 2 et 3, une seule fois chacun.
+```
+
+```exercice Mise à jour d'un dictionnaire
+? `d = {"a": 1, "b": 2}` puis `d["a"] += 5`. Que vaut `sum(d.values())` ?
+reponse: 8
+= `d["a"]` passe à 6, et 6 + 2 = 8.
 ```

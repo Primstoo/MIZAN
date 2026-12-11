@@ -168,6 +168,20 @@ La méthode du prof : coût d'un `Si` = 1 (le test) + le max des coûts des deux
 
 Correction du prof : CSi2 = 1 + max(2, 2) = 3 ; CSi1 = 1 + max(1, 3) = 4 ; boucle : log₂(n) tours de coût 3 + 4 + 3 = 10, plus 3, soit 10·ln(n)/ln(2) + 3 ; avec CS = 3 et CSi3 = 2, le total vaut **10·log₂(n) + 8**. La complexité est **logarithmique : O(log n)**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Le TD 6 est le modèle exact du problème de l'examen : la dataclass Produit, le tri, le programme principal, les deux sommes et le coût de la dichotomie.
+
+```etapes
+Q17-Q19 :: dataclass, saisie avec conversion (`float(input(...))`), affichage en f-string
+Q20 :: tri par sélection décroissant sur le champ `prix`
+Q21 :: programme principal qui enchaîne les appels dans l'ordre de l'énoncé
+Q22-Q23 :: même somme, en boucle puis en récursif, avec le cas de base
+Q24 :: coût d'une dichotomie, log2(n) comparaisons au pire
+```
+
+> [!astuce] Pour le coût de la dichotomie, compte les divisions par 2 : 1 000 éléments, c'est au plus 10 tours, car 2 puissance 10 = 1 024.
+
 ## S'exercer
 
 ```exercice Variantes de l'examen
@@ -231,6 +245,7 @@ Recherche dichotomique :: O(log n) : la zone est coupée en deux à chaque tour.
 ? `somme_recursive` est-elle terminale ?
 - oui
 + non
+- seulement si la liste est vide
 = L'addition `L[0] + …` se fait après l'appel.
 
 ? Complexité de la recherche dichotomique ?
@@ -256,4 +271,18 @@ Recherche dichotomique :: O(log n) : la zone est coupée en deux à chaque tour.
 + le minimum
 - le premier élément
 = Le plus petit restant va en position i.
+```
+
+## Pour viser 18+
+
+```exercice Coût de la dichotomie
+? Dans une liste triée de 1 000 éléments, combien de tours de boucle fait au plus une recherche dichotomique ?
+reponse: 10
+= La zone de recherche est divisée par 2 à chaque tour : il faut 10 tours au plus pour 1 000 éléments (vérifié en Python avec une valeur absente). Pour 1 024 éléments, c'est 11.
+```
+
+```exercice Somme récursive sur une liste
+? `def sr(L): return 0 if not L else L[0] + sr(L[1:])`. Combien d'appels de `sr` pour `sr([1, 2, 3, 4, 5])` ?
+reponse: 6
+= Un appel par élément plus l'appel sur la liste vide : 6 appels, et le résultat vaut 15.
 ```

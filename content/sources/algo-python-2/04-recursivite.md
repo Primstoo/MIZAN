@@ -97,6 +97,21 @@ Cas de base :: renvoie `acc`.
 
 > [!retenir] **Terminale** = rien après l'appel (`return f(...)`). **Non terminale** = une opération attend le retour (`return n + f(...)`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. La récursivité vaut 2 points à elle seule (Q23, somme récursive), et un QCM demande souvent si une fonction est terminale.
+
+```etapes
+Cas de base :: la valeur pour le plus petit cas (liste vide, n = 0), écrite en premier
+Appel plus petit :: `f(n - 1)` ou `f(L[1:])`, qui se rapproche du cas de base
+Combiner :: ce qu'on fait avec le résultat de l'appel (somme, produit)
+Terminale ? :: oui si l'appel récursif est la toute dernière action (`return f(n - 1, acc + n)`)
+```
+
+> [!astuce] Pour compter les appels, dessine l'arbre : une récursion simple sur n fait n + 1 appels (jusqu'au cas 0) ; Fibonacci naïf explose, car il recalcule les mêmes valeurs.
+
+> [!attention] Ce qui coûte des points : oublier le cas de base (récursion infinie), et croire que `return n + f(n - 1)` est terminale (l'addition vient après l'appel).
+
 ## S'exercer
 
 ```exercice Écrire des récursions
@@ -187,4 +202,18 @@ Sans cas de base :: RecursionError (pile dépassée).
 + non terminale
 - impossible
 = L'addition se fait après le retour de l'appel.
+```
+
+## Pour viser 18+
+
+```exercice Compter les appels
+? `def s(k): return 0 if k == 0 else k + s(k - 1)`. Combien d'appels de `s` en tout pour `s(4)` ?
+reponse: 5
+= s(4), s(3), s(2), s(1), s(0) : 5 appels, et le résultat vaut 10.
+```
+
+```exercice Fibonacci naïf
+? `def fib(k): return k if k < 2 else fib(k - 1) + fib(k - 2)`. Combien d'appels de `fib` en tout pour `fib(5)` ?
+reponse: 15
+= Les appels se répètent : fib(3) est calculé 2 fois, fib(2) 3 fois. Résultat vérifié en comptant les appels dans Python.
 ```

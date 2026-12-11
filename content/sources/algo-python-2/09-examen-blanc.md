@@ -157,6 +157,19 @@ n = n + 1 :: n devient 6 dans la fonction seulement (int immuable).
 Résultat :: `[1, 5] 5`.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le barème connu porte sur le problème : Q17 à Q20 valent 1 point chacune, Q21 à Q24 valent 2 points chacune. Les 16 QCM font le reste.
+
+```etapes
+D'abord les QCM :: 20 minutes au plus, sans rester bloqué
+Puis Q21 à Q24 :: ce sont elles qui rapportent le plus par question
+Puis Q17 à Q20 :: rapides si la dataclass est apprise par cœur
+Relire :: indentation, deux-points, `return`, conversion des `input`
+```
+
+> [!astuce] Sur papier, écris les blocs avec une indentation bien visible (4 carreaux). Un correcteur qui doute de ton indentation hésite à donner le point.
+
 ## S'exercer
 
 ```exercice Questions longues type examen
@@ -196,9 +209,9 @@ Nombre de chiffres de n, récursif :: `0 si n == 0, sinon 1 + chiffres(n // 10)`
 = int immuable : a ne change pas.
 
 ? `global` est nécessaire pour…
-- lire une variable globale
+- lire une variable globale dans une fonction
 + modifier une variable globale dans une fonction
-- créer une variable locale
+- créer une variable locale à la fonction
 = La lecture est possible sans `global`.
 
 ? Laquelle est une récursion terminale ?
@@ -260,4 +273,12 @@ Nombre de chiffres de n, récursif :: `0 si n == 0, sinon 1 + chiffres(n // 10)`
 + 9
 - (4, 9)
 = Déballage du tuple.
+```
+
+## Pour viser 18+
+
+```exercice Points du problème
+? Combien de points rapportent en tout les questions Q17 à Q24 ?
+reponse: 12
+= Q17 à Q20 : 4 × 1 = 4 points. Q21 à Q24 : 4 × 2 = 8 points. Total 12.
 ```

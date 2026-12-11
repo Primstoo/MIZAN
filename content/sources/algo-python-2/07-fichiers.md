@@ -161,6 +161,19 @@ except Exception as e:
 Le fichier n'a pas été trouvé.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Les fichiers tombent surtout en QCM : modes d'ouverture, position du curseur et exception levée.
+
+```etapes
+Ouvrir :: `with open(nom, "r")` (lire), `"w"` (écrase), `"a"` (ajoute à la fin)
+Curseur :: `read(n)` lit n caractères et avance ; `tell()` donne la position ; `seek(k)` y revient
+Erreurs :: fichier absent en lecture, `FileNotFoundError`, à capturer avec `try … except`
+Fermer :: `with` ferme seul, même en cas d'erreur
+```
+
+> [!astuce] `"w"` sur un fichier existant l'efface sans prévenir. En QCM, une question sur « le contenu après ouverture en w » attend presque toujours « vide ».
+
 ## S'exercer
 
 ```exercice Fichiers
@@ -253,4 +266,12 @@ csv.reader :: Renvoie chaque ligne comme une liste de chaînes.
 + en dernier
 - jamais
 = Les exceptions précises d'abord, la générale ensuite.
+```
+
+## Pour viser 18+
+
+```exercice Position du curseur
+? Un fichier contient `bonjour`. Après `f.read(4)`, que renvoie `f.tell()` ?
+reponse: 4
+= Le curseur a avancé de 4 caractères (sur un texte ASCII, la position vaut le nombre de caractères lus). Ensuite `f.seek(3)` puis `f.read(2)` donne `jo`.
 ```

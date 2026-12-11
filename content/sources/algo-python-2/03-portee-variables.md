@@ -96,6 +96,19 @@ modifiée par interne
 
 > [!retenir] `global` vise le script. `nonlocal` vise la fonction englobante **la plus proche**. `nonlocal` ne marche pas pour une variable globale (SyntaxError).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. La portée tombe en QCM et en « prédire l'affichage » : `global`, `nonlocal` et la variable locale qui masque une globale.
+
+```etapes
+Chercher le nom :: local, puis fonction englobante, puis global, puis intégré (règle LEGB)
+Lire ou modifier :: on peut lire une globale sans rien déclarer ; la modifier demande `global`
+Fonctions imbriquées :: modifier une variable de la fonction parente demande `nonlocal`
+Erreur typique :: `x += 1` sans `global` dans une fonction lève `UnboundLocalError`
+```
+
+> [!astuce] Dès qu'une fonction affecte un nom (`x = …`, `x += …`), ce nom devient local pour toute la fonction, même avant la ligne d'affectation.
+
 ## S'exercer
 
 ```exercice Qui modifie quoi ?
@@ -138,9 +151,9 @@ Affectation sans global :: Crée une locale du même nom ; la globale ne change 
 = `global x` pointe vers la variable du script.
 
 ? `nonlocal` sert…
-- à créer une globale
+- à créer une variable globale du module
 + à modifier une variable de la fonction englobante
-- à supprimer une variable
+- à supprimer une variable de la fonction
 = Il vise la portée parente la plus proche.
 
 ? `x = 1`, `def f(): x = 2`, `f()`, `print(x)` ?
@@ -175,8 +188,8 @@ Affectation sans global :: Crée une locale du même nom ; la globale ne change 
 
 ? Quand une variable locale est-elle détruite ?
 + à la fin de l'exécution de la fonction
-- à la fin du programme
-- jamais
+- à la fin du programme tout entier
+- jamais, elle reste en mémoire
 = Elle vit le temps de l'appel.
 
 ? `global x` dans une fonction, puis `x = 5`. Résultat ?
@@ -184,4 +197,12 @@ Affectation sans global :: Crée une locale du même nom ; la globale ne change 
 + la globale x vaut 5
 - une erreur
 = La globale est modifiée.
+```
+
+## Pour viser 18+
+
+```exercice Deux appels avec global
+? `x = 5`, puis `def g(): global x; x += 3`, puis `g()` et `g()`. Que vaut `x` ?
+reponse: 11
+= Chaque appel ajoute 3 à la globale : 5 + 3 + 3 = 11.
 ```

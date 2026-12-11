@@ -131,6 +131,21 @@ Point(x=1.5, y=2.5, z=0.0)
 | Enum | membres fixes | non |
 
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Q17 (définir une dataclass) revient à chaque examen blanc. Les QCM portent aussi sur `Enum` et `namedtuple`.
+
+```etapes
+Importer :: `from dataclasses import dataclass`
+Décorer :: `@dataclass` juste au-dessus de `class Produit:`
+Champs :: un par ligne, avec son type : `nom: str`, `prix: float`, `quantite: int`
+Utiliser :: `p = Produit("stylo", 2.5, 10)` puis `p.prix`
+```
+
+> [!astuce] Une dataclass se lit comme une fiche : un champ par ligne, typé. Si tu sais remplir une fiche, tu sais écrire Q17.
+
+> [!attention] Ce qui coûte des points : oublier `@dataclass` (la classe n'a plus de constructeur avec arguments) ou les annotations de type (les champs ne sont pas créés).
+
 ## S'exercer
 
 ```exercice Fiches et énumérations
@@ -219,4 +234,12 @@ Classe avec seulement des annotations, sans @dataclass :: Pas de `__init__` : `P
 + à limiter une variable à un ensemble fini de valeurs
 - à trier une liste
 = Elle rend explicites les choix possibles.
+```
+
+## Pour viser 18+
+
+```exercice Valeur d'un stock
+? Deux produits : prix 12,5 et quantité 2, puis prix 3 et quantité 4. Que vaut `sum(p.prix * p.quantite for p in P)` ?
+reponse: 37
+= 12,5 × 2 + 3 × 4 = 25 + 12 = 37 (Python affiche 37.0, car un prix est un float).
 ```
