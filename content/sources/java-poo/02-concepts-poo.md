@@ -145,6 +145,25 @@ Polymorphisme : à qui je parle ? :: À une Forme, sans savoir si c'est un Cercl
 
 > [!attention] Les relations entre classes (association, agrégation, composition) et le détail surcharge / redéfinition sont dans le chapitre suivant. Le code Java de l'héritage (`extends`, `super`) est au chapitre « L'héritage en Java ».
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** des définitions (objet, classe, instance, attribut, méthode, encapsulation, héritage, polymorphisme) et la question « Quels sont les trois piliers de la POO ? ». Souvent aussi : « Donnez un exemple d'objet avec son état et son comportement ».
+
+| Notion | La phrase à écrire | Exemple |
+|---|---|---|
+| Objet | état + comportement + identité | ma voiture : couleur rouge, elle roule |
+| Classe | le modèle commun d'un ensemble d'objets | la classe Voiture |
+| Instance | un objet créé à partir d'une classe | `new Voiture()` |
+| Encapsulation | cacher l'état, n'y accéder que par les méthodes | attributs `private`, méthodes `public` |
+| Héritage | une classe reprend et spécialise une autre | Etudiant hérite de Personne |
+| Polymorphisme | un même appel se comporte selon l'objet réel | `f.aire()` pour un Carré ou un Cercle |
+
+> [!astuce] **Les trois piliers en une phrase à retenir :** « J'**encapsule** mes données, j'**hérite** pour réutiliser, et le **polymorphisme** me laisse traiter des objets différents de la même façon. » Une phrase, trois mots-clés : tu ne peux pas en oublier un.
+
+> [!piege] Dire « une classe est un objet ». Non : la classe est le **moule**, l'objet est le **gâteau**. Une classe, beaucoup d'objets. Le correcteur retire les points sur cette confusion.
+
+**Pour aller plus loin :** on cite souvent l'**abstraction** comme quatrième pilier (ne garder que ce qui est utile du monde réel). Si la question dit « citez les piliers » sans nombre, la mentionner montre que tu as lu au-delà du cours.
+
 ## S'exercer
 
 ```exercice TD 1 · exercices 3 et 4
@@ -213,9 +232,9 @@ L'objet arrive-t-il avant la classe ? :: Non : on définit d'abord la classe (le
 = Deux objets de la même classe ont les mêmes attributs mais des états différents.
 
 ? Une classe est :
-+ un modèle d'objets ayant la même structure et les mêmes méthodes
-- un objet particulier
-- une variable globale
++ le modèle commun d'un ensemble d'objets
+- un objet particulier créé avec new
+- une variable globale du programme
 = La classe décrit ; l'objet existe.
 
 ? Comment appelle-t-on la création d'un objet à partir d'une classe ?
@@ -265,4 +284,15 @@ L'objet arrive-t-il avant la classe ? :: Non : on définit d'abord la classe (le
 + Rectangle
 - Cercle
 = Carré est sous Rectangle, lui-même sous Forme.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Un programme déclare une classe Etudiant, puis crée 30 étudiants avec `new Etudiant(...)`. Combien de classes Etudiant existe-t-il ?
+reponse: 1
+= **Une seule** classe : c'est le modèle. Les 30 étudiants sont 30 **objets** (instances) de cette classe.
+? Dans le même programme, combien d'objets Etudiant existent ?
+reponse: 30
+= **30**, un par `new`. Retenir : nombre d'objets = nombre de `new` exécutés.
 ```

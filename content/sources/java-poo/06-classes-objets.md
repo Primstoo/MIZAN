@@ -152,6 +152,24 @@ p3 | !objet n°2 | 11.0 | 2.0 | false
 
 > [!piege] Une référence désigne un objet, mais **une référence n'est pas un objet**. Plusieurs références peuvent désigner le même objet (alias), et une référence peut ne désigner aucun objet (`null`).
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** écrire une classe complète à partir d'un énoncé (TD 3 : `Complexe`, `Rationnel`, `Participant`). C'est souvent l'exercice le plus lourd du barème.
+
+```etapes La classe parfaite en 5 blocs
+Attributs privés :: `private double re, im;` L'encapsulation est notée.
+Constructeurs :: un avec paramètres, et un sans paramètre si l'énoncé en parle.
+Getters et setters :: seulement ceux dont l'énoncé a besoin ; un setter peut contrôler la valeur (dénominateur non nul).
+Méthodes métier :: `ajouter`, `multiplier`, `module`… Elles renvoient un **nouvel** objet quand le résultat est un objet.
+toString :: `public String toString()` pour afficher l'objet proprement. C'est ce que `println(objet)` appelle.
+```
+
+> [!astuce] **Le test rapide d'une méthode :** demande-toi « est-ce qu'elle a besoin d'un objet ? ». Si elle lit ou modifie des attributs, elle n'est **pas** `static`. Si elle ne travaille que sur ses paramètres (comme `UtilTab.somme`), elle peut l'être.
+
+> [!piege] Écrire `Complexe c; c.re = 1;` : la variable est déclarée mais **aucun objet** n'existe, c'est `null`. Il faut `Complexe c = new Complexe(1, 0);`. Et depuis une autre classe, `c.re` est refusé si `re` est `private`.
+
+**Erreurs qui coûtent des points :** attributs publics, `toString` sans `public`, comparer deux objets avec `==` au lieu d'`equals`, oublier le `return` d'une méthode métier.
+
 ## S'exercer
 
 ```exercice Compter et prédire
@@ -217,8 +235,8 @@ Comment un objet est-il identifié et manipulé ? :: Par sa référence.
 = L'objet n'existe qu'après un `new`.
 
 ? Après `p2 = p1;`, modifier l'objet via p2 :
-- ne change rien pour p1
-+ modifie aussi ce que voit p1, car c'est le même objet
+- ne change rien pour p1, qui garde sa copie
++ modifie aussi p1, car c'est le même objet
 - provoque une erreur de compilation
 = p2 est un alias de p1.
 
@@ -241,15 +259,15 @@ Comment un objet est-il identifié et manipulé ? :: Par sa référence.
 = On ne peut pas appliquer une méthode sur un objet non instancié.
 
 ? En Java, un attribut déclaré sans aucun mot-clé de visibilité est :
-- public
-- private
-+ accessible dans son paquetage (package-private)
+- public : visible depuis toutes les classes
+- private : visible dans sa classe seulement
++ visible dans son paquetage seulement
 = Les notes disent « public » : c'est une simplification inexacte.
 
 ? Dans la classe Point, `x += dx;` écrit dans la méthode `deplacer` est autorisé parce que :
-- x est une variable globale
-+ deplacer est une méthode de la classe, donc elle accède aux attributs privés
-- dx est public
+- x est une variable globale du programme
++ deplacer est une méthode de la classe Point
+- dx est un paramètre déclaré public
 = Les méthodes de la classe ont accès à ses attributs privés.
 
 ? Combien de références et d'objets ? `Point a = new Point(), b = new Point(), c = a;`
@@ -257,4 +275,18 @@ Comment un objet est-il identifié et manipulé ? :: Par sa référence.
 - 3 références, 3 objets
 + 3 références, 2 objets
 = Trois variables, mais seulement deux `new`.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `Point p1 = new Point(1, 2); Point p2 = p1; p2.x = 5;` (attribut `x` accessible). Que vaut `p1.x` ?
+reponse: 5
+= **5**. `p2 = p1` copie la référence, pas l'objet : il n'y a qu'un seul point, vu par deux variables. C'est un alias.
+? Combien d'objets Point existent après `Point a = new Point(0, 0); Point b = a; Point c = new Point(0, 0);` ?
+reponse: 2
+= **2**, un par `new`. `b` n'est qu'un deuxième nom pour l'objet de `a`. Et `a == c` vaut `false` : mêmes valeurs, mais deux objets différents.
+? Qu'affiche `System.out.println("java" == new String("java"));` ?
+reponse: false
+= **false**. `==` compare les adresses, et `new` crée toujours un nouvel objet. `"java".equals(new String("java"))` vaut `true` : pour comparer des contenus, c'est toujours `equals`.
 ```

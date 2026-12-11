@@ -423,6 +423,22 @@ Deux points à remarquer :
 > 2. **Division par un rationnel nul** : le commentaire dit « c doit être non nul », mais rien ne le vérifie.
 > 3. **Pas de simplification** : 10/8 reste 10/8.
 
+## Ce qui tombe à l'examen
+
+Les TD sont la meilleure prédiction de l'examen : un prof reprend presque toujours la **forme** de ses exercices de TD en changeant les données. Prépare-toi à trois familles.
+
+| Famille | Exemple du TD | Ce qu'on change à l'examen | Ce qui rapporte les points |
+|---|---|---|---|
+| Calcul avec conditions | facture, impôt | les seuils, les taux | les bornes exactes (`<` ou `<=`), un exemple chiffré vérifié |
+| Suite et boucle | Fibonacci, Syracuse | les premiers termes, la formule | le bon type de boucle, l'initialisation |
+| Classe complète | Complexe, Rationnel | une autre entité (Fraction, Vecteur) | attributs privés, constructeurs, `toString`, méthodes qui renvoient un nouvel objet |
+
+> [!astuce] **Le réflexe qui distingue la copie à 18 :** après ton code, écris **une ligne de test à la main** : « Avec 120 kWh : 100 × 0,6 + 20 × 0,9 = 78 DH HT, soit 85,8 DH TTC. » Le correcteur voit que ton programme est juste sans le lancer, et tu détectes toi-même tes erreurs de bornes.
+
+> [!piege] Les corrigés de TD fournis contiennent des erreurs (facture par tranches, calcul des parts de l'impôt). Si l'examen reprend ces exercices, écris la version juste, et si l'énoncé est ambigu, **dis en une ligne quelle lecture tu choisis** : « Je facture chaque kWh au prix de sa tranche. »
+
+**Gestion du temps :** les calculs avec conditions et les suites sont rapides et sûrs ; fais-les d'abord. La classe complète est longue : commence-la avec tes 5 blocs (attributs, constructeurs, accesseurs, méthodes, `toString`) même si tu n'as pas le temps de tout finir, chaque bloc rapporte ses points.
+
 ## S'exercer
 
 ```exercice À refaire sans regarder
@@ -499,9 +515,9 @@ Que fait r1.Addition(r2).Affiche() ? :: Addition renvoie un Rationnel, sur leque
 = U2 = 11, U3 = 4 + 11 = 15.
 
 ? Pourquoi la suite de Syracuse est-elle programmée avec un `while` ?
-- Parce que `for` n'existe pas en Java
-+ Parce qu'on ne connaît pas à l'avance le nombre de tours
-- Parce que `while` est plus rapide
+- Parce que `for` ne sait pas tester une parité
++ Parce que le nombre de tours est inconnu
+- Parce que `while` s'exécute plus vite
 = On s'arrête quand U vaut 1, sans savoir quand cela arrivera.
 
 ? Syracuse pour P = 6 : pour quel n obtient-on Un = 1 ?
@@ -535,14 +551,32 @@ Que fait r1.Addition(r2).Affiche() ? :: Addition renvoie un Rationnel, sur leque
 = (1 × 4 + 2 × 3) / (2 × 4). La classe ne simplifie pas les fractions.
 
 ? Avec la classe Rationnel du TD, que se passe-t-il pour `new Rationnel(1, 0)` ?
-- Le programme s'arrête
-+ « Erreur » est affiché, mais l'objet est créé avec 0 / 0
-- L'objet vaut 1 / 1
+- Le programme s'arrête sur une exception
++ « Erreur » s'affiche, l'objet vaut 0 / 0
+- L'objet est créé et vaut 1 / 1
 = Le constructeur affiche le message sans empêcher la création de l'objet.
 
 ? Pourquoi écrit-on `new Rationnel(0, 1)` et pas `new Rationnel()` dans `Addition` ?
-- Par habitude
-+ Parce que la classe n'a pas de constructeur sans paramètre
+- Par simple habitude d'écriture
++ La classe n'a pas de constructeur sans paramètre
 - Parce que 0/1 est le résultat attendu
 = Dès qu'un constructeur est écrit, le constructeur par défaut n'existe plus.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Que vaut 5! (factorielle de 5) ?
+reponse: 120
+= **120** = 1 × 2 × 3 × 4 × 5. Avec un `int`, le résultat devient faux à partir de 13! : utilise un `long` si l'énoncé demande de grandes valeurs.
+? Avec la facturation **par tranches** du TD (0,6 DH jusqu'à 100 kWh, 0,9 DH de 100 à 150, taxe 10 %), combien coûte une consommation de 120 kWh, TTC ?
+reponse: 85.8|85,8~0.05
+indice: 100 kWh à 0,6, puis 20 kWh à 0,9, puis la taxe.
+= 100 × 0,6 = 60 ; 20 × 0,9 = 18 ; HT = 78 DH ; TTC = 78 × 1,1 = **85,8 DH**. Le corrigé fourni (un seul tarif pour toute la consommation) donnerait 118,8 DH.
+? Suite du TD : U0 = 7, U1 = 4, Un = Un-1 + Un-2. Que vaut U4 ?
+reponse: 26
+= U2 = 11, U3 = 15, U4 = 11 + 15 = **26**.
+? Suite de Syracuse avec P = 7 : quel est le plus petit n tel que Un = 1 ?
+reponse: 16
+= **16** : 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1. Avec P = 6, on y arrive à n = 8. Vérifié par exécution.
 ```

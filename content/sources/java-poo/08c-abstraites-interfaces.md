@@ -205,6 +205,25 @@ System.out.println(Banque.TAUX * 1000);
 
 > [!retenir] Les classes partagent **du code et un état** ? Classe abstraite. Elles partagent seulement **une capacité**, même si elles n'ont rien d'autre en commun (un avion et un canard volent) ? Interface.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** « Différence entre classe abstraite et interface ? » (question de cours), et un petit exercice : une classe abstraite `Forme` avec `abstract double aire();` et deux classes filles.
+
+| Question du correcteur | Classe abstraite | Interface |
+|---|---|---|
+| Mot-clé | `abstract class` | `interface` |
+| Attributs | oui, de tout type | seulement des constantes (`public static final`) |
+| Constructeur | oui (appelé par `super`) | non |
+| Méthodes avec du code | oui | non dans le cours (Java 8 permet `default`) |
+| Combien par classe | une seule (`extends`) | plusieurs (`implements A, B`) |
+| Instanciable avec new | non | non |
+
+> [!astuce] **La phrase qui départage :** « Une classe abstraite dit ce qu'un objet **est** (un Carré **est** une Forme) ; une interface dit ce qu'il **sait faire** (un Carré **est** Comparable). » Écris-la telle quelle en conclusion : elle montre que tu as compris, pas seulement appris.
+
+> [!prof] Le cours présente les interfaces sans méthodes `default` ni `static` (ajoutées en Java 8). À l'examen, réponds avec la règle du cours (« une interface ne contient que des méthodes abstraites et des constantes »), et ajoute en une ligne « depuis Java 8, on peut aussi y mettre des méthodes `default` » si tu as le temps : c'est un bonus, pas une contradiction.
+
+> [!piege] Oublier d'implémenter **toutes** les méthodes abstraites dans la classe fille : elle doit alors être déclarée `abstract` elle aussi, sinon le code ne compile pas.
+
 ## S'exercer
 
 ```exercice Abstraites et interfaces
@@ -254,9 +273,9 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 = Une classe abstraite ne s'instancie pas.
 
 ? Une méthode abstraite :
-+ n'a pas de corps et se termine par un point-virgule
-- a un corps vide `{ }`
-- doit être statique
++ n'a pas de corps : elle finit par `;`
+- a un corps vide écrit `{ }`
+- doit obligatoirement être statique
 = `abstract void emettreSon();`
 
 ? Une classe avec une seule méthode abstraite :
@@ -267,7 +286,7 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 
 ? Une classe abstraite peut-elle contenir des méthodes avec du code ?
 + Oui, comme `manger()` dans Animal
-- Non, jamais
+- Non, ses méthodes sont abstraites
 - Seulement si elles sont statiques
 = Elle mélange méthodes abstraites et concrètes.
 
@@ -286,7 +305,7 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 ? Une classe Java peut implémenter :
 - une seule interface
 + plusieurs interfaces
-- aucune si elle a déjà une super-classe
+- une interface, et seulement sans `extends`
 = `class Canard extends Animal implements Volant, Nageur`.
 
 ? Quel en-tête est correct ?
@@ -296,9 +315,9 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 = `extends` d'abord (une seule classe), puis `implements`.
 
 ? Une interface a-t-elle un constructeur ?
-- Oui, toujours
+- Oui, comme une classe
 + Non
-- Seulement si elle a des constantes
+- Oui, si elle a des constantes
 = Elle ne s'instancie pas.
 
 ? On oublie `public` devant une méthode qui implémente une méthode d'interface :
@@ -318,4 +337,15 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 - ne compile pas
 - crée 3 objets Animal
 = Le tableau contient des références, pas des objets.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `abstract class Forme { abstract double aire(); }` et `class Carre extends Forme { double c; Carre(double c) { this.c = c; } double aire() { return c * c; } }`. Qu'affiche `Forme f = new Carre(3); System.out.println(f.aire());` ?
+reponse: 9.0
+= **9.0** : la méthode de Carre s'exécute (polymorphisme), et un `double` s'affiche avec `.0`. Écrire 9 seul serait faux sur une question « qu'affiche ».
+? `interface Oiseau { int AILES = 2; }` Que vaut `Oiseau.AILES` ?
+reponse: 2
+= **2**. Un attribut d'interface est automatiquement `public static final` : une constante, accessible par le nom de l'interface.
 ```

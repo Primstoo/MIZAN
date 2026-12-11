@@ -212,6 +212,18 @@ Le Cercle ne touche jamais directement aux coordonnées : il **envoie un message
 
 > [!attention] Dans les notes, le constructeur est écrit `Cercle(double r, double x, double y)` et l'attribut `private float Rayon`. Affecter un `double` à un `float` **ne compile pas** en Java (« possible lossy conversion from double to float »). Ici, `rayon` est déclaré `double` pour que le programme compile. Les noms ont aussi été mis en minuscules (`rayon`, `centre`), selon l'usage en Java.
 
+## Ce qui tombe à l'examen
+
+**Probable :** un compteur d'objets avec un attribut `static` (« combien d'instances ont été créées ? »), la question « peut-on utiliser `this` dans une méthode statique ? », et une classe qui contient un objet membre (un `Cercle` qui a un `Point` comme centre).
+
+> [!retenir] **Ce que `static` change, en trois lignes :** un attribut `static` existe en **un seul exemplaire** pour toute la classe ; une méthode `static` s'appelle par le nom de la classe (`Math.sqrt`, `UtilTab.somme`) ; une méthode `static` n'a **pas de `this`**, donc elle ne peut pas lire directement un attribut d'instance.
+
+> [!astuce] **Le compteur d'instances en 2 lignes, à connaître par cœur :** `private static int nb = 0;` dans la classe, et `nb++;` dans **chaque** constructeur. Si un constructeur appelle l'autre avec `this(...)`, mets `nb++` dans un seul des deux, sinon tu comptes deux fois.
+
+> [!piege] Avec un objet membre, oublier le `new` : un `Cercle` dont l'attribut `centre` n'a jamais reçu `new Point(...)` lève une `NullPointerException` au premier `centre.getX()`.
+
+**Méthode de rédaction :** quand on te demande « pourquoi `main` est-il `static` ? », réponds : parce que la JVM l'appelle **avant** qu'aucun objet n'existe. Une phrase, et tu as les points.
+
 ## S'exercer
 
 ```exercice Paramètre objet, static, objet membre
@@ -331,4 +343,15 @@ private protège-t-il l'objet ou la classe ? :: La classe : une méthode de Poin
 + Parce qu'il faut soustraire X avec X et Y avec Y
 - Parce que `pt` est privé
 = La bonne formule : (pt.x − this.x)² + (pt.y − this.y)².
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Une classe a `static int nb = 0;` et `nb++` dans son constructeur. On crée trois objets `a`, `b`, `c`. Que vaut `a.nb` ?
+reponse: 3
+= **3**. Il n'y a qu'un seul `nb`, partagé par tous les objets : `a.nb`, `b.nb` et `NomClasse.nb` donnent la même valeur. Écrire `NomClasse.nb` est la forme propre.
+? Une méthode `static void inc(int v) { v++; }` est appelée avec `int x = 1; inc(x);`. Que vaut `x` ?
+reponse: 1
+= **1**. Un `int` est passé **par valeur** : la méthode modifie sa propre copie. Comparer avec le tableau du chapitre 5, où la modification se voit.
 ```

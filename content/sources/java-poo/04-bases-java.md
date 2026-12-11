@@ -286,6 +286,24 @@ Factorielle de n =120
 
 > [!piege] Avec un `int`, la factorielle **déborde** à partir de 13 : le programme affiche `1932053504` pour 13!, alors que la vraie valeur est `6227020800`. Aucun message d'erreur. Avec un `long`, le résultat est juste (vérifié par exécution).
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** une question « Qu'affiche ce programme ? » sur quelques lignes (division entière, `%`, `++`, concaténation avec `+`, `switch` sans `break`), et un petit programme à écrire avec une boucle et un `Scanner`.
+
+```etapes Répondre à « qu'affiche ce programme ? » sans erreur
+Fais un tableau de variables :: une colonne par variable, une ligne par instruction exécutée. Ne calcule jamais de tête sur plus de deux lignes.
+Repère les types :: `int / int` donne un `int` (on coupe vers zéro) ; dès qu'un `double` entre, le résultat est `double`.
+Lis les `+` de gauche à droite :: tant qu'aucune chaîne n'est apparue, c'est une addition ; dès qu'il y a une chaîne, tout devient concaténation.
+Suis le `switch` jusqu'au `break` :: on entre au bon `case`, puis on exécute tout ce qui suit jusqu'au premier `break`.
+Écris la sortie exacte :: espaces et retours à la ligne compris (`print` ou `println`).
+```
+
+> [!astuce] **Le réflexe du signe :** en Java, `%` garde le signe du **premier** nombre. `-7 % 3` vaut `-1` et `7 % -3` vaut `1`. Et `/` tronque vers zéro : `-7 / 2` vaut `-3`, pas `-4`. Deux pièges que les correcteurs adorent.
+
+> [!astuce] **Le moyen mnémotechnique de `++` :** `i++` = « **utilise**, puis ajoute » ; `++i` = « **ajoute**, puis utilise ». Avec `i = 5`, `j = i++ + ++i` donne 5 + 7 = **12**, et `i` finit à 7.
+
+**Erreurs qui coûtent des points :** oublier `import java.util.Scanner;`, comparer des chaînes avec `==`, oublier le `break` dans un `switch` quand l'énoncé veut un seul cas, écrire `3.5` pour `7 / 2`.
+
 ## S'exercer
 
 ```exercice Prédire la sortie
@@ -379,9 +397,9 @@ Booléens en Java :: true et false, en minuscules.
 = La condition est testée après le corps.
 
 ? Dans un `switch` sans aucun `break`, si on entre au `case 2` :
-- seul le `case 2` s'exécute
-+ le `case 2` et tous les cas suivants s'exécutent
-- rien ne s'exécute
+- seul le `case 2` s'exécute, puis on sort
++ le `case 2` puis tous les cas suivants
+- rien ne s'exécute, faute de `break`
 = Le `break` sert justement à sortir du bloc.
 
 ? Quel est l'opérateur du ET logique ?
@@ -403,8 +421,28 @@ Booléens en Java :: true et false, en minuscules.
 = 5 + 3 = 8, puis 8 + 1 = 9.
 
 ? Laquelle de ces déclarations est correcte en Java ?
-- boolean b = True;
+- boolean b = 1;
 + boolean b = true;
-- bool b = 1;
+- bool b = true;
 = Les booléens s'écrivent en minuscules, et le type s'appelle `boolean`.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Que vaut `7 / 2` en Java ?
+reponse: 3
+= **3**. Deux `int` donnent une division entière. Pour obtenir 3.5, il faut qu'un des deux soit un `double` : `7 / 2.0`.
+? Que vaut `-7 % 3` en Java ?
+reponse: -1
+= **-1**. Le reste prend le signe du premier nombre. Vérifié par exécution.
+? Qu'affiche `System.out.println("x" + 1 + 2);` ?
+reponse: x12
+= **x12**. On lit de gauche à droite : `"x" + 1` donne la chaîne `"x1"`, puis `"x1" + 2` donne `"x12"`. À l'inverse, `1 + 2 + "x"` affiche `3x`.
+? Avec `int i = 5; int j = i++ + ++i;`, que vaut `j` ?
+reponse: 12
+= **12**. `i++` utilise 5 puis `i` passe à 6 ; `++i` fait passer `i` à 7 et utilise 7. Donc 5 + 7 = 12, et `i` vaut 7.
+? `int k = 2; switch (k) { case 1: System.out.print("un"); case 2: System.out.print("deux"); case 3: System.out.print("trois"); break; default: System.out.print("autre"); }` Qu'affiche ce code ?
+reponse: deuxtrois
+= **deuxtrois**. On entre au `case 2`, et sans `break` on continue dans le `case 3` jusqu'au `break`. C'est le piège du `switch` le plus fréquent à l'examen.
 ```

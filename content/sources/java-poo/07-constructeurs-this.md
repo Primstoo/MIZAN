@@ -196,6 +196,18 @@ Le solde négatif est refusé : l'objet reste dans un état correct. Avec un att
 
 > [!prof] Dans le TD 3, la classe `Complexe` n'a **pas de constructeur** : on crée l'objet avec `new Complexe()` (constructeur par défaut), puis on le remplit avec les setters. La classe `Rationnel`, elle, a un constructeur à deux paramètres. Les deux styles sont à connaître.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** écrire les constructeurs d'une classe (dont un qui en appelle un autre avec `this(...)`), et une question de cours « À quoi sert `this` ? » ou « Qu'est-ce que le constructeur par défaut ? ».
+
+> [!retenir] **Les 3 usages de `this` à citer :** distinguer l'attribut du paramètre (`this.x = x`), appeler un autre constructeur de la même classe (`this(0, 0)`, obligatoirement en **première** ligne), et passer l'objet courant à une autre méthode (`liste.add(this)`).
+
+> [!astuce] **Le piège du constructeur par défaut, en une phrase :** Java le fournit **seulement si tu n'écris aucun constructeur**. Dès que tu écris `Point(int x, int y)`, l'appel `new Point()` ne compile plus, sauf si tu écris aussi `Point()`.
+
+> [!piege] Écrire `void Point(int x, int y)`. Avec un type de retour, ce n'est plus un constructeur mais une méthode ordinaire qui porte le nom de la classe : le code compile, mais l'objet n'est jamais initialisé.
+
+**Méthode de rédaction :** commence par le constructeur le plus complet, puis écris les autres en une ligne avec `this(...)`. Le correcteur y voit que tu évites la duplication, et tu gagnes du temps.
+
 ## S'exercer
 
 ```exercice Constructeurs et this
@@ -256,15 +268,15 @@ Quand le constructeur s'exécute-t-il ? :: Au moment du new, une seule fois par 
 = Il s'exécute au moment du `new`.
 
 ? Une classe peut-elle avoir plusieurs constructeurs ?
-- Non, un seul
-+ Oui, s'ils ont des paramètres différents
-- Oui, mais seulement deux
+- Non, un seul par classe
++ Oui, avec des paramètres différents
+- Oui, mais deux au maximum
 = Le constructeur peut être surchargé.
 
 ? Si on n'écrit aucun constructeur dans une classe :
-- on ne peut pas créer d'objet
-+ le compilateur crée un constructeur par défaut sans paramètres
-- la classe ne compile pas
+- on ne peut créer aucun objet de cette classe
++ Java fournit un constructeur sans paramètre
+- la classe refuse de compiler
 = C'est ce qui se passe pour la classe Complexe du TD 3.
 
 ? La classe Point a un seul constructeur : `Point(double x, double y)`. Que donne `new Point()` ?
@@ -302,4 +314,15 @@ Quand le constructeur s'exécute-t-il ? :: Au moment du new, une seule fois par 
 + Au moment du `new`
 - À la fin du programme
 = Une fois par objet créé.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `class P { int x; P() { this(5); System.out.print(1); } P(int v) { x = v; System.out.print(2); } }` Qu'affiche `new P();` ?
+reponse: 21
+= **21**. `P()` appelle d'abord `P(5)` (première ligne), qui affiche 2, puis on revient dans `P()` qui affiche 1. Et `x` vaut 5. Vérifié par exécution.
+? Dans le même exemple, que vaut `x` après `new P()` ?
+reponse: 5
+= **5**, donné par `this(5)`. C'est tout l'intérêt de `this(...)` : une seule ligne d'initialisation pour tous les constructeurs.
 ```

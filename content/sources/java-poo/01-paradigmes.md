@@ -110,6 +110,20 @@ La conclusion à écrire :: La **réutilisation** et la **modularité** sont les
 
 En POO, le logiciel est fait de **composants autonomes**, les « objets », qui disposent de ressources et de moyens d'interaction entre eux.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen du Pr Mouncif n'a encore été vu sur ToumaiLearn. Ce qui suit vient de ses séances et de ses TD : le TD 1 est fait uniquement de questions de cours, et c'est le meilleur indice de ce qui sera demandé.
+
+**Quasi sûr (2 à 4 points faciles) :** « Définissez un paradigme de programmation », « Citez les étapes du cycle de vie d'un logiciel », « Citez et définissez les qualités d'un logiciel », « Quelle différence entre programmation structurée et orientée objet ? ».
+
+> [!astuce] **Un moyen mnémotechnique pour les 6 qualités :** pense à un logiciel que tu vas **vendre**. Il doit faire ce qu'on demande (**validité**), résister aux erreurs (**robustesse**), évoluer (**extensibilité**), resservir (**réutilisabilité**), marcher avec d'autres (**compatibilité**) et ne pas gaspiller (**efficience**). Récite-les dans cet ordre, toujours le même : tu n'en oublieras aucune.
+
+> [!retenir] **Structure d'une réponse de cours qui prend tous les points :** le mot exact + une phrase de définition + un exemple d'une ligne. « Robustesse : le logiciel fonctionne même dans des conditions anormales. Exemple : il affiche un message au lieu de planter si l'utilisateur tape une lettre au lieu d'un nombre. »
+
+**La comparaison qui revient :** en programmation structurée, on découpe le **traitement** en fonctions et les données circulent entre elles ; en POO, on découpe le **problème** en objets qui regroupent leurs données et leurs traitements. Conséquence à écrire : la POO facilite la réutilisation et l'évolution, parce qu'un changement reste à l'intérieur d'une classe.
+
+**Erreurs qui coûtent des points :** confondre efficience (ressources utilisées) et validité (le bon résultat) ; donner les étapes du cycle de vie dans le désordre ; réciter une liste sans aucune définition.
+
 ## S'exercer
 
 ```exercice TD 1 · exercices 1 et 2
@@ -159,9 +173,9 @@ Les 2 objectifs qui ont mené à la POO :: La réutilisation et la modularité.
 
 ```qcm
 ? Qu'est-ce qu'un paradigme de programmation ?
-- Un langage de programmation particulier
-+ Une manière de programmer basée sur un ensemble de principes ou une théorie
-- Un logiciel qui traduit le code en binaire
+- Un langage de programmation précis, comme Java ou C
++ Une manière de programmer fondée sur des principes
+- Un logiciel qui traduit le code source en binaire
 = C, Java ou HTML sont des langages ; le paradigme est la façon de penser le programme.
 
 ? Quel langage illustre la programmation procédurale dans le cours ?
@@ -201,9 +215,9 @@ Les 2 objectifs qui ont mené à la POO :: La réutilisation et la modularité.
 = Portabilité : exploiter le même logiciel sur d'autres machines ou implémentations.
 
 ? L'efficience d'un logiciel concerne :
-+ le temps d'exécution et la taille mémoire
-- le nombre de développeurs
-- la beauté de l'interface
++ le temps d'exécution et la mémoire utilisée
+- le nombre de développeurs dans l'équipe
+- la clarté et la beauté de l'interface
 = C'est la définition donnée dans le cours.
 
 ? Complète l'équation de Wirth : Algorithmes + … = Programmes.
@@ -223,4 +237,15 @@ Les 2 objectifs qui ont mené à la POO :: La réutilisation et la modularité.
 + La réutilisation et la modularité
 - La portabilité et l'efficience
 = La POO est le paradigme qui les réalise le mieux.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Combien d'étapes compte le cycle de vie d'un logiciel vu en cours ?
+reponse: 7
+= **7** étapes, de l'analyse des besoins à la maintenance. À l'examen, on attend les noms **dans l'ordre** : c'est ce qui rapporte les points.
+? Combien de qualités d'un logiciel le cours cite-t-il ?
+reponse: 6
+= **6** : validité, robustesse, extensibilité, réutilisabilité, compatibilité, efficience. La POO améliore surtout l'extensibilité et la réutilisabilité.
 ```

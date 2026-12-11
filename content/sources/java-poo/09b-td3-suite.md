@@ -183,6 +183,22 @@ Total :: 30 + 75 = 105 €.
 
 > [!prof] L'énoncé demande « une méthode Montant qui calcule, pour un Participant donné en argument, le montant ». On a donc une méthode `montant(Participant p)` dans TabPart, qui délègue à `p.montant()`. Écrire le calcul directement dans TabPart serait juste aussi, mais le ranger dans Participant respecte l'encapsulation : c'est lui qui connaît ses choix.
 
+## Ce qui tombe à l'examen
+
+**Probable :** une classe utilitaire à méthodes `static` (comme `UtilTab`) et une classe qui gère un tableau d'objets (comme `TabPart`) : ajouter, chercher, afficher, compter.
+
+```etapes Une classe qui gère un tableau d'objets
+Deux attributs :: le tableau (`Participant[] tab`) et le nombre de cases remplies (`int nb`). Le compteur est la clé de tout l'exercice.
+Constructeur :: `tab = new Participant[max]; nb = 0;`
+Ajouter :: vérifier `nb < tab.length`, puis `tab[nb] = p; nb++;`
+Parcourir :: `for (int i = 0; i < nb; i++)`, jusqu'à `nb` et **pas** jusqu'à `tab.length` : les cases au-delà sont `null`.
+Chercher :: comparer les chaînes avec `equals`, renvoyer l'objet trouvé ou `null`.
+```
+
+> [!astuce] **Le piège qui fait planter 1 copie sur 2 :** boucler jusqu'à `tab.length` au lieu de `nb`. Les cases vides sont `null`, et le premier `tab[i].getNom()` sur une case vide lève une `NullPointerException`. Retiens : « je parcours ce que j'ai **rempli**, pas ce que j'ai **réservé** ».
+
+> [!retenir] Une méthode utilitaire (`genere`, `somme`, `affiche`) est `static` et reçoit le tableau en paramètre. Une méthode qui travaille sur **le** tableau d'un objet (`ajouter`, `chercher` dans `TabPart`) n'est pas `static`.
+
 ## S'exercer
 
 ```exercice TD 3, exercices 3 et 4
@@ -282,4 +298,18 @@ Rôle de TabPart :: Contenir le tableau de Participant et répondre aux question
 + Il connaît ses propres choix : encapsulation
 - Pour pouvoir le rendre statique
 = TabPart lui délègue le calcul.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `UtilTab.genere(n)` renvoie un tableau de n cases où la case i vaut 2i + 1. Que vaut la dernière case de `genere(4)` ?
+reponse: 7
+= Le tableau est `[1, 3, 5, 7]` : la dernière case (indice 3) vaut 2 × 3 + 1 = **7**.
+? Que renvoie `UtilTab.somme(UtilTab.genere(4))` ?
+reponse: 16
+= 1 + 3 + 5 + 7 = **16**. Astuce : la somme des n premiers nombres impairs vaut toujours n², ici 4² = 16. C'est un excellent moyen de vérifier ton code.
+? Un `TabPart` créé avec une capacité de 10 contient 3 participants. Combien de tours doit faire la boucle d'affichage ?
+reponse: 3
+= **3** : on parcourt jusqu'à `nb` (3), pas jusqu'à `tab.length` (10). Les 7 autres cases sont `null`.
 ```

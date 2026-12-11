@@ -95,6 +95,14 @@ public class Point {
 J-3 : QCM des chapitres 1 à 3 + flashcards -> J-2 : QCM des chapitres 4 à 8, refaire les TD 2 et 3 sur papier -> J-1 : examen blanc sans rien regarder
 ```
 
+## Ce qui tombe à l'examen
+
+> [!attention] Aucun sujet d'examen ni barème du Pr Mouncif n'a encore été vu sur ToumaiLearn. L'examen blanc ci-dessous suit la forme probable, déduite des TD : questions de cours (TD 1), programmes à écrire (TD 2), classes à concevoir (TD 3). Format supposé : 1 h 30, sans document.
+
+**Ordre de traitement conseillé :** 1) les questions de cours (rapides, sûres), 2) les « qu'affiche ? », 3) les petits programmes, 4) la classe complète. Garde 10 minutes à la fin pour relire les points-virgules, les accolades et les `return`.
+
+> [!astuce] **Sur papier, le compilateur, c'est toi.** Avant de rendre, relis chaque classe en cherchant 4 choses : un `;` en fin d'instruction, `public` devant `toString`, un `return` dans chaque méthode non `void`, et `equals` (pas `==`) pour les chaînes.
+
 ## S'exercer
 
 ```exercice Comme à l'écrit
@@ -184,9 +192,9 @@ Les 4 pièges du module :: "texte" + 2 + 3 concatène ; 7 / 2 vaut 3 ; x = x san
 = Un seul `new`.
 
 ? Un constructeur :
-- a toujours le type de retour void
-+ porte le nom de la classe et n'a pas de type de retour
-- doit s'appeler `init`
+- a le type de retour void, comme une méthode
++ porte le nom de la classe, sans type de retour
+- doit s'appeler `init` pour être reconnu
 = Et il peut être surchargé.
 
 ? Dans un setter `public void setX(double x)`, quelle instruction est correcte ?
@@ -218,4 +226,44 @@ Les 4 pièges du module :: "texte" + 2 + 3 concatène ; 7 / 2 vaut 3 ; x = x san
 - Deux
 - Autant qu'on veut
 = Pas d'héritage multiple de classes.
+```
+
+## Examen blanc rédigé (1 h 30, sans document)
+
+> [!prof] Format supposé, à ajuster dès qu'un vrai sujet du Pr Mouncif est connu. Chronomètre-toi : 1 h 30, sans document, puis corrige-toi avec le barème.
+
+**Exercice 1 · Questions de cours (5 points).** a) Citez et définissez les trois piliers de la POO. b) Différence entre surcharge et redéfinition, avec un exemple. c) Différence entre classe abstraite et interface (trois différences).
+
+**Exercice 2 · Qu'affiche ce code ? (4 points).** a) `System.out.println(7 / 2 + "" + 7 % 3);` b) `int[] t = {4, 5}; int[] u = t; u[1] = 8; System.out.println(t[1]);` c) Avec `C extends B extends A` où chaque constructeur affiche sa lettre : `new C();` d) `Forme f = new Carre(2); System.out.println(f.aire());` (aire d'un carré de côté c : c × c, en `double`).
+
+**Exercice 3 · Programme (4 points).** Écrire un programme qui lit un entier P au clavier et affiche le nombre d'étapes pour que la suite de Syracuse partant de P atteigne 1.
+
+**Exercice 4 · Classe (7 points).** Écrire une classe `Fraction` (numérateur, dénominateur entiers) : attributs privés, constructeur qui refuse un dénominateur nul (il met alors 1), méthode `multiplier(Fraction f)` qui renvoie une **nouvelle** fraction, méthode `toString` qui renvoie « a/b », et un attribut statique qui compte les fractions créées.
+
+| Exercice | Points | Ce qui est noté |
+|---|---|---|
+| 1 | 5 | définition exacte + exemple pour chaque notion |
+| 2 | 4 | 1 point par affichage exact |
+| 3 | 4 | lecture Scanner (1), boucle while (1), test de parité (1), compteur et affichage (1) |
+| 4 | 7 | encapsulation (1), constructeur et contrôle (2), multiplier (2), toString (1), compteur static (1) |
+
+```exercice Corrigé de l'examen blanc
+? Exercice 2 a : qu'affiche `System.out.println(7 / 2 + "" + 7 % 3);` ?
+reponse: 31
+= `7 / 2` vaut 3 (division entière), `""` transforme la suite en chaîne, `7 % 3` vaut 1 : on affiche **31**.
+? Exercice 2 b : que vaut `t[1]` ?
+reponse: 8
+= **8** : `u` et `t` désignent le même tableau.
+? Exercice 2 c : qu'affiche `new C();` ?
+reponse: ABC
+= **ABC** : on construit de la mère vers la fille.
+? Exercice 2 d : qu'affiche `f.aire()` pour un carré de côté 2 ?
+reponse: 4.0
+= **4.0** : la méthode de Carre s'exécute, et le résultat est un `double`.
+? Exercice 3 : combien d'étapes pour P = 6 ?
+reponse: 8
+= **8** : 6, 3, 10, 5, 16, 8, 4, 2, 1. Le programme attendu : `Scanner sc = new Scanner(System.in); int u = sc.nextInt(); int n = 0; while (u != 1) { if (u % 2 == 0) u = u / 2; else u = 3 * u + 1; n++; } System.out.println(n);`
+? Exercice 4 : on crée `new Fraction(1, 2)` et `new Fraction(3, 4)`, puis on appelle `multiplier`. Combien de fractions le compteur statique a-t-il comptées ?
+reponse: 3
+= **3** : les deux fractions créées, plus la **nouvelle** fraction renvoyée par `multiplier` (qui fait un `new`). Le résultat s'affiche « 3/8 ». Squelette attendu : `private int num, den; private static int nb = 0;` ; constructeur `Fraction(int n, int d) { num = n; den = (d == 0) ? 1 : d; nb++; }` ; `public Fraction multiplier(Fraction f) { return new Fraction(num * f.num, den * f.den); }` ; `public String toString() { return num + "/" + den; }`.
 ```

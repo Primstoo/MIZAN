@@ -182,6 +182,23 @@ A == B :: Même référence : `true`.
 
 > [!retenir] En Java, pour les tableaux et les objets, `=` copie la **référence** et `==` compare les **références**, pas le contenu.
 
+## Ce qui tombe à l'examen
+
+**Probable :** déclarer et remplir un tableau, calculer une somme, un maximum ou une moyenne, et une question piège sur `B = A`. Au TD 3, la classe `UtilTab` regroupe exactement ces méthodes.
+
+```etapes Écrire une méthode sur un tableau qui prend tous les points
+Signature :: `static int somme(int[] t)` : le tableau en paramètre, le résultat en retour.
+Initialise le résultat :: 0 pour une somme ; `t[0]` (et pas 0) pour un maximum, sinon le max d'un tableau de négatifs serait faux.
+Boucle avec length :: `for (int i = 0; i < t.length; i++)`, jamais un nombre écrit en dur.
+Retourne :: `return` après la boucle, pas dedans.
+```
+
+> [!astuce] **Le réflexe des bornes :** un tableau de taille n va de l'indice **0** à **n - 1**. Si ta boucle s'écrit avec `<=`, c'est presque sûrement une `ArrayIndexOutOfBoundsException`. Écris toujours `i < t.length`.
+
+> [!retenir] `t.length` sans parenthèses (c'est un attribut du tableau), `s.length()` avec parenthèses (c'est une méthode de `String`), `liste.size()` pour une `ArrayList`. Trois façons, trois syntaxes : le correcteur les vérifie.
+
+**Pour aller plus loin :** pour une vraie copie, `int[] b = a.clone();` ou `Arrays.copyOf(a, a.length)`. Et `Arrays.toString(t)` affiche un tableau lisiblement au lieu de `[I@1b6d3586`.
+
 ## S'exercer
 
 ```exercice Tableaux
@@ -276,8 +293,8 @@ Que compare == entre deux tableaux ? :: Les références, pas le contenu.
 = Deux tableaux distincts : `==` compare les références.
 
 ? Les éléments d'un tableau peuvent être :
-- seulement des entiers
-- seulement des types primitifs
+- des entiers, et rien d'autre
+- des types primitifs, mais pas des objets
 + des types primitifs ou des objets
 = Tous du même type, mais ce type peut être une classe.
 
@@ -286,4 +303,18 @@ Que compare == entre deux tableaux ? :: Les références, pas le contenu.
 + 14
 - 7
 = L'indice 1 désigne la deuxième case.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `int[] t = {1, 2, 3}; int[] u = t; u[0] = 9;` Que vaut `t[0]` ?
+reponse: 9
+= **9**. `u = t` ne copie pas le tableau : `u` et `t` désignent le **même** tableau en mémoire. Modifier `u[0]`, c'est modifier `t[0]`.
+? `int[][] m = new int[3][4];` Que vaut `m.length` ?
+reponse: 3
+= **3**. `m` est un tableau de 3 lignes ; chaque ligne `m[i]` est un tableau de 4 cases, donc `m[0].length` vaut 4.
+? Une méthode `static void incT(int[] t) { t[0]++; }` est appelée sur `int[] a = {1};`. Que vaut `a[0]` après `incT(a)` ?
+reponse: 2
+= **2**. La méthode reçoit une copie de la **référence**, qui pointe vers le même tableau : la modification se voit dehors. Avec un simple `int`, elle ne se verrait pas.
 ```

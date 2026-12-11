@@ -269,6 +269,18 @@ Conclure après la boucle :: si trouve est encore false, aucun compte ne corresp
 
 > [!prof] Dans le corrigé du cours, le numéro est lu avec `Scanner sc = new Scanner(System.in); String num = sc.nextLine();`. Ici on l'a fixé à « C004 » pour pouvoir montrer la vraie sortie. Avec « C009 », le programme affiche « Compte introuvable ! ».
 
+## Ce qui tombe à l'examen
+
+**Probable :** créer un tableau d'objets (l'exercice des comptes), parcourir une `ArrayList`, et une question courte sur `enum` ou sur un paramètre `int... t`.
+
+> [!retenir] **Le tableau d'objets en trois temps, que le correcteur vérifie un par un :** 1) `Compte[] tab;` (déclarer), 2) `tab = new Compte[3];` (réserver 3 **références**, toutes à `null`), 3) `tab[i] = new Compte(...);` pour chaque case. Oublier le 3e temps, c'est une `NullPointerException` assurée.
+
+> [!astuce] **ArrayList : les 5 méthodes qui suffisent pour l'examen :** `add(x)`, `add(i, x)`, `get(i)`, `remove(i)`, `size()`. Et `ArrayList<Integer>`, jamais `ArrayList<int>` : une collection ne contient que des objets.
+
+> [!astuce] **enum en une ligne :** `enum Jour { LUNDI, MARDI, ... }`. `Jour.values()` donne le tableau de toutes les valeurs, `j.ordinal()` la position en partant de **0**, `j.name()` le nom.
+
+**Erreurs qui coûtent des points :** `tab.length()` au lieu de `tab.length`, `liste.length` au lieu de `liste.size()`, mettre le paramètre `int... t` ailleurs qu'en **dernière** position.
+
 ## S'exercer
 
 ```exercice Paquetages, tableaux d'objets, ArrayList
@@ -385,4 +397,21 @@ Comparer deux String :: s1.equals(s2), pas ==.
 + "B"
 - null
 = Les éléments se décalent après une suppression.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `ArrayList<String> l = new ArrayList<>(); l.add("a"); l.add("b"); l.add("c"); l.remove(0); l.add(0, "z");` Que vaut `l.size()` ?
+reponse: 3
+= **3** : trois ajouts, un retrait, un ajout. La liste vaut `[z, b, c]`.
+? Dans la même liste, que renvoie `l.get(1)` ?
+reponse: b
+= **b**. Après `remove(0)`, la liste est `[b, c]` ; `add(0, "z")` insère au début et décale le reste : `[z, b, c]`. L'indice 1 est donc b.
+? `enum Jour { LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE }` Que vaut `Jour.MERCREDI.ordinal()` ?
+reponse: 2
+= **2** : la numérotation commence à 0 (LUNDI = 0, MARDI = 1, MERCREDI = 2).
+? `static int somme(int... t)` additionne ses arguments. Que vaut `somme(1, 2, 3)` ?
+reponse: 6
+= **6**. Les arguments arrivent dans un tableau `t`. Et `somme()` sans argument est permis : `t` est un tableau vide, et la somme vaut 0.
 ```

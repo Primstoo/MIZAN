@@ -248,6 +248,23 @@ Nombre total de livres : 3
 
 > [!attention] Deux erreurs dans le corrigé de la diapo. Le commentaire dit « **Surcharge** de la méthode afficherDetails() » : c'est une **redéfinition** (même signature, dans la sous-classe). Et `Import java.util.ArrayList;` avec un I majuscule ne compile pas : le mot-clé est `import`.
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** une hiérarchie à écrire (l'exercice de la bibliothèque : `Document`, `Livre`, `Revue`), avec `extends`, `super(...)` et une méthode redéfinie, puis une question « qu'affiche ce code ? » sur le polymorphisme.
+
+```etapes Écrire une classe fille sans perdre de points
+extends :: `class Livre extends Document`.
+Attributs propres seulement :: ne recopie pas les attributs de la mère.
+Constructeur :: première ligne `super(titre, annee);`, puis les attributs propres.
+Redéfinition :: `@Override public String toString() { return super.toString() + " auteur : " + auteur; }` On réutilise la mère avec `super.`.
+```
+
+> [!astuce] **Prédire un affichage polymorphe en 2 questions :** 1) Le compilateur accepte-t-il l'appel ? Regarde le type de la **variable**. 2) Quelle version s'exécute ? Regarde le type de l'**objet** (ce qui suit `new`). Variable pour compiler, objet pour exécuter.
+
+> [!retenir] **L'ordre des constructeurs :** de la mère vers la fille, toujours. Avec `C extends B extends A`, `new C()` exécute A, puis B, puis C. Si la mère n'a pas de constructeur sans paramètre, la fille **doit** appeler `super(...)` explicitement, sinon le code ne compile pas.
+
+**Erreurs qui coûtent des points :** mettre `super(...)` ailleurs qu'en première ligne, réécrire les attributs de la mère, accéder à un attribut `private` de la mère depuis la fille (utiliser `protected` ou un getter).
+
 ## S'exercer
 
 ```exercice Héritage en Java
@@ -363,4 +380,15 @@ Généralisation / spécialisation :: Vers le haut : abstraction (généraliser)
 + une redéfinition
 - une méthode statique
 = Même signature dans la sous-classe : redéfinition.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? `class A { A() { System.out.print("A"); } }`, `class B extends A { B() { System.out.print("B"); } }`, `class C extends B { C() { System.out.print("C"); } }`. Qu'affiche `new C();` ?
+reponse: ABC
+= **ABC**. Chaque constructeur appelle d'abord (implicitement) `super()` : on construit la partie A, puis B, puis C. Vérifié par exécution.
+? `A x = new B();` où B redéfinit `salut()` pour afficher « b » (A affiche « a »). Qu'affiche `x.salut();` ?
+reponse: b
+= **b**. La variable est de type A, mais l'objet est un B : c'est la version de B qui s'exécute. C'est la liaison dynamique.
 ```

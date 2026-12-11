@@ -187,6 +187,22 @@ Lis les deux dernières lignes : une Étudiante **est une** Personne (`true`), m
 
 > [!attention] Ce programme est un **ajout de ToumaiLearn** pour montrer les deux mécanismes en vrai. Le cours n'a donné que la syntaxe `extends` et les définitions. Les mots `super`, `protected` et `@Override` sont expliqués au chapitre « L'héritage en Java ».
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** « Quelle relation entre ces deux classes ? » (association, agrégation, composition, héritage) avec un exemple à justifier, et la question **surcharge ou redéfinition ?** sur un petit code.
+
+```etapes Identifier une relation sans hésiter
+Lis la phrase en français :: « est un » → héritage ; « a un » ou « contient » → agrégation ou composition ; « utilise » ou « connaît » → association.
+Pour « a un », pose la question de la survie :: si le tout disparaît, la partie disparaît-elle aussi ? Oui → composition (Maison et Pièce). Non → agrégation (Équipe et Joueur).
+Écris ta justification :: « Composition, car une pièce n'existe pas sans sa maison. » La justification vaut la moitié des points.
+```
+
+> [!astuce] **Surcharge ou redéfinition, le test en 2 secondes :** regarde la **liste des paramètres**. Différente → surcharge (choisie à la compilation). Identique, dans une classe fille → redéfinition (choisie à l'exécution, selon l'objet réel). Moyen mnémotechnique : sur**charge** = on **charge** la classe de plusieurs versions ; re**définition** = la fille **redéfinit** ce que la mère faisait.
+
+> [!piege] Changer seulement le **type de retour** ne fait ni une surcharge ni une redéfinition valide : c'est une erreur de compilation. La surcharge exige des paramètres différents.
+
+**Pour aller plus loin :** l'annotation `@Override` au-dessus d'une méthode redéfinie fait vérifier par le compilateur que tu redéfinis vraiment quelque chose. Si tu te trompes de paramètres, il refuse de compiler au lieu de créer une surcharge par accident.
+
 ## S'exercer
 
 ```exercice TD 1 · exercices 5 et 6
@@ -314,8 +330,20 @@ Que teste instanceof ? :: Si un objet a été créé à partir d'une classe (ou 
 = La spécialisation va dans l'autre sens : de la mère vers la fille.
 
 ? Lequel de ces intérêts n'est PAS un intérêt de l'héritage cité dans le cours ?
-- La réutilisation
-- La redéfinition
+- La réutilisation du code existant
+- La redéfinition de méthodes
 + L'accélération de la compilation
 = Les trois intérêts : réutilisation, spécialisation ou enrichissement, redéfinition.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? Une classe A déclare `void f(int x)` qui affiche « i » et `void f(double x)` qui affiche « d ». Qu'affiche `new A().f('c');` ?
+reponse: i
+indice: Un `char` se convertit automatiquement vers le type numérique le plus proche qui convient.
+= **i**. Il n'y a pas de `f(char)` : Java élargit le `char` vers `int` (le plus proche) plutôt que vers `double`. C'est de la **surcharge** : le choix se fait à la compilation, d'après le type de l'argument. Vérifié par exécution.
+? `class A { void salut() { System.out.print("a"); } }` et `class B extends A { void salut() { System.out.print("b"); } }`. Qu'affiche `A x = new B(); x.salut();` ?
+reponse: b
+= **b**. C'est une **redéfinition** : Java appelle la méthode de l'objet réel (un B), pas celle du type de la variable (A). C'est le polymorphisme.
 ```
