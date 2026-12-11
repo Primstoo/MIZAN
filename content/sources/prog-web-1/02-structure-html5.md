@@ -81,12 +81,12 @@ HTML (*HyperText Markup Language*) est un langage de **balisage** inventé par T
 ```
 
 ```etapes Ce que fait chaque ligne
-<!DOCTYPE html> :: Préambule (pas une balise) : annonce au navigateur un document HTML5. Avant HTML5, il citait une DTD ; en HTML5 il est simplifié et insensible à la casse.
-<html lang="fr"> :: La **racine** du document. `lang` précise la langue.
-<head> :: L'**en-tête** : propriétés globales, non affichées dans la page (titre, encodage, styles, scripts).
-<meta charset="utf-8"> :: L'encodage des caractères. Une seule déclaration par document. Sans lui, les accents peuvent s'afficher en « Ã© ».
-<title> :: Le titre affiché par le navigateur, dans l'onglet.
-<body> :: Le **corps** : tout le contenu visible.
+`<!DOCTYPE html>` :: Préambule (pas une balise) : annonce au navigateur un document HTML5. Avant HTML5, il citait une DTD ; en HTML5 il est simplifié et insensible à la casse.
+`<html lang="fr">` :: La **racine** du document. `lang` précise la langue.
+`<head>` :: L'**en-tête** : propriétés globales, non affichées dans la page (titre, encodage, styles, scripts).
+`<meta charset="utf-8">` :: L'encodage des caractères. Une seule déclaration par document. Sans lui, les accents peuvent s'afficher en « Ã© ».
+`<title>` :: Le titre affiché par le navigateur, dans l'onglet.
+`<body>` :: Le **corps** : tout le contenu visible.
 ```
 
 > [!prof] Le prof demande d'**indenter** le code avec Tab : chaque niveau d'imbrication décale d'un cran.
@@ -148,6 +148,21 @@ HTML5 donne des **noms** aux grandes zones de la page. Le code devient lisible d
 
 > [!attention] Une diapo dit que les grandes zones sont « l'entête header, la navigation, la zone principale **aside**, le pied de page ». C'est une erreur : `aside` est le contenu **secondaire**. La zone principale est `<main>` (vue au TP 2) ou une `section`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. La structure revient partout : chaque question HTML de l'examen blanc commence par un squelette juste, et le TD 3 (page CV) se note sur le découpage en zones.
+
+```etapes
+Squelette :: `<!DOCTYPE html>`, `html lang="fr"`, `head` (meta charset, title, link), `body`, dans cet ordre
+Zones :: header (titre, menu dans nav), main (sections et articles), aside (à côté), footer (bas de page)
+Fermeture :: fermer chaque balise dans l'ordre inverse de l'ouverture, sauf les balises orphelines (meta, link, img, br, input)
+Relecture :: vérifier que rien de visible n'est dans le head et que rien d'invisible n'est dans le body
+```
+
+> [!astuce] Pour choisir entre `section` et `article`, demande-toi : « ce bloc a-t-il un sens tout seul, sorti de la page ? » Oui → `article` (un billet, une fiche). Non → `section` (une partie de la page, avec un titre).
+
+> [!attention] Ce qui coûte des points : un `<title>` dans le body, un `meta` mélangé avec `link` (erreur du corrigé du TD 3), des balises croisées comme `<p><strong>…</p></strong>`, et le doctype oublié.
+
 ## S'exercer
 
 ```exercice Écrire du HTML
@@ -196,9 +211,9 @@ Syntaxe d'un commentaire HTML ? :: <!-- commentaire -->
 - entre les deux balises
 = `<a href="...">` : jamais dans `</a>`.
 ? `<!DOCTYPE html>` est…
-- une balise de contenu affichée
+- une balise de contenu affichée en haut de la page
 + un préambule qui indique au navigateur le type de document
-- une feuille de style
+- une feuille de style par défaut fournie par le navigateur
 = Ce n'est pas un tag HTML à part entière.
 ? Quelle balise est la racine du document ?
 - `<head>`
@@ -206,9 +221,9 @@ Syntaxe d'un commentaire HTML ? :: <!-- commentaire -->
 + `<html>`
 = `<html>` contient `<head>` et `<body>`.
 ? Que contient `<head>` ?
-- le contenu visible
+- le contenu visible de la page : titres, textes et images
 + le titre, l'encodage, les liens vers les styles
-- uniquement le menu
+- le menu de navigation et le logo du site
 = Le head décrit le document ; le body l'affiche.
 ? Où s'affiche le contenu de `<title>` ?
 - en gros en haut de la page
@@ -235,4 +250,24 @@ Syntaxe d'un commentaire HTML ? :: <!-- commentaire -->
 + `lang`
 - `language`
 = `<html lang="fr">`. `charset` est un attribut de `<meta>`.
+```
+
+## Pour viser 18+
+
+```exercice Enfants de html
+? Combien d'éléments enfants directs la balise `<html>` d'un document HTML5 valide a-t-elle ?
+reponse: 2
+= `<head>` et `<body>`. Tout le reste est rangé dans l'un des deux (vérifié avec un analyseur HTML).
+```
+
+```exercice Compter les attributs
+? Combien d'attributs dans `<img src="a.png" alt="logo" width="200" height="80">` ?
+reponse: 4
+= `src`, `alt`, `width` et `height`. `img` est le nom de la balise, pas un attribut.
+```
+
+```exercice Zones sémantiques
+? Dans `<header><h1>x</h1><nav>…</nav></header><main><article>a</article><article>b</article><aside>c</aside></main><footer>f</footer>`, combien d'éléments parmi header, nav, main, section, article, aside et footer ?
+reponse: 7
+= header, nav, main, deux article, aside, footer : 7. Le `h1` n'est pas une zone, c'est un titre.
 ```

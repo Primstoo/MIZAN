@@ -51,14 +51,14 @@ function analyser(slug) {
           if (!lignes[0]?.startsWith("?")) continue;
           const [nid, q] = tag(lignes[0].slice(1).trim());
           const n = nid ? N(nid) : def; if (!n) continue;
-          const opts = lignes.filter((l) => /^[+-] /.test(l)).map((l) => ({ bon: l[0] === "+", t: brut(l.slice(2)) }));
+          const opts = lignes.filter((l) => /^[+-] /.test(l)).map((l) => ({ bon: l[0] === "+", t: brut(l.slice(2)), src: l.slice(2).trim() }));
           if (!opts.some((o) => o.bon)) continue;
           n.qcm++; qcmTot++;
           const bon = opts.find((o) => o.bon), autres = opts.filter((o) => !o.bon);
           const lMax = Math.max(...autres.map((o) => o.t.length));
           if (bon.t.length > lMax * 1.5 && bon.t.length - lMax > 15) { plusLongue++; alertes.push(`${f} · réponse nettement plus longue : « ${brut(q).slice(0, 70)} »`); }
           if (autres.length && autres.every((o) => ABSOLU.test(o.t)) && !ABSOLU.test(bon.t)) alertes.push(`${f} · mots absolus seulement dans les fausses : « ${brut(q).slice(0, 70)} »`);
-          if (new Set(opts.map((o) => o.t.toLowerCase())).size < opts.length) alertes.push(`${f} · options en double : « ${brut(q).slice(0, 70)} »`);
+          if (new Set(opts.map((o) => o.src.toLowerCase())).size < opts.length) alertes.push(`${f} · options en double : « ${brut(q).slice(0, 70)} »`);
           if (opts.length < 3) alertes.push(`${f} · moins de 3 options : « ${brut(q).slice(0, 70)} »`);
           if (autres.some((o) => RENVOI.test(o.t)) && !RENVOI.test(bon.t)) alertes.push(`${f} · « Toutes / Aucune » piège facile (jamais la bonne) : « ${brut(q).slice(0, 70)} »`);
         }

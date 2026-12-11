@@ -161,6 +161,21 @@ plusieurs options à la fois *input type="checkbox"
 
 > [!attention] La diapo écrit `enctype="multipart/formdata"` (le tiret a disparu à l'extraction ou dans la diapo). La valeur exacte est **`multipart/form-data`**. Sans elle, le fichier n'est pas transmis.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le formulaire est la question HTML la plus lourde : 4 points sur 20 dans l'examen blanc, et les exercices 1 et 2 du TD en sont. Le correcteur regarde surtout ce qui fait marcher l'envoi.
+
+```etapes
+Balise form :: `method` (get ou post) et `action` (le programme qui traite, souvent un .php)
+Chaque champ :: un `name` (sinon rien n'est envoyé), un `id` relié au `label for`
+Choix :: radio avec **le même** `name` pour un choix unique, checkbox avec des `name` différents, liste avec `select` et `option value`
+Fin :: un bouton `submit`, et `enctype="multipart/form-data"` dès qu'il y a un `type="file"`
+```
+
+> [!astuce] Pour choisir la méthode : **POST** dès qu'il y a un mot de passe, un fichier ou beaucoup de texte (rien dans l'URL), **GET** pour une recherche qu'on veut pouvoir mettre en favori. Justifie toujours ton choix en une phrase, c'est souvent noté.
+
+> [!attention] Ce qui coûte des points : des `name` oubliés (erreur du corrigé du TD 1), des radios avec des `name` différents (on peut alors tout cocher), `action` vide sans le dire, et un champ fichier sans `enctype`.
+
 ## S'exercer
 
 ```exercice Écrire des formulaires
@@ -211,9 +226,9 @@ Regrouper des options d'un select ? :: optgroup label="..."
 - PUT
 = Avec GET on voit `?nom=valeur` dans l'adresse.
 ? L'attribut `action` contient…
-- le type d'envoi
+- le type d'envoi des données, get ou post
 + l'adresse du programme qui traite les données
-- le nom du formulaire
+- le nom du formulaire affiché à l'utilisateur
 = Souvent une page PHP, comme `traitement.php`.
 ? Un champ sans `name`…
 - est obligatoire
@@ -255,4 +270,18 @@ Regrouper des options d'un select ? :: optgroup label="..."
 - `multipart/formdata`
 + `multipart/form-data`
 = Avec le tiret : la version des diapos est fautive.
+```
+
+## Pour viser 18+
+
+```exercice Ce qui part vraiment
+? Un formulaire contient : deux champs texte avec `name`, un champ texte sans `name`, un champ `tel` avec `name` mais `disabled`, trois cases à cocher avec des `name` différents dont deux cochées, et un bouton `submit` sans `name`. Combien de paires nom=valeur sont envoyées ?
+reponse: 4
+= Les 2 champs nommés + les 2 cases cochées. Le champ sans `name`, le champ `disabled`, la case non cochée et le bouton sans `name` ne partent pas (vérifié avec FormData).
+```
+
+```exercice Radios et groupes
+? Un formulaire a trois boutons radio `name="niveau"` et deux boutons radio `name="mode"`. Combien de boutons peuvent être cochés en même temps, au maximum ?
+reponse: 2
+= Un seul par groupe de même `name`, et il y a 2 groupes. Avec cinq `name` différents, on pourrait en cocher 5, c'est le bug classique.
 ```

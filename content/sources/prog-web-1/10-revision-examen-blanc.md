@@ -135,6 +135,21 @@ reponse: 300
 = Vert (l'id est le plus spécifique), puis bleu (la classe bat la balise).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Si le vrai sujet ressemble au TD, attends-toi au même trio que l'examen blanc : questions de cours (environ 6 points), HTML (environ 7 points), CSS (environ 7 points).
+
+```etapes
+Lire le sujet :: repérer les questions de cours rapides et les faire en premier (10 minutes)
+HTML :: le formulaire puis le tableau, squelette d'abord, `name` partout
+CSS :: une consigne = une déclaration, puis les calculs (boîte, priorité)
+Relire :: 10 minutes à la fin pour les unités, les fermetures et les `name`
+```
+
+> [!astuce] Répartis ton temps au barème : sur 1 h 30 et 20 points, compte environ 4 minutes par point. Un calcul de boîte à 1,5 point ne mérite pas plus de 6 minutes.
+
+> [!attention] Ce qui coûte des points sur toute la copie : du code illisible (aère et indente même à la main), des balises obsolètes présentées comme correctes, et une réponse sans justification quand la question dit « pourquoi ».
+
 ## S'exercer
 
 ```exercice Pièges de dernière minute
@@ -208,4 +223,18 @@ Zone principale d'une page HTML5 ? :: main (ou section), pas aside.
 + une cellule de moins
 - deux cellules de moins
 = La 1re colonne y est déjà occupée.
+```
+
+## Pour viser 18+
+
+```exercice Code de succès
+? Quel code de statut accompagne une réponse HTTP réussie ?
+reponse: 200
+= `HTTP/1.1 200 OK`. À ne pas confondre avec 404 (introuvable) ni 500 (erreur du serveur).
+```
+
+```exercice Calcul complet
+? `width: 400px; padding: 15px; border: 3px solid; margin: 20px auto;` Largeur occupée bordure comprise, en px ?
+reponse: 436
+= 400 + 2 × 15 + 2 × 3 = 436 px. `margin: 20px auto` centre la boîte horizontalement, les marges latérales ne changent pas ce calcul.
 ```

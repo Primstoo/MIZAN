@@ -84,7 +84,7 @@ h1 { color: red; }      /* h1 sera rouge : cette règle vient après */
 
 ```etapes Qui gagne ? (ordre de prise en compte selon le cours)
 1. Feuille externe :: lue en premier.
-2. Style interne (<style> du head) :: écrase l'externe s'il est placé après le `<link>`.
+2. Style interne (`<style>` du head) :: écrase l'externe s'il est placé après le `<link>`.
 3. Style en ligne (attribut style) :: écrase les deux : il est le plus proche de l'élément.
 ```
 
@@ -138,6 +138,21 @@ input[type=text] { border: 1px solid red; }  /* utilisé dans le TD */
 
 > [!piege] `div p` (avec **espace**) = les `p` **dans** un `div`. `div, p` (avec **virgule**) = les `div` **et** les `p`. Une virgule de plus change tout.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le CSS se note comme au TD 2 : un tableau de consignes à traduire en règles. Et une question de priorité (« quelle couleur s'affiche ? ») tombe presque sûrement.
+
+```etapes
+Sélecteur :: balise (`p`), classe (`.info`), id (`#a1`), descendant (`div p`), enfant (`div > p`), attribut (`input[type=text]`)
+Consigne :: une consigne = une propriété: valeur, avec son unité et ses mots clés en anglais
+Priorité :: `!important`, puis style en ligne, puis id, puis classe, puis balise, et à égalité la dernière règle écrite gagne
+Lien :: la feuille externe se relie dans le head avec `<link rel="stylesheet" href="style.css">`
+```
+
+> [!astuce] Pour la priorité, compte comme un score à trois chiffres : (nombre d'id, nombre de classes et pseudo-classes, nombre de balises). `#menu a` vaut (1,0,1) et bat `.nav ul li a` qui vaut (0,1,3) : on compare le premier chiffre d'abord.
+
+> [!attention] Ce qui coûte des points : le point oublié devant une classe ou le dièse devant un id, une unité oubliée (`500` au lieu de `500px`, erreur de l'énoncé du TD 2), un mot clé en français (`gris`), et un point-virgule manquant entre deux déclarations.
+
 ## S'exercer
 
 ```exercice Écrire des sélecteurs
@@ -155,7 +170,7 @@ input[type=text] { border: 1px solid red; }  /* utilisé dans le TD */
 
 ```cartes
 Que signifie CSS ? :: Cascading Style Sheets : feuilles de style en cascade.
-Les 3 façons d'écrire du CSS ? :: En ligne (attribut style), interne (<style> dans head), externe (fichier .css lié par <link>).
+Les 3 façons d'écrire du CSS ? :: En ligne (attribut style), interne (`<style>` dans head), externe (fichier .css lié par <link>).
 Méthode recommandée par le prof ? :: La feuille externe : un fichier pour tout le site.
 Lier une feuille externe ? :: <link rel="stylesheet" href="style.css"> dans le head.
 Règle de la cascade (cours) ? :: À égalité, la dernière règle définie l'emporte ; le style en ligne gagne sur interne et externe.
@@ -218,4 +233,24 @@ Commentaire CSS ? :: /* commentaire */
 + `*`
 - `#`
 = `* { }` vise tous les éléments.
+```
+
+## Pour viser 18+
+
+```exercice Frère adjacent
+? Dans `<h3>a</h3><p>1</p><p>2</p><h3>b</h3><p>3</p>`, combien de `p` le sélecteur `h3 + p` vise-t-il ?
+reponse: 2
+= `+` ne vise que le frère **juste après** un h3 : les paragraphes 1 et 3. Avec `h3 ~ p`, les trois seraient visés (vérifié avec querySelectorAll).
+```
+
+```exercice Enfant ou descendant
+? `<div><p>4</p><section><p>5</p></section></div>` : combien de `p` le sélecteur `div > p` vise-t-il ?
+reponse: 1
+= `>` ne prend que les enfants directs : le paragraphe 4. `div p` prendrait aussi le 5, qui est dans la section.
+```
+
+```exercice Qui gagne
+? Le fichier externe dit `p { font-size: 12px; }`, le `<style>` placé après le `<link>` dit `p { font-size: 14px; }`, et le paragraphe a `style="font-size: 16px"`. Taille affichée, en px ?
+reponse: 16
+= Le style en ligne bat les règles des feuilles. Sans lui, 14 px gagnerait (même sélecteur, écrit en dernier).
 ```

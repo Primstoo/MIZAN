@@ -133,6 +133,21 @@ Vérifie :: Chaque rangée doit « totaliser » le même nombre de colonnes, en 
 
 > [!attention] Le cours cite aussi l'attribut `mediagroup` (synchroniser deux vidéos, par exemple une interprétation en langue des signes). Il a été **retiré** de la norme HTML et n'est supporté par aucun navigateur actuel. Les autres contenus embarqués cités (`canvas`, `iframe`, `object`, `map`/`area`) ne sont pas détaillés dans le cours.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le tableau est l'exercice le plus probable : l'examen blanc demande un emploi du temps avec `colspan` et `rowspan`, et le TD 1 met tout un formulaire dans un tableau.
+
+```etapes
+Dessiner :: faire la grille sur le brouillon et compter les colonnes
+Rangées :: une rangée = un `tr`, la première souvent en `th`
+Fusion :: `colspan` étend une cellule vers la droite, `rowspan` vers le bas
+Compter :: dans les rangées sous un `rowspan`, écrire une cellule de moins
+```
+
+> [!astuce] Vérification en 10 secondes : la somme des `colspan` de chaque rangée (une cellule simple compte 1, une cellule venue d'un `rowspan` au-dessus compte aussi) doit donner **le même nombre** sur toutes les rangées.
+
+> [!attention] Ce qui coûte des points : une cellule de trop sous un `rowspan`, un `img` sans `alt`, et `border="1"` présenté comme du HTML5 moderne (c'est toléré, mais la bordure se fait en CSS).
+
 ## S'exercer
 
 ```exercice Tableaux et médias
@@ -217,4 +232,18 @@ table sert-il à la mise en page ? :: Non : il présente des données. La mise e
 + présenter des données en lignes et colonnes
 - créer des formulaires
 = La mise en page passe par le CSS.
+```
+
+## Pour viser 18+
+
+```exercice Largeur d'une rangée
+? Une rangée contient `<td colspan="2">`, `<td>` et `<td colspan="3">`. Combien de colonnes occupe-t-elle ?
+reponse: 6
+= 2 + 1 + 3 = 6. Toutes les autres rangées du tableau doivent aussi faire 6.
+```
+
+```exercice Sous un rowspan
+? Dans un tableau de 4 colonnes, la première cellule de la rangée 2 a `rowspan="3"`. Combien de `td` écris-tu dans la rangée 3 ?
+reponse: 3
+= La colonne 1 est déjà occupée par la cellule fusionnée, il reste 3 colonnes à remplir (même chose en rangée 4).
 ```

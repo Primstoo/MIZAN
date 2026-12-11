@@ -134,6 +134,21 @@ input[type=submit]:hover {
 
 > [!attention] `transition`, `transform`, `box-shadow` et `border-radius` apparaissent dans le TD et le TP 2 mais **ne sont pas expliqués dans les diapos**. Pour que la transition joue aussi au retour, on la place plutôt sur l'état normal (`input[type=submit] { transition: all 3s; }`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le modèle de boîte tombe en calcul (« quelle largeur occupe la boîte ? », 1,5 point dans l'examen blanc) et dans les consignes du TP 2 (padding, margin, border des sections).
+
+```etapes
+Contenu :: `width` ne compte que le contenu (par défaut, `box-sizing: content-box`)
+Ajouter :: + padding gauche et droite, + bordure gauche et droite = largeur bordure comprise
+Marges :: + margin gauche et droite = place totale prise dans la page
+Raccourci :: 1 valeur pour les 4 côtés, 2 valeurs haut-bas puis gauche-droite, 4 valeurs dans le sens des aiguilles d'une montre depuis le haut
+```
+
+> [!astuce] Avec `box-sizing: border-box`, `width` inclut déjà padding et bordure : la boîte fait exactement la largeur écrite. C'est ce que la plupart des sites utilisent, mais à l'examen, calcule en content-box sauf si l'énoncé dit le contraire.
+
+> [!attention] Ce qui coûte des points : compter le padding une seule fois au lieu de deux (gauche **et** droite), oublier la bordure, et additionner deux marges verticales qui se touchent (elles fusionnent, on garde la plus grande).
+
 ## S'exercer
 
 ```exercice Boîtes et menu
@@ -220,4 +235,30 @@ Ombre portée ? :: box-shadow: x y flou couleur; ex. 0 4px 8px rgba(0,0,0,0.1)
 + une image ronde
 - une image deux fois plus petite
 = Bonus du TP 2.
+```
+
+## Pour viser 18+
+
+```exercice Largeur bordure comprise
+? `width: 300px; padding: 10px 20px; border: 2px solid; margin: 15px;` Largeur occupée bordure comprise, en px ?
+reponse: 344
+= 300 + 2 × 20 (padding gauche et droite, la deuxième valeur) + 2 × 2 = 344 px. Avec les marges : 374 px.
+```
+
+```exercice border-box
+? `box-sizing: border-box; width: 300px; padding: 20px; border: 5px solid;` Largeur du contenu, en px ?
+reponse: 250
+= En border-box, 300 inclut tout : 300 − 2 × 20 − 2 × 5 = 250 px de contenu.
+```
+
+```exercice Marges qui fusionnent
+? Un paragraphe a `margin-bottom: 30px`, celui d'en dessous `margin-top: 20px`. Espace vertical entre les deux, en px ?
+reponse: 30
+= Les marges verticales qui se touchent fusionnent : on garde la plus grande (30), on n'additionne pas.
+```
+
+```exercice Raccourci à trois valeurs
+? `margin: 10px 20px 30px;` Quelle est la marge de gauche, en px ?
+reponse: 20
+= Trois valeurs : haut, puis gauche-droite, puis bas. La gauche reprend la deuxième valeur.
 ```

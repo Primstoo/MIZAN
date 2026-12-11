@@ -151,6 +151,21 @@ pre { white-space: pre; }
 
 > [!attention] Le cours cite `text-decoration: blink` : cette valeur est **ignorée** par les navigateurs actuels. Il écrit aussi `heigh: 100px` (lire **`height`**).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Ce chapitre fournit les consignes du TD 2 : polices de secours, couleurs en hexadécimal, `:hover`, tailles en pt. Il tombe aussi en questions courtes sur les unités.
+
+```etapes
+Police :: une liste qui finit par une famille générique (`serif`, `sans-serif`), les noms avec espaces entre guillemets
+Couleur :: un mot clé anglais, `#RRVVBB` ou `rgb(r, v, b)`, chaque composante de 0 à 255
+Taille :: `px` fixe, `em` relatif au parent, `rem` relatif à la racine, `%` relatif au parent
+Survol :: la règle `:hover` se place après la règle normale du même élément
+```
+
+> [!astuce] Pour convertir un hexadécimal de tête : chaque paire est un nombre en base 16, premier chiffre × 16 + second. `#80` = 8 × 16 + 0 = 128, la moitié de 255 environ. `#FFFFFF` est blanc, `#000000` noir.
+
+> [!attention] Ce qui coûte des points : un nom de police avec espace sans guillemets (`Arial Black`), `text-transform` confondu avec `font-variant`, et `em` calculé à partir de la racine au lieu du parent.
+
 ## S'exercer
 
 ```exercice Mise en forme
@@ -213,9 +228,9 @@ em vs px ? :: em est relatif à la taille de police du parent ; px est absolu.
 - rouge
 = Synthèse additive : tout au maximum = blanc.
 ? Pourquoi terminer `font-family` par `sans-serif` ?
-- c'est obligatoire en CSS3
+- c'est obligatoire en CSS3, sinon la règle est ignorée
 + c'est une police de secours si les autres manquent
-- pour mettre le texte en gras
+- pour mettre le texte en gras sur tous les navigateurs
 = Le navigateur prend la première police disponible.
 ? `font-variant: small-caps` donne…
 - du texte barré
@@ -228,13 +243,33 @@ em vs px ? :: em est relatif à la taille de police du parent ; px est absolu.
 + `em`
 = `em` dépend de la taille de police du parent.
 ? `text-transform: capitalize` …
-- met tout en majuscules
+- met toutes les lettres de tous les mots en majuscules
 + met la première lettre de chaque mot en majuscule
-- met tout en minuscules
+- met toutes les lettres de tous les mots en minuscules
 = `uppercase` met tout en majuscules.
 ? Dans le raccourci `font`, quels éléments sont obligatoires ?
 - le style et la graisse
 + la taille et la famille
 - la variante
 = `font: 24pt Arial;` est valide ; `font: italic bold;` ne l'est pas.
+```
+
+## Pour viser 18+
+
+```exercice em en cascade
+? Le parent a `font-size: 20px`, un `p` dedans a `font-size: 1.2em`, et un `span` dans le `p` a `font-size: 0.5em`. Taille du span, en px ?
+reponse: 12
+= 20 × 1,2 = 24 px pour le p, puis 24 × 0,5 = 12 px pour le span. Les `em` se multiplient d'un niveau à l'autre.
+```
+
+```exercice rem
+? `html { font-size: 62.5%; }` (sur une base de 16 px), puis `h2 { font-size: 2.4rem; }`. Taille du h2, en px ?
+reponse: 24
+= 62,5 % de 16 px = 10 px pour la racine, donc 2,4 rem = 24 px, quel que soit le parent du h2.
+```
+
+```exercice Hexadécimal
+? Dans `#FF8000`, quelle est la valeur décimale de la composante verte ?
+reponse: 128
+= La paire du milieu est `80` : 8 × 16 + 0 = 128. Rouge 255, vert 128, bleu 0 : c'est un orange.
 ```

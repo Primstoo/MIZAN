@@ -150,6 +150,21 @@ Le « # » :: Il dit au navigateur de **rester sur la même page** et de défile
 
 > [!prof] Un lien `mailto:` ne marche que si un logiciel de messagerie est installé sur l'ordinateur.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Ce chapitre tombe sous deux formes : écrire un bout de page (texte mis en valeur, liste, liens comme au TP 1) et expliquer la différence entre bloc et en ligne.
+
+```etapes
+Bloc ou en ligne :: un bloc prend toute la largeur et passe à la ligne (p, h1, ul, div), un élément en ligne reste dans le texte (strong, em, a, span, img)
+Liste :: `ul` sans ordre, `ol` numérotée, chaque élément dans un `li`, jamais de texte directement dans `ul`
+Lien :: `href` obligatoire, `target="_blank"` pour un nouvel onglet, `#id` pour un lien interne, `mailto:` pour un e-mail
+Sens ou apparence :: strong et em donnent un sens, le style (couleur, taille) se fait en CSS
+```
+
+> [!astuce] Les deux réflexes qui rapportent : un lien interne `#about` ne marche que si un élément porte `id="about"`, et une liste imbriquée se met **dans** un `li`, pas entre deux `li`.
+
+> [!attention] Ce qui coûte des points : utiliser `font`, `big` ou `blink` (obsolètes en HTML5, le cours les montre encore), oublier le `href`, et écrire un `p` à l'intérieur d'un autre `p`.
+
 ## S'exercer
 
 ```exercice Écrire des liens et des listes
@@ -229,13 +244,33 @@ Lien vers une adresse mail ? :: href="mailto:adresse@exemple.ma"
 - après `</ul>`
 = Le seul enfant direct autorisé de `ul`/`ol` est `li`.
 ? En HTML5, pour écrire un texte en rouge, on utilise…
-- `<font color="red">`
+- la balise `<font color="red">` autour du texte
 + la propriété CSS `color: red`
-- `<blink>`
+- la balise `<blink>` avec un attribut de couleur
 = `font` est obsolète ; la présentation passe par le CSS.
 ? `mailto:` dans un `href` sert à…
-- envoyer un formulaire
+- envoyer un formulaire au serveur par e-mail
 + ouvrir la messagerie pour écrire à une adresse
-- télécharger un fichier
+- télécharger un fichier joint depuis le serveur
 = Il faut un logiciel de messagerie installé.
+```
+
+## Pour viser 18+
+
+```exercice Éléments en ligne
+? Combien d'éléments enfants (tous en ligne) dans `<p>Le <strong>web</strong> est <a href="#">un</a> <em>service</em> du <abbr title="x">net</abbr>.</p>` ?
+reponse: 4
+= strong, a, em et abbr. Le texte entre eux n'est pas un élément (vérifié avec un analyseur HTML).
+```
+
+```exercice Liste qui commence ailleurs
+? `<ol start="5"><li>a</li><li>b</li><li>c</li></ol>` : quel numéro s'affiche devant c ?
+reponse: 7
+= La numérotation part de 5 : a = 5, b = 6, c = 7.
+```
+
+```exercice Liste à rebours
+? `<ol reversed>` contient 4 éléments `li`. Quel numéro porte le premier ?
+reponse: 4
+= `reversed` compte à rebours à partir du nombre d'éléments : 4, 3, 2, 1.
 ```

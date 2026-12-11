@@ -128,6 +128,21 @@ Les étapes d'un projet de site selon le cours : **spécification des besoins** 
 
 > [!attention] Les **notes de cours manuscrites** fournies ajoutent quelques définitions d'informatique d'entreprise : **intranet** (réseau interne à l'entreprise, sur un LAN), **extranet** (accessible à des acteurs externes avec droits d'accès : clients, fournisseurs), **ERP** (progiciel de gestion intégré : SAP, Odoo, Sage), **CRM** (gestion de la relation client), **SI** (système d'information). On ne sait pas si elles tombent à l'examen.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Les généralités tombent en **questions de cours** : définitions courtes, différences à expliquer, structure d'une requête ou d'une réponse HTTP.
+
+```etapes
+Différence :: donner la définition de chaque terme, puis la phrase qui les sépare (« le web est un service d'internet »)
+Requête ou réponse HTTP :: lister les parties dans l'ordre (ligne de commande ou de statut, en-têtes, ligne vide, corps) et donner un exemple
+URL :: découper protocole, hôte, port, chemin, page et requête, dans cet ordre
+Statique ou dynamique :: dire qui fabrique la page (fichier tel quel ou programme côté serveur) et donner un exemple de chaque
+```
+
+> [!astuce] Retiens trois codes de statut et tu couvres presque toutes les questions : **200** (OK), **404** (page introuvable), **500** (erreur du serveur). Les codes 3xx redirigent, les 4xx sont la faute du client, les 5xx celle du serveur.
+
+> [!attention] Ce qui coûte des points : dire qu'internet et le web sont la même chose, oublier la ligne vide entre les en-têtes et le corps, et confondre navigateur (client) et serveur web (Apache).
+
 ## S'exercer
 
 ```exercice Questions de cours
@@ -158,9 +173,9 @@ Le serveur web le plus répandu selon le cours ? :: Apache (gratuit, Windows/Uni
 
 ```qcm
 ? Internet, c'est…
-- un synonyme exact du web
+- un autre nom du web, les deux mots désignent la même chose
 + un réseau mondial de réseaux qui communiquent avec TCP/IP
-- un navigateur
+- le logiciel qui affiche les pages, comme Chrome ou Firefox
 = Le web n'est qu'un des services d'internet (avec le mail, FTP…).
 ? Qui a inventé le web ?
 - Bill Gates
@@ -207,4 +222,24 @@ Le serveur web le plus répandu selon le cours ? :: Apache (gratuit, Windows/Uni
 - un SGBD
 + un serveur web
 = Apache est un serveur HTTP ; Chrome est un navigateur ; MySQL est un SGBD.
+```
+
+## Pour viser 18+
+
+```exercice Port par défaut
+? Sur quel port un serveur web attend-il les requêtes `https://` si l'URL n'en précise aucun ?
+reponse: 443
+= HTTP utilise le port 80, HTTPS le port 443. On ne les écrit pas dans l'URL parce que ce sont les valeurs par défaut.
+```
+
+```exercice Lire une URL
+? Dans `http://www.exemple.ma:8080/cours/web.html?id=3`, quel est le numéro de port ?
+reponse: 8080
+= Le port suit l'hôte après `:`. Ici il remplace le port 80 par défaut ; `?id=3` est la partie requête.
+```
+
+```exercice Code de statut
+? Quel code de statut le serveur renvoie-t-il quand la page demandée n'existe pas ?
+reponse: 404
+= `HTTP/1.1 404 Not Found`. Un 4xx signale une erreur du client (ici, une adresse qui ne mène à rien).
 ```

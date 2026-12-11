@@ -240,6 +240,21 @@ Bonus :: `border-radius: 50%` (photo ronde), `box-shadow: 0 4px 8px rgba(0,0,0,0
 
 > [!attention] Le code d'exemple du TP 1 en PDF contient des espaces parasites (`font - family`, `# f4f4f4`) dus à la mise en page : en vrai, il n'y a **aucun espace** dans `font-family` ni dans `#f4f4f4`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le TD est le meilleur modèle de l'examen : écrire à la main un formulaire dans un tableau (ex. 1), traduire un tableau de consignes en CSS (ex. 2), structurer une page CV (ex. 3). Les TP 1 et 2 ajoutent la sémantique, le modèle de boîte et le menu horizontal.
+
+```etapes
+Lire :: souligner chaque consigne, une consigne = une ligne de code
+Squelette :: écrire d'abord la structure (form, table, fieldset) et la fermer tout de suite
+Remplir :: champs avec `name`, `id` et `label`, puis le CSS règle par règle
+Relire :: unités, mots clés anglais, balises fermées, `name` partout
+```
+
+> [!astuce] Sur papier, écris les balises fermantes **juste après** les ouvrantes, puis remplis l'intérieur : tu ne peux plus oublier de fermer, et c'est l'erreur qui coûte le plus à l'écrit.
+
+> [!attention] Ce qui coûte des points dans les corrigés eux-mêmes : `name` absent du TD 1, unités et mots clés faux dans l'énoncé du TD 2, CSS écrit au milieu du HTML, `meta` mélangé avec `link` dans le TD 3. Ne recopie pas ces erreurs.
+
 ## S'exercer
 
 ```exercice Refaire sans regarder
@@ -314,9 +329,9 @@ Barre de compétence à 90 % ? :: Conteneur gris + span en display:block avec wi
 - `<nav>`
 = `main` regroupe les sections principales.
 ? Un `span` avec `width: 90%` n'a pas de largeur. Pourquoi ?
-- `%` est interdit
+- les pourcentages sont interdits dans `width`
 + un élément en ligne ignore `width`
-- il faut `height`
+- il faut aussi lui donner une `height`
 = Ajoute `display: block` ou `inline-block`.
 ? Pour mettre les `li` du menu du TP 2 côte à côte :
 - `float: center`
@@ -324,8 +339,28 @@ Barre de compétence à 90 % ? :: Conteneur gris + span en display:block avec wi
 - `list-style: inline`
 = Méthode demandée dans l'exercice 4.
 ? Que manque-t-il au corrigé manuscrit du TD 1 pour envoyer les données ?
-- l'attribut `id`
+- l'attribut `id` sur chaque champ du tableau
 + l'attribut `name` sur les champs
-- la balise `<table>`
+- la balise `<table>` autour des champs
 = Sans `name`, rien n'est transmis.
+```
+
+## Pour viser 18+
+
+```exercice Ce que reçoit le serveur EVAX
+? Le formulaire EVAX a 6 champs avec un `name` (cin, nom, prénom, Tel, code client, mot de passe), un bouton `submit` et un bouton `reset`, tous deux sans `name`. Combien de paires nom=valeur partent au clic sur « verif inscription » ?
+reponse: 6
+= Les 6 champs nommés. Les boutons sans `name` n'envoient rien, et `reset` n'envoie jamais rien (vérifié avec FormData).
+```
+
+```exercice Une section du TP 2
+? Avec la règle du TP 2 `section { padding: 20px; margin: 10px; border: 1px solid #ccc; }` et `width: 600px`, quelle largeur occupe la section bordure comprise, en px ?
+reponse: 642
+= 600 + 2 × 20 + 2 × 1 = 642 px. Avec les marges de 10 px de chaque côté : 662 px.
+```
+
+```exercice Photo du portfolio
+? `.profile-pic { width: 150px; padding: 5px; border: 3px solid; }` Largeur occupée bordure comprise, en px ?
+reponse: 166
+= 150 + 2 × 5 + 2 × 3 = 166 px. Avec `border-radius: 50%`, la photo devient ronde mais garde cette largeur.
 ```
