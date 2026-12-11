@@ -103,6 +103,21 @@ Moyenne de deux populations : $\bar x = \dfrac{n_1\bar x_1 + n_2\bar x_2}{n_1 + 
 
 Revenus 2022-2023 : $M_o \approx 33{,}10 < M_e \approx 35{,}53 < \bar x \approx 43{,}12$ : série **asymétrique, étalée à droite**. On pouvait le prévoir : la classe [30 ; 36[ concentre la moitié des familles et quelques classes hautes (60 à 66) tirent la moyenne vers le haut.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Mode, médiane et moyenne tombent à chaque sujet, souvent avec une question finale sur la symétrie de la série.
+
+```etapes
+Mode :: classe de plus forte densité, puis formule d'interpolation si on demande une valeur
+Médiane :: repérer la classe où l'effectif cumulé atteint $\frac N2$, puis interpoler
+Moyenne :: $\bar x = \frac{1}{N}\sum n_i c_i$, avec $c_i$ le centre de la classe
+Symétrie :: comparer mode, médiane et moyenne
+```
+
+> [!astuce] La médiane se lit aussi sur la courbe cumulative : trace l'horizontale à $\frac N2$. Fais les deux (calcul et lecture) pour vérifier ton résultat.
+
+> [!attention] Ce qui coûte des points : prendre la classe de plus grand effectif comme classe modale avec des amplitudes inégales, et calculer la moyenne avec les bornes au lieu des centres.
+
 ## S'exercer
 
 ```exercice Exercices types

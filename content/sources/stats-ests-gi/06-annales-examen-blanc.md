@@ -138,6 +138,21 @@ Quartiles :: Q₁ = 10 + 10 × 0,15/0,3 = 15 min ; Q₃ = 20 + 20 × 0,35/0,4 = 
 Symétrie :: Mo (16,67) < Me (25) < x̄ (27) : étalée à droite.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Refais l'examen blanc en 1 h 30 avec ta calculatrice, puis note-toi avec le barème.
+
+```etapes
+Tableau unique :: une seule grande table avec $a_i$, $d_i$, $c_i$, $n_i c_i$, $n_i c_i^2$ et les cumulés
+Graphiques :: histogramme et courbe cumulative, avec titres et unités
+Indicateurs :: mode, médiane, quartiles, moyenne, écart-type, CV
+Conclusion :: une phrase sur la forme de la série
+```
+
+> [!astuce] Le tableau unique te fait gagner 20 minutes : chaque question suivante n'est plus qu'une lecture dans une colonne.
+
+> [!attention] Ce qui coûte des points : des graphiques sans titre, sans unités ou sans échelle, et des résultats sans phrase d'interprétation.
+
 ## S'exercer
 
 ```exercice Exercices types

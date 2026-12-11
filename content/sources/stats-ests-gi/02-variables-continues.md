@@ -103,6 +103,21 @@ $$F(x) = F(e_i) + \frac{x - e_i}{e_{i+1} - e_i}\,\big(F(e_{i+1}) - F(e_i)\big)$$
 
 > [!retenir] Pour une variable continue, « inférieur » ou « inférieur ou égal » donnent la même chose : aucune observation ne tombe exactement sur une borne.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Les deux sujets 2022-2023 et 2023-2024 ont des classes d'amplitudes inégales : l'histogramme est la question où la promo perd le plus de points.
+
+```etapes
+Amplitudes :: calculer $a_i$ pour chaque classe
+Densités :: $d_i = \frac{n_i}{a_i}$, ou effectifs rectifiés si le sujet le demande
+Histogramme :: hauteur des rectangles égale à la densité, aire égale à l'effectif
+Courbe cumulative :: points (borne supérieure, effectif cumulé), reliés par des segments
+```
+
+> [!astuce] Avant de tracer, regarde si les amplitudes sont toutes égales. Si oui, tu peux utiliser $n_i$ ; sinon, ajoute tout de suite une colonne $d_i$ dans ton tableau.
+
+> [!attention] Ce qui coûte des points : rectangles à la hauteur $n_i$ avec des amplitudes inégales, et points de la courbe cumulative placés au centre des classes au lieu de la borne supérieure.
+
 ## S'exercer
 
 ```exercice Exercices types

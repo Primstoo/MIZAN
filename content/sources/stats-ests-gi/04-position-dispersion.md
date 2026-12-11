@@ -94,6 +94,21 @@ Sans unité, il permet de comparer des séries d'unités différentes. Ménages 
 Variance de deux populations réunies : **moyenne des variances + variance des moyennes**
 $$V = \frac1n\sum n_i V_i + \frac1n \sum n_i (\bar x_i - \bar x)^2$$
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Quartiles, variance, écart-type et coefficient de variation se calculent dans le même tableau que la moyenne : prévois la colonne $n_i c_i^2$ dès le début.
+
+```etapes
+Quartiles :: comme la médiane, avec $\frac N4$ et $\frac{3N}4$
+Variance :: $V = \frac1N\sum n_i c_i^2 - \bar x^2$
+Écart-type :: $\sigma = \sqrt V$, avec l'unité de la variable
+Coefficient de variation :: $CV = \frac{\sigma}{\bar x}$, en pourcentage, pour comparer deux séries
+```
+
+> [!astuce] Une variance négative ou un écart-type plus grand que l'étendue signale une erreur de calcul. Vérifie avant de passer à la suite.
+
+> [!attention] Ce qui coûte des points : écrire $V = \bar x^2 - \overline{x^2}$ (c'est l'inverse), et donner un écart-type sans unité.
+
 ## S'exercer
 
 ```exercice Exercices types

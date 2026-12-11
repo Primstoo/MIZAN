@@ -116,6 +116,21 @@ N décroissants : [1000  873  600  304  138]
 - **Qualitative** : diagramme en **barres** (ou camembert : angle = $f_i \times 360°$).
 - **Continue** : **histogramme** (chapitre suivant).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Ce chapitre donne les premières questions du sujet : nommer la population, l'unité, la variable et son type, puis compléter le tableau.
+
+```etapes
+Population et unité :: qui est étudié, et quel est un individu
+Variable :: qualitative (nominale ou ordinale) ou quantitative (discrète ou continue), avec une phrase de justification
+Tableau :: effectifs $n_i$, fréquences $f_i = \frac{n_i}{N}$, cumulés croissants et décroissants
+Graphique :: bâtons pour une variable discrète, secteurs ou tuyaux d'orgue pour une qualitative
+```
+
+> [!astuce] Vérifie ton tableau avec deux contrôles : la somme des fréquences vaut 1, et le dernier effectif cumulé croissant vaut $N$. Dix secondes, et une erreur de recopie se voit tout de suite.
+
+> [!attention] Ce qui coûte des points : déclarer quantitative une variable codée par des chiffres, et tracer un histogramme pour une variable discrète.
+
 ## S'exercer
 
 ```exercice TD 1 et sujets

@@ -97,6 +97,21 @@ Lecture :: les prix ont augmenté d'environ 13 % (Laspeyres) ou 11 % (Paasche) s
 
 Une série chronologique (prix trimestriels 2001-2005 dans le cours) se décompose en **tendance**, **composante saisonnière** et **composante aléatoire**, selon un modèle additif $y = T + S + \varepsilon$ ou multiplicatif $y = T \times S \times \varepsilon$. La tendance s'obtient par régression linéaire sur le temps ou par **moyennes mobiles** ; on **désaisonnalise** en retirant S, puis on prévoit en prolongeant la tendance et en remettant S.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens de statistique descriptive de l'EST Salé (2022-2023, 2023-2024) et le CC SIR1 suivent le même schéma en 1 h 30 : une série, souvent classée en amplitudes inégales, puis une suite de questions (tableau, graphique, tendance centrale, dispersion, forme). Les points se gagnent sur le tableau de calcul et les justifications. Ce chapitre est moins présent dans les sujets fournis (importance 3), mais une question de corrélation ou d'indice peut tomber en fin de sujet.
+
+```etapes
+Moyennes :: $\bar x$ et $\bar y$
+Covariance :: $\mathrm{cov}(x, y) = \frac1N\sum x_i y_i - \bar x \bar y$
+Corrélation :: $r = \frac{\mathrm{cov}(x,y)}{\sigma_x \sigma_y}$, entre $-1$ et $1$
+Droite :: $y = ax + b$ avec $a = \frac{\mathrm{cov}(x,y)}{V(x)}$ et $b = \bar y - a\bar x$
+```
+
+> [!astuce] La droite de régression passe toujours par le point moyen $(\bar x, \bar y)$ : c'est le contrôle le plus rapide de ton calcul de $b$.
+
+> [!attention] Ce qui coûte des points : conclure à une causalité à partir d'une forte corrélation, et oublier le signe de la covariance.
+
 ## S'exercer
 
 ```exercice Exercices types
