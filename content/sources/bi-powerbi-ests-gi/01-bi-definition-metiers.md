@@ -61,6 +61,21 @@ L'informatique décisionnelle (ID), en anglais **Business Intelligence (BI)**, e
 | Data Scientist | statistiques avancées, algorithmes, démarche itérative sur données parfois non structurées |
 | Data Steward | responsable des données d'un métier : exigences et contrôle qualité |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. Question de cours probable : définir l'informatique décisionnelle et citer ses applications ou ses métiers.
+
+```etapes
+Définir :: la BI transforme des données en informations utiles à la décision
+Pyramide :: données, information, connaissance, décision
+Exemple :: un cas concret (ventes, ressources humaines, marketing)
+Métiers :: un rôle par étape de la chaîne
+```
+
+> [!astuce] Une définition notée au maximum tient en trois éléments : des données de sources variées, leur transformation, et une décision au bout. Retiens la phrase, pas un paragraphe.
+
+> [!attention] Ce qui coûte des points : réduire la BI au stockage, et réciter une liste de logiciels sans dire à quoi ils servent.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -135,8 +150,8 @@ Data Steward :: responsable de la qualité des données d'un métier.
 
 ? Le Data Scientist travaille aussi sur des données…
 + non structurées (texte…)
-- uniquement chiffrées
-- uniquement papier
+- chiffrées, rangées dans des tableaux
+- papier, numérisées à la main
 = Linguistique, sémantique.
 
 ? Suivre les livraisons relève de…

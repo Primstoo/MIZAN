@@ -84,6 +84,21 @@ Dimension Géographie -> Table de faits Ventes
 
 La table de faits est au centre, les dimensions autour : c'est la forme de l'entrepôt qui permet l'analyse « selon des dimensions hiérarchisées » du cours. C'est aussi la forme conseillée pour un modèle Power BI.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. Question probable : sur un cube ventes (produit, magasin, temps), dire quelle opération donne un résultat demandé.
+
+```etapes
+Faits et mesures :: ce qu'on compte (montant, quantité)
+Dimensions :: les axes d'analyse (produit, lieu, temps)
+Opération :: drill-down (plus de détail), drill-up (synthèse), slicing (une valeur fixée), dicing ou scoping (un bloc)
+Résultat :: décrire le tableau obtenu
+```
+
+> [!astuce] « Down » descend dans le détail (année vers mois), « up » remonte vers le total. Pense à un ascenseur qui descend vers les étages détaillés.
+
+> [!attention] Ce qui coûte des points : inverser drill-up et drill-down, et confondre une mesure avec une dimension.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -170,8 +185,8 @@ Schéma en étoile :: table de faits au centre, dimensions autour.
 
 ? Le scoping extrait…
 + un bloc (plusieurs valeurs sur plusieurs dimensions)
-- une seule case
-- tout le cube
+- une seule case, à l'intersection des dimensions
+- tout le cube, résumé en un total
 = Plus général que le slicing.
 
 ? Un tableau croisé dynamique (pivot) est…

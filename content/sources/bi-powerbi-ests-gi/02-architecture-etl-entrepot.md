@@ -68,6 +68,22 @@ Le **datamart** est un **sous-ensemble** de l'entrepôt, orienté vers un servic
 collecte (datapumping) -> intégration (entrepôt unique, fiable) -> diffusion (selon le profil, OLAP) -> présentation (IHM : rapports, visualisation)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. Question probable : dessiner l'architecture d'un système BI et expliquer le rôle de l'ETL, de l'entrepôt et des datamarts.
+
+```etapes
+Sources :: bases opérationnelles, fichiers, données externes
+ETL :: extraire, transformer (nettoyer, harmoniser), charger
+Entrepôt :: données historisées, intégrées, orientées sujet
+Datamarts :: sous-ensembles de l'entrepôt par métier
+Restitution :: rapports, tableaux de bord, analyses OLAP
+```
+
+> [!astuce] Dessine le schéma de gauche à droite, avec une flèche par flux : le correcteur vérifie d'abord l'ordre des blocs, puis les noms.
+
+> [!attention] Ce qui coûte des points : dire que l'entrepôt remplace la base opérationnelle, et oublier l'étape Transform de l'ETL.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -124,8 +140,8 @@ Fonctions du décisionnel :: collecte, intégration, diffusion, présentation.
 
 ? Un fichier Excel est…
 + une source de données possible
-- un entrepôt
-- un datamart
+- un entrepôt de données à lui seul
+- un datamart pour un métier
 = Sources hétérogènes.
 
 ? Mettre toutes les dates au même format, c'est…
@@ -141,9 +157,9 @@ Fonctions du décisionnel :: collecte, intégration, diffusion, présentation.
 = Moins de données, ciblées.
 
 ? La fonction de présentation concerne…
-- l'extraction
+- l'extraction des données sources
 + l'interface avec l'utilisateur final
-- le stockage
+- le stockage dans l'entrepôt
 = Rapports, visualisation.
 
 ? SSIS est…
@@ -154,7 +170,7 @@ Fonctions du décisionnel :: collecte, intégration, diffusion, présentation.
 
 ? La base opérationnelle a un format qui…
 + peut changer dans le temps
-- ne change jamais
-- est toujours un cube
+- reste figé une fois créé
+- est un cube à plusieurs dimensions
 = Contrairement à l'entrepôt.
 ```

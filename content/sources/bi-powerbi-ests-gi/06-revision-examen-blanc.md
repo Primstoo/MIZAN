@@ -59,6 +59,21 @@ Taux de réalisation : 85.0 %
 Panier moyen : 300.0 DH
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. Refais l'examen blanc (questions de cours et cas « magasin ») en temps limité, puis compare avec le corrigé.
+
+```etapes
+Cours :: définitions courtes et précises
+Schéma :: architecture du système BI
+Cas :: KPI, écarts et interprétation
+Conclusion :: une recommandation pour la direction
+```
+
+> [!astuce] Dans le cas d'entreprise, termine chaque calcul par une phrase de décision (« l'écart est défavorable de 8 % : relancer les ventes de la région Nord »). La BI sert à décider, le correcteur l'attend.
+
+> [!attention] Ce qui coûte des points : des calculs justes sans interprétation, et des définitions recopiées sans exemple.
+
 ## S'exercer
 
 ```exercice Examen blanc
@@ -142,13 +157,13 @@ Seuil d'alerte :: un taux de réalisation sous l'objectif passe au rouge.
 
 ? Le contrôleur de gestion utilise le tableau de bord pour…
 + analyser les écarts et proposer des corrections
-- saisir les ventes
-- réparer les ordinateurs
+- saisir les ventes au jour le jour
+- administrer les serveurs de données
 = Pilotage.
 
 ? Pentaho est cité comme…
 + une suite BI complète (ETL, OLAP, rapports, data mining)
-- un langage de programmation
-- un entrepôt
+- un langage de requêtes pour les cubes OLAP
+- un entrepôt de données prêt à l'emploi
 = Suite libre.
 ```

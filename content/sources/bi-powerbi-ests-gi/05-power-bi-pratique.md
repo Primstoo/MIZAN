@@ -80,6 +80,22 @@ CA Salé 2300 | Panier moyen 1500.0
 | par ville / pays | carte géographique |
 | laisser l'utilisateur filtrer | segment (slicer) |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. La pratique sur Power BI se teste surtout en TP ; à l'écrit, attends-toi à décrire les étapes ou à choisir un visuel.
+
+```etapes
+Obtenir les données :: importer Excel, CSV ou base de données
+Power Query :: nettoyer et transformer (la partie ETL)
+Modèle :: relier les tables par leurs clés
+Mesures DAX :: totaux et ratios qui suivent les filtres
+Visuels :: choisir le graphique selon la question posée
+```
+
+> [!astuce] Le bon visuel suit la question : une évolution dans le temps donne une courbe, une comparaison donne des barres, une part d'un total donne un anneau, une cible donne une jauge.
+
+> [!attention] Ce qui coûte des points : calculer les totaux dans Excel avant l'import, et choisir un camembert pour une évolution dans le temps.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -155,14 +171,14 @@ Service Power BI :: version en ligne pour partager et actualiser.
 
 ? Pour partager un tableau de bord en ligne, on…
 + le publie vers le service Power BI
-- l'imprime
-- l'envoie en .txt
+- l'exporte en PDF et l'imprime
+- l'envoie par mail en fichier .txt
 = Service en ligne.
 
 ? Power BI Desktop correspond à quelle chaîne du cours ?
 + ETL → modèle → présentation
-- collecte seulement
-- stockage seulement
+- la collecte des données, sans le reste
+- le stockage dans un entrepôt
 = Toute la chaîne.
 
 ? Pour un seul chiffre clé, on utilise…

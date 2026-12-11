@@ -74,6 +74,21 @@ Kénitra  écart     +0 DH  réalisation 100.0 %  vert
 
 > [!retenir] Un écart se lit toujours avec sa **cause** : prix, quantité ou coût. Le contrôleur de gestion l'analyse et propose une action corrective.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Oubedda n'a été fourni : ce qui suit vient du cours. Attends-toi à un mélange de questions de cours (définitions, schéma d'architecture, opérations OLAP) et d'un petit cas d'entreprise où l'on choisit des KPI et calcule des écarts. Une définition précise et un schéma propre rapportent la majorité des points. Exercice probable : choisir des KPI pour une fonction de l'entreprise, puis calculer un écart entre prévision et réalisation.
+
+```etapes
+Objectif :: partir de l'objectif de la fonction (vendre, fidéliser, produire)
+KPI :: un indicateur mesurable par objectif, avec sa formule
+Écart :: réalisé moins prévu, en valeur puis en pourcentage du prévu
+Interpréter :: favorable ou défavorable, et l'action à mener
+```
+
+> [!astuce] Pour un taux d'écart, divise toujours par la valeur prévue : $\frac{\text{réalisé} - \text{prévu}}{\text{prévu}}$. Écris la formule avant de remplacer, c'est déjà un point.
+
+> [!attention] Ce qui coûte des points : un KPI sans objectif ni action associée, et un écart en pourcentage calculé sur la mauvaise base.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -165,7 +180,7 @@ Panier moyen :: CA / nombre de commandes.
 
 ? Les jauges servent à…
 + situer une valeur par rapport à un objectif
-- stocker les données
-- extraire les données
+- stocker les données de l'indicateur
+- extraire les données des sources
 = Élément visuel.
 ```
