@@ -45,6 +45,21 @@ reponse: 3.96 ~0.01
 = $v = \sqrt{2gh} = \sqrt{2 \times 9{,}81 \times 0{,}8} \approx 3{,}96$ m/s. La masse n'intervient pas.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Fais l'examen blanc en temps limité, puis compare ta copie au corrigé.
+
+```etapes
+Poser :: les repères, les bases et les figures de changement de base
+Annoncer :: la méthode (composition, dérivation directe, PFD, énergie)
+Calculer :: en indiquant la base de chaque vecteur
+Vérifier :: un cas particulier simple (rotation nulle, vitesse constante)
+```
+
+> [!astuce] Un résultat peut mélanger deux bases s'il le dit. Annonce-le en une phrase plutôt que de tout reprojeter et risquer une erreur.
+
+> [!attention] Ce qui coûte des points : des vecteurs sans flèche ni base, et Coriolis oublié dans un repère qui tourne.
+
 ## Flashcards
 
 ```cartes

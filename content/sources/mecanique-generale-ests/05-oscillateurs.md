@@ -51,6 +51,21 @@ Dans le portrait de phase, la courbe devient une spirale qui converge vers l'éq
 
 Avec une excitation $F_0\cos(\omega t)$, en régime permanent le système oscille à la pulsation $\omega$ de l'excitateur. On utilise la **notation complexe** : $\underline x = X e^{j\omega t}$. L'amplitude devient maximale près de $\omega_0$ si l'amortissement est faible : c'est la **résonance** (danger pour les structures et les machines tournantes).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Questions possibles : établir l'équation d'un oscillateur, donner sa pulsation propre et sa période, reconnaître un régime amorti.
+
+```etapes
+Équation :: mettre sous la forme $\ddot x + \omega_0^2\, x = 0$
+Pulsation propre :: pour une masse et un ressort, $\omega_0 = \sqrt{\frac{k}{m}}$
+Période :: $T_0 = \frac{2\pi}{\omega_0}$
+Amortissement :: selon le signe du discriminant, régime pseudo-périodique, critique ou apériodique
+```
+
+> [!astuce] Contrôle la dimension : $\frac{k}{m}$ est en s⁻², donc sa racine est bien une pulsation. Une formule qui donne autre chose est fausse.
+
+> [!attention] Ce qui coûte des points : confondre $\omega_0$ et $f_0$, et oublier les conditions initiales pour fixer les constantes.
+
 ## S'exercer
 
 ```exercice Exercices types

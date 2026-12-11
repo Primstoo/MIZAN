@@ -62,6 +62,21 @@ $E_m = E_c + E_p$. Si seules des forces conservatives travaillent, **$E_m$ se co
 
 Si $E_m$ est inférieure aux maxima voisins, la particule reste piégée : **état lié** ; sinon elle peut partir à l'infini : **état de diffusion**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Exercice type : utiliser le théorème de l'énergie cinétique ou la conservation de l'énergie mécanique pour trouver une vitesse, puis étudier une position d'équilibre.
+
+```etapes
+Énergie cinétique :: $E_c = \frac12 m v^2$
+Travail des forces :: $\Delta E_c = \sum W$ entre deux positions
+Énergie mécanique :: conservée si les forces non conservatives ne travaillent pas
+Équilibre :: $\frac{dE_p}{dx} = 0$, stable si $E_p$ y est minimale
+```
+
+> [!astuce] Quand on te demande une vitesse et pas une durée, pense énergie avant le PFD : une seule équation suffit, sans intégration.
+
+> [!attention] Ce qui coûte des points : conserver l'énergie mécanique malgré des frottements, et oublier qu'une réaction normale sans frottement ne travaille pas.
+
 ## S'exercer
 
 ```exercice Exercices types

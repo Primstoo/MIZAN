@@ -72,6 +72,21 @@ S'il est **uniforme** ($\dot\theta = \omega$ constant) : $v = R\omega$ et l'acc�
 
 Uniformément accéléré : $x(t) = \frac{1}{2}a t^2 + v_0 t + x_0$ et $v(t) = at + v_0$. Une relation utile sans le temps : $v^2 - v_0^2 = 2a(x - x_0)$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Question type : exprimer la vitesse et l'accélération d'un point en coordonnées cartésiennes ou polaires.
+
+```etapes
+Position :: écrire $\overrightarrow{OM}$ dans la base choisie
+Vitesse :: dériver, sans oublier que $\frac{d\vec e_r}{dt} = \dot\theta\, \vec e_\theta$
+Accélération :: dériver encore, avec $\frac{d\vec e_\theta}{dt} = -\dot\theta\, \vec e_r$
+Résultat polaire :: $\vec a = (\ddot r - r\dot\theta^2)\,\vec e_r + (2\dot r\dot\theta + r\ddot\theta)\,\vec e_\theta$
+```
+
+> [!astuce] Pour un mouvement circulaire, $r$ est constant : l'accélération se réduit à $-r\dot\theta^2\,\vec e_r + r\ddot\theta\,\vec e_\theta$. Retrouve ce cas particulier pour contrôler ta formule générale.
+
+> [!attention] Ce qui coûte des points : dériver $\vec e_r$ comme une constante, et oublier le facteur 2 dans $2\dot r\dot\theta$.
+
 ## S'exercer
 
 ```exercice Exercices types

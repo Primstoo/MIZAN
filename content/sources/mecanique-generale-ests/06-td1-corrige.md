@@ -68,6 +68,21 @@ Par composition : $\vec V_r = -a\dot\beta\,\vec y_2$ (rotation de l'hélice) et 
 
 > [!attention] Corrigé rédigé par ToumaiLearn (pas celui du prof). Les orientations des angles sont celles de l'énoncé ; si ton enseignant a choisi un autre sens, seuls les signes changent.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Les trois exercices du TD 1 (cercle tournant, bielle-manivelle, éolienne) sont les modèles les plus proches de ce qui peut tomber.
+
+```etapes
+Figure de changement de base :: dessiner chaque rotation avec son angle
+Dérivées des bases :: $\frac{d\vec x_1}{dt} = \dot\theta\, \vec y_1$ et $\frac{d\vec y_1}{dt} = -\dot\theta\, \vec x_1$
+Calculs :: vitesse puis accélération, par composition ou dérivation directe
+Bielle-manivelle :: relier les angles par la géométrie avant de dériver
+```
+
+> [!astuce] Les figures de changement de base, une par rotation, valent des points à elles seules : le correcteur y voit que tu maîtrises les angles avant tout calcul.
+
+> [!attention] Ce qui coûte des points : un angle mal additionné entre deux rotations, et un vecteur de base mobile dérivé comme une constante.
+
 ## S'exercer
 
 ```exercice Applications numériques de l'exercice 1

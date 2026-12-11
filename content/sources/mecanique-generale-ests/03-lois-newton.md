@@ -63,6 +63,21 @@ $$\frac{d\vec L_O}{dt} = \sum \vec{\mathcal M}_O(\vec F) \quad (O \text{ fixe, r
 
 Pour le pendule : $\vec L_O = m\ell^2\dot\theta\,\vec z$ et le moment du poids vaut $-mg\ell\sin\theta\,\vec z$ (celui de la tension est nul). On retrouve la même équation, sans calculer la tension.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Exercice type : appliquer le principe fondamental de la dynamique à un point, projeter sur une base bien choisie et en tirer l'équation du mouvement.
+
+```etapes
+Système et référentiel :: le point étudié, dans un référentiel supposé galiléen
+Bilan des forces :: poids, réaction, tension, frottement, chacune avec sa direction
+PFD :: $\sum \vec F = m\,\vec a$
+Projeter :: sur l'axe où une force inconnue disparaît
+```
+
+> [!astuce] Pour un pendule, projette sur $\vec e_\theta$ : la tension du fil n'y apparaît pas et l'équation du mouvement sort directement. Le théorème du moment cinétique en $O$ donne la même équation.
+
+> [!attention] Ce qui coûte des points : un bilan de forces incomplet, et un référentiel non précisé.
+
 ## S'exercer
 
 ```exercice Exercices types

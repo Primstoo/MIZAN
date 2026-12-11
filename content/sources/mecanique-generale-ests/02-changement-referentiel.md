@@ -69,6 +69,21 @@ Une plate-forme tourne à $\omega = 2$ rad/s autour d'un axe vertical fixe. Un o
 
 > [!retenir] Dans un référentiel non galiléen, ces accélérations deviennent des **forces d'inertie** : $-m\vec\gamma_e$ (force centrifuge) et $-m\vec\gamma_c$ (force de Coriolis).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur le TD 1 GInd 2026. L'examen est fait de problèmes de cinématique et de dynamique à rédiger. Le correcteur attend les repères définis, la base de projection annoncée et chaque dérivée de vecteur justifiée. Exercice type : calculer la vitesse et l'accélération absolues d'un point qui bouge dans un repère mobile en rotation, par composition puis par dérivation directe.
+
+```etapes
+Repères :: nommer $R_0$ fixe et $R_1$ mobile, et donner $\vec\Omega(R_1/R_0)$
+Vitesses :: $\vec V_a = \vec V_r + \vec V_e$, avec $\vec V_e = \vec V(O_1) + \vec\Omega \wedge \overrightarrow{O_1 M}$
+Accélérations :: $\vec\gamma_a = \vec\gamma_r + \vec\gamma_e + \vec\gamma_c$
+Coriolis :: $\vec\gamma_c = 2\,\vec\Omega \wedge \vec V_r$
+```
+
+> [!astuce] Calcule le résultat par les deux méthodes quand le temps le permet. Si la composition et la dérivation directe donnent la même chose, tu peux rendre ta copie tranquille.
+
+> [!attention] Ce qui coûte des points : oublier Coriolis, et confondre vitesse relative (dans $R_1$) et vitesse absolue (dans $R_0$).
+
 ## S'exercer
 
 ```exercice Exercices types
