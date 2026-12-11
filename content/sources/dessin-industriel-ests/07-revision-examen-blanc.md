@@ -52,6 +52,21 @@ Exercice 3 :: jeu maxi = 40,025 − 39,950 = **0,075 mm** ; jeu mini = 40 − 39
 Exercice 4 :: a. surfaces terminales en bleu ; b. zones de contact en rouge ; c. tracer les cotes (une par pièce) ; d. orienter. 6 repères : **3 cotes**.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Fais l'examen blanc avec tes instruments, en temps limité, puis compare ton dessin au corrigé.
+
+```etapes
+Lire le sujet :: repérer ce qui est à dessiner et ce qui est à calculer
+Mettre en page :: placer les vues avant de dessiner le moindre détail
+Dessiner :: d'abord en traits fins de construction, puis repasser en traits forts
+Finir :: hachures, cotes et désignation de coupe, puis relire chaque épaisseur de trait
+```
+
+> [!astuce] Les calculs d'ajustement et de chaîne de cotes se font sans dessin : traite-les en premier pour sécuriser des points en peu de temps.
+
+> [!attention] Ce qui coûte des points : des traits de construction laissés au propre, des cotes placées dans les vues coupées, et une coupe non désignée.
+
 ## S'exercer
 
 ```exercice Refais le sujet

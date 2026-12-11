@@ -82,6 +82,21 @@ Vérification :: IT du jeu = jeu maxi − jeu mini = IT arbre + IT alésage.
 
 > [!attention] Pour **12 H6/p6** (piston/axe), la diapo écrit « jeu maxi = −0,029 ; jeu mini = −0,007 ». Avec H6 = 0 / +0,011 et p6 = +0,018 / +0,029, ses propres formules donnent jeu maxi = 0,011 − 0,018 = **−0,007 mm** et jeu mini = 0 − 0,029 = **−0,029 mm**. Les deux sont négatifs : ajustement **serré**, serrage maxi 0,029 mm. L'IT du jeu vaut bien 0,022 mm.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Exercice type : à partir d'une cote tolérancée comme 30 H7/g6, calculer les cotes maxi, mini, l'intervalle de tolérance, puis le jeu maxi et le jeu mini.
+
+```etapes
+Cotes limites :: cote maxi = nominale + écart supérieur, cote mini = nominale + écart inférieur
+Intervalle de tolérance :: IT = cote maxi − cote mini
+Jeux :: jeu maxi = alésage maxi − arbre mini, jeu mini = alésage mini − arbre maxi
+Nature :: jeu mini positif, ajustement avec jeu ; jeu maxi négatif, avec serrage ; sinon incertain
+```
+
+> [!astuce] Pour un ajustement H, l'écart inférieur de l'alésage vaut toujours 0 : l'alésage mini est la cote nominale. Cela fait gagner une ligne de calcul.
+
+> [!attention] Ce qui coûte des points : confondre minuscules (arbre) et majuscules (alésage), et inverser les cotes dans le calcul des jeux.
+
 ## S'exercer
 
 ```exercice Exercices types

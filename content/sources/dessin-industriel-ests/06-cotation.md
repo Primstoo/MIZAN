@@ -68,6 +68,21 @@ Pièce 4 (origine) -> poussée, arrêtée par la pièce 3 -> pièce 5 (extrémit
 
 **À ne pas faire** : cote surabondante, ligne de cote coupée, cote sur des pointillés, cote **dans** la vue. Placer la première ligne de cote à environ **6 mm** de la vue ; si la place manque, flèches extérieures, point au lieu de deux flèches opposées, ou ligne de repère.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Exercice type : tracer la chaîne minimale de cotes qui installe une condition fonctionnelle (un jeu), puis écrire ses équations.
+
+```etapes
+Placer la condition :: vecteur double trait, de gauche à droite ou de bas en haut
+Chercher les surfaces de contact :: entre les pièces, de proche en proche
+Tracer la chaîne :: une seule cote par pièce, de l'origine à l'extrémité de la condition
+Équations :: cote maxi de la condition = somme des cotes maxi dans le sens positif − somme des cotes mini dans le sens négatif
+```
+
+> [!astuce] La chaîne est minimale quand chaque pièce n'y apparaît qu'une fois. Si une pièce revient deux fois, tu as pris un détour.
+
+> [!attention] Ce qui coûte des points : une cote qui s'étend sur deux pièces, et une chaîne qui ne se referme pas sur la condition.
+
 ## S'exercer
 
 ```exercice Exercices types

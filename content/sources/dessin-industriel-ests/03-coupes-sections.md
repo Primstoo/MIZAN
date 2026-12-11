@@ -74,6 +74,21 @@ reponse: 2
 | sortie | à côté de la vue, ou dans le prolongement du plan de coupe (trait d'axe) |
 | rabattue | directement sur la vue, en **trait continu fin** |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Exercice type : choisir un plan de coupe, l'indiquer sur une vue, puis dessiner la vue coupée avec ses hachures.
+
+```etapes
+Indiquer le plan :: trait mixte fin, renforcé aux extrémités, avec flèches et lettres (A-A)
+Dessiner la vue coupée :: ce qui est derrière le plan, vu dans le sens des flèches
+Hachurer :: seulement la matière coupée, traits fins à 45°, même sens pour une même pièce
+Exceptions :: ne pas couper dans leur longueur les pièces pleines (vis, axes, clavettes, nervures)
+```
+
+> [!astuce] Avant de hachurer, pose-toi une question pour chaque zone : le plan traverse-t-il de la matière ici ? Si non, pas de hachures. Cela évite de hachurer un trou.
+
+> [!attention] Ce qui coûte des points : des hachures qui traversent un trait fort, et une coupe sans sa désignation.
+
 ## S'exercer
 
 ```exercice Exercices types

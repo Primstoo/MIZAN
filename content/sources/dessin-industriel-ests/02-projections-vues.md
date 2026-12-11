@@ -71,6 +71,21 @@ On dessine **le minimum de vues** qui définit complètement la pièce. Exemples
 | vue partielle | pièce symétrique | on ne dessine qu'une partie, repères de symétrie |
 | vue oblique | partie inclinée | on observe perpendiculairement à la partie oblique, vue partielle limitée à main levée |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Exercice type : à partir d'une perspective, dessiner la vue de face, la vue de dessus et la vue de gauche en projection européenne.
+
+```etapes
+Choisir la vue de face :: celle qui montre le plus de détails et le moins de traits cachés
+Placer les vues :: vue de dessus en dessous, vue de gauche à droite, vue de droite à gauche
+Rappeler les traits :: les vues alignées partagent les mêmes hauteurs et les mêmes largeurs
+Compléter :: arêtes cachées en interrompu fin, axes en mixte fin
+```
+
+> [!astuce] Retiens que la méthode européenne « pousse » la pièce : on regarde de gauche, et la vue va se dessiner de l'autre côté, à droite. Toutes les vues suivent cette règle.
+
+> [!attention] Ce qui coûte des points : la vue de droite placée à droite (méthode américaine), et des vues non alignées entre elles.
+
 ## S'exercer
 
 ```exercice Exercices types

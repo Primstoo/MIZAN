@@ -82,6 +82,21 @@ Il intervient dans tout le cycle de vie d'un produit (besoin, cahier des charges
 
 **Exemple.** Un trou de 4 mm dessiné à 5:1 mesure 20 mm sur la feuille.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Questions de cours probables : reconnaître un type de trait et son usage, lire une échelle, nommer les formats et le cartouche.
+
+```etapes
+Trait continu fort :: arêtes et contours vus
+Trait interrompu fin :: arêtes et contours cachés
+Trait mixte fin :: axes et plans de symétrie
+Trait continu fin :: cotes, lignes d'attache et hachures
+```
+
+> [!astuce] Pour une échelle, lis toujours « dessin : réel ». 2:1 est un agrandissement, 1:2 une réduction, et les cotes inscrites restent toujours les cotes réelles.
+
+> [!attention] Ce qui coûte des points : des axes oubliés sur les pièces de révolution, et des cotes multipliées par l'échelle.
+
 ## S'exercer
 
 ```exercice Exercices types

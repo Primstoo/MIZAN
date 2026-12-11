@@ -68,6 +68,21 @@ reponse: 1
 
 **Exemple.** Un cube de 40 mm en cavalière : la face avant fait 40 × 40 mm, les arêtes fuyantes mesurent 40 × 0,5 = **20 mm** à 45°.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour le cours d'A. Zine : ce qui suit s'appuie sur les diapos. En dessin, l'épreuve se fait au crayon et à la règle : un trait de mauvaise épaisseur ou une vue mal placée coûte autant qu'une erreur de calcul. Questions types : représenter une tige filetée et un trou taraudé, et dessiner une perspective cavalière ou isométrique.
+
+```etapes
+Tige filetée :: diamètre extérieur en trait fort, fond de filet en trait fin
+Trou taraudé :: diamètre nominal en trait fin, perçage en trait fort, fond de perçage à 120°
+Vue de bout :: trois quarts de cercle en trait fin pour le fond de filet
+Perspective :: tracer d'abord la boîte englobante, puis creuser les détails
+```
+
+> [!astuce] Pour ne pas te tromper de trait, pense à ce que tu touches : sur une vis, tu touches le sommet des filets (trait fort) ; dans un trou taraudé, tu touches aussi le sommet des filets, qui est cette fois le petit diamètre (trait fort).
+
+> [!attention] Ce qui coûte des points : des filets dessinés un par un, et le cercle complet en trait fin sur la vue de bout.
+
 ## S'exercer
 
 ```exercice Exercices types
