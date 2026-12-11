@@ -64,6 +64,21 @@ Exemple : $k = 20$ N/m, $m = 0{,}2$ kg : $\omega_0 = 10$ rad/s, $T_0 \approx 0{,
 
 > [!retenir] Pendule (petits angles) et ressort donnent la même équation $\ddot y + \omega_0^2 y = 0$ : **oscillateur harmonique**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. La dynamique arrive avec le pendule, le ressort ou l'anneau sur un cerceau en rotation (série 3) : bilan des forces, PFD projeté, équation différentielle.
+
+```etapes
+Référentiel :: galiléen ou non ; s'il ne l'est pas, ajouter $\vec F_e = -m\vec\gamma_e$ et $\vec F_c = -m\vec\gamma_c$
+Bilan des forces :: poids, réaction, tension, rappel, forces d'inertie
+Projeter le PFD :: sur la direction où l'inconnue disparaît (souvent $\vec e_\varphi$ pour éliminer la tension)
+Résoudre ou identifier :: forme $\ddot x + \omega_0^2x = 0$, d'où $T = \frac{2\pi}{\omega_0}$
+```
+
+> [!astuce] Projette sur la direction perpendiculaire à la force inconnue : pour le pendule, la projection sur $\vec e_\varphi$ donne l'équation du mouvement sans la tension, et celle sur $\vec e_\rho$ donne la tension ensuite.
+
+> [!attention] Ce qui coûte des points : ajouter des forces d'inertie dans un référentiel galiléen, et oublier la force de Coriolis quand la vitesse relative n'est pas nulle.
+
 ## S'exercer
 
 ```exercice Pendule
@@ -138,8 +153,8 @@ Période propre :: $T_0 = 2\pi/\omega_0$
 = Deux constantes d'intégration.
 
 ? La tension du fil du pendule est maximale quand :
-+ le pendule passe à la verticale ($\varphi = 0$)
-- $\varphi$ est maximal
++ $\varphi = 0$ (verticale)
+- $\varphi$ est maximal (bord)
 - la vitesse est nulle
 = $\cos\varphi$ et $\dot\varphi^2$ sont alors maximaux.
 
@@ -154,4 +169,24 @@ Période propre :: $T_0 = 2\pi/\omega_0$
 - $\vec F_{A\to B} = \vec F_{B\to A}$
 - $\sum\vec F = \vec 0$ toujours
 = Troisième loi de Newton.
+```
+
+## Pour viser 18+
+
+```exercice Période du pendule
+? Pendule simple de 1 m, $g = 9{,}8$ m/s², petites oscillations. Période, en s ?
+reponse: 2.007 ~0.005
+= $T = 2\pi\sqrt{\frac Lg} \approx 2{,}007$ s.
+```
+
+```exercice Tension au point bas
+? Masse de 0,2 kg au bout d'un fil de 1 m, passant à la verticale à 2 m/s ($g = 9{,}8$). Tension, en N ?
+reponse: 2.76 ~0.01
+= PFD sur $\vec e_\rho$ : $T = mg + \frac{mv^2}{L} = 1{,}96 + 0{,}8 = 2{,}76$ N. C'est le maximum de la tension.
+```
+
+```exercice Ascenseur
+? Une personne de 70 kg dans un ascenseur qui accélère vers le haut à 2 m/s² ($g = 9{,}8$). Réaction du plancher, en N ?
+reponse: 826 ~1
+= Dans l'ascenseur (non galiléen), on ajoute $-m\vec a$ : $R = m(g + a) = 70 \times 11{,}8 = 826$ N.
 ```

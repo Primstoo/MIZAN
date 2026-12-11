@@ -43,6 +43,18 @@ indice: Dans le repère cylindrique, c'est $\vec e_\rho$ qui est fixe ; $\vec e_
 = $\ddot\theta = -\dfrac{g+a}{R}\cos\theta$, et la réaction : $R_\rho = m\sin\theta(a+g) - mR\dot\theta^2$ (au signe de la convention de l'énoncé), $R_z = 0$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les séries 1 à 3 sont le meilleur modèle du contrôle : refais-les sans regarder la correction, en 30 minutes chacune.
+
+```etapes
+Série 1 :: produits de vecteurs et dérivées des vecteurs de base, à savoir faire sans réfléchir
+Série 2 :: rayon de courbure et les cinq vecteurs du changement de référentiel
+Série 3 :: PFD dans un référentiel non galiléen, puis vérification par l'énergie
+```
+
+> [!astuce] La correction manuscrite de la série 1 contient une conclusion non démontrée : sur ta copie, justifie toujours une orthogonalité par un produit scalaire nul.
+
 ## Flashcards
 
 ```cartes
@@ -58,9 +70,9 @@ Série 3 ex. 3 : $E_c$ dans $\mathcal R_1$ :: $\frac12 mR^2\dot\theta^2$
 
 ```qcm
 ? Dans la série 3 ex. 3, $\vec F_c$ est nulle car :
-+ $\mathcal R_1$ est en translation ($\vec\Omega = \vec 0$)
++ $\vec\Omega = \vec 0$ (translation)
 - la vitesse relative est nulle
-- il n'y a pas de pesanteur
+- la pesanteur est négligée ici
 = $\vec\gamma_c = 2\vec\Omega\wedge\vec V_r = \vec 0$.
 
 ? Série 3 ex. 2 : $W = 28{,}7$ J sur la trajectoire, $67{,}3$ J en ligne droite. Donc :
@@ -116,4 +128,12 @@ Série 3 ex. 3 : $E_c$ dans $\mathcal R_1$ :: $\frac12 mR^2\dot\theta^2$
 - centripète
 - tangentielle
 = Autre nom de l'accélération de Coriolis.
+```
+
+## Pour viser 18+
+
+```exercice Vitesse de sortie de la série 2
+? Tige à $\omega = 2$ rad/s, longueur $L = 0{,}5$ m, départ en $r_0 = 0{,}3$ m sans vitesse relative. Norme de la vitesse absolue à la sortie, en m/s ?
+reponse: 1.281 ~0.005
+= $\vec V_a = \omega\sqrt{L^2 - r_0^2}\,\vec i_1 + \omega L\,\vec j_1 = 0{,}8\,\vec i_1 + 1\,\vec j_1$, norme $\sqrt{1{,}64} \approx 1{,}281$ m/s.
 ```

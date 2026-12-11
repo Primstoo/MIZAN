@@ -55,6 +55,21 @@ F = −grad Ep -> rot F = 0 -> W(A→B) = Ep(A) − Ep(B), indépendant du chemi
 
 > [!attention] Le signe de $E_p$ de pesanteur dépend de l'orientation de l'axe. Avec un axe $Oz$ vers le haut, $E_p = mgz$ ; avec un axe vers le bas (comme $\vec j$ du pendule du cours), $E_p = -mgy$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. Les théorèmes généraux finissent souvent le sujet : retrouver l'équation du mouvement par l'énergie, ou montrer qu'une force est conservative.
+
+```etapes
+Choisir le théorème :: PFD si on cherche une force, énergie si on cherche une vitesse, TMC si une force passe par un point fixe
+Énergie potentielle :: vérifier $\overrightarrow{\text{rot}}\,\vec F = \vec 0$, puis intégrer $\vec F = -\overrightarrow{\text{grad}}\,E_p$
+Bilan :: $\Delta E_m = W$ des forces non conservatives
+Équation du mouvement :: dériver $E_m$ par rapport au temps et simplifier par la vitesse
+```
+
+> [!astuce] Quand on te demande une vitesse entre deux positions, pense énergie avant PFD : une ligne au lieu d'une intégration.
+
+> [!attention] Ce qui coûte des points : oublier le signe moins dans $\vec F = -\overrightarrow{\text{grad}}\,E_p$, et appliquer la conservation de $E_m$ avec du frottement.
+
 ## S'exercer
 
 ```exercice Série 3, exercice 2
@@ -116,9 +131,9 @@ $\sigma_O$ du pendule :: $m\ell^2\dot\varphi$
 = Force conservative.
 
 ? $E_m$ se conserve si :
-+ seules des forces conservatives travaillent
-- il y a du frottement
-- le repère tourne
++ seules des forces conservatives agissent
+- il y a du frottement solide
+- le repère tourne autour d'un axe
 = $\Delta E_m = W(\vec F_{non\,cons}) = 0$.
 
 ? La puissance minimale de $P = 19t^2 - 19t + 8$ est atteinte à :
@@ -141,8 +156,8 @@ $\sigma_O$ du pendule :: $m\ell^2\dot\varphi$
 
 ? Pour montrer qu'une force est conservative, on peut vérifier :
 + $\overrightarrow{\text{rot}}\,\vec F = \vec 0$
-- $\text{div}\,\vec F = 0$
-- $\vec F\cdot\vec V = 0$
+- $\text{div}\,\vec F = 0$ partout
+- $\vec F\cdot\vec V = 0$ partout
 = Condition du cours.
 
 ? $W \ne W'$ sur deux chemins entre $A$ et $B$ prouve que la force est :
@@ -150,4 +165,24 @@ $\sigma_O$ du pendule :: $m\ell^2\dot\varphi$
 - conservative
 - nulle
 = Série 3, exercice 2.
+```
+
+## Pour viser 18+
+
+```exercice Travail du poids
+? Un corps de 2 kg descend de 5 m ($g = 9{,}8$). Travail du poids, en J ?
+reponse: 98 ~0.1
+= $W = mgh = 2 \times 9{,}8 \times 5 = 98$ J, positif car le corps descend.
+```
+
+```exercice Vitesse par l'énergie
+? Chute libre sans vitesse initiale d'une hauteur de 5 m ($g = 9{,}8$). Vitesse à l'arrivée, en m/s ?
+reponse: 9.9 ~0.01
+= $\frac12 mv^2 = mgh$, donc $v = \sqrt{2gh} \approx 9{,}90$ m/s, indépendante de la masse.
+```
+
+```exercice Moment cinétique
+? Masse de 1 kg sur un cercle de rayon 2 m à 3 m/s. Norme du moment cinétique par rapport au centre ?
+reponse: 6 ~0.01
+= $\sigma_O = mRv = 1 \times 2 \times 3 = 6$ kg·m²/s, constant car la force est centrale.
 ```

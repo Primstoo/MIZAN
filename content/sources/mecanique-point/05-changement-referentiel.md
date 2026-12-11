@@ -56,6 +56,22 @@ Sortie de la tige (longueur $L$) :: $r_0\cosh(\omega\tau) = L$, donc $\tau = \df
 
 > [!retenir] Un repère en **translation rectiligne uniforme** par rapport à un repère galiléen est galiléen. Dès qu'il accélère ou tourne, il ne l'est plus.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. Le changement de référentiel est l'exercice le plus discriminant : la tige ou le cercle qui tourne (séries 2 et 3), avec les cinq vecteurs $\vec V_r$, $\vec V_e$, $\vec\gamma_r$, $\vec\gamma_e$, $\vec\gamma_c$.
+
+```etapes
+Nommer les repères :: absolu $\mathcal R$ et relatif $\mathcal R_1$, avec $\vec\Omega(\mathcal R_1/\mathcal R)$
+Mouvement relatif :: $\vec V_r$ et $\vec\gamma_r$ en dérivant dans $\mathcal R_1$ (vecteurs de $\mathcal R_1$ fixes)
+Entraînement :: $\vec V_e$ et $\vec\gamma_e$ comme si $M$ était fixe dans $\mathcal R_1$
+Coriolis :: $\vec\gamma_c = 2\vec\Omega\wedge\vec V_r$
+Vérifier :: $\vec V_a = \vec V_r + \vec V_e$ en dérivant directement $\overrightarrow{OM}$ dans $\mathcal R$
+```
+
+> [!astuce] Vérifie toujours ton résultat par la dérivation directe dans $\mathcal R$ : si les deux méthodes ne donnent pas la même vitesse absolue, une des cinq grandeurs est fausse.
+
+> [!attention] Ce qui coûte des points : obtenir $\vec\gamma_e$ en dérivant $\vec V_e$ (faux en général), et oublier le facteur 2 de Coriolis.
+
 ## S'exercer
 
 ```exercice Série 2, exercice 3 : anneau sur un cercle qui tourne
@@ -99,15 +115,15 @@ Translation : Coriolis ? :: nulle, car $\vec\Omega = \vec 0$.
 = $\vec\Omega = \vec 0$.
 
 ? $\vec V_e$ est la vitesse :
-+ qu'aurait $M$ s'il était fixe dans $\mathcal R_1$
++ du point de $\mathcal R_1$ où est $M$
 - de $M$ dans $\mathcal R_1$
 - de $O$ dans $\mathcal R_1$
 = Définition de l'entraînement.
 
 ? Pour la tige qui tourne, $\vec\gamma_e$ est :
-- tangentielle
+- tangente à la trajectoire
 + centripète, $-\omega^2 r\,\vec i_1$
-- nulle
+- nulle car $\omega$ est constant
 = $\vec\Omega\wedge(\vec\Omega\wedge r\vec i_1) = -\omega^2 r\vec i_1$.
 
 ? $\frac{d\vec i_1}{dt}|_{\mathcal R}$ avec $\vec\Omega = \omega\vec k$ vaut :
@@ -118,14 +134,14 @@ Translation : Coriolis ? :: nulle, car $\vec\Omega = \vec 0$.
 
 ? $\vec\gamma_e$ s'obtient :
 - en dérivant $\vec V_e$
-+ par sa formule (point fixe de $\mathcal R_1$)
++ par sa formule du cours
 - en dérivant $\vec V_r$
 = Piège classique.
 
 ? Pour $r = r_0\cosh(\omega t)$, le temps de sortie de la tige est :
 + $\frac1\omega\,\text{argch}(L/r_0)$
-- $L/(r_0\omega)$
-- $\omega L$
+- $\frac{1}{\omega}\ln(L/r_0)$
+- $\frac{L}{r_0\omega}$
 = $\cosh(\omega\tau) = L/r_0$.
 
 ? $\cosh^2 x - \sinh^2 x$ vaut :
@@ -141,8 +157,28 @@ Translation : Coriolis ? :: nulle, car $\vec\Omega = \vec 0$.
 = $\vec\gamma_e = \vec 0$, pas de force d'inertie.
 
 ? Si $M$ est fixe dans $\mathcal R_1$ :
-+ $\vec V_r = \vec 0$ et $\vec\gamma_c = \vec 0$
-- $\vec V_e = \vec 0$
++ $\vec\gamma_c = \vec 0$
+- $\vec V_e = \vec 0$ toujours
 - $\vec\gamma_a = \vec 0$
 = Coriolis dépend de $\vec V_r$.
+```
+
+## Pour viser 18+
+
+```exercice Coriolis sur la tige
+? La tige tourne à $\omega = 2$ rad/s, l'anneau glisse à $\dot r = 1$ m/s. Norme de $\vec\gamma_c$, en m/s² ?
+reponse: 4 ~0.01
+= $\|\vec\gamma_c\| = 2\omega\dot r = 4$ m/s², selon $\vec j_1$.
+```
+
+```exercice Entraînement sur la tige
+? Même tige, anneau à $r = 0{,}5$ m. Norme de $\vec\gamma_e$, en m/s² ?
+reponse: 2 ~0.01
+= $\|\vec\gamma_e\| = \omega^2 r = 4 \times 0{,}5 = 2$ m/s², centripète.
+```
+
+```exercice Temps de sortie
+? $r = r_0\cosh(\omega t)$ avec $r_0 = 0{,}1$ m, $L = 0{,}5$ m et $\omega = 2$ rad/s. Temps de sortie de la tige, en s ?
+reponse: 1.146 ~0.005
+= $\cosh(\omega\tau) = 5$, donc $\tau = \frac{\operatorname{argch}5}{2} = \frac{\ln(5 + \sqrt{24})}{2} \approx 1{,}146$ s.
 ```

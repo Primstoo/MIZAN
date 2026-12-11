@@ -72,6 +72,21 @@ Composante $\vec k$ :: $\dfrac{\partial f_y}{\partial x} - \dfrac{\partial f_x}{
 Résultat :: $\overrightarrow{\text{rot}}\,\vec f = -xy^2\,\vec i + x^2y\,\vec j + (y^2 - x^2)z\,\vec k$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. Les coordonnées et les opérateurs servent dans chaque exercice : passer des cartésiennes aux polaires, calculer un gradient, montrer qu'une force est conservative par un rotationnel nul.
+
+```etapes
+Choisir le système :: cylindrique pour un axe de symétrie, sphérique pour un centre
+Écrire la base locale :: $\vec e_\rho$ et $\vec e_\varphi$ en fonction de $\vec i$ et $\vec j$
+Dériver les vecteurs de base :: $\dot{\vec e}_\rho = \dot\varphi\,\vec e_\varphi$ et $\dot{\vec e}_\varphi = -\dot\varphi\,\vec e_\rho$
+Opérateur :: appliquer la formule du système choisi, avec ses facteurs ($\frac1\rho$, $\frac{1}{r\sin\theta}$)
+```
+
+> [!astuce] Si une fonction ne dépend que de $\rho$ (ou de $r$), le gradient n'a qu'une composante : $\frac{df}{d\rho}\,\vec e_\rho$. Inutile d'écrire la formule complète.
+
+> [!attention] Ce qui coûte des points : donner $\varphi$ en degrés au lieu de radians, et dériver $\vec e_\rho$ comme s'il était constant.
+
 ## S'exercer
 
 ```exercice Série 1, exercice 4
@@ -162,4 +177,24 @@ $\overrightarrow{\text{rot}}(\overrightarrow{\text{grad}}\,f)$ :: $\vec 0$
 - $\vec 0$
 - $\overrightarrow{\text{grad}}\,A$
 = Identité du cours ; c'est un scalaire nul.
+```
+
+## Pour viser 18+
+
+```exercice Distance à l'axe
+? Le point $M$ a pour coordonnées cartésiennes $(1, 1, 0)$. Que vaut $\rho$ ?
+reponse: 1.414 ~0.005
+= $\rho = \sqrt{x^2 + y^2} = \sqrt2 \approx 1{,}414$.
+```
+
+```exercice Angle polaire
+? Même point. Que vaut $\varphi$, en radians ?
+reponse: 0.785 ~0.005
+= $\tan\varphi = 1$ avec $x > 0$ : $\varphi = \frac\pi4 \approx 0{,}785$ rad.
+```
+
+```exercice Divergence
+? Divergence de $\vec F = x\vec i + y\vec j + z\vec k$ ?
+reponse: 3
+= $\frac{\partial x}{\partial x} + \frac{\partial y}{\partial y} + \frac{\partial z}{\partial z} = 3$.
 ```

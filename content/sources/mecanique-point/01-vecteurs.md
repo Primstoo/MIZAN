@@ -77,6 +77,21 @@ Base directe : $\vec i\wedge\vec j = \vec k$, $\vec j\wedge\vec k = \vec i$, $\v
 
 > [!retenir] Pour montrer que trois vecteurs forment une base : calcule leur produit mixte. S'il est non nul, c'est une base. Pour dire qu'elle est **normée**, vérifie en plus que chaque vecteur a une norme 1.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. Les vecteurs ouvrent presque toujours le sujet : produit scalaire, produit vectoriel, angle entre deux vecteurs, base orthonormée directe.
+
+```etapes
+Écrire les composantes :: dans une base orthonormée, sinon les formules ne s'appliquent pas
+Produit scalaire :: somme des produits terme à terme, puis angle par $\cos\theta = \frac{\vec A\cdot\vec B}{\|\vec A\|\,\|\vec B\|}$
+Produit vectoriel :: le déterminant, avec le signe moins sur la composante en $\vec j$
+Vérifier :: $\vec A\wedge\vec B$ doit être orthogonal à $\vec A$ et à $\vec B$ (deux produits scalaires nuls)
+```
+
+> [!astuce] Après un produit vectoriel, fais le produit scalaire du résultat avec $\vec A$ : s'il ne vaut pas 0, tu as une erreur de signe. Dix secondes pour sauver la question.
+
+> [!attention] Ce qui coûte des points : conclure qu'une base « n'est pas orthogonale » sans calculer les produits scalaires (erreur de la correction de la série 1), et oublier que $\vec A\wedge\vec B = -\vec B\wedge\vec A$.
+
 ## S'exercer
 
 ```exercice Série 1, exercice 1 (extrait)
@@ -170,4 +185,18 @@ Trois vecteurs forment une base si… :: leur produit mixte est non nul (ils ne 
 + $(\vec u\cdot\vec w)\vec v - (\vec u\cdot\vec v)\vec w$
 - $\vec 0$ toujours
 = Formule du double produit vectoriel ; il appartient au plan $(\vec v, \vec w)$.
+```
+
+## Pour viser 18+
+
+```exercice Norme
+? Norme de $\vec A = \vec i + 2\vec j + 2\vec k$ ?
+reponse: 3
+= $\|\vec A\| = \sqrt{1 + 4 + 4} = 3$.
+```
+
+```exercice Aire d'un parallélogramme
+? Aire du parallélogramme construit sur $\vec A = \vec i$ et $\vec B = \vec i + 2\vec j$ ?
+reponse: 2 ~0.01
+= $\vec A\wedge\vec B = 2\vec k$, donc l'aire vaut $\|\vec A\wedge\vec B\| = 2$.
 ```

@@ -65,6 +65,21 @@ Exemple chiffré : cercle $\rho = 2$ m, $\dot\varphi = 3$ rad/s constant. Alors 
 
 Mouvement **accéléré** si $\vec V\cdot\vec\gamma > 0$, **retardé** si $\vec V\cdot\vec\gamma < 0$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. L'exercice de cinématique demande vitesse et accélération dans la base adaptée (cartésienne, polaire ou de Frenet), puis la nature du mouvement.
+
+```etapes
+Écrire $\overrightarrow{OM}$ :: dans la base choisie, par exemple $\rho\,\vec e_\rho + z\,\vec e_z$
+Dériver une fois :: $\vec V = \dot\rho\,\vec e_\rho + \rho\dot\varphi\,\vec e_\varphi + \dot z\,\vec e_z$
+Dériver deux fois :: $\vec\gamma = (\ddot\rho - \rho\dot\varphi^2)\,\vec e_\rho + (2\dot\rho\dot\varphi + \rho\ddot\varphi)\,\vec e_\varphi + \ddot z\,\vec e_z$
+Conclure :: uniforme si $\|\vec V\|$ est constante, accéléré si $\vec V\cdot\vec\gamma > 0$
+```
+
+> [!astuce] Réflexe de contrôle : pour un mouvement circulaire uniforme, tu dois retrouver $\vec\gamma = -R\omega^2\,\vec e_\rho$. Si ton cas général ne redonne pas ça quand $\rho$ est constant, il y a une erreur.
+
+> [!attention] Ce qui coûte des points : oublier le terme $-\rho\dot\varphi^2$ (centripète) ou le terme $2\dot\rho\dot\varphi$ en polaires.
+
 ## S'exercer
 
 ```exercice Série 2, exercice 2
@@ -154,4 +169,24 @@ Mouvement uniforme rectiligne :: $\vec\gamma = \vec 0$
 - $\ddot x = \omega x$
 - $\dot x = 0$
 = Équation de l'oscillateur harmonique.
+```
+
+## Pour viser 18+
+
+```exercice Vitesse rectiligne
+? $x = 3t$, $y = 4t$ (en m et s). Norme de la vitesse, en m/s ?
+reponse: 5
+= $\vec V = (3, 4)$, $\|\vec V\| = 5$ m/s : mouvement rectiligne uniforme.
+```
+
+```exercice Accélération centripète
+? Mouvement circulaire de rayon 2 m à $\omega = 3$ rad/s constant. Norme de l'accélération, en m/s² ?
+reponse: 18 ~0.01
+= $\gamma = R\omega^2 = 2 \times 9 = 18$ m/s², dirigée vers le centre.
+```
+
+```exercice Vitesse en polaires
+? $\rho = t^2$ et $\varphi = t$. Norme de la vitesse à $t = 1$ s ?
+reponse: 2.236 ~0.005
+= $\vec V = 2t\,\vec e_\rho + t^2\,\vec e_\varphi$, à $t = 1$ : $(2, 1)$, norme $\sqrt5 \approx 2{,}236$.
 ```

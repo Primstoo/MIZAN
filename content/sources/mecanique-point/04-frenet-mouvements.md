@@ -50,6 +50,21 @@ $R_c$ :: $R_c = \dfrac{\|\vec V\|^3}{\|\vec V\wedge\vec\gamma\|} = \dfrac{(1+4t^
 
 > [!retenir] Deux méthodes pour $R_c$ : $R_c = \dfrac{\|\vec V\|^3}{\|\vec V\wedge\vec\gamma\|}$ (la plus rapide) ou $R_c = \dfrac{V^2}{\gamma_n}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale du Pr Driouich ne nous a été fournie. Les séries 1 à 3 donnent le style de ses contrôles : un exercice d'outils (vecteurs, coordonnées, opérateurs), un de cinématique, un de changement de référentiel et un de dynamique ou d'énergie, chacun en plusieurs questions qui s'enchaînent. Le repère de Frenet tombe avec le rayon de courbure : une question de la série 2 et de l'examen blanc demande $R_c$ pour une trajectoire donnée par $x(t)$ et $y(t)$.
+
+```etapes
+Vitesse et accélération :: en cartésiennes d'abord
+Produit vectoriel :: $\|\vec V\wedge\vec\gamma\| = |\dot x\ddot y - \dot y\ddot x|$ dans le plan
+Rayon de courbure :: $R_c = \frac{\|\vec V\|^3}{\|\vec V\wedge\vec\gamma\|}$
+Composantes :: $\gamma_t = \frac{dv}{dt}$ et $\gamma_n = \frac{v^2}{R_c}$
+```
+
+> [!astuce] Pour un mouvement plan, $\|\vec V\wedge\vec\gamma\| = |\dot x\ddot y - \dot y\ddot x|$ : un simple déterminant 2 × 2, sans écrire de produit vectoriel en trois dimensions.
+
+> [!attention] Ce qui coûte des points : écrire $R_c = \frac{v^2}{\gamma}$ (vrai seulement si $\gamma_t = 0$), et oublier le cube sur $\|\vec V\|$.
+
 ## S'exercer
 
 ```exercice Série 2, exercice 2
@@ -124,9 +139,9 @@ Vitesse et abscisse curviligne :: $\|\vec V\| = ds/dt$
 = Rayon exponentiel en fonction de l'angle.
 
 ? Dans un virage à vitesse constante, l'accélération est :
-- nulle
+- nulle partout
 + normale à la trajectoire
-- tangente
+- tangente au virage
 = $\gamma_t = 0$, il reste $\gamma_n$.
 
 ? $\gamma_n$ est toujours :
@@ -134,4 +149,18 @@ Vitesse et abscisse curviligne :: $\|\vec V\| = ds/dt$
 - négative
 - de signe quelconque
 = $V^2/R_c \ge 0$.
+```
+
+## Pour viser 18+
+
+```exercice Virage
+? Une voiture prend un virage de 50 m de rayon à 10 m/s constants. Accélération normale, en m/s² ?
+reponse: 2 ~0.01
+= $\gamma_n = \frac{v^2}{R} = \frac{100}{50} = 2$ m/s², et $\gamma_t = 0$.
+```
+
+```exercice Rayon de courbure de la série 2
+? Pour $x = t - 1$, $y = -t^2 + 1$, rayon de courbure à $t = 0$ ?
+reponse: 0.5 ~0.005
+= $R_c = \frac{(1 + 4t^2)^{3/2}}{2}$, qui vaut $\frac12$ à $t = 0$ : c'est le sommet de la parabole, où elle est le plus courbée.
 ```

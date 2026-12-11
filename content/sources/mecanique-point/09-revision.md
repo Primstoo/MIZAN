@@ -53,6 +53,19 @@ reponse: 1 ~0.01
 = $\dfrac{dE_m}{dt} = m\dot x\ddot x + kx\dot x = 0$, donc $\ddot x + \dfrac km x = 0$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Sans annale, l'examen blanc suit le format des séries : quatre exercices notés 4, 5, 5 et 6 points en 1 h 30. Compte 20 minutes par exercice et 10 minutes de relecture.
+
+```etapes
+Ordre conseillé :: outils, puis énergie (mécanique et rapide), puis cinématique, puis changement de référentiel
+Base :: annoncer la base choisie et la dérivée des vecteurs de base
+Résultats :: encadrer chaque vecteur avec ses composantes
+Vérifier :: homogénéité et cas limite ($\omega = 0$ redonne le mouvement dans un repère fixe)
+```
+
+> [!astuce] Les questions de fin d'exercice (équation par l'énergie, temps de sortie) sont souvent faisables même si le début est faux : lis tout l'énoncé avant de commencer.
+
 ## Flashcards
 
 ```cartes
@@ -126,4 +139,18 @@ $E_m$ d'un ressort lâché sans vitesse :: $\frac12 kx_0^2$
 - l'accélération d'entraînement
 - l'accélération relative
 = $2\vec\Omega\wedge\vec V_r$.
+```
+
+## Pour viser 18+
+
+```exercice Rayon de courbure à t = 1
+? Pour $x = 2t$, $y = t^2$, rayon de courbure à $t = 1$ s, en m ?
+reponse: 5.657 ~0.01
+= $\vec V = (2, 2)$, $\vec\gamma = (0, 2)$ : $\|\vec V\|^3 = 8^{3/2} \approx 22{,}63$ et $|\dot x\ddot y - \dot y\ddot x| = 4$, donc $R_c = 4\sqrt2 \approx 5{,}66$ m.
+```
+
+```exercice Période du ressort de l'examen blanc
+? Ressort $k = 50$ N/m, masse 0,5 kg. Période des oscillations, en s ?
+reponse: 0.628 ~0.005
+= $\omega_0 = \sqrt{k/m} = 10$ rad/s, $T = \frac{2\pi}{10} \approx 0{,}628$ s.
 ```
