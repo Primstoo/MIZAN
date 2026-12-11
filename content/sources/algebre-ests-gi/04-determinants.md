@@ -86,6 +86,21 @@ $D_2 = \begin{vmatrix}c&c&1+c\\1+a&a&a\\b&1+b&b\end{vmatrix}$ :: $C_1 - C_2$ et 
 
 TD 2, ex. 3 : $D_1 = 195$, $D_2 = -74$, $D_3 = -1$. Ex. 4 : $1$ et $-2$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Déterminant d'ordre 3 ou 4, souvent avec un paramètre, puis « pour quelles valeurs $A$ est-elle inversible ? ».
+
+```etapes
+Simplifier :: créer des zéros par des opérations sur les lignes ou colonnes
+Développer :: selon la ligne ou la colonne la plus creuse
+Factoriser :: garder le résultat factorisé en le paramètre
+Conclure :: $A$ inversible si et seulement si $\det A \neq 0$
+```
+
+> [!astuce] Si toutes les lignes ont la même somme, ajoute toutes les colonnes à la première : elle devient constante et tu factorises tout de suite.
+
+> [!attention] Ce qui coûte des points : $\det(\lambda A) = \lambda \det A$ (c'est $\lambda^n$), et oublier de transposer la comatrice pour l'inverse.
+
 ## S'exercer
 
 ```exercice Exercices types

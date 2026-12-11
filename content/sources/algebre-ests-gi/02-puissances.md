@@ -80,6 +80,21 @@ Somme (avec $2^{11} = 2048$) :: $\sum_{k=0}^{10}2^k = 2047$, d'où $\sum_{k=0}^{
 
 $A(\alpha) = \begin{pmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{pmatrix}$. Les formules d'addition donnent $A(\alpha)A(\alpha') = A(\alpha + \alpha')$, donc $A(\alpha)^n = A(n\alpha)$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Exercice 1 de presque chaque sujet : calculer $A^n$, par le binôme ($A = \lambda I + N$) ou par $A = PDP^{-1}$, parfois suivi d'une somme $\sum A^k$.
+
+```etapes
+Décomposer :: $A = \lambda I + N$ et calculer $N^2$, $N^3$ jusqu'à trouver $0$
+Justifier :: « $\lambda I$ et $N$ commutent, donc le binôme s'applique »
+Développer :: $A^n = \sum_{k} \binom nk \lambda^{n-k} N^k$, en ne gardant que les $N^k$ non nuls
+Vérifier :: remplacer $n$ par 1 (et par 0) dans la formule obtenue
+```
+
+> [!astuce] Le test $n = 1$ doit redonner $A$ et $n = 0$ doit redonner $I$. Ce contrôle de 30 secondes attrape la plupart des erreurs de coefficients binomiaux.
+
+> [!attention] Ce qui coûte des points : ne pas écrire que les matrices commutent, et oublier de prouver la formule par récurrence quand le sujet le demande.
+
 ## S'exercer
 
 ```exercice Exercices types

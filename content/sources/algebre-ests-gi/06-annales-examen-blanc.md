@@ -84,6 +84,21 @@ Paramètre :: $\det E_m = -(m + 1)$ : $E_m$ inversible $\iff m \ne -1$.
 
 CC 2022-2023, ex. 2 : $A = \begin{pmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{pmatrix}$, $A^2 = 2I_3 - A$, donc $A^{-1} = \frac12(A + I_3)$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Refais l'examen blanc en 1 h 30, sans calculatrice ni téléphone, puis compare ta rédaction au corrigé.
+
+```etapes
+Ordre :: commencer par la puissance $A^n$, la plus régulière d'un sujet à l'autre
+Rédaction :: une phrase de justification par résultat (commutation, inversibilité, cas)
+Temps :: environ 20 minutes par exercice
+Relire :: les calculs de produits matriciels, la source de la plupart des erreurs
+```
+
+> [!astuce] Les sujets 2022 à 2025 reprennent les mêmes modèles avec d'autres matrices : refaire les quatre corrigés vaut plus que lire dix exercices nouveaux.
+
+> [!attention] Ce qui coûte des points : la rédaction. Une récurrence incomplète ou un binôme non justifié coûte des points même si le résultat est juste.
+
 ## S'exercer
 
 ```exercice Examen blanc (1 h 30)

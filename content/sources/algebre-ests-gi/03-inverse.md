@@ -83,6 +83,21 @@ Résultat :: $C^{-1} = \begin{pmatrix}-1&0&-1\\\frac34&\frac14&\frac12\\\frac12&
 
 > [!attention] Une matrice avec une ligne nulle n'est **pas** inversible (TD 1, ex. 4 : la matrice $B$ a sa 3e ligne nulle, $\det B = 0$).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Question type : « Vérifie que $A^2 - 3A + 2I = 0$ et déduis-en que $A$ est inversible et $A^{-1}$. »
+
+```etapes
+Vérifier :: calculer $A^2$ et la combinaison demandée, sans sauter d'étape
+Isoler I :: $A(A - 3I) = -2I$
+Factoriser :: $A \cdot \left(-\frac12(A - 3I)\right) = I$
+Conclure :: $A$ est inversible et $A^{-1} = -\frac12(A - 3I)$, avec la matrice écrite en entier
+```
+
+> [!astuce] Vérifie ton inverse en calculant un seul coefficient de $AA^{-1}$ : il doit valoir 1 sur la diagonale et 0 ailleurs.
+
+> [!attention] Ce qui coûte des points : écrire $A - 3$ au lieu de $A - 3I$, et laisser $A^{-1}$ sous forme factorisée sans écrire la matrice. Pour une matrice carrée, $AB = I$ suffit : inutile de vérifier aussi $BA$.
+
 ## S'exercer
 
 ```exercice Exercices types

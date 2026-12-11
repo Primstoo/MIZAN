@@ -76,6 +76,21 @@ Si $\det A \ne 0$, $x_i = \frac{\det A_i}{\det A}$, où $A_i$ est $A$ dont on a 
 
 Exemple : $\begin{cases}2x + y = 5\\x - y = 1\end{cases}$ : $\det A = -3$, $x = \frac{\begin{vmatrix}5&1\\1&-1\end{vmatrix}}{-3} = \frac{-6}{-3} = 2$, $y = 1$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Système avec paramètre : la question classique distingue trois cas (une solution, aucune, une infinité).
+
+```etapes
+Écrire :: le système sous forme $AX = B$
+Pivot :: échelonner par la méthode de Gauss
+Discuter :: chaque valeur du paramètre qui annule un pivot est un cas à part
+Conclure :: donner l'ensemble des solutions dans chaque cas
+```
+
+> [!astuce] Calcule d'abord $\det A$ : les valeurs qui l'annulent sont exactement les cas particuliers à étudier. Hors de ces valeurs, Cramer ou le pivot donnent la solution unique.
+
+> [!attention] Ce qui coûte des points : diviser par une expression du paramètre sans vérifier qu'elle est non nulle, et oublier le cas sans solution.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -112,7 +127,7 @@ Cas spéciaux d'un système à paramètre :: les valeurs qui annulent $\det A$.
 ```qcm
 ? Si $\det A \ne 0$, le système $AX = B$ a…
 + une seule solution
-- aucune solution
+- pas de solution
 - une infinité de solutions
 = $X = A^{-1}B$.
 
@@ -141,7 +156,7 @@ Cas spéciaux d'un système à paramètre :: les valeurs qui annulent $\det A$.
 = $0\cdot z = -5$.
 
 ? Dans $S_\alpha$, le cas $\alpha = -3$ donne…
-- aucune solution
+- pas de solution
 + une infinité de solutions
 - une solution
 = $0\cdot z = 0$.

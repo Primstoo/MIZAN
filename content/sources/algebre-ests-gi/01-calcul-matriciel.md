@@ -86,6 +86,21 @@ $BA$ :: $\begin{pmatrix}4&0&9\\6&0&14\\0&0&0\end{pmatrix}$ : différent de $AB$.
 Format :: $A$ est $3\times3$ et $C$ est $3\times 2$ : $AC$ existe ($3\times2$), $CA$ n'existe pas ($2 \ne 3$).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles 2022-2023 à 2024-2025 et l'examen 2022-2023 du Pr Louartassi (1 h 30, documents et téléphone interdits) se ressemblent beaucoup : une puissance $A^n$, un inverse par polynôme annulateur, un déterminant et un système avec paramètre. Le contrôle 2024-2025 le précise : la rédaction est largement prise en compte. Le calcul matriciel n'est presque jamais une question seule, mais une erreur de produit ici fait perdre tout l'exercice qui suit.
+
+```etapes
+Tailles :: vérifier que $(n \times p)(p \times q)$ donne bien une $n \times q$
+Produit :: coefficient $(i, j)$ = ligne $i$ de $A$ fois colonne $j$ de $B$
+Ordre :: ne jamais échanger $AB$ et $BA$ sans justification
+Contrôle :: recalculer un coefficient au hasard
+```
+
+> [!astuce] Pose le produit en croix : $B$ en haut à droite, $A$ en bas à gauche, le résultat dans le coin. Chaque coefficient est au croisement de sa ligne et de sa colonne, sans risque de se tromper de ligne.
+
+> [!attention] Ce qui coûte des points : simplifier $AB = AC$ en $B = C$ sans que $A$ soit inversible, et écrire $(A + B)^2 = A^2 + 2AB + B^2$.
+
 ## S'exercer
 
 ```exercice Exercices types
