@@ -128,6 +128,21 @@ print(round(a, 4), round(b, 4))
 
 Donc $\alpha \approx 4.493$ à $10^{-3}$ près (7 itérations).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annale 2023/24 : l'exercice sur $f(x) = 0$ commence par la **dichotomie** et demande le nombre d'itérations $n_0$ pour une précision de $10^{-3}$. L'annale 2022/23 commence directement par le point fixe, mais il faut toujours justifier l'existence et l'unicité de la racine.
+
+```etapes Justifier une racine unique dans [a, b] (tous les points)
+Continuité :: $f$ est continue sur $[a,b]$ (somme, produit, composée de fonctions continues).
+Signe :: calcule $f(a)$ et $f(b)$ et écris $f(a)f(b) < 0$ : le TVI donne l'existence.
+Monotonie :: étudie le signe de $f'$ sur $[a,b]$ : strictement monotone donne l'unicité.
+Conclusion :: « $f$ admet une unique racine $r \in\, ]a,b[$ ».
+```
+
+> [!retenir] Nombre d'itérations : $n \ge \dfrac{\ln((b-a)/\varepsilon)}{\ln 2}$, puis on prend l'entier **supérieur**. Écris le calcul, pas seulement le résultat.
+
+> [!piege] Oublier la continuité dans le TVI. Avec $f(x) = 1/x$ sur $[-1, 1]$, le signe change mais il n'y a aucune racine.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -165,9 +180,9 @@ Deux critères d'arrêt :: $|x_{n+1} - x_n| < \varepsilon$ ou $|f(x_n)| < \varep
 = C'est l'hypothèse du TVI.
 
 ? Pour garantir l'unicité de la racine dans $[a,b]$, il suffit que :
-- $f(a) > 0$
+- $f(a)$ et $f(b)$ soient strictement positifs
 + $f$ soit strictement monotone sur $[a,b]$
-- $f$ soit continue
+- $f$ soit continue sur $[a,b]$, sans plus
 = Une fonction strictement monotone coupe l'axe au plus une fois.
 
 ? Sur $[1,2]$ avec $f(x) = x^2 - 2$, le premier milieu est $c_1 = 1.5$ et $f(1.5) = 0.25$. Le nouvel intervalle est :
@@ -217,4 +232,16 @@ Deux critères d'arrêt :: $|x_{n+1} - x_n| < \varepsilon$ ou $|f(x_n)| < \varep
 + $(b-a)/2^{n+1}$
 - $(b-a)^n$
 = Théorème du cours : $r$ est dans un intervalle de longueur $(b-a)/2^n$ dont $c_n$ est le milieu.
+```
+
+## Pour viser 18+
+
+```exercice Dichotomie
+? Dichotomie sur $[0, 1]$ avec $\varepsilon = 10^{-4}$ : nombre minimal d'itérations ?
+reponse: 14
+= $n \ge \ln(10^4)/\ln 2 \approx 13.29$, donc $n = 14$. Retiens qu'on gagne environ 3,3 itérations par chiffre décimal.
+? $f(x) = x^3 - x - 2$ sur $[1, 2]$. Donne le 3e milieu $c_3$ calculé par la dichotomie.
+indice: $f(1.5) < 0$ et $f(1.75) > 0$.
+reponse: 1.625
+= $c_1 = 1.5$ ($f < 0$, on garde $[1.5, 2]$), $c_2 = 1.75$ ($f > 0$, on garde $[1.5, 1.75]$), $c_3 = 1.625$.
 ```

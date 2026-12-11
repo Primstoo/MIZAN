@@ -207,6 +207,14 @@ inversée u80 = 0.33333301544189453
 
 > [!prof] Le prof insiste : **un algorithme correct en théorie peut être inutilisable en pratique**. Choisis toujours un algorithme stable.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les annales 2022/23 et 2023/24 n'ont pas d'exercice sur l'arithmétique de l'ordinateur : les quatre exercices portent sur les systèmes, les équations et l'interpolation. Ce chapitre sert à comprendre pourquoi on arrête une méthode itérative à une précision donnée, et il peut revenir en question de cours (série 1).
+
+> [!retenir] Trois idées à savoir expliquer en une phrase : un réel comme $0.1$ n'a pas d'écriture binaire finie, donc il est arrondi ; une petite valeur ajoutée à une grande peut être **absorbée** ; un algorithme instable **amplifie** l'erreur d'arrondi à chaque pas.
+
+> [!astuce] Pour lire un entier négatif en complément à 2 sur $n$ bits : si le bit de gauche vaut 1, retire $2^n$ à la valeur binaire lue. Exemple : $11111011_2 = 251$, et $251 - 256 = -5$.
+
 ## S'exercer
 
 ```exercice Exercices types (série 1)
@@ -260,9 +268,9 @@ Pourquoi $u_{n+1} = 1 - 2u_n$ explose :: L'erreur est multipliée par $-2$ à ch
 = $[-2^7, 2^7 - 1]$, un seul zéro en complément à 2.
 
 ? Pourquoi $0.1 + 0.2 \neq 0.3$ en Python ?
-- Python a un bug d'addition
+- Python a un bug connu dans l'addition des décimaux
 + $0.1$ a une écriture binaire infinie, donc il est arrondi
-- Les flottants n'ont que 8 chiffres
+- Les flottants ne gardent que 8 chiffres significatifs
 = $0.1 = (0.000110011\ldots)_2$ ne tient pas dans 52 bits de mantisse.
 
 ? $(0.375)_{10}$ en binaire :
@@ -290,14 +298,31 @@ Pourquoi $u_{n+1} = 1 - 2u_n$ explose :: L'erreur est multipliée par $-2$ à ch
 = Après alignement des exposants, les chiffres du petit nombre sortent de la mantisse.
 
 ? La suite $u_{n+1} = 1 - 2u_n$, $u_0 = 1/3$, calculée en machine :
-- reste égale à $1/3$
-+ diverge à cause de l'amplification de l'erreur par 2
-- converge vers 0
+- reste égale à $1/3$ à chaque itération
++ diverge : l'erreur est multipliée par 2 à chaque pas
+- converge lentement vers 0
 = $\epsilon_n = (-2)^n\epsilon_0$ : vers $n \approx 60$, l'erreur dépasse la valeur.
 
 ? Le conditionnement mesure :
-- la vitesse d'un algorithme
-+ la sensibilité de la solution exacte aux perturbations des données
-- le nombre de bits de la mantisse
+- la vitesse d'exécution d'un algorithme
++ la sensibilité de la solution aux erreurs sur les données
+- le nombre de bits de la mantisse utilisée
 = C'est une propriété du problème, pas de l'algorithme.
+```
+
+## Pour viser 18+
+
+```exercice Entiers et flottants
+? Valeur décimale de $11111011$ lu en complément à 2 sur 8 bits ?
+reponse: -5
+= $11111011_2 = 251$ et le bit de signe vaut 1 : $251 - 2^8 = -5$.
+? Plus grand entier représentable en complément à 2 sur 8 bits ?
+reponse: 127
+= $2^7 - 1 = 127$. Le plus petit est $-128$ : il y a un négatif de plus que de positifs.
+? En double précision, que donne $(10^{16} + 1) - 10^{16}$ ?
+reponse: 0
+= $0$ : l'écart entre deux doubles voisins vaut $2$ près de $10^{16}$, donc le $+1$ est **absorbé**. En calculant $10^{16} - 10^{16} + 1$, on obtiendrait $1$ : l'addition flottante n'est pas associative.
+? Pour $u_{n+1} = 1 - 2u_n$, par combien l'erreur initiale est-elle multipliée (en valeur absolue) après 10 itérations ?
+reponse: 1024
+= $\varepsilon_n = (-2)^n \varepsilon_0$, donc $|\varepsilon_{10}| = 2^{10}|\varepsilon_0| = 1024\,|\varepsilon_0|$.
 ```

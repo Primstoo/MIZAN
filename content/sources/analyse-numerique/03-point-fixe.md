@@ -135,6 +135,21 @@ print("|g'(r)| =", round(math.exp(-r), 4))
 
 Le rapport des erreurs tend vers $|g'(\alpha)| = \alpha \approx 0.567$ : convergence linéaire.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le point fixe est dans **les deux annales** : deux fonctions $g_1$, $g_2$ à comparer en 2022/23, et une méthode de point fixe à justifier en 2023/24. C'est la question la plus fréquente sur les équations.
+
+```etapes Justifier la convergence du point fixe
+Stabilité :: montre que $g(I) \subset I$ (souvent : $g$ monotone, on calcule $g$ aux bornes).
+Contraction :: calcule $g'$ et majore $|g'(x)| \le k < 1$ sur tout $I$.
+Conclusion :: unique point fixe $r$ dans $I$ et convergence pour tout $x_0 \in I$.
+Erreur :: $|x_n - r| \le k^n |x_0 - r|$, d'où le nombre d'itérations.
+```
+
+> [!retenir] Pour choisir entre $g_1$ et $g_2$ : compare $|g'(r)|$. La plus petite donne la convergence la plus rapide ; si $|g'(r)| > 1$, la méthode diverge.
+
+> [!piege] Vérifier seulement $|g'(r)| < 1$ au point fixe. Le théorème du cours exige la majoration **sur tout l'intervalle** et la stabilité $g(I) \subset I$.
+
 ## S'exercer
 
 ```exercice Exercices de la série 2
@@ -186,9 +201,9 @@ Pourquoi e^{-x} n'est pas contractante sur [0,1] :: $|g'(0)| = 1$ : aucune const
 = $g'(x) = x$.
 
 ? Le théorème du point fixe demande :
-- seulement $|g'(r)| < 1$
+- $|g'(r)| < 1$ au point fixe, sans autre condition
 + $g(I) \subset I$ et $|g'| \le k < 1$ sur $I$
-- $g$ croissante
+- $g$ croissante et continue sur $I$
 = Stabilité de l'intervalle et contraction uniforme.
 
 ? $e^{-x}$ est contractante sur :
@@ -204,9 +219,9 @@ Pourquoi e^{-x} n'est pas contractante sur [0,1] :: $|g'(0)| = 1$ : aucune const
 = Ordre 1 sauf si $g'(r) = 0$.
 
 ? Si $|g'| \le 0.5$ sur $I$ et $|x_0 - r| \le 1$, alors $|x_{10} - r| \le$ :
-- $0.05$
+- $0.05$, soit $0.5 / 10$
 + $0.5^{10} \approx 10^{-3}$
-- $10^{-10}$
+- $10^{-10}$, soit $0.1^{10}$
 = $k^n|x_0 - r|$.
 
 ? Pour $x^3 - x - 1 = 0$, quelle écriture converge près de $1.32$ ?
@@ -226,4 +241,15 @@ Pourquoi e^{-x} n'est pas contractante sur [0,1] :: $|g'(0)| = 1$ : aucune const
 - $g'(r) = 1$
 - $g(r) = 0$
 = Le terme d'ordre 1 disparaît : c'est le cas de Newton.
+```
+
+## Pour viser 18+
+
+```exercice Point fixe
+? $g(x) = \sqrt{x + 2}$, $x_0 = 0$. Donne $x_2$ à $10^{-3}$ près.
+reponse: 1.848 ~0.001
+= $x_1 = \sqrt{2} \approx 1.414$, $x_2 = \sqrt{3.414} \approx 1.848$. La suite monte vers le point fixe $r = 2$ (solution de $x^2 = x + 2$).
+? Si $|g'| \le 0.5$ sur $I$ et $|x_0 - r| \le 1$, combien d'itérations garantissent $|x_n - r| \le 10^{-3}$ ?
+reponse: 10
+= Il faut $0.5^n \le 10^{-3}$ : $2^{9} = 512$ ne suffit pas, $2^{10} = 1024$ oui. Donc $n = 10$.
 ```

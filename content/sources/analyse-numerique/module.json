@@ -9,6 +9,35 @@
   "resume": "Arithmétique machine, dichotomie, point fixe, Newton et sécante, Gauss, LU, Cholesky, Jacobi, Gauss-Seidel et relaxation, avec les séries 1 à 4 corrigées et un examen blanc.",
   "conventions": "Cours d'Analyse numérique I du Pr Aziz Laaribi, licence S4 à la FSABM (ex-FPBM), Béni Mellal, 2025-2026. Notations du prof : fl(x) pour la représentation machine, x_{n+1} = g(x_n) pour le point fixe, A = D - E - F pour Jacobi / Gauss-Seidel, L à diagonale unité dans A = LU, A = LL^T pour Cholesky, rho(B) rayon spectral. Le prof insiste sur les justifications (TVI, unicité, contraction g(I) ⊂ I et |g'| ≤ k < 1, matrice SPD, rho < 1). Plusieurs erreurs de calcul des diapos sont signalées dans les chapitres. L'interpolation n'est pas dans les chapitres fournis mais tombe dans l'annale 2023/24. Formules en LaTeX.",
   "intro": "Ce module suit **les chapitres 0 à 4 du Pr Laaribi** (arithmétique de l'ordinateur, équations non linéaires, méthodes directes et itératives pour les systèmes) et corrige les **séries 1 à 4**.\n\n**Comment l'utiliser**\n\n1. Chaque chapitre a trois temps : prérequis, façon d'aborder, idées illustrées.\n2. Chaque méthode est illustrée par un exemple chiffré calculé en Python : refais-le à la main, puis compare.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n4. Termine par l'examen blanc (1 h 30), construit sur les annales 2022/23 et 2023/24.\n\n**À savoir** : les encadrés « Attention » signalent des erreurs trouvées dans les diapos (avec la correction) et ce qui a été ajouté hors supports, comme le chapitre sur l'interpolation.",
+  "examen": {
+    "source": "annales 2022/23 et 2023/24 (session normale), séries 1 à 4 ; barème officiel non connu",
+    "duree": "1 h 30",
+    "documents": "non précisé (à confirmer avec le prof)",
+    "repartition": {
+      "systèmes, méthode directe (Gauss, LU, déterminant, inverse)": 27,
+      "équation f(x) = 0 (dichotomie, point fixe, Newton)": 30,
+      "systèmes, méthodes itératives (Jacobi, Gauss-Seidel, relaxation)": 25,
+      "interpolation (Lagrange, Newton)": 18
+    },
+    "types": [
+      "Gauss puis LU d'une matrice à paramètre, déterminant et inverse",
+      "LU d'une matrice tridiagonale",
+      "convergence de Jacobi et Gauss-Seidel : matrice SPD, diagonale dominante, rayons spectraux",
+      "écrire explicitement Jacobi, Gauss-Seidel et relaxation pour un système 3×3",
+      "justifier existence et unicité d'une racine, dichotomie et nombre d'itérations",
+      "comparer deux fonctions de point fixe puis appliquer Newton",
+      "polynôme d'interpolation de Lagrange et de Newton par 4 points"
+    ],
+    "pieges": [
+      "oublier la continuité ou la monotonie dans la justification de la racine",
+      "vérifier seulement |g'(r)| < 1 au lieu de la contraction sur tout l'intervalle avec g(I) ⊂ I",
+      "oublier le changement de signe du déterminant après une permutation de lignes",
+      "utiliser les anciennes composantes dans Gauss-Seidel",
+      "démarrer Newton en un point où f'(x0) = 0",
+      "arrondir trop tôt dans une matrice à paramètre"
+    ],
+    "calibre": true
+  },
   "chapitres": [
     "01-arithmetique-ordinateur.md",
     "02-separation-dichotomie.md",

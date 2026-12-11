@@ -114,8 +114,8 @@ det = 64  64*A^-1 = [[21, -10, 4], [-10, 20, -8], [4, -8, 16]]
 
 ? $\rho(B_J) = 0$ et $\rho(B_{GS}) = 2$ : on conclut que
 + Jacobi converge, Gauss-Seidel diverge
-- les deux convergent
-- les deux divergent
+- Jacobi et Gauss-Seidel convergent
+- Jacobi et Gauss-Seidel divergent
 = La convergence dépend de la structure de la matrice.
 
 ? Pour $f(x) = e^x/(x+10)$ sur $[0,1]$, $\sup|f'| \approx$ :

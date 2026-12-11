@@ -156,6 +156,21 @@ Premier exemple (cours) : $l_{33} = \sqrt3$. Second (série 3, ex. 5) : $l_{33} 
 
 > [!retenir] Pour montrer qu'une matrice symétrique est définie positive à l'examen, le plus rapide est le **critère des mineurs principaux** : tous les déterminants $\Delta_1, \Delta_2, \ldots, \Delta_n$ sont $> 0$. (Ou bien : Cholesky aboutit avec des racines de nombres strictement positifs.)
 
+## Ce qui tombe à l'examen
+
+> [!prof] LU tombe dans **les deux annales** : matrice $4\times4$ à paramètre en 2022/23, matrice tridiagonale en 2023/24, chaque fois avec $\det A$ et $A^{-1}$. Cholesky sert à justifier qu'une matrice est SPD et revient dans les séries.
+
+```etapes A = LU sans se perdre
+Multiplicateurs :: fais Gauss et range chaque $m_{ik}$ à la place $(i,k)$ de $L$, avec des 1 sur la diagonale.
+U :: c'est la matrice triangulaire obtenue à la fin de Gauss.
+Contrôle :: multiplie $L \times U$ sur une ou deux cases pour retrouver $A$.
+Résoudre :: $Ly = b$ (descente), puis $Ux = y$ (remontée).
+```
+
+> [!retenir] Pour $A^{-1}$ avec LU : on résout $Ax = e_j$ pour chaque colonne $e_j$ de l'identité, avec la **même** factorisation. C'est exactement le cas où LU vaut mieux que Gauss refait $n$ fois.
+
+> [!astuce] Matrice tridiagonale (annale 2023/24) : $L$ et $U$ restent bidiagonales. Il n'y a qu'un multiplicateur par ligne, ce qui rend le calcul court.
+
 ## S'exercer
 
 ```exercice Série 3 et annales
@@ -188,8 +203,8 @@ Test rapide SPD :: Symétrique et tous les mineurs principaux $> 0$.
 ```qcm
 ? Dans $A = LU$ (Doolittle, cours), $L$ est :
 + triangulaire inférieure à diagonale unité
-- triangulaire supérieure
-- diagonale
+- triangulaire supérieure à diagonale unité
+- diagonale, avec les pivots sur la diagonale
 = Les multiplicateurs sont rangés sous la diagonale.
 
 ? Pour $A = \begin{pmatrix}1 & 4 & 2\\ -1 & 2 & 2\\ -4 & -9 & 2\end{pmatrix}$, $l_{31}$ vaut :
@@ -217,9 +232,9 @@ Test rapide SPD :: Symétrique et tous les mineurs principaux $> 0$.
 = Descente puis remontée.
 
 ? LU est surtout intéressante quand :
-- $A$ est diagonale
+- $A$ est déjà diagonale ou triangulaire
 + on a plusieurs seconds membres avec la même $A$
-- $A$ n'est pas inversible
+- $A$ n'est pas inversible (déterminant nul)
 = La factorisation est réutilisée.
 
 ? Cholesky exige que $A$ soit :
@@ -241,8 +256,19 @@ Test rapide SPD :: Symétrique et tous les mineurs principaux $> 0$.
 = Définition.
 
 ? Un critère pour une matrice symétrique définie positive :
-- tous les coefficients positifs
+- tous les coefficients de $A$ strictement positifs
 + tous les mineurs principaux strictement positifs
-- déterminant non nul
+- un déterminant non nul et une diagonale positive
 = Critère de Sylvester.
+```
+
+## Pour viser 18+
+
+```exercice LU et Cholesky
+? $A = \begin{pmatrix}4 & 3\\ 6 & 3\end{pmatrix}$. Que vaut $u_{22}$ dans $A = LU$ ?
+reponse: -1.5
+= $l_{21} = 6/4 = 1.5$, puis $u_{22} = 3 - 1.5 \times 3 = -1.5$. Donc $\det A = 4 \times (-1.5) = -6$.
+? Cholesky de $\begin{pmatrix}4 & 2\\ 2 & 5\end{pmatrix}$. Que vaut $l_{22}$ ?
+reponse: 2
+= $l_{11} = \sqrt4 = 2$, $l_{21} = 2/2 = 1$, $l_{22} = \sqrt{5 - 1^2} = 2$. Vérification : $\det A = 16 = (l_{11} l_{22})^2$.
 ```

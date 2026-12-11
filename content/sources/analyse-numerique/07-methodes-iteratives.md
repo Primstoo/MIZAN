@@ -178,6 +178,21 @@ omega = 1.0334
 3 [1.9952 1.9983 1.9998]
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les méthodes itératives sont dans **les deux annales** : Jacobi et Gauss-Seidel sur $A_\beta$ avec SPD et rayons spectraux en 2022/23, écriture explicite de Jacobi, Gauss-Seidel et relaxation en 2023/24.
+
+```etapes Étudier la convergence de Jacobi et Gauss-Seidel
+Critère rapide :: si $A$ est à diagonale strictement dominante, les deux convergent : vérifie-le ligne par ligne.
+SPD :: si $A$ est SPD, Gauss-Seidel converge (et la relaxation pour $0 < \omega < 2$).
+Rayon spectral :: sinon, calcule $B_J = D^{-1}(E+F)$, ses valeurs propres et $\rho(B_J)$ ; idem pour $B_{GS} = (D-E)^{-1}F$.
+Conclure :: converge si et seulement si $\rho < 1$ ; la plus petite valeur de $\rho$ va le plus vite.
+```
+
+> [!retenir] Pour une matrice tridiagonale : $\rho(B_{GS}) = \rho(B_J)^2$. Gauss-Seidel va donc deux fois plus vite (en nombre de chiffres gagnés) que Jacobi.
+
+> [!piege] Dans Gauss-Seidel, utiliser l'ancienne valeur de $x_1$ pour calculer $x_2$. Toute la méthode consiste à utiliser **tout de suite** les composantes déjà mises à jour.
+
 ## S'exercer
 
 ```exercice Série 4 et annales
@@ -233,7 +248,7 @@ Tridiagonale : lien J / GS :: $\rho(L_1) = \rho(J)^2$.
 ? Quelle méthode n'a besoin que d'un seul vecteur en mémoire ?
 - Jacobi
 + Gauss-Seidel
-- Les deux en ont besoin de deux
+- Jacobi et Gauss-Seidel en demandent deux
 = Remarque 2 du cours.
 
 ? Pour $4x_1 - x_2 = 6$, $-x_1 + 4x_2 - x_3 = 4$, $-x_2 + 4x_3 = 6$, la solution est :
@@ -243,9 +258,9 @@ Tridiagonale : lien J / GS :: $\rho(L_1) = \rho(J)^2$.
 = $(1.5, 1, 1.5)$ n'est que le premier itéré de Jacobi.
 
 ? Si $A$ est à diagonale strictement dominante :
-- seule Jacobi converge
+- Jacobi converge, Gauss-Seidel peut diverger
 + Jacobi et Gauss-Seidel convergent
-- aucune ne converge
+- il faut d'abord que $A$ soit symétrique
 = Théorème 3.
 
 ? Relaxation avec $\omega = 1$ :
@@ -271,4 +286,16 @@ Tridiagonale : lien J / GS :: $\rho(L_1) = \rho(J)^2$.
 - Faux
 - Seulement pour $n = 2$
 = Exemple : $A = \begin{pmatrix}1&2&-2\\1&1&1\\2&2&1\end{pmatrix}$, $\rho(J) = 0$, $\rho(GS) = 2$.
+```
+
+## Pour viser 18+
+
+```exercice Une itération à la main
+? Système $4x + y = 9$, $x + 3y = 7$, départ $(0, 0)$. Première itération de Gauss-Seidel : que vaut $y^{(1)}$ à $10^{-3}$ près ?
+reponse: 1.583 ~0.001
+= $x^{(1)} = 9/4 = 2.25$, puis $y^{(1)} = (7 - 2.25)/3 \approx 1.583$. Jacobi aurait donné $y^{(1)} = 7/3 \approx 2.333$. Solution exacte : $(20/11, 19/11) \approx (1.818, 1.727)$.
+? Pour cette matrice, que vaut $\rho(B_{GS})$ à $10^{-3}$ près ?
+indice: $\rho(B_J) = \sqrt{1/12}$.
+reponse: 0.083 ~0.001
+= $B_J = \begin{pmatrix}0 & -1/4\\ -1/3 & 0\end{pmatrix}$, $\rho(B_J) = \sqrt{1/12} \approx 0.289$. La matrice est tridiagonale, donc $\rho(B_{GS}) = \rho(B_J)^2 = 1/12 \approx 0.083$.
 ```

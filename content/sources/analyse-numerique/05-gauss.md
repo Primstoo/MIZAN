@@ -151,6 +151,21 @@ Solution : $x = (3, -2, 1)$, comme dans le cours.
 
 > [!retenir] Gauss-Jordan sert aussi à calculer $A^{-1}$ : on réduit $[A\,|\,I_n]$ en $[I_n\,|\,A^{-1}]$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annale 2022/23 : l'exercice 1 demande Gauss **puis** LU sur une matrice $4\times4$ à paramètre, avec $\det A$ et $A^{-1}$. Gauss est la base de tout l'exercice : une erreur de pivot se propage à toutes les questions.
+
+```etapes Présenter Gauss sur ta copie
+Matrice augmentée :: écris $(A \mid b)$ et numérote les lignes.
+Étape k :: écris chaque opération ($L_i \leftarrow L_i - m_{ik} L_k$ avec $m_{ik} = a_{ik}/a_{kk}$) à côté de la ligne.
+Pivot nul :: permute avec une ligne en dessous et note-le (le déterminant change de signe).
+Remontée :: résous de la dernière inconnue vers la première, puis vérifie dans une équation de départ.
+```
+
+> [!retenir] $\det A$ = produit des pivots, multiplié par $(-1)^p$ si on a fait $p$ permutations. On l'obtient gratuitement à la fin de Gauss.
+
+> [!astuce] Garde les fractions exactes : à l'examen, une matrice à paramètre se traite mal en décimales. Vérifie ta solution en remplaçant dans **la ligne que tu n'as pas utilisée en dernier**.
+
 ## S'exercer
 
 ```exercice Série 3, ex. 1
@@ -197,9 +212,9 @@ Gauss-Jordan :: $[A\,|\,b] \to [I\,|\,x]$ : élimination au-dessus et en dessous
 = Environ $n^2/2$ multiplications.
 
 ? Dans Gauss, si $a_{11} = 0$ :
-- le système n'a pas de solution
+- le système n'a alors pas de solution
 + on permute $L_1$ avec une ligne où $a_{l1} \neq 0$
-- on divise par $a_{21}$
+- on divise la ligne 1 par $a_{21}$ à la place
 = Permutation de lignes.
 
 ? L'opération $L_3 \leftarrow L_3 - \frac65 L_1$ annule le coefficient :
@@ -233,8 +248,19 @@ Gauss-Jordan :: $[A\,|\,b] \to [I\,|\,x]$ : élimination au-dessus et en dessous
 = $x_3 = 3$, $x_2 = 0$, $x_1 = 1$.
 
 ? On applique les opérations de lignes :
-- seulement à $A$
+- à $A$, le second membre restant inchangé
 + à $A$ et à $b$ (matrice augmentée)
-- seulement à $b$
+- à $b$, la matrice restant inchangée
 = Sinon le système n'est plus équivalent.
+```
+
+## Pour viser 18+
+
+```exercice Gauss
+? Résous $2x + y = 5$, $x + 3y = 10$ par Gauss. Que vaut $y$ ?
+reponse: 3
+= $L_2 \leftarrow L_2 - \frac12 L_1$ : $\frac52 y = \frac{15}{2}$, donc $y = 3$, puis $x = 1$. Pivots $2$ et $\frac52$ : $\det A = 5$.
+? Ordre de grandeur du nombre d'opérations de Gauss pour $n = 30$ (formule $\frac{2n^3}{3}$) ?
+reponse: 18000
+= $\frac{2 \times 27000}{3} = 18\,000$. Cramer avec des déterminants développés en coûterait de l'ordre de $31!$, soit plus de $10^{33}$ : c'est pourquoi on ne l'utilise pas au-delà de $n = 3$.
 ```

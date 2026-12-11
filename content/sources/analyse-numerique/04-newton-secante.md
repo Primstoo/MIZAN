@@ -153,6 +153,16 @@ x6 = 2.094551
 
 > [!prof] Conclusion de la série 2 : dichotomie sûre mais lente, Newton rapide mais exige une bonne approximation initiale, sécante = compromis sans dérivée, point fixe = étude de contractance obligatoire, racines multiples = schéma adapté.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Annale 2022/23 : Newton vient **après** le point fixe sur la même équation, avec une question piège sur le point de départ ($f'(x_0) = 0$ interdit). Le prof attend la formule, quelques itérés et une comparaison de vitesse avec le point fixe.
+
+> [!retenir] Newton : $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$, ordre 2 pour une racine simple : le nombre de chiffres exacts **double** à chaque itération. Sécante : ordre $\approx 1.618$, sans dérivée.
+
+> [!astuce] Pour vérifier un itéré de Newton, remplace dans $f$ : si $|f(x_n)|$ ne diminue pas fortement, tu as fait une erreur de calcul ou tu es parti trop loin de la racine.
+
+> [!piege] Confondre la sécante et la fausse position : la sécante utilise les **deux derniers itérés**, sans garder un encadrement de la racine.
+
 ## S'exercer
 
 ```exercice Série 2
@@ -204,9 +214,9 @@ Interprétation géométrique de Newton :: $x_{n+1}$ = intersection de la tangen
 = Quadratique.
 
 ? Pour $f(x) = (x-1)^2$, Newton :
-- converge quadratiquement
+- converge quadratiquement, comme d'habitude
 + converge linéairement, l'erreur divisée par 2
-- diverge
+- diverge, car $f'(1) = 0$
 = $x_{n+1} = (x_n + 1)/2$.
 
 ? La sécante a besoin de :
@@ -244,4 +254,15 @@ Interprétation géométrique de Newton :: $x_{n+1}$ = intersection de la tangen
 - Sécante
 + Dichotomie
 = Elle converge toujours dès que $f(a)f(b) < 0$.
+```
+
+## Pour viser 18+
+
+```exercice Newton et sécante sur $x^2 - 2$
+? Newton pour $f(x) = x^2 - 2$ avec $x_0 = 1$. Donne $x_2$ à $10^{-4}$ près.
+reponse: 1.4167 ~0.0001
+= $x_1 = 1 - (-1)/2 = 1.5$, $x_2 = 1.5 - 0.25/3 = 17/12 \approx 1.4167$. Déjà 3 chiffres exacts de $\sqrt 2 \approx 1.41421$ ; $x_3 \approx 1.414216$ en a 6.
+? Sécante sur la même fonction avec $x_0 = 1$, $x_1 = 2$. Donne $x_2$ à $10^{-3}$ près.
+reponse: 1.333 ~0.001
+= $x_2 = x_1 - f(x_1)\dfrac{x_1 - x_0}{f(x_1) - f(x_0)} = 2 - 2 \cdot \dfrac{1}{3} = \dfrac43 \approx 1.333$.
 ```

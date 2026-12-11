@@ -1588,8 +1588,8 @@
    "q": "Dans $A = LU$ (Doolittle, cours), $L$ est :",
    "o": [
     "triangulaire inférieure à diagonale unité",
-    "triangulaire supérieure",
-    "diagonale"
+    "triangulaire supérieure à diagonale unité",
+    "diagonale, avec les pivots sur la diagonale"
    ],
    "a": 0,
    "e": "Les multiplicateurs sont rangés sous la diagonale."

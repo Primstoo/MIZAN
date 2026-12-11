@@ -191,3 +191,17 @@ GS 5 [ 1.8386 -1.0696  2.786 ]
 La solution est $(1, -1, 2)$. Ici $\omega = 1$ (Gauss-Seidel) converge le plus vite ; $\omega = 1.5$ oscille davantage.
 
 > [!attention] La réorganisation des équations est un choix ToumaiLearn : l'énoncé ne la demande pas, mais sans elle les méthodes divergent.
+
+## Pour viser 18+
+
+```exercice Dans l'esprit des séries
+? Nombre d'itérations de dichotomie sur $[2, 3]$ pour $\varepsilon = 10^{-3}$ ?
+reponse: 10
+= $\ln(1000)/\ln 2 \approx 9.97$, donc $n = 10$.
+? Déterminant de la matrice triangulaire supérieure de diagonale $2, 3, 4$ ?
+reponse: 24
+= Le déterminant d'une matrice triangulaire est le produit des termes diagonaux : $2 \times 3 \times 4 = 24$.
+? Rayon spectral de $B = \begin{pmatrix}0 & 2\\ 1/8 & 0\end{pmatrix}$ ?
+reponse: 0.5
+= $\lambda^2 = 2 \times \frac18 = \frac14$, donc $\lambda = \pm\frac12$ et $\rho(B) = 0.5 < 1$ : la méthode converge, alors qu'un coefficient de $B$ vaut 2. On ne conclut jamais sur la taille des coefficients, seulement sur $\rho$.
+```

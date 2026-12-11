@@ -95,6 +95,14 @@ Donc $P_2(x) = 2x + 16x(x-1) = 16x^2 - 14x$ et $P_3(x) = P_2(x) + 25\,x(x-1)(x-2
 
 > [!retenir] Ajouter un point avec Newton = ajouter **un terme** $f[x_0,\ldots,x_n]\prod(x - x_j)$. Avec Lagrange, tous les $L_i$ changent : on ne peut **pas** réutiliser les calculs (réponse à la question 2 de l'annale).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'interpolation n'est pas dans les chapitres fournis, mais l'annale 2023/24 lui consacre un exercice entier : polynôme de Lagrange **et** de Newton par 4 points. Demande au prof si elle est au programme cette année.
+
+> [!retenir] Les deux formes donnent **le même polynôme** (unicité). Fais Newton par le tableau des différences divisées, puis vérifie un point avec Lagrange ou directement : $P(x_i) = y_i$.
+
+> [!astuce] Contrôle express : le coefficient dominant de $P_n$ est la dernière différence divisée $f[x_0, \ldots, x_n]$. Si ton développement ne le retrouve pas, il y a une erreur.
+
 ## S'exercer
 
 ```exercice Annale 2023/24, exercice 4
@@ -142,7 +150,7 @@ Lagrange et Newton donnent-ils le même polynôme ? :: Oui, par unicité ; seule
 ? Pour ajouter un point, la forme la plus pratique est :
 - Lagrange
 + Newton
-- les deux pareilles
+- Lagrange ou Newton, c'est équivalent
 = Un seul terme à ajouter.
 
 ? Lagrange et Newton sur les mêmes points donnent :
@@ -158,8 +166,8 @@ Lagrange et Newton donnent-ils le même polynôme ? :: Oui, par unicité ; seule
 = Vérifie : $P(1) = 2$, $P(2) = 64 - 28 = 36$.
 
 ? Dans le tableau des différences divisées, les coefficients de Newton sont :
-- la dernière ligne
-+ la diagonale supérieure (premier terme de chaque colonne)
+- les termes de la dernière ligne du tableau
++ le premier terme de chaque colonne
 - la colonne des $f(x_i)$
 = $f[x_0], f[x_0,x_1], \ldots$
 
@@ -176,8 +184,19 @@ Lagrange et Newton donnent-ils le même polynôme ? :: Oui, par unicité ; seule
 = Le terme $f[x_0..x_3]x^3$ est le seul en $x^3$.
 
 ? L'interpolation de Lagrange est-elle dans les chapitres 0–4 fournis ?
-- Oui, chapitre 2
+- Oui, au chapitre 2 avec la dichotomie
 + Non, elle n'apparaît que dans l'examen 2023/24
-- Oui, chapitre 4
+- Oui, dans le dernier chapitre fourni
 = À vérifier avec le prof pour cette année.
+```
+
+## Pour viser 18+
+
+```exercice Lagrange et Newton
+? Polynôme d'interpolation par $(0,1)$, $(1,3)$, $(2,7)$. Que vaut $P(3)$ ?
+reponse: 13
+= Différences divisées : $f[0,1] = 2$, $f[1,2] = 4$, $f[0,1,2] = 1$. $P(x) = 1 + 2x + x(x-1) = x^2 + x + 1$, donc $P(3) = 13$.
+? Même tableau : que vaut $f[x_0, x_1, x_2]$ ?
+reponse: 1
+= $(4 - 2)/(2 - 0) = 1$ : c'est le coefficient de $x^2$, comme prévu.
 ```
