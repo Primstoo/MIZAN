@@ -65,6 +65,21 @@ Pour $I_n = \int_0^1 f_n$ : on compare $f_{n+1}$ et $f_n$ (monotonie), on encadr
 
 > [!retenir] IPP : dérive le terme qui se simplifie. Changement de variable : change $dx$ et les bornes. Fraction : décompose d'abord.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Il y a presque toujours une intégration par parties et un changement de variable, et parfois une fraction rationnelle à décomposer.
+
+```etapes
+IPP :: dériver le facteur qui se simplifie (polynôme, $\ln$), intégrer l'autre
+Changement de variable :: poser $t$, calculer $dt$, changer les bornes
+Fraction rationnelle :: division si besoin, puis éléments simples
+Vérifier :: dériver la primitive trouvée pour retrouver l'intégrande
+```
+
+> [!astuce] Règle ALPES pour choisir ce qu'on dérive dans une IPP : Arctan et Log d'abord, puis Polynômes, puis Exponentielles et Sinus. Ce qui vient en premier se dérive.
+
+> [!attention] Ce qui coûte des points : changer de variable sans changer les bornes, et dériver $\sin x$ au lieu de $x$ dans $\int x \sin x\,dx$.
+
 ## S'exercer
 
 ```exercice Techniques
@@ -99,7 +114,7 @@ Limite d'une suite d'intégrales :: Encadrer l'intégrande, puis intégrer l'enc
 ? Pour $\int x\sin x\,dx$, on dérive :
 + $x$
 - $\sin x$
-- les deux
+- $\cos x$, une primitive de $\sin x$
 = $x' = 1$ simplifie.
 
 ? $\int x\sin x\,dx = $ :
@@ -155,4 +170,18 @@ Limite d'une suite d'intégrales :: Encadrer l'intégrande, puis intégrer l'enc
 - $\frac15$
 - 2
 = Multiplier par $x - 4$ et faire $x = 4$.
+```
+
+## Pour viser 18+
+
+```exercice IPP avec un sinus
+? Calcule $\int_0^\pi x\sin x\,dx$ (valeur décimale).
+reponse: 3.1416 ~0.001
+= On dérive $x$ : $[-x\cos x]_0^\pi + \int_0^\pi \cos x\,dx = \pi + 0 = \pi$.
+```
+
+```exercice Le logarithme
+? Calcule $\int_1^e \ln x\,dx$.
+reponse: 1
+= IPP avec $u = \ln x$, $v' = 1$ : $[x\ln x]_1^e - \int_1^e 1\,dx = e - (e - 1) = 1$.
 ```

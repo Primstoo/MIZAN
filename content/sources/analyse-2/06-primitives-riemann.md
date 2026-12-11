@@ -64,6 +64,19 @@ Conclure :: $r_n \to \frac\pi4 + \frac{\ln 2}{2}$.
 
 > [!retenir] Somme de $n$ termes avec $\frac kn$ dedans et un $\frac1n$ à faire sortir : pense Riemann.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. On attend des primitives reconnues d'un coup d'œil et, en fin d'exercice, une limite de somme à transformer en intégrale.
+
+```etapes
+Reconnaître :: chercher une forme $u' g(u)$ ($\frac{u'}{u}$, $u' e^u$, $\frac{u'}{1+u^2}$)
+Ajuster la constante :: multiplier et diviser par la constante qui manque
+Somme de Riemann :: mettre $\frac1n$ en facteur et faire apparaître $f\left(\frac kn\right)$
+Conclure :: la somme tend vers $\int_0^1 f(x)\,dx$
+```
+
+> [!astuce] Une somme de la forme $\sum_{k=1}^n \frac{\dots}{n^2 + \dots}$ cache presque toujours une somme de Riemann : divise en haut et en bas par $n^2$.
+
 ## S'exercer
 
 ```exercice Primitives et Riemann
@@ -151,7 +164,15 @@ Encadrement par monotonie :: $f$ décroissante : $f(n+1) \le \int_n^{n+1} f \le 
 
 ? La limite de $\sum_{k=1}^n \frac{n+k}{n^2+k^2}$ :
 + $\frac\pi4 + \frac{\ln 2}{2}$
-- $\frac\pi4$
-- $\ln 2$
+- $\frac\pi4 + \ln 2$
+- $\frac\pi2 + \frac{\ln 2}{2}$
 = Riemann avec $f(x) = \frac{1+x}{1+x^2}$.
+```
+
+## Pour viser 18+
+
+```exercice Une forme u'/u
+? Calcule $\int_0^1 \frac{x}{1+x^2}\,dx$ (valeur décimale).
+reponse: 0.3466 ~0.001
+= Forme $\frac12 \cdot \frac{u'}{u}$ avec $u = 1 + x^2$ : $\frac12\left[\ln(1+x^2)\right]_0^1 = \frac{\ln 2}{2} \approx 0{,}3466$.
 ```

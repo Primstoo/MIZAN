@@ -60,6 +60,21 @@ Conclure :: Les deux morceaux convergent : l'intégrale converge.
 
 > [!retenir] Pour une fonction positive : un équivalent simple à chaque bord, puis Riemann ou exponentielle.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. La question type est « nature de ces trois intégrales » : une en $+\infty$, une avec un problème en une borne finie, une qui demande une comparaison.
+
+```etapes
+Localiser :: dire où se trouve chaque problème (borne infinie, fonction non bornée)
+Équivalent :: trouver un équivalent simple de l'intégrande en ce point
+Comparer :: à une intégrale de Riemann $\frac{1}{t^\alpha}$ ou à $e^{-t}$
+Conclure :: même nature si les fonctions sont positives et équivalentes
+```
+
+> [!astuce] Riemann à retenir : en $+\infty$, $\frac{1}{t^\alpha}$ converge si $\alpha > 1$ ; en 0, si $\alpha < 1$. Le cas $\alpha = 1$ diverge des deux côtés.
+
+> [!attention] Ce qui coûte des points : utiliser un équivalent sans vérifier que l'intégrande garde un signe constant, et oublier qu'une intégrale avec deux problèmes doit être coupée en deux.
+
 ## S'exercer
 
 ```exercice Impropres
@@ -151,4 +166,12 @@ $\int_0^{+\infty}te^{-t}dt$ :: 1.
 - diverge
 - converge mais pas absolument
 = $|\sin t| / t^2 \le 1/t^2$.
+```
+
+## Pour viser 18+
+
+```exercice Riemann en l'infini
+? Calcule $\int_1^{+\infty}\frac{dx}{x^3}$.
+reponse: 1/2
+= Primitive $-\frac{1}{2x^2}$, qui tend vers 0 en $+\infty$ : $0 - \left(-\frac12\right) = \frac12$.
 ```

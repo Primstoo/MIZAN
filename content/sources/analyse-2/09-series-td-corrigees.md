@@ -82,3 +82,65 @@ reponse: 1/4 | 0.25
 ```
 
 > [!attention] Les séries de TD ne contiennent pas d'exercice sur les équations différentielles : ce module n'en traite donc pas. Vérifie avec ton prof si ce chapitre est au programme de ton année.
+
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Les quatre séries reprennent les exercices types de chaque partie. Refais-les sans regarder la correction : ce sont les gestes qu'on attend à l'examen.
+
+```etapes
+Série 1 :: Rolle, TAF, compter des racines
+Série 2 :: DL usuels, opérations, limites et tangentes
+Série 3 :: primitives, IPP, changement de variable, somme de Riemann
+Série 4 :: nature et valeur d'intégrales impropres
+```
+
+> [!astuce] Après chaque exercice, note en une ligne la méthode utilisée. Ces lignes forment ta fiche de révision.
+
+
+## QCM du chapitre
+
+```qcm
+? Pour appliquer le théorème de Rolle à $f$ sur $[a,b]$, il faut :
++ $f$ continue sur $[a,b]$, dérivable sur $]a,b[$, et $f(a) = f(b)$
+- $f$ dérivable en $a$ et en $b$, avec $f(a) = f(b)$
+- $f$ continue sur $]a,b[$, avec $f(a) \ne f(b)$
+= Les trois hypothèses sont exigées et doivent être écrites sur la copie.
+
+? Le DL à l'ordre 2 en 0 de $\cos x$ est :
+- $1 + \frac{x^2}{2} + o(x^2)$
++ $1 - \frac{x^2}{2} + o(x^2)$
+- $1 - x^2 + o(x^2)$
+= Signes alternés : $\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^4)$.
+
+? $\lim_{x \to 0}\frac{\ln(1+x) - x}{x^2}$ vaut :
++ $-\frac12$
+- $\frac12$
+- $0$
+= $\ln(1+x) - x = -\frac{x^2}{2} + o(x^2)$.
+
+? $\int_0^1 \frac{dx}{1+x^2}$ vaut :
+- $\ln 2$
++ $\frac\pi4$
+- $\frac\pi2$
+= Primitive $\arctan x$ : $\arctan 1 - \arctan 0 = \frac\pi4$.
+
+? $\int_1^{+\infty}\frac{dx}{x^\alpha}$ converge si et seulement si :
+- $\alpha \ge 1$
++ $\alpha > 1$
+- $\alpha < 1$
+= Pour $\alpha = 1$, la primitive $\ln x$ tend vers $+\infty$ : divergence.
+
+? $\int_0^1\frac{dx}{\sqrt x}$ :
++ converge et vaut $2$
+- diverge, car l'intégrande n'est pas bornée
+- converge et vaut $\frac12$
+= Riemann en 0 avec $\alpha = \frac12 < 1$ : converge. Primitive $2\sqrt x$, valeur 2. Une fonction non bornée peut avoir une intégrale convergente.
+```
+
+## Pour viser 18+
+
+```exercice Une limite en une ligne
+? Calcule $\lim_{x \to 0}\frac{1 - \cos x}{x^2}$.
+reponse: 1/2
+= $1 - \cos x = \frac{x^2}{2} + o(x^2)$.
+```

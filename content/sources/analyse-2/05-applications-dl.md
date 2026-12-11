@@ -59,6 +59,19 @@ f(x) = x·g(1/x) -> DL de g en u = 1/x -> f(x) = ax + b + c/x + o(1/x) -> asympt
 
 > [!retenir] Pour la position, il faut toujours **un terme de plus** que ce qui donne la droite.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Les DL rapportent leurs points ici : une limite à lever, une tangente avec la position de la courbe, une asymptote.
+
+```etapes
+Limite :: développer numérateur et dénominateur jusqu'au premier terme non nul
+Tangente :: les deux premiers termes du DL donnent la tangente
+Position :: le signe du premier terme suivant non nul donne la position
+Asymptote :: poser $x = \frac1t$ et développer en $t \to 0$
+```
+
+> [!astuce] Avant de développer, regarde le dénominateur : $x^3$ en bas veut dire DL à l'ordre 3 en haut. Tu sais d'avance où t'arrêter.
+
 ## S'exercer
 
 ```exercice Limites et asymptotes
@@ -150,4 +163,12 @@ $\lim \frac{e^{x^2} - \cos x}{x^2}$ :: $\frac32$.
 + non, il faut des DL
 - oui, la limite est 1
 = Les équivalents ne passent pas à la différence.
+```
+
+## Pour viser 18+
+
+```exercice Une limite classique
+? Calcule $\lim_{x \to 0}\frac{\sin x - x}{x^3}$.
+reponse: -1/6
+= $\sin x = x - \frac{x^3}{6} + o(x^3)$, donc le numérateur vaut $-\frac{x^3}{6} + o(x^3)$.
 ```

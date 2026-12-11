@@ -67,6 +67,19 @@ Conclure :: $e^{0{,}1} \approx 1{,}105$ à moins de $4 \times 10^{-4}$ près.
 
 > [!attention] Ajout ToumaiLearn : les séries de TD ne contiennent pas d'exercice dédié à Taylor-Lagrange ; cette section prépare les DL du chapitre suivant, qui reposent sur Taylor-Young.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Taylor sert surtout à majorer une erreur d'approximation (Taylor-Lagrange) ou à justifier un DL (Taylor-Young).
+
+```etapes
+Choisir la formule :: Young pour une limite ou un DL, Lagrange pour majorer une erreur
+Écrire le reste :: avec la dérivée d'ordre n + 1 en un point c inconnu
+Majorer :: borner cette dérivée sur l'intervalle entier
+Conclure :: donner la majoration chiffrée demandée
+```
+
+> [!astuce] Le coefficient de $x^k$ dans un DL en 0 vaut $\frac{f^{(k)}(0)}{k!}$. Lire un DL donne donc les dérivées en 0 sans aucun calcul de dérivée.
+
 ## S'exercer
 
 ```exercice Taylor
@@ -140,9 +153,9 @@ $T_3$ de $e^x$ en 0 :: $1 + x + \frac{x^2}{2} + \frac{x^3}{6}$.
 = $\frac{6}{3!} = 1$.
 
 ? Taylor-Young à l'ordre $n$ demande que $f$ soit :
-- continue seulement
+- continue seulement sur l'intervalle
 + de classe $C^n$ (au moins $n$ fois dérivable)
-- polynomiale
+- polynomiale de degré au plus $n$
 = Il faut les dérivées jusqu'à l'ordre $n$.
 
 ? Dans Taylor-Lagrange, le point $c$ est situé :
@@ -156,4 +169,12 @@ $T_3$ de $e^x$ en 0 :: $1 + x + \frac{x^2}{2} + \frac{x^3}{6}$.
 - $\sin x \ge x$
 - $\sin x \le x - \frac{x^3}{6}$
 = Encadrement classique.
+```
+
+## Pour viser 18+
+
+```exercice Lire une dérivée dans un DL
+? En 0, $f(x) = 2 + 3x - x^2 + 5x^3 + o(x^3)$. Que vaut $f''(0)$ ?
+reponse: -2
+= Le coefficient de $x^2$ vaut $\frac{f''(0)}{2!}$, donc $f''(0) = 2 \times (-1) = -2$.
 ```

@@ -41,3 +41,63 @@ reponse: 1/3
 ```
 
 > [!retenir] Barème : rédaction des hypothèses (Rolle, TAF, continuité sur l'intervalle) et ordre des DL comptent autant que le résultat.
+
+## Ce qui tombe à l'examen
+
+> [!prof] Barème indicatif : Rolle ou TAF 4 points, DL 6 points, intégrales 5 points, intégrales impropres 5 points. Les DL pèsent le plus : ne les laisse pas pour la fin.
+
+```etapes
+Lire tout le sujet :: 5 minutes, repérer l'exercice le plus sûr
+Commencer par les DL :: c'est le plus gros barème
+Rédiger les hypothèses :: elles sont notées à part du résultat
+Garder 10 minutes :: pour relire signes et ordres des DL
+```
+
+
+## QCM du chapitre
+
+```qcm
+? Le TAF appliqué à $\arctan$ sur $[1,2]$ donne un réel $c$ tel que :
++ $1 < c < 2$
+- $c = \frac32$
+- $0 < c < 1$
+= On sait seulement que $c$ est strictement entre les bornes ; on ne le connaît pas.
+
+? Le DL à l'ordre 3 en 0 de $e^x\sin x$ est :
++ $x + x^2 + \frac{x^3}{3} + o(x^3)$
+- $x + x^2 + \frac{x^3}{6} + o(x^3)$
+- $x - x^2 + \frac{x^3}{3} + o(x^3)$
+= $x^3$ vient de $\frac{x^2}{2} \cdot x$ et de $1 \cdot \left(-\frac{x^3}{6}\right)$ : $\frac12 - \frac16 = \frac13$.
+
+? La tangente en 0 de $g(x) = \frac{x}{e^x - 1}$, prolongée par $g(0) = 1$, est :
++ $y = 1 - \frac x2$
+- $y = 1 + \frac x2$
+- $y = x$
+= $g(x) = 1 - \frac x2 + \frac{x^2}{12} + o(x^2)$.
+
+? $\int_0^1 xe^x\,dx$ vaut :
++ $1$
+- $e$
+- $e - 1$
+= IPP : $[xe^x]_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1$.
+
+? La limite de $\sum_{k=1}^{n}\frac{1}{n+k}$ quand $n \to +\infty$ vaut :
++ $\ln 2$
+- $1$
+- $\frac12$
+= Somme de Riemann de $\frac{1}{1+x}$ sur $[0,1]$.
+
+? $\int_0^1 \frac{dt}{t^2 - t}$ :
+- converge, car l'intégrande est continue sur $]0,1[$
++ diverge, car l'intégrande est équivalente à $-\frac1t$ en 0
+- converge et vaut $\ln 2$
+= Riemann en 0 avec $\alpha = 1$ : divergence. La continuité sur l'ouvert ne suffit pas.
+```
+
+## Pour viser 18+
+
+```exercice Deux IPP
+? Calcule $\int_0^{+\infty} t^2 e^{-t}\,dt$.
+reponse: 2
+= Deux IPP, ou la formule $\int_0^{+\infty} t^n e^{-t}\,dt = n!$ : ici $2! = 2$.
+```

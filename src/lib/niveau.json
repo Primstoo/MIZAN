@@ -2468,7 +2468,7 @@
    "o": [
     "$x$",
     "$\\sin x$",
-    "les deux"
+    "$\\cos x$, une primitive de $\\sin x$"
    ],
    "a": 0,
    "e": "$x' = 1$ simplifie."
@@ -2485,26 +2485,26 @@
    "e": "$\\left[-\\frac1t\\right]_1^{+\\infty}$."
   },
   {
-   "n": "rolle-taf-applications",
-   "q": "Rolle exige la dérivabilité sur :",
+   "n": "series-td-corrigees",
+   "q": "Pour appliquer le théorème de Rolle à $f$ sur $[a,b]$, il faut :",
    "o": [
-    "$[a, b]$",
-    "$]a, b[$",
-    "$\\mathbb R$ tout entier"
-   ],
-   "a": 1,
-   "e": "Les bornes peuvent poser problème sans gêner le théorème."
-  },
-  {
-   "n": "formules-taylor",
-   "q": "Le coefficient de $(x-a)^k$ dans $T_n$ est :",
-   "o": [
-    "$\\frac{f^{(k)}(a)}{k!}$",
-    "$f^{(k)}(a)$",
-    "$\\frac{f^{(k)}(a)}{k}$"
+    "$f$ continue sur $[a,b]$, dérivable sur $]a,b[$, et $f(a) = f(b)$",
+    "$f$ dérivable en $a$ et en $b$, avec $f(a) = f(b)$",
+    "$f$ continue sur $]a,b[$, avec $f(a) \\ne f(b)$"
    ],
    "a": 0,
-   "e": "Ne pas oublier la factorielle."
+   "e": "Les trois hypothèses sont exigées et doivent être écrites sur la copie."
+  },
+  {
+   "n": "examen-blanc",
+   "q": "Le TAF appliqué à $\\arctan$ sur $[1,2]$ donne un réel $c$ tel que :",
+   "o": [
+    "$1 < c < 2$",
+    "$c = \\frac32$",
+    "$0 < c < 1$"
+   ],
+   "a": 0,
+   "e": "On sait seulement que $c$ est strictement entre les bornes ; on ne le connaît pas."
   }
  ],
  "biologie-cellulaire": [

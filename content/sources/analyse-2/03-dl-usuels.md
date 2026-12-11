@@ -61,6 +61,21 @@ Conclure :: $2 - \frac{x^2}{4} - \frac{5x^4}{64} + o(x^4)$.
 
 > [!retenir] Avant tout calcul : quel ordre ? Puis remplace chaque fonction par son DL usuel, au même ordre.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Les DL usuels ne sont jamais demandés seuls : ils sont la matière première de tout l'exercice de DL. Une erreur de signe ici fausse toute la suite.
+
+```etapes
+Écrire l'ordre :: annoncer « DL à l'ordre n en 0 » avant de calculer
+Se ramener en 0 :: poser $x = a + h$ si le DL est demandé en $a$
+Substituer :: remplacer $x$ par $u(x)$ dans un DL usuel, avec $u(x) \to 0$
+Tronquer :: garder seulement les termes de degré au plus n, puis le $o(x^n)$
+```
+
+> [!astuce] Retiens $(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2}x^2 + \dots$ : il donne d'un coup $\sqrt{1+x}$, $\frac{1}{1+x}$ et $\frac{1}{\sqrt{1+x}}$.
+
+> [!attention] Ce qui coûte des points : les signes alternés oubliés ($\cos$, $\ln(1+x)$), et un DL donné sans son $o(x^n)$.
+
 ## S'exercer
 
 ```exercice DL usuels
@@ -153,4 +168,12 @@ DL en $x_0$ :: Poser $h = x - x_0$ et développer en $h \to 0$.
 - 1
 + 2
 = $1 + 1$.
+```
+
+## Pour viser 18+
+
+```exercice Coefficient de la racine
+? Quel est le coefficient de $x^2$ dans le DL en 0 de $\sqrt{1+x}$ ?
+reponse: -1/8
+= Avec $\alpha = \frac12$ : $\frac{\alpha(\alpha - 1)}{2} = \frac{\frac12 \times (-\frac12)}{2} = -\frac18$.
 ```

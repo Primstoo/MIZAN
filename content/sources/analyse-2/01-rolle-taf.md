@@ -66,6 +66,21 @@ Lu à l'envers : si $P'$ a au plus $m$ racines, alors $P$ en a au plus $m + 1$.
 
 > [!retenir] Pour montrer qu'une expression $g$ s'annule, cherche une fonction $F$ dont $g$ est la dérivée et qui prend la même valeur aux deux bouts. Puis Rolle.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Ici, la question type est « montrer une inégalité » ou « montrer qu'une équation a exactement n racines ».
+
+```etapes
+Nommer le théorème :: Rolle ou accroissements finis, avec la fonction et l'intervalle
+Vérifier les hypothèses :: continue sur le fermé, dérivable sur l'ouvert, et f(a) = f(b) pour Rolle
+Écrire l'égalité :: f(b) − f(a) = (b − a) f'(c) avec c strictement entre a et b
+Encadrer :: majorer et minorer f'(c) grâce à a < c < b
+```
+
+> [!astuce] Pour compter des racines : les zéros de $f'$ découpent la droite en intervalles où $f$ est strictement monotone. Sur chacun, un changement de signe de $f$ donne exactement une racine.
+
+> [!attention] Ce qui coûte des points : oublier d'écrire les hypothèses (le correcteur les note à part), et écrire $c \in [a,b]$ au lieu de $]a,b[$.
+
 ## S'exercer
 
 ```exercice Rolle et TAF
@@ -147,14 +162,23 @@ Contre-exemple à Rolle :: $|x|$ sur $[-1,1]$ : non dérivable en 0.
 = Conséquence du TAF.
 
 ? Pour montrer que $P$ a une racine dans $]0,1[$, on applique Rolle à :
-- $P$
-- $P'$
+- $P$ elle-même, sur $[0,1]$
+- sa dérivée $P'$, sur $[0,1]$
 + une primitive de $P$
 = La dérivée de la primitive, c'est $P$.
 
 ? Dans le TAF, $c$ est :
-- toujours le milieu de $[a,b]$
+- toujours le milieu $\frac{a+b}{2}$ de l'intervalle
 + un point de $]a,b[$ qu'on ne connaît pas en général
-- forcément unique
+- forcément unique dans l'intervalle $]a,b[$
 = Le théorème donne l'existence, pas la valeur.
+```
+
+## Pour viser 18+
+
+```exercice Compter les racines
+? Combien de racines réelles a l'équation $x^3 - 3x + 1 = 0$ ?
+indice: Étudie les variations : $f'(x) = 3x^2 - 3$ s'annule en $-1$ et en $1$.
+reponse: 3
+= $f(-1) = 3 > 0$, $f(1) = -1 < 0$, $f \to -\infty$ en $-\infty$ et $f \to +\infty$ en $+\infty$. Sur chacun des trois intervalles de monotonie, $f$ change de signe une fois : 3 racines.
 ```

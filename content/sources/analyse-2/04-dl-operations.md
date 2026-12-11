@@ -63,6 +63,21 @@ Si $f'(x) = a_0 + a_1 x + \dots + a_n x^n + o(x^n)$, alors $f(x) = f(0) + a_0 x 
 
 > [!retenir] Primitiver un DL fait gagner un ordre ; dériver un DL n'est permis que si l'on sait que $f'$ a un DL.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Cours généraliste : il n'y a pas d'annales d'un prof précis. Les examens d'Analyse 2 de première année se ressemblent beaucoup d'une faculté à l'autre : un exercice de Rolle ou d'accroissements finis, un gros exercice de DL (souvent le plus noté), un calcul d'intégrales et la nature d'intégrales impropres. L'examen blanc du dernier chapitre suit ce format. Produit, composée et quotient de DL forment le cœur de l'exercice le plus noté. Le correcteur vérifie surtout l'ordre auquel tu travailles.
+
+```etapes
+Fixer l'ordre :: décider à quel ordre il faut développer chaque facteur
+Produit :: développer, puis ne garder que les termes de degré au plus n
+Composée :: vérifier que la fonction intérieure tend vers 0, puis substituer
+Quotient :: se ramener à $\frac{1}{1+u}$ avec $u \to 0$
+```
+
+> [!astuce] Dans un produit, si un facteur commence par $x$, l'autre n'a besoin que de l'ordre n − 1. Cela évite des calculs inutiles.
+
+> [!attention] Ce qui coûte des points : dériver un DL sans savoir que $f'$ en admet un, et composer avec une fonction intérieure qui ne tend pas vers 0.
+
 ## S'exercer
 
 ```exercice Opérations
@@ -136,8 +151,8 @@ Dénominateur nul en 0 :: Factoriser par $x$ haut et bas, et monter d'un ordre.
 
 ? $\sin x \cos 2x$ est :
 + impaire, son DL n'a que des puissances impaires
-- paire
-- ni paire ni impaire
+- paire, son DL n'a que des puissances paires
+- ni paire ni impaire, son DL a tous les degrés
 = Impaire fois paire.
 
 ? Le terme en $x^3$ de $(\ln(1+x))^2$ :
@@ -147,8 +162,16 @@ Dénominateur nul en 0 :: Factoriser par $x$ haut et bas, et monter d'un ordre.
 = $2 \cdot x \cdot \left(-\frac{x^2}{2}\right)$.
 
 ? Dériver un DL est permis :
-- toujours
+- dès que $f$ admet un DL au même ordre
 + si l'on sait déjà que $f'$ admet un DL
-- jamais
+- à condition que $f$ soit continue en 0
 = Seule la primitivation est automatique.
+```
+
+## Pour viser 18+
+
+```exercice Un produit de DL
+? Quel est le coefficient de $x^3$ dans le DL en 0 de $e^x \cos x$ ?
+reponse: -1/3
+= $\left(1 + x + \frac{x^2}{2} + \frac{x^3}{6}\right)\left(1 - \frac{x^2}{2}\right)$ : termes en $x^3$ : $\frac{x^3}{6} - \frac{x^3}{2} = -\frac{x^3}{3}$. Le terme en $x^2$ s'annule.
 ```
