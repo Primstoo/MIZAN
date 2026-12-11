@@ -83,6 +83,21 @@ https:// (protocole) -> www.fsabm.ma (nom de domaine) -> /cours/s1 (chemin)
 
 Ici, `<p>` est du HTML (un paragraphe) et `color:#D9824F` du CSS (la couleur).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le module est évalué par un quiz : des QCM et des vrai ou faux sur le résumé de cours. Le barème n'est pas connu. Les questions portent sur les définitions, les rôles (de la RAM, du DNS, d'un SE) et les grandes dates. Internet et le Web fournissent les questions de dates et de vocabulaire : IP, DNS, routeur, URL, HTTP et HTTPS, Web 1.0 et 2.0.
+
+```etapes
+Dates repères :: 1971 ARPANET et e-mail, 1983 le mot Internet, 1991 le Web, 1998 Google
+Distinguer :: Internet est le réseau, le Web est un service qui l'utilise
+Rôles :: IP identifie, DNS traduit le nom en adresse, le routeur achemine
+Sécurité :: HTTPS chiffre les échanges, à exiger pour un mot de passe ou un paiement
+```
+
+> [!astuce] Une adresse avec des deux-points et des lettres (2001:0db8:…) est en IPv6 ; quatre nombres séparés par des points, c'est de l'IPv4.
+
+> [!attention] Ce qui coûte des points : confondre Internet et le Web, et dire que le DNS chiffre les données.
+
 ## S'exercer
 
 ```exercice Exercices
@@ -138,9 +153,9 @@ CSS :: Contrôle l'apparence (couleurs, polices, marges)
 = Internet Explorer arrive en 1995.
 
 ? Le Web 2.0 se caractérise par…
-- des pages statiques
+- des pages statiques écrites par quelques auteurs
 + du contenu créé et partagé par les utilisateurs
-- l'invention des transistors
+- l'invention des transistors et des puces
 = Réseaux sociaux : Facebook, Twitter, LinkedIn.
 
 ? Combien d'adresses environ offre IPv4 ?
@@ -151,8 +166,8 @@ CSS :: Contrôle l'apparence (couleurs, polices, marges)
 
 ? Le rôle du DNS est de…
 + convertir un nom de domaine en adresse IP
-- chiffrer les données
-- afficher les pages
+- chiffrer les données échangées
+- afficher les pages dans le navigateur
 = C'est le traducteur d'Internet.
 
 ? Le routeur…
@@ -172,4 +187,18 @@ CSS :: Contrôle l'apparence (couleurs, polices, marges)
 - CSS
 - JavaScript
 = CSS gère l'apparence, JavaScript l'interactivité.
+```
+
+## Pour viser 18+
+
+```exercice Du réseau au Web
+? Combien d'années séparent ARPANET (1971) de l'invention du Web (1991) ?
+reponse: 20
+= 1991 − 1971 = 20 ans. Le réseau existait bien avant le Web, qui n'est qu'un de ses services.
+```
+
+```exercice Taille d'une adresse IPv6
+? Sur combien de bits est codée une adresse IPv6 ?
+reponse: 128
+= IPv6 utilise 128 bits, contre 32 pour IPv4. C'est ce qui règle la pénurie d'adresses.
 ```

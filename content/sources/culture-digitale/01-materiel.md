@@ -97,6 +97,19 @@ Les deux :: entrée-sortie (la clé USB lit et reçoit)
 
 > [!attention] Le support classe le « lecteur CD/DVD » en entrée et le « lecteur/graveur » en entrée-sortie. La nuance : un lecteur ne fait que lire, un graveur écrit aussi. L'écran tactile est en entrée dans le support (il est aussi un écran, donc souvent classé entrée-sortie ailleurs).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le module est évalué par un quiz : des QCM et des vrai ou faux sur le résumé de cours. Le barème n'est pas connu. Les questions portent sur les définitions, les rôles (de la RAM, du DNS, d'un SE) et les grandes dates. Sur le matériel, le quiz interroge le rôle de chaque composant, la différence entre mémoire vive et stockage, et les types de périphériques.
+
+```etapes
+Composant :: dire son rôle en une phrase (le processeur calcule, la RAM garde le travail en cours, le disque conserve)
+Volatile ou non :: la RAM perd tout à l'extinction, le disque et le SSD gardent
+Périphérique :: entrée (clavier), sortie (écran) ou entrée-sortie (clé USB, écran tactile, routeur)
+Loi de Moore :: le nombre de transistors double environ tous les deux ans
+```
+
+> [!astuce] Pour un périphérique, demande-toi « dans quel sens vont les données ? ». Si elles vont dans les deux sens, c'est un périphérique d'entrée-sortie.
+
 ## S'exercer
 
 ```exercice Exercices
@@ -182,8 +195,16 @@ UAL :: Unité arithmétique et logique : calculs de base et opérations logiques
 = Il numérise un document vers l'ordinateur.
 
 ? Un Q-bit peut valoir…
-- seulement 0
-- 0 ou 1 uniquement
+- 0, comme un interrupteur éteint
+- 0 ou 1, comme un bit classique
 + 0, 1 ou une superposition des deux
 = C'est la particularité de l'informatique quantique.
+```
+
+## Pour viser 18+
+
+```exercice Loi de Moore sur 6 ans
+? Selon la loi de Moore, par combien est multiplié le nombre de transistors en 6 ans ?
+reponse: 8
+= Un doublement tous les 2 ans, donc 3 doublements en 6 ans : 2 × 2 × 2 = 8.
 ```

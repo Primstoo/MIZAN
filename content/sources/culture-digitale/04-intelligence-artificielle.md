@@ -67,6 +67,19 @@ Prompt (instruction) -> Modèle statistique (prédit la suite) -> Nouveau conten
 
 > [!attention] Le quiz officiel a un thème « ChatGPT », absent du résumé. Complément : ChatGPT (OpenAI, novembre 2022) est un assistant conversationnel d'IA générative basé sur un grand modèle de langage (GPT).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le module est évalué par un quiz : des QCM et des vrai ou faux sur le résumé de cours. Le barème n'est pas connu. Les questions portent sur les définitions, les rôles (de la RAM, du DNS, d'un SE) et les grandes dates. Sur l'IA, on attend la définition, les trois vagues, la différence entre prédiction, classification et contrôle, et ce que fait une IA générative.
+
+```etapes
+Définir :: une machine qui réalise des tâches demandant d'habitude l'intelligence humaine
+Machine Learning :: apprendre à partir de données, sans programmer chaque règle
+Discriminant ou génératif :: le premier classe ou prédit, le second crée un nouveau contenu
+Usages :: donner un exemple concret pour chaque type de tâche
+```
+
+> [!astuce] Si la sortie est une étiquette (spam ou non), c'est une classification ; un nombre (prix demain), une prédiction ; une action (freiner), du contrôle.
+
 ## S'exercer
 
 ```exercice Exercices
@@ -130,8 +143,8 @@ IA générative :: Sous-domaine du Deep Learning qui crée de nouveaux contenus 
 
 ? Le Machine Learning permet à la machine…
 + d'apprendre à partir de données sans programmation explicite
-- de fonctionner sans électricité
-- de remplacer le noyau
+- de fonctionner sans aucune source d'électricité
+- de remplacer le noyau du système d'exploitation
 = Avec des probabilités statistiques.
 
 ? AlphaGo a battu le champion du monde de…
@@ -147,9 +160,9 @@ IA générative :: Sous-domaine du Deep Learning qui crée de nouveaux contenus 
 = C'est un dérivé du Machine Learning.
 
 ? Une IA générative produit…
-- seulement une probabilité
+- une probabilité, comme un modèle de prédiction
 + un nouveau contenu (texte, image, son)
-- seulement une classe
+- une classe, comme un modèle discriminant
 = C'est la différence avec l'IA classique.
 
 ? Pour Bill Gates, l'IA générative est la 3e grande époque après…

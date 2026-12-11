@@ -82,6 +82,19 @@ Compresser :: avec WinRAR, pour envoyer un dossier en un seul fichier
 
 > [!attention] Les raccourcis Ctrl+C, Ctrl+X, Ctrl+V ne figurent pas dans le résumé : ce sont des compléments utiles pour le TP.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le module est évalué par un quiz : des QCM et des vrai ou faux sur le résumé de cours. Le barème n'est pas connu. Les questions portent sur les définitions, les rôles (de la RAM, du DNS, d'un SE) et les grandes dates. Sur le logiciel, on attend le rôle du système d'exploitation, ses quatre phases historiques et la chronologie de Windows.
+
+```etapes
+Rôle du SE :: gérer le matériel, les fichiers et les programmes, et servir d'interface à l'utilisateur
+Phases :: retenir l'idée nouvelle de chaque phase (traitement par lots, multiprogrammation, temps partagé, interface graphique)
+Windows :: ranger les versions par ordre chronologique
+TP :: connaître les manipulations de base (fichiers, dossiers, raccourcis)
+```
+
+> [!astuce] Associe chaque phase à un problème résolu : attendre moins (lots), occuper le processeur (multiprogrammation), partager la machine (temps partagé), simplifier l'usage (interface graphique).
+
 ## S'exercer
 
 ```exercice Exercices
@@ -120,9 +133,9 @@ Windows Vista :: 2007, échec commercial
 = Le noyau gère processus, mémoire, fichiers, E/S et réseau.
 
 ? À quoi servent les API ?
-- À afficher des icônes
+- À afficher les icônes du bureau
 + À aider les développeurs à créer des programmes compatibles
-- À refroidir le processeur
+- À refroidir le processeur pendant les calculs
 = Interfaces de programmation d'application.
 
 ? Pendant la préhistoire des SE (1949-1955)…

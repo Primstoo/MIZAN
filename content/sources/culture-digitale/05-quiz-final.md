@@ -133,3 +133,27 @@ Dates :: raccroche-les aux repères 1971, 1991, 1995
 + Faux
 = Il classe ou prédit ; c'est le modèle génératif qui crée.
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Le quiz officiel mélange QCM et vrai ou faux sur les quatre séquences. Vise 16 sur 20 à ce quiz d'entraînement avant le jour J.
+
+```etapes
+Vrai ou faux :: un seul mot faux rend la phrase fausse
+QCM :: éliminer d'abord les réponses d'une autre séquence ou d'une autre époque
+Dates :: raccrocher chaque date à 1971, 1991 ou 1995
+```
+
+## Pour viser 18+
+
+```exercice Une date clé
+? En quelle année Tim Berners-Lee invente-t-il le Web ?
+reponse: 1991
+= 1991, au CERN. Les navigateurs grand public suivent en 1993 (Mosaic) et 1995 (Internet Explorer).
+```
+
+```exercice Taille d'une adresse IPv4
+? Une adresse IPv4 compte 4 octets. Combien de bits cela fait-il ?
+reponse: 32
+= 4 × 8 = 32 bits, d'où environ 4,3 milliards d'adresses possibles (2 puissance 32).
+```
