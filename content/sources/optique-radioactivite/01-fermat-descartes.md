@@ -53,6 +53,21 @@ Si $n_1 > n_2$, le rayon réfracté s'écarte de la normale. Au-delà de l'angle
 4. L'autre donne $\frac{\sin i}{v_1} = \frac{\sin r}{v_2}$, soit $n_1\sin i = n_2\sin r$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens 2021 du Pr Satif (1 h 30, BCG section B) comptent trois exercices : un système de dioptres ou de lentilles (avec Gullstrand), un instrument ou l'œil, et un exercice de radioactivité appliquée (dosage par dilution). Le rattrapage reprend les mêmes familles : œil myope, dioptre suivi d'un dioptre plan, miroir suivi d'une lame. Les lois de Descartes ne font presque jamais un exercice entier : elles servent dans tous les autres (lame, dioptre plan, prisme). La démonstration par Fermat peut tomber en question de cours.
+
+```etapes
+Faire la figure :: normale en pointillés, angles mesurés depuis la normale, jamais depuis la surface
+Écrire la loi :: $n_1\sin i = n_2\sin r$ avec les indices des deux milieux, dans l'ordre de la lumière
+Tester la réflexion totale :: si $n_1 > n_2$, calcule d'abord l'angle limite et compare
+Conclure :: donner l'angle en degrés avec une phrase (« le rayon sort » ou « réflexion totale »)
+```
+
+> [!astuce] Réflexe de vérification : en passant dans un milieu plus réfringent, le rayon se rapproche de la normale (r < i). Si ton calcul donne l'inverse, tu as inversé les indices.
+
+> [!attention] Ce qui coûte des points : lire les angles par rapport à la face au lieu de la normale (erreur classique de l'exercice du cube), et oublier de citer le plan d'incidence dans la démonstration par Fermat.
+
 ## S'exercer
 
 ```exercice Série 1
@@ -138,4 +153,18 @@ Indice :: $n = c/v$.
 - est réfléchi totalement
 - est dévié de 90°
 = sin r = 0.
+```
+
+## Pour viser 18+
+
+```exercice Angle limite eau-air
+? Un rayon va de l'eau (n = 1,33) vers l'air. Quel est l'angle limite de réflexion totale, en degrés ?
+reponse: 48.75 ~0.2
+= $\sin\lambda = \frac{1}{1{,}33} \approx 0{,}752$, donc $\lambda \approx 48{,}8°$. Au-delà, un plongeur voit la surface comme un miroir.
+```
+
+```exercice Verre vers eau
+? Même question du verre (n = 1,5) vers l'eau (n = 1,33), en degrés.
+reponse: 62.46 ~0.2
+= $\sin\lambda = \frac{1{,}33}{1{,}5} \approx 0{,}887$, donc $\lambda \approx 62{,}5°$. L'angle limite grandit quand les deux indices se rapprochent.
 ```

@@ -57,6 +57,22 @@ L'activité A se mesure en becquerels (1 Bq = 1 désintégration par seconde).
 *Dose efficace E, somme des H × facteurs tissulaires, sievert (Sv)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens 2021 du Pr Satif (1 h 30, BCG section B) comptent trois exercices : un système de dioptres ou de lentilles (avec Gullstrand), un instrument ou l'œil, et un exercice de radioactivité appliquée (dosage par dilution). Le rattrapage reprend les mêmes familles : œil myope, dioptre suivi d'un dioptre plan, miroir suivi d'une lame. L'exercice de radioactivité de 2021 (sodium 24) suit toujours le même plan : équation, constante λ, quantité restante après un temps, puis calcul par dilution. C'est l'exercice le plus rentable du sujet.
+
+```etapes
+Équation :: conserver A et Z, nommer le type (α, β⁻, β⁺)
+Constante :: $\lambda = \frac{\ln 2}{T}$, en précisant l'unité (h⁻¹ ou s⁻¹)
+Décroissance :: $N = N_0\,2^{-t/T}$, plus rapide que l'exponentielle quand t/T est simple
+Dilution :: quantité restante divisée par la concentration mesurée donne le volume total
+Conclure :: une phrase avec l'unité, par exemple le volume de sang perdu
+```
+
+> [!astuce] Écris $N = N_0\,2^{-t/T}$ : pour 3 h avec T = 15 h, c'est $2^{-0{,}2}$, calculable directement. Si t est un multiple de T, la réponse est une puissance de 1/2 sans calculatrice.
+
+> [!attention] Ce qui coûte des points : mélanger heures et secondes entre λ et t, et confondre gray (énergie par kg) et sievert (effet biologique).
+
 ## S'exercer
 
 ```exercice Application
@@ -106,9 +122,9 @@ Gray / sievert :: Dose absorbée (J/kg) / dose pondérée par l'effet biologique
 = $1/\lambda$ est la constante de temps.
 
 ? 1 Bq vaut :
-+ 1 désintégration par seconde
-- 1 J/kg
-- 1 Sv
++ 1 désintégration/s
+- 1 joule par kilogramme
+- 1 sievert par seconde
 = Unité d'activité.
 
 ? Le gray mesure :
@@ -140,4 +156,30 @@ Gray / sievert :: Dose absorbée (J/kg) / dose pondérée par l'effet biologique
 - longue
 - infinie
 = T inversement proportionnel à λ.
+```
+
+## Pour viser 18+
+
+```exercice Activité de l'iode 131
+? Une source d'iode 131 (T = 8 jours) a une activité de 8 MBq. Activité après 16 jours, en MBq ?
+reponse: 2 ~0.01
+= 16 jours = 2 demi-vies : $8 \times \frac14 = 2$ MBq.
+```
+
+```exercice Datation au carbone 14
+? Un os contient 25 % du carbone 14 d'un os actuel (T = 5730 ans). Son âge, en années ?
+reponse: 11460 ~10
+= 25 % = $\left(\frac12\right)^2$, donc deux demi-vies : 2 × 5730 = 11 460 ans.
+```
+
+```exercice Désintégration alpha
+? L'uranium 238 se désintègre par émission α. Nombre de masse A du noyau fils ?
+reponse: 234
+= A − 4 = 234 (et Z − 2 = 90 : c'est le thorium 234).
+```
+
+```exercice Dose absorbée
+? Une personne de 70 kg absorbe 0,35 J de rayonnement. Dose absorbée, en mGy ?
+reponse: 5 ~0.01
+= $D = \frac{0{,}35}{70} = 0{,}005$ Gy = 5 mGy. Avec des particules α (facteur 20), la dose équivalente serait 0,1 Sv.
 ```

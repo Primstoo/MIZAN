@@ -52,6 +52,23 @@ reponse: 0.04
 
 $G = \dfrac{\alpha'}{\alpha}$, où α est l'angle sous lequel on voit l'objet à l'œil nu au PP (25 cm), α' l'angle de l'image à travers l'instrument. Pour observer **sans fatigue**, l'image finale est à l'infini : l'image intermédiaire est au foyer objet de l'oculaire.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens 2021 du Pr Satif (1 h 30, BCG section B) comptent trois exercices : un système de dioptres ou de lentilles (avec Gullstrand), un instrument ou l'œil, et un exercice de radioactivité appliquée (dosage par dilution). Le rattrapage reprend les mêmes familles : œil myope, dioptre suivi d'un dioptre plan, miroir suivi d'une lame. L'œil fait l'exercice 1 du rattrapage (distance cristallin-rétine, punctum proximum, correction) et l'instrument fait l'exercice 2 de la session normale (grossissement d'un système de deux lentilles).
+
+```etapes
+Modèle :: l'œil est une lentille mince et la rétine un écran fixe ; seule la focale change quand il accommode
+Au repos :: le PR donne une image sur la rétine, ce qui fixe la distance cristallin-rétine
+Accommodation maximale :: la focale minimale donne le PP
+Correction :: lentille accolée dont le foyer image est au PR (myope : f' = −PR)
+Instrument :: sans fatigue, image finale à l'infini, donc image intermédiaire au foyer objet du dernier élément
+Grossissement :: $G = \alpha'/\alpha$ avec α calculé au PP (25 cm)
+```
+
+> [!astuce] Pour un myope, la vergence de correction se lit tout de suite : $V = -\frac{1}{PR}$ en mètres. PR = 50 cm donne −2 δ, sans calcul.
+
+> [!attention] Ce qui coûte des points : calculer α avec la distance de l'objet au lieu des 25 cm conventionnels, et oublier de dire si l'image finale est droite ou renversée.
+
 ## S'exercer
 
 ```exercice Application
@@ -135,4 +152,18 @@ Observer sans fatigue :: Image finale à l'infini.
 + pas assez convergent
 - normal
 = Il se corrige avec une lentille convergente.
+```
+
+## Pour viser 18+
+
+```exercice Hypermétrope
+? Un œil a son PP à 50 cm. Quelle vergence de lentille accolée lui permet de lire à 25 cm, en dioptries ?
+reponse: 2 ~0.01
+= La lentille doit donner d'un objet à −25 cm une image virtuelle à −50 cm : $\frac{1}{f'} = \frac{1}{-0{,}5} - \frac{1}{-0{,}25} = 2$ δ. Lentille convergente.
+```
+
+```exercice Grossissement d'une loupe
+? Loupe de f' = 5 cm, image à l'infini, œil normal. Grossissement commercial G ?
+reponse: 5 ~0.01
+= $G = \frac{0{,}25}{f'} = \frac{25}{5} = 5$. C'est la valeur « ×5 » gravée sur les loupes.
 ```

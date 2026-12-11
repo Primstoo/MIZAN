@@ -67,6 +67,19 @@ reponse: -12
 
 Exercices 2 et 3 du rattrapage (dioptre + dioptre plan, miroir + lame) : les figures et les signes des rayons sont illisibles dans le fichier. Méthode : enchaîne les conjugaisons, objet de chaque élément = image du précédent. Pour une lame d'épaisseur e et d'indice n, le déplacement apparent vaut $e\left(1 - \frac1n\right)$, résultat à démontrer dans le sujet.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Sujet de 1 h 30, trois exercices de poids voisin. Le barème détaillé n'est pas fourni : compte à peu près 30 minutes par exercice et garde 5 minutes de relecture.
+
+```etapes
+Ordre conseillé :: radioactivité d'abord (calculs courts et sûrs), puis l'instrument, puis la lentille épaisse, la plus longue
+Figures :: une figure propre par exercice, avec le sens de la lumière et les distances algébriques
+Résultats intermédiaires :: encadrer chaque distance focale, les questions suivantes en dépendent
+Vérifier :: un système symétrique a des foyers symétriques ; un volume de sang perdu reste inférieur au volume total
+```
+
+> [!astuce] Si tu bloques sur une question de l'exercice 1, prends la valeur donnée ou suppose-la et continue : les questions de foyers et de nature sont notées même avec une vergence fausse si la méthode est juste.
+
 ## QCM du sujet
 
 ```qcm
@@ -125,8 +138,22 @@ Exercices 2 et 3 du rattrapage (dioptre + dioptre plan, miroir + lame) : les fig
 = Foyer image au PR.
 
 ? Gullstrand s'utilise pour :
-+ deux éléments séparés d'une distance e
-- un miroir plan
-- la radioactivité
++ deux dioptres espacés de e
+- un miroir plan seul
+- une lentille mince isolée
 = Vergence d'un système épais.
+```
+
+## Pour viser 18+
+
+```exercice Lame à faces parallèles (rattrapage)
+? Une lame de verre d'épaisseur 6 cm et d'indice 1,5. De combien l'image d'un objet est-elle rapprochée, en cm ?
+reponse: 2 ~0.01
+= Déplacement apparent $e\left(1 - \frac1n\right) = 6 \times \frac13 = 2$ cm, dans le sens de la lumière.
+```
+
+```exercice Activité divisée par 10
+? Pour le sodium 24 (T = 15 h), au bout de combien d'heures l'activité est-elle divisée par 10 ?
+reponse: 49.83 ~0.3
+= $t = T \times \frac{\ln 10}{\ln 2} \approx 15 \times 3{,}32 \approx 49{,}8$ h, un peu plus de 3 demi-vies (3 demi-vies divisent par 8).
 ```

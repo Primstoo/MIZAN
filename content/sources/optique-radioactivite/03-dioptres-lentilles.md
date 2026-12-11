@@ -57,6 +57,22 @@ $$V = V_1 + V_2 - \frac{e}{n}V_1V_2$$
 
 avec e l'épaisseur et n l'indice entre les deux dioptres. Pour deux lentilles minces dans l'air distantes de e : $V = V_1 + V_2 - eV_1V_2$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens 2021 du Pr Satif (1 h 30, BCG section B) comptent trois exercices : un système de dioptres ou de lentilles (avec Gullstrand), un instrument ou l'œil, et un exercice de radioactivité appliquée (dosage par dilution). Le rattrapage reprend les mêmes familles : œil myope, dioptre suivi d'un dioptre plan, miroir suivi d'une lame. C'est le cœur de l'exercice 1 de 2021 : nature des dioptres, distances focales, vergence par Gullstrand, puis position des foyers. Compte environ la moitié de la note sur ce chapitre.
+
+```etapes
+Un dioptre à la fois :: $\frac{n_2}{\overline{SA'}} - \frac{n_1}{\overline{SA}} = \frac{n_2 - n_1}{\overline{SC}}$, et l'image du premier devient l'objet du second
+Distances focales :: $f' = \frac{n_2\overline{SC}}{n_2 - n_1}$ et $f = -\frac{n_1\overline{SC}}{n_2 - n_1}$
+Vergence totale :: $V = V_1 + V_2 - \frac{e}{n}V_1V_2$ (Gullstrand), en dioptries avec e en mètres
+Nature :: V > 0 convergent, V < 0 divergent
+Foyers :: $\overline{S_2F'} = f'\left(1 - \frac{e}{n}V_1\right)$, puis vérifier par symétrie si le système est symétrique
+```
+
+> [!astuce] Convertis tout en mètres avant Gullstrand : une vergence en dioptries mélangée à une épaisseur en cm donne un résultat faux d'un facteur 100.
+
+> [!attention] Ce qui coûte des points : prendre e au lieu de e/n dans Gullstrand pour une lentille épaisse, et oublier que le second dioptre se traverse du verre vers l'air (n₁ = n, n₂ = 1).
+
 ## S'exercer
 
 ```exercice Série 2
@@ -139,4 +155,24 @@ Gullstrand :: $V = V_1 + V_2 - \frac{e}{n}V_1V_2$.
 - 1 m
 - 1 cm⁻¹
 = V = 1/f'.
+```
+
+## Pour viser 18+
+
+```exercice Loupe
+? Lentille convergente f' = 20 cm, objet en $\overline{OA} = -10$ cm. Grandissement γ ?
+reponse: 2 ~0.01
+= $\frac{1}{\overline{OA'}} = \frac{1}{20} - \frac{1}{10} = -\frac{1}{20}$, donc $\overline{OA'} = -20$ cm (image virtuelle) et $\gamma = \frac{-20}{-10} = 2$ : image droite, deux fois plus grande. C'est le principe de la loupe.
+```
+
+```exercice Gullstrand avec deux lentilles
+? Deux lentilles minces de f' = 10 cm chacune, distantes de 5 cm dans l'air. Vergence du système, en dioptries ?
+reponse: 15 ~0.05
+= $V_1 = V_2 = 10$ δ, e = 0,05 m : $V = 10 + 10 - 0{,}05 \times 100 = 15$ δ, soit f' ≈ 6,7 cm.
+```
+
+```exercice Dioptre convexe
+? Dioptre air → verre (n = 1,5), $\overline{SC} = +10$ cm. Position du foyer image $\overline{SF'}$, en cm ?
+reponse: 30 ~0.05
+= $\overline{SF'} = \frac{1{,}5 \times 10}{1{,}5 - 1} = 30$ cm. Le foyer objet est en $\overline{SF} = -20$ cm : les deux distances focales sont différentes, contrairement à une lentille mince dans l'air.
 ```

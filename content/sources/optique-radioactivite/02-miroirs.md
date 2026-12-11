@@ -50,6 +50,22 @@ L'image est symétrique de l'objet par rapport au miroir, de même taille, virtu
 4. Image réelle si elle est du côté de la lumière ($\overline{SA'} < 0$ pour un miroir éclairé par la gauche).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les examens 2021 du Pr Satif (1 h 30, BCG section B) comptent trois exercices : un système de dioptres ou de lentilles (avec Gullstrand), un instrument ou l'œil, et un exercice de radioactivité appliquée (dosage par dilution). Le rattrapage reprend les mêmes familles : œil myope, dioptre suivi d'un dioptre plan, miroir suivi d'une lame. Le miroir sphérique revient surtout dans les systèmes composés : la partie B du sujet 2021 (face métallisée) se ramène à un miroir équivalent, et le rattrapage associe un miroir et une lame.
+
+```etapes
+Signes d'abord :: écrire $\overline{SA}$ et $\overline{SC}$ avec leurs signes avant tout calcul (concave éclairé par la gauche : $\overline{SC} < 0$)
+Conjugaison :: $\frac{1}{\overline{SA'}} + \frac{1}{\overline{SA}} = \frac{2}{\overline{SC}}$
+Grandissement :: $\gamma = -\frac{\overline{SA'}}{\overline{SA}}$
+Nature :: réelle si l'image est du côté où arrive la lumière, renversée si γ < 0
+Construction :: deux rayons (par C non dévié, parallèle qui repasse par F) pour confirmer
+```
+
+> [!astuce] Pour un miroir, tout ce qui est devant (côté lumière) est réel. C'est l'inverse d'une lentille, où l'image réelle est derrière. Une figure rapide évite les erreurs de nature.
+
+> [!attention] Ce qui coûte des points : oublier le signe moins du grandissement d'un miroir, et donner une distance sans signe ni unité.
+
 ## S'exercer
 
 ```exercice Série 2, exercice 1
@@ -99,9 +115,9 @@ Miroir plan :: Image symétrique, même taille.
 = Derrière le miroir.
 
 ? Objet au centre C d'un miroir concave : l'image est
-+ en C, renversée, même taille
-- à l'infini
-- en F
++ en C, renversée
+- à l'infini, droite
+- en F, renversée
 = γ = −1.
 
 ? Objet au foyer F : l'image est
@@ -133,4 +149,24 @@ Miroir plan :: Image symétrique, même taille.
 - toujours vers la droite
 - vers le haut
 = Convention du cours.
+```
+
+## Pour viser 18+
+
+```exercice Miroir concave
+? Miroir concave, $\overline{SC} = -20$ cm, objet réel en $\overline{SA} = -30$ cm. Position $\overline{SA'}$ de l'image, en cm ?
+reponse: -15 ~0.05
+= $\frac{1}{\overline{SA'}} = \frac{2}{-20} - \frac{1}{-30} = -\frac{1}{15}$, donc $\overline{SA'} = -15$ cm : image réelle, entre F et C.
+```
+
+```exercice Son grandissement
+? Grandissement γ de cette image ?
+reponse: -0.5 ~0.01
+= $\gamma = -\frac{-15}{-30} = -0{,}5$ : image renversée, deux fois plus petite. Cohérent : objet au-delà de C, image plus petite.
+```
+
+```exercice Miroir convexe
+? Miroir convexe, $\overline{SC} = +20$ cm, objet en $\overline{SA} = -20$ cm. Position $\overline{SA'}$, en cm ?
+reponse: 6.67 ~0.05
+= $\frac{1}{\overline{SA'}} = \frac{2}{20} + \frac{1}{20} = 0{,}15$, donc $\overline{SA'} \approx 6{,}67$ cm : image virtuelle, droite ($\gamma \approx 0{,}33$), comme dans un rétroviseur.
 ```
