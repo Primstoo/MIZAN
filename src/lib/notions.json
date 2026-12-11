@@ -4351,5 +4351,76 @@
     "g": "cours"
    }
   ]
+ },
+ "java-lst": {
+  "unite": "chapitre",
+  "groupes": [
+   {
+    "id": "cours",
+    "t": "Chapitres"
+   }
+  ],
+  "items": [
+   {
+    "id": "introduction-java",
+    "t": "Introduction à Java · classes, objets, constructeurs, this, static",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "bases-java",
+    "t": "Techniques de base · types, opérateurs, tableaux, chaînes, saisie, surcharge",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "heritage-interfaces",
+    "t": "Classes et héritage · extends, super, redéfinition, cast, interfaces, classes abstraites",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "exceptions",
+    "t": "Exceptions · try, catch, finally, throws",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "fichiers",
+    "t": "Fichiers · File, flux binaires, flux de caractères",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "interfaces-graphiques",
+    "t": "Interfaces graphiques · AWT, mises en page, événements, Swing",
+    "imp": 3,
+    "g": "cours"
+   },
+   {
+    "id": "jdbc",
+    "t": "Bases de données avec JDBC · connexion, Statement, ResultSet",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "threads",
+    "t": "Threads · Thread, Runnable, sleep, join, synchronized",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "tp-corriges",
+    "t": "TP 1 à 5 corrigés · algorithmes, gestion d'étudiants, volailles",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "revision-examen",
+    "t": "Révision et examen blanc · les contrôles 2019 à 2023",
+    "imp": 5,
+    "g": "cours"
+   }
+  ]
  }
 }

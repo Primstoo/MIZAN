@@ -1,0 +1,47 @@
+{
+  "titre": "Langage Java (LST Info)",
+  "prof": "Pr R. El Ayachi",
+  "semestre": "S5",
+  "etablissement": "FST Béni Mellal",
+  "fichier": "java-lst.html",
+  "cle": "java_lst_scores",
+  "resume": "Le cours de Java du Pr El Ayachi : classes, bases du langage, héritage et interfaces, exceptions, fichiers, AWT/Swing, JDBC et threads. Avec les 5 TP corrigés et testés, et un examen blanc au format des contrôles 2019 à 2023.",
+  "conventions": "Module Java du Pr R. El Ayachi, Département d'Informatique, FST Béni Mellal (Université Sultan Moulay Slimane), filière LST Informatique. Rédigé à partir des 8 chapitres du cours (1 introduction, 2 techniques de base, 3 classes et héritage, 4 exceptions, 5 fichiers, 6 interfaces graphiques AWT et Swing, 7 bases de données JDBC, 8 threads), des TP 1 à 5 de 2020-2021 et de leurs corrections (rédigées par une étudiante, Dounia Hanyn), des corrections d'exercices (calculatrice AWT, formulaire AWT + MySQL, multiplication de matrices par threads), du contrôle 2019-2020 (concours de techniciens + athlètes en threads) avec correction, du contrôle 2020-2021 (vaccination COVID) et du contrôle 2022-2023 (plateforme Estudiantine, chiffrement par décalage). Format des contrôles : 1 h 30 à 2 h, un grand exercice de classes (une classe qui hérite de Personne, une classe de gestion avec un tableau, max et nb, ajouter qui renvoie un boolean, afficher(tab, d), filtres, tri par ordre de mérite) et parfois un exercice de threads ou de fichiers. Habitudes du prof : une méthode static String clavier() avec Scanner et nextLine(), Integer.parseInt / Double.parseDouble sur la chaîne lue, toString() redéfinie, tri par sélection, instanceof puis cast. Vocabulaire : classe, objet, instance, constructeur, this, super, extends, implements, masquage, redéfinition, surcharge, sur-casting / sous-casting, stream (flux), Listener, ResultSet. Les programmes affichés dans le module ont été compilés et exécutés avec Java 17. Les erreurs des diapos et des corrections sont signalées dans des encadrés.",
+  "intro": "Ce module suit le cours de Java du **Pr R. El Ayachi** (LST Informatique, FST Béni Mellal), chapitre par chapitre, puis les **5 TP corrigés** et un **examen blanc** construit sur les contrôles 2019-2020, 2020-2021 et 2022-2023.\n\nÀ l'examen, presque tout tourne autour d'un même schéma : une classe `Personne`, une sous-classe qui hérite d'elle, et une classe de **gestion** qui range des objets dans un tableau (ajouter, afficher, filtrer, trier par ordre de mérite). Les chapitres 1, 3 et 9 sont donc les plus importants.\n\nTous les programmes qui affichent un résultat ont été **compilés et exécutés** (Java 17). Quand une diapo ou une correction contient une erreur, elle est signalée dans un encadré.",
+  "examen": {
+    "source": "contrôles LST Info 2019-2020 (avec correction), 2020-2021 et 2022-2023",
+    "duree": "1 h 30 à 2 h",
+    "documents": "non autorisés",
+    "repartition": { "classes et gestion d'un tableau": 75, "threads ou fichiers": 25 },
+    "types": [
+      "classe fille de Personne avec super(...), lire() et toString()",
+      "classe de gestion : max, nb, tableau, boolean ajouter(...), afficher(tab, d)",
+      "méthode qui filtre et renvoie un tableau",
+      "barème de notation avec des if / else if",
+      "tri par ordre de mérite (tri par sélection)",
+      "simulation avec des threads (course, multiplication de matrices)",
+      "écriture et lecture d'un fichier texte",
+      "chiffrement par décalage d'une chaîne"
+    ],
+    "pieges": [
+      "oublier super(...) en première ligne du constructeur de la sous-classe",
+      "parcourir le tableau jusqu'à max au lieu de nb",
+      "supprimer un élément sans décrémenter nb",
+      "comparer des String avec == au lieu de equals",
+      "appeler join() juste après start() : les threads ne tournent plus en parallèle"
+    ],
+    "calibre": true
+  },
+  "chapitres": [
+    "01-introduction.md",
+    "02-bases.md",
+    "03-heritage.md",
+    "04-exceptions.md",
+    "05-fichiers.md",
+    "06-interfaces-graphiques.md",
+    "07-jdbc.md",
+    "08-threads.md",
+    "09-tp-corriges.md",
+    "10-revision.md"
+  ]
+}

@@ -4610,5 +4610,95 @@
    "a": 0,
    "e": "Échap fait l'inverse."
   }
+ ],
+ "java-lst": [
+  {
+   "n": "introduction-java",
+   "q": "Que produit la commande javac MyProg.java ?",
+   "o": [
+    "Le programme s'exécute directement",
+    "Un fichier MyProg.class contenant du bytecode",
+    "Un fichier exécutable .exe pour Windows"
+   ],
+   "a": 1,
+   "e": "javac compile en bytecode. C'est java MyProg qui lance la machine virtuelle."
+  },
+  {
+   "n": "heritage-interfaces",
+   "q": "Quel mot clé déclare qu'une classe hérite d'une autre ?",
+   "o": [
+    "implements",
+    "extends",
+    "inherits"
+   ],
+   "a": 1,
+   "e": "class B extends A. implements sert pour les interfaces."
+  },
+  {
+   "n": "tp-corriges",
+   "q": "Que renvoie pgcd(84, 36) avec l'algorithme d'Euclide ?",
+   "o": [
+    "6",
+    "12",
+    "4"
+   ],
+   "a": 1,
+   "e": "84 % 36 = 12, puis 36 % 12 = 0 : le PGCD est 12."
+  },
+  {
+   "n": "revision-examen",
+   "q": "Dans une classe de gestion, que renvoie ajouter quand le tableau est plein ?",
+   "o": [
+    "Elle lève toujours une exception",
+    "false",
+    "true, mais l'objet n'est pas ajouté"
+   ],
+   "a": 1,
+   "e": "L'énoncé le précise chaque année : true si l'ajout s'est bien passé, false sinon."
+  },
+  {
+   "n": "bases-java",
+   "q": "Quel type est un entier sur 64 bits ?",
+   "o": [
+    "double",
+    "long",
+    "int"
+   ],
+   "a": 1,
+   "e": "long : entier 64 bits. double est un réel 64 bits (la diapo les inverse)."
+  },
+  {
+   "n": "exceptions",
+   "q": "Quelle exception lève int x = 10 / 0; ?",
+   "o": [
+    "ArithmeticException",
+    "NumberFormatException",
+    "NullPointerException"
+   ],
+   "a": 0,
+   "e": "Division entière par zéro. En réel (10.0 / 0), on obtiendrait Infinity sans exception."
+  },
+  {
+   "n": "fichiers",
+   "q": "Dans quel paquetage se trouvent les classes de flux ?",
+   "o": [
+    "java.util",
+    "java.io",
+    "javax.io"
+   ],
+   "a": 1,
+   "e": "java.io. Le paquetage javax.io de la diapo n'existe pas."
+  },
+  {
+   "n": "jdbc",
+   "q": "Quelle méthode établit la connexion à la base ?",
+   "o": [
+    "Connection.open(url, login, mdp)",
+    "DriverManager.getConnection(url, login, mdp)",
+    "new Connection(url, login, mdp)"
+   ],
+   "a": 1,
+   "e": "C'est une méthode de classe de DriverManager, qui renvoie un objet Connection."
+  }
  ]
 }

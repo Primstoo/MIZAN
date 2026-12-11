@@ -944,6 +944,24 @@
     ]
   },
   {
+    "slug": "java-lst",
+    "titre": "Langage Java (LST Info)",
+    "prof": "Pr R. El Ayachi",
+    "semestre": "S5",
+    "etablissement": "FST Béni Mellal",
+    "fichier": "java-lst.html",
+    "resume": "Le cours de Java du Pr El Ayachi : classes, bases du langage, héritage et interfaces, exceptions, fichiers, AWT/Swing, JDBC et threads. Avec les 5 TP corrigés et testés, et un examen blanc au format des contrôles 2019 à 2023.",
+    "cles": [
+      "java_lst_scores",
+      "java_lst_scores_etat",
+      "mzt-java-lst*"
+    ],
+    "cle": "java_lst_scores",
+    "format": "score10",
+    "chapitres": 10,
+    "annexes": []
+  },
+  {
     "slug": "machine-learning",
     "titre": "Machine Learning (Apprentissage automatique)",
     "prof": "Pr Y. Madani",

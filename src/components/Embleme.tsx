@@ -9,6 +9,7 @@ const STYLES: Record<string, { motif: string; couleur: string }> = {
   "analyse-1": { motif: "courbe", couleur: "#D9A441" },
   "machine-learning": { motif: "neurones", couleur: "#5E9E8A" },
   "java-poo": { motif: "tasse", couleur: "#D9824F" },
+  "java-lst": { motif: "tasse", couleur: "#5B8DB8" },
   cms: { motif: "page", couleur: "#4FA3A5" },
   "dessin-industriel": { motif: "vues", couleur: "#6C8FB8" },
   electrocinetique: { motif: "circuit", couleur: "#7B6FD0" },
