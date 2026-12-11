@@ -96,6 +96,21 @@ Pourquoi $(-1)^n$ n'a pas de limite : supposons qu'elle tende vers $\ell$, et pr
 
 **Limite infinie.** $(u_n)$ tend vers $+\infty$ si, pour tout réel $A$, il existe un rang $N$ tel que $u_n > A$ pour tout $n \ge N$. Ici le tube est remplacé par une barre que la suite finit par dépasser pour toujours. Exemple : $n^2 > A$ dès que $n > \sqrt{|A|}$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type : montrer avec la définition que $u_n \to \ell$, ou trouver le rang $N$ pour un $\varepsilon$ donné.
+
+```etapes
+Calculer :: $|u_n - \ell|$ et le simplifier
+Majorer :: par une expression simple, par exemple $\frac{C}{n}$
+Choisir N :: résoudre $\frac{C}{n} < \varepsilon$, ce qui donne $N > \frac{C}{\varepsilon}$
+Rédiger :: « Soit $\varepsilon > 0$. Posons $N = \dots$ Pour $n \ge N$, $|u_n - \ell| \le \dots < \varepsilon$. »
+```
+
+> [!astuce] Travaille au brouillon à l'envers (de $\varepsilon$ vers $N$), puis rédige à l'endroit (de $N$ vers $\varepsilon$). Le correcteur veut lire la version à l'endroit.
+
+> [!attention] Ce qui coûte des points : choisir $N$ qui dépend de $n$, et écrire « pour $n$ assez grand » sans donner $N$.
+
 ## S'exercer
 
 ```exercice Applique la méthode
@@ -171,15 +186,15 @@ Combien de limites peut avoir une suite ? :: Une seule au plus : la limite est u
 = Plus $\varepsilon$ est petit, plus il faut aller loin dans la suite.
 
 ? « À partir d'un certain rang, tous les termes sont dans le tube » veut dire :
-- au moins un terme est dans le tube
-- une infinité de termes sont dans le tube
+- au moins un terme de rang $n \ge N$ est dans le tube
+- une infinité de termes sont dans le tube, à n'importe quel rang
 + il existe $N$ tel que tous les termes de rang $n \ge N$ sont dans le tube
 = Une infinité ne suffit pas : $(-1)^n$ a une infinité de termes égaux à 1 sans converger vers 1.
 
 ? « $(u_n)$ tend vers $+\infty$ » signifie :
-- $u_n$ est croissante
+- $(u_n)$ est croissante à partir d'un certain rang $N$
 + pour tout réel $A$, il existe $N$ tel que $u_n > A$ pour tout $n \ge N$
-- $u_n$ n'est pas bornée
+- pour tout réel $A$, il existe $n$ tel que $u_n > A$
 = La suite doit dépasser toute barre et rester au-dessus. « Non bornée » ne suffit pas : $0, 1, 0, 2, 0, 3,\dots$ n'est pas bornée et ne tend pas vers $+\infty$.
 
 ? Une suite peut-elle converger vers deux limites différentes ?
@@ -187,4 +202,18 @@ Combien de limites peut avoir une suite ? :: Une seule au plus : la limite est u
 + Non
 - Seulement si elle alterne
 = La limite est unique : deux tubes assez fins autour de deux limites distinctes sont disjoints.
+```
+
+## Pour viser 18+
+
+```exercice Trouver le rang N
+? $u_n = \frac1n$ et $\varepsilon = 0{,}01$. Quel est le plus petit entier $N$ tel que $|u_n| < \varepsilon$ pour tout $n \ge N$ ?
+reponse: 101
+= $\frac1n < 0{,}01 \iff n > 100$. Le plus petit rang qui convient est 101.
+```
+
+```exercice Rang pour une suite qui tend vers 2
+? $u_n = \frac{2n + 1}{n}$ et $\varepsilon = 0{,}001$. Plus petit $N$ tel que $|u_n - 2| < \varepsilon$ pour $n \ge N$ ?
+reponse: 1001
+= $|u_n - 2| = \frac1n < 0{,}001 \iff n > 1000$, donc $N = 1001$.
 ```

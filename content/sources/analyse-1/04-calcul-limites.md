@@ -90,6 +90,21 @@ Si $u_n < v_n$ pour tout $n$ et que les deux suites convergent, on peut seulemen
 
 > [!piege] Une inégalité **stricte** entre les termes donne une inégalité **large** entre les limites.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Les calculs de limites sont des points rapides : forme indéterminée, gendarmes, quantité conjuguée.
+
+```etapes
+Identifier :: la forme ($\infty - \infty$, $\frac\infty\infty$, $0 \times \infty$)
+Lever :: factoriser par le terme dominant, ou multiplier par la quantité conjuguée
+Gendarmes :: encadrer quand il y a un $\sin$, un $(-1)^n$ ou une partie entière
+Conclure :: nommer le théorème utilisé
+```
+
+> [!astuce] Devant $\sqrt{A} - \sqrt{B}$, multiplie tout de suite par $\frac{\sqrt A + \sqrt B}{\sqrt A + \sqrt B}$ : la forme indéterminée disparaît presque toujours.
+
+> [!attention] Ce qui coûte des points : écrire « $\infty - \infty = 0$ », et passer à la limite dans une inégalité stricte en la gardant stricte.
+
 ## S'exercer
 
 ```exercice Calcule ces limites
@@ -186,4 +201,12 @@ $u_n < v_n$ pour tout $n$ : que dire des limites ? :: Seulement $\ell \le \ell'$
 - est bornée, sans qu'on puisse en dire plus
 - tend vers la limite de $u_n$
 = Si $|u_n| \le M$, alors $|u_n v_n| \le M |v_n|$, qui tend vers 0.
+```
+
+## Pour viser 18+
+
+```exercice Quantité conjuguée
+? Calcule $\lim_{n \to +\infty} \left(\sqrt{n^2 + n} - n\right)$.
+reponse: 0.5 ~0.001
+= $\sqrt{n^2 + n} - n = \frac{n}{\sqrt{n^2 + n} + n} = \frac{1}{\sqrt{1 + \frac1n} + 1} \to \frac12$.
 ```

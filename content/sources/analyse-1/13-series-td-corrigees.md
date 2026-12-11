@@ -82,6 +82,21 @@ indice: $f(0)$, puis $f(n)$, $f(\tfrac pq)$, puis densité.
 = $f(0) = 2f(0)$ donc $f(0) = 0$ ; $f(-x) = -f(x)$. Par récurrence $f(n) = kn$, puis $f(-n) = -kn$. Pour $r = \tfrac pq$ : $qf(r) = f(p) = kp$, donc $f(r) = kr$. $f$ est continue partout ($f(x + h) - f(x) = f(h) \to 0$) et égale à $kx$ sur $\mathbb Q$, dense : $f(x) = kx$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Les exercices des séries reviennent à l'examen sous une forme très proche. Refais chacun sans regarder le corrigé, puis compare la rédaction.
+
+```etapes
+Lire :: repérer le chapitre et la méthode type
+Brouillon :: chercher l'idée, le $N$ ou le contre-exemple
+Rédiger :: hypothèses, théorème cité, conclusion
+Vérifier :: tester sur une valeur ou un cas simple
+```
+
+> [!astuce] Garde une liste de tes contre-exemples préférés : $(-1)^n$, $\frac1x$ sur $]0, 1]$, $x^3$ en 0, $|x|$ en 0, $\sin\frac1x$. Ils règlent la moitié des questions « vrai ou faux ».
+
+> [!attention] Ce qui coûte des points : réciter un corrigé sans l'adapter aux nouvelles valeurs de l'énoncé.
+
 ## Flashcards
 
 ```cartes
@@ -156,4 +171,18 @@ Signe au voisinage :: Continue et $f(a) \ne 0$ : même signe que $f(a)$ près de
 - 0
 - $\frac12$
 = $(\ell - 1)^2 = 0$.
+```
+
+## Pour viser 18+ : révision rapide
+
+```exercice Parties entières
+? Calcule $E(\pi) + E(-\pi)$.
+reponse: -1
+= $E(\pi) = 3$ et $E(-\pi) = -4$ (car $-4 \le -\pi < -3$). Somme : $-1$.
+```
+
+```exercice Limite classique
+? Calcule $\lim_{n \to +\infty} n \sin\frac1n$.
+reponse: 1
+= Avec $x = \frac1n \to 0$, $n\sin\frac1n = \frac{\sin x}{x} \to 1$.
 ```

@@ -70,6 +70,21 @@ Deux usages fréquents dans les séries de TD :
 
 > [!retenir] « Continue + égale sur une partie dense » donne « égale partout ». C'est l'argument final des exercices sur $f(x + y) = f(x) + f(y)$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type : étudier la continuité en un point de raccord, ou prolonger par continuité.
+
+```etapes
+Limite à gauche :: calculer $\lim_{x \to a^-} f(x)$
+Limite à droite :: calculer $\lim_{x \to a^+} f(x)$
+Comparer :: avec $f(a)$
+Prolonger :: si la limite existe et est finie, poser $f(a)$ égal à cette limite
+```
+
+> [!astuce] Un point de raccord se traite toujours avec les deux limites séparées, même quand elles semblent évidentes. C'est la rédaction attendue.
+
+> [!attention] Ce qui coûte des points : dire « continue car composée de fonctions continues » au point de raccord, où l'argument ne s'applique pas.
+
 ## S'exercer
 
 ```exercice Continuité
@@ -160,4 +175,12 @@ $E(x)$ en un entier :: Continue à droite, pas à gauche.
 + pour toute suite $x_n \to a$, $f(x_n) \to f(a)$
 - $f(n) \to f(a)$
 = Il faut toutes les suites.
+```
+
+## Pour viser 18+
+
+```exercice Prolongement par continuité
+? $f(x) = \frac{x^2 - 1}{x - 1}$ pour $x \neq 1$. Quelle valeur donner à $f(1)$ pour que $f$ soit continue en 1 ?
+reponse: 2
+= $\frac{x^2 - 1}{x - 1} = x + 1 \to 2$ quand $x \to 1$.
 ```

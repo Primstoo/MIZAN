@@ -9,6 +9,35 @@
   "resume": "Nombres réels, suites, limites et continuité, dérivabilité et accroissements finis, séries de TD corrigées et examen blanc.",
   "conventions": "Cours généraliste d'Analyse 1 (première année de licence, tronc commun sciences au Maroc), rédigé par ToumaiLearn et non lié à un professeur. Notations : E(x) pour la partie entière, intervalles ouverts notés ]a, b[, quantificateurs écrits en toutes lettres quand c'est possible. Chaque chapitre suit trois temps : prérequis, façon d'aborder, puis idées illustrées.",
   "intro": "Ce cours part de zéro et avance **une idée à la fois**.\n\n**Chaque chapitre a trois temps**\n\n1. **Avant de commencer** : ce qu'il faut déjà savoir, avec une question pour vérifier et un rappel court si ça coince.\n2. **Comment l'aborder** : l'état d'esprit qui rend le chapitre simple, et le piège dans lequel presque tout le monde tombe.\n3. **Les idées, illustrées** : un dessin, une phrase, un exemple.\n\nTermine par le QCM : **8/10 = chapitre maîtrisé**.\n\nCe cours est une rédaction originale de ToumaiLearn. Il couvre tout le programme habituel d'Analyse 1 (réels, suites, fonctions, dérivation), mais l'ordre et les notations de ton prof peuvent différer : garde son polycopié à côté.",
+  "examen": {
+    "source": "cours généraliste sans prof attitré ; format supposé d'après l'examen blanc du module et le contrôle d'analyse FST Béni Mellal BCG de février 2021",
+    "duree": "1 h 30",
+    "documents": "non précisé (examen blanc sans calculatrice)",
+    "repartition": {
+      "nombres réels, valeur absolue, borne supérieure": 20,
+      "suites : définition, calcul, monotonie, Cauchy": 30,
+      "limites et continuité, TVI": 25,
+      "dérivabilité, Rolle et accroissements finis": 25
+    },
+    "types": [
+      "borne supérieure prouvée avec epsilon",
+      "limite d'une suite par la définition (trouver N)",
+      "suite récurrente monotone et bornée",
+      "suite de Cauchy ou somme qui diverge",
+      "existence et unicité d'une solution par TVI et bijection",
+      "continuité ou dérivabilité en un point de raccord",
+      "encadrement par l'inégalité des accroissements finis"
+    ],
+    "pieges": [
+      "sup confondu avec max",
+      "N qui dépend de n",
+      "limite calculée avant d'avoir prouvé la convergence",
+      "TVI sans continuité, unicité sans monotonie stricte",
+      "inégalité stricte gardée stricte à la limite",
+      "hypothèses du TAF oubliées"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-valeur-absolue.md",
     "02-borne-superieure.md",

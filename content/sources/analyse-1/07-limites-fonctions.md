@@ -69,6 +69,20 @@ En particulier, une fonction croissante sur $\mathbb R$ et majorée admet une li
 
 > [!retenir] Les règles de calcul (somme, produit, quotient, gendarmes, composition) sont les mêmes que pour les suites.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type : montrer qu'une limite n'existe pas avec deux suites, ou calculer une limite par factorisation.
+
+```etapes
+Deux suites :: choisir $x_n \to a$ et $y_n \to a$
+Images :: calculer $\lim f(x_n)$ et $\lim f(y_n)$
+Conclure :: si elles diffèrent, $f$ n'a pas de limite en $a$
+```
+
+> [!astuce] Pour $\sin\frac1x$ en 0, prends $x_n = \frac{1}{2n\pi}$ et $y_n = \frac{1}{2n\pi + \frac\pi2}$ : les images valent 0 et 1.
+
+> [!attention] Ce qui coûte des points : conclure qu'une limite existe à partir d'une seule suite.
+
 ## S'exercer
 
 ```exercice Limites de fonctions
@@ -120,9 +134,9 @@ Périodique non constante en $+\infty$ :: Pas de limite.
 = Pour $0 \le x < 1$, $E(x) = 0$.
 
 ? Pour prouver qu'une limite n'existe pas, on utilise :
-- une seule suite
+- une suite dont les images convergent
 + deux suites aux images de limites différentes
-- la dérivée
+- le signe de la dérivée près du point
 = Caractérisation séquentielle.
 
 ? $\sin\frac1x$ en 0 :
@@ -160,4 +174,12 @@ Périodique non constante en $+\infty$ :: Pas de limite.
 - tend vers 1
 + n'a pas de limite
 = Suites $2n\pi$ et $\pi + 2n\pi$.
+```
+
+## Pour viser 18+
+
+```exercice Factoriser pour lever l'indétermination
+? Calcule $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+reponse: 4
+= $\frac{x^2 - 4}{x - 2} = x + 2 \to 4$.
 ```

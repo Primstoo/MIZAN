@@ -80,6 +80,21 @@ reponse: -2
 
 > [!retenir] Le sujet est construit en chaîne : la primitive I de la question 1 sert de facteur intégrant à la question 2. Repère toujours ces liens dans un sujet.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. C'est le seul vrai sujet de ce module : refais-le en 1 h 30, chronomètre en main. Les DL, les primitives et l'équation différentielle peuvent dépasser ton programme : traite-les en dernier.
+
+```etapes
+Chronométrer :: 1 h 30, sans corrigé
+Questions de cours :: elles sont rapides et rapportent des points sûrs
+Exercices :: un par un, avec une conclusion par question
+Corriger :: comparer la rédaction avec le corrigé, pas seulement le résultat
+```
+
+> [!astuce] La suite arithmético-géométrique de l'exercice 1 se traite toujours de la même façon : on cherche le point fixe $\ell$, puis on montre que $u_n - \ell$ est géométrique.
+
+> [!attention] Ce qui coûte des points : passer trop de temps sur les parties hors de ton programme.
+
 ## QCM du sujet
 
 ```qcm

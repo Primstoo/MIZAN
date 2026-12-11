@@ -93,6 +93,21 @@ Une **sous-suite** s'obtient en ne gardant que certains termes, dans l'ordre : l
 
 **Théorème de Bolzano-Weierstrass.** Toute suite bornée admet une sous-suite convergente. Pour $(-1)^n$, les termes pairs en sont une.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Exercice type (examen blanc, exercice 2) : suite récurrente $u_{n+1} = f(u_n)$, monotone et bornée, dont on calcule la limite.
+
+```etapes
+Bornée :: montrer par récurrence que $u_n$ reste dans un intervalle
+Monotone :: étudier le signe de $u_{n+1} - u_n$, ou utiliser une récurrence
+Converge :: monotone et bornée, donc convergente (théorème de la limite monotone)
+Limite :: $\ell = f(\ell)$ si $f$ est continue, puis choisir la bonne solution
+```
+
+> [!astuce] Quand $\ell = f(\ell)$ a deux solutions, garde celle qui est dans l'intervalle où la suite est piégée. C'est là que la première étape sert deux fois.
+
+> [!attention] Ce qui coûte des points : résoudre $\ell = f(\ell)$ avant d'avoir prouvé que la suite converge, et oublier de justifier la continuité de $f$.
+
 ## S'exercer
 
 ```exercice Trois situations types
@@ -168,9 +183,9 @@ Plan pour une suite $u_{n+1} = f(u_n)$ :: Bornée, monotone, donc convergente, p
 = La différence est strictement positive.
 
 ? Le théorème de Bolzano-Weierstrass affirme que toute suite bornée :
-- converge
+- converge, puisqu'elle est bornée
 + admet une sous-suite convergente
-- est monotone
+- est monotone à partir d'un certain rang
 = $(-1)^n$ est bornée, ne converge pas, mais ses termes pairs forment une sous-suite convergente.
 
 ? Pour $u_0 = 0$ et $u_{n+1} = \sqrt{u_n + 2}$, la limite est :
@@ -184,4 +199,12 @@ Plan pour une suite $u_{n+1} = f(u_n)$ :: Bornée, monotone, donc convergente, p
 + la borne inférieure de ses termes
 - n'importe lequel de ses minorants
 = Par symétrie avec le cas croissant : le plus grand des minorants.
+```
+
+## Pour viser 18+
+
+```exercice Limite d'une suite récurrente
+? $u_0 = 0$ et $u_{n+1} = \sqrt{u_n + 2}$. La suite est croissante et majorée par 2. Quelle est sa limite ?
+reponse: 2
+= $\ell = \sqrt{\ell + 2}$ donne $\ell^2 - \ell - 2 = 0$, soit $\ell = 2$ ou $\ell = -1$. Comme $u_n \ge 0$, la limite est 2.
 ```

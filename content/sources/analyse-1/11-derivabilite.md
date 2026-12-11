@@ -83,6 +83,20 @@ Si $f$ est dérivable en $c$, intérieur à l'intervalle, et que $f$ a un maximu
 
 > [!attention] La réciproque est fausse : $x^3$ a une dérivée nulle en 0 sans extremum. Et en une **borne** de l'intervalle, un extremum n'impose pas $f'(c) = 0$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type : étudier la dérivabilité en un point par le taux d'accroissement, ou dériver une réciproque.
+
+```etapes
+Taux :: écrire $\frac{f(a + h) - f(a)}{h}$
+Limite :: calculer la limite quand $h \to 0$, à gauche et à droite si besoin
+Réciproque :: $(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}$, si $f'$ ne s'annule pas
+```
+
+> [!astuce] Pour $x|x|$ ou $|x|$ en 0, le taux d'accroissement se calcule en une ligne et tranche tout de suite.
+
+> [!attention] Ce qui coûte des points : dériver $|x|$ en 0 avec la formule de dérivée, et conclure à un extremum à partir de $f'(c) = 0$ seul.
+
 ## S'exercer
 
 ```exercice Dérivabilité
@@ -114,8 +128,8 @@ Extremum intérieur :: $f'(c) = 0$ ; la réciproque est fausse.
 ```qcm
 ? $|x|$ en 0 est :
 + continue mais pas dérivable
-- dérivable
-- discontinue
+- dérivable, de dérivée nulle en 0
+- discontinue, à cause du changement de signe
 = Point anguleux.
 
 ? $\sqrt x$ en 0 :
@@ -149,9 +163,9 @@ Extremum intérieur :: $f'(c) = 0$ ; la réciproque est fausse.
 = Résultat de cours.
 
 ? $f'(c) = 0$ implique un extremum en $c$ :
-- toujours
+- oui, dès que $f$ est dérivable
 + pas forcément
-- jamais
+- oui, si $f$ est continue en $c$
 = $x^3$ en 0.
 
 ? $(u/v)'$ :
@@ -171,4 +185,12 @@ Extremum intérieur :: $f'(c) = 0$ ; la réciproque est fausse.
 + $f'(a) \ne 0$
 - $f$ paire
 = Sinon tangente verticale pour la réciproque.
+```
+
+## Pour viser 18+
+
+```exercice Dérivée de arctan
+? Calcule la dérivée de $\arctan$ en 1.
+reponse: 0.5 ~0.001
+= $\arctan'(x) = \frac{1}{1 + x^2}$, donc $\arctan'(1) = \frac12$.
 ```

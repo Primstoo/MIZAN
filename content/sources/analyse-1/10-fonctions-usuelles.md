@@ -71,6 +71,20 @@ Conclure :: $\arcsin(\sin x) = y$.
 
 **Exemple.** $\arcsin(\sin \tfrac{5\pi}{6})$ : $\pi - \tfrac{5\pi}6 = \tfrac\pi6 \in [-\tfrac\pi2, \tfrac\pi2]$, donc le résultat est $\tfrac\pi6$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Les fonctions réciproques tombent en calcul direct ou en simplification (le contrôle de 2021 en contient une).
+
+```etapes
+Domaine :: arcsin et arccos sur $[-1, 1]$, arctan sur $\mathbb R$
+Image :: $[-\frac\pi2, \frac\pi2]$ pour arcsin et arctan, $[0, \pi]$ pour arccos
+Simplifier :: $\cos(\arcsin x) = \sqrt{1 - x^2}$, car le cosinus est positif sur $[-\frac\pi2, \frac\pi2]$
+```
+
+> [!astuce] Pour $\cos(\arcsin x)$, dessine un triangle rectangle d'hypoténuse 1 et de côté opposé $x$ : l'autre côté vaut $\sqrt{1 - x^2}$.
+
+> [!attention] Ce qui coûte des points : écrire $\arcsin(\sin x) = x$ pour tout $x$, alors que ce n'est vrai que sur $[-\frac\pi2, \frac\pi2]$.
+
 ## S'exercer
 
 ```exercice Fonctions usuelles
@@ -160,4 +174,12 @@ $\arctan x + \arctan\frac1x$ pour $x > 0$ :: $\frac\pi2$.
 + $\frac{2\pi}3$
 - $-\frac{2\pi}3$
 = On ramène dans $[0, \pi]$.
+```
+
+## Pour viser 18+
+
+```exercice cos(arcsin)
+? Calcule $\cos(\arcsin 0{,}6)$.
+reponse: 0.8 ~0.001
+= $\cos(\arcsin x) = \sqrt{1 - x^2} = \sqrt{1 - 0{,}36} = 0{,}8$.
 ```

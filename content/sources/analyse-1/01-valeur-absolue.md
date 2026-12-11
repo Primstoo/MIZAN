@@ -105,6 +105,21 @@ Majorer, c'est trouver un nombre plus grand que l'expression, à coup sûr.
 
 > [!retenir] Pour majorer : **factoriser**, faire apparaître la quantité qu'on contrôle, puis utiliser l'inégalité triangulaire. Tu referas ces trois gestes dans chaque preuve de limite.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. La valeur absolue revient dans presque toutes les questions avec $\varepsilon$ : résoudre une inégalité, ou majorer une expression.
+
+```etapes
+Traduire :: $|x - a| < r \iff a - r < x < a + r$
+Inégalité avec deux valeurs absolues :: découper selon le signe de chaque expression
+Majorer :: utiliser $|a + b| \le |a| + |b|$ et remplacer chaque morceau par un majorant simple
+Conclure :: donner l'ensemble des solutions sous forme d'intervalle
+```
+
+> [!astuce] Lis $|x - a|$ comme « la distance entre $x$ et $a$ » : $|x - 3| < 2$, ce sont les points à moins de 2 de 3. Le dessin donne la réponse avant le calcul.
+
+> [!attention] Ce qui coûte des points : écrire $|a - b| \le |a| - |b|$ (c'est $\ge$ qu'il faut, et seulement pour $||a| - |b||$), et oublier un cas dans un découpage selon le signe.
+
 ## S'exercer
 
 ```exercice Trois exercices types
@@ -194,4 +209,24 @@ Les trois gestes pour majorer :: Factoriser, faire apparaître la quantité cont
 - $|-a| = |a|$
 + $|a - b| \le |a| - |b|$
 = Contre-exemple : $a = 1$, $b = 3$ donne $|a - b| = 2$ mais $|a| - |b| = -2$. La bonne inégalité est $|a - b| \ge \big||a| - |b|\big|$.
+```
+
+## Pour viser 18+
+
+```exercice Entiers dans un intervalle
+? Combien d'entiers $x$ vérifient $|x - 3| < 2$ ?
+reponse: 3
+= $|x - 3| < 2 \iff 1 < x < 5$ : les entiers 2, 3 et 4.
+```
+
+```exercice Équation avec valeur absolue
+? Résous $|2x - 1| = 5$. Donne la somme des solutions.
+reponse: 1
+= $2x - 1 = 5$ donne $x = 3$ ; $2x - 1 = -5$ donne $x = -2$. Somme : $3 + (-2) = 1$.
+```
+
+```exercice Longueur d'un intervalle
+? Quelle est la longueur de l'ensemble des $x$ tels que $|x + 1| \le 4$ ?
+reponse: 8
+= $-4 \le x + 1 \le 4 \iff -5 \le x \le 3$ : un intervalle de longueur 8, centré en $-1$, de rayon 4.
 ```

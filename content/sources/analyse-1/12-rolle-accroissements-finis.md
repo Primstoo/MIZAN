@@ -66,6 +66,21 @@ Conclure :: Remplacer dans l'égalité.
 
 **Exemple (type cours).** Pour $x > 0$ : $\sqrt[3]{x + 1} - \sqrt[3]x = \dfrac{1}{3c^{2/3}}$ avec $c > x$, donc $0 < \sqrt[3]{x+1} - \sqrt[3]x < \dfrac{1}{3x^{2/3}}$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type (examen blanc, exercice 5) : encadrer une expression avec l'inégalité des accroissements finis.
+
+```etapes
+Fonction :: choisir $f$ et l'intervalle $[a, b]$
+Hypothèses :: $f$ continue sur $[a, b]$, dérivable sur $]a, b[$
+TAF :: il existe $c \in ]a, b[$ tel que $f(b) - f(a) = f'(c)(b - a)$
+Encadrer :: borner $f'(c)$ sur $]a, b[$ pour obtenir l'inégalité
+```
+
+> [!astuce] Pour encadrer $\ln(1 + x)$ ou $\sqrt{a + h} - \sqrt a$, applique le TAF à $\ln$ ou à $\sqrt{\ }$ : la dérivée est monotone, donc facile à borner.
+
+> [!attention] Ce qui coûte des points : oublier les deux hypothèses (continue sur le fermé, dérivable sur l'ouvert), et oublier que $f(a) = f(b)$ est nécessaire pour Rolle.
+
 ## S'exercer
 
 ```exercice Rolle et TAF
@@ -137,13 +152,13 @@ Encadrement de $\ln(x+1) - \ln x$ :: Entre $\frac{1}{x+1}$ et $\frac1x$.
 ? $f' > 0$ sur $\mathbb R$ : combien de racines au plus pour $f$ ?
 - deux
 + une
-- aucune
+- trois
 = Rolle.
 
 ? Dans la preuve du TAF, on applique Rolle à :
-- $f$
+- $f$ elle-même, sur l'intervalle $[a, b]$
 + $f$ moins la droite qui passe par les extrémités
-- $f'$
+- $f'$, en supposant $f'(a) = f'(b)$
 = Ainsi $g(a) = g(b)$.
 
 ? $f' \ge 0$ sur un intervalle implique :
@@ -157,4 +172,24 @@ Encadrement de $\ln(x+1) - \ln x$ :: Entre $\frac{1}{x+1}$ et $\frac1x$.
 - $|x + y|$
 - $2|x - y|^2$
 = IAF avec $|\cos| \le 1$.
+```
+
+## Pour viser 18+
+
+```exercice Le point du TAF
+? $f(x) = x^2$ sur $[1, 3]$. Quel est le réel $c$ donné par le TAF ?
+reponse: 2
+= $f(3) - f(1) = 8 = f'(c) \times 2 = 4c$, donc $c = 2$, le milieu (vrai pour tout polynôme de degré 2).
+```
+
+```exercice Rolle
+? $f(x) = x^3 - x$ sur $[-1, 1]$. Donne le réel $c > 0$ tel que $f'(c) = 0$.
+reponse: 0.577 ~0.001
+= $f(-1) = f(1) = 0$ ; $f'(c) = 3c^2 - 1 = 0$ donne $c = \frac{1}{\sqrt3} \approx 0{,}577$.
+```
+
+```exercice Inégalité des accroissements finis
+? Avec l'IAF sur $[100, 101]$, on a $\sqrt{101} - 10 \le k$. Quelle est la plus petite valeur de $k$ que donne la méthode ?
+reponse: 0.05 ~0.0001
+= $\sqrt{\ }' (x) = \frac{1}{2\sqrt x} \le \frac{1}{20}$ sur $[100, 101]$, donc $\sqrt{101} - \sqrt{100} \le \frac{1}{20} \times 1 = 0{,}05$.
 ```

@@ -98,6 +98,21 @@ $$E(x) \le x < E(x) + 1$$
 
 Elle existe grâce à la **propriété d'Archimède** : pour tout réel $x$, il existe un entier $n$ tel que $n > x$. Autrement dit, $\mathbb{N}$ n'est pas majoré. C'est elle qui garantit, dans l'exemple précédent, qu'on trouve un entier $n > \tfrac1\varepsilon$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type (exercice 1 de l'examen blanc) : trouver la borne supérieure d'un ensemble et le prouver avec $\varepsilon$.
+
+```etapes
+Conjecturer :: calculer quelques éléments et deviner le sup $M$
+Majorant :: montrer que tout élément est inférieur ou égal à $M$
+Plus petit :: pour tout $\varepsilon > 0$, trouver un élément strictement supérieur à $M - \varepsilon$
+Maximum ? :: dire si $M$ appartient ou non à l'ensemble
+```
+
+> [!astuce] Pour la deuxième étape, l'élément cherché est souvent celui de rang $n > \frac1\varepsilon$. La propriété d'Archimède te donne ce $n$ en une ligne.
+
+> [!attention] Ce qui coûte des points : confondre sup et max, et oublier que $E(-2{,}5) = -3$, pas $-2$.
+
 ## S'exercer
 
 ```exercice Sup, inf, max, min
@@ -189,4 +204,18 @@ Propriété d'Archimède :: Pour tout réel $x$, il existe un entier $n > x$ : $
 + Non
 - Seulement par un nombre irrationnel
 = C'est la propriété d'Archimède : pour tout réel, un entier le dépasse.
+```
+
+## Pour viser 18+
+
+```exercice Borne supérieure
+? Quelle est la borne supérieure de $\left\{1 - \frac1n \mid n \ge 1\right\}$ ?
+reponse: 1
+= 1 majore tous les éléments, et $1 - \frac1n > 1 - \varepsilon$ dès que $n > \frac1\varepsilon$. Le sup vaut 1, mais ce n'est pas un maximum.
+```
+
+```exercice Partie entière d'un négatif
+? Que vaut $E(-2{,}5)$ ?
+reponse: -3
+= $E(x)$ est le plus grand entier inférieur ou égal à $x$ : $-3 \le -2{,}5 < -2$.
 ```

@@ -52,3 +52,68 @@ indice: (b) Calcule $g_{n+1}(a_n)$ en utilisant $a_n^{n+1} < a_n^n$.
 ## Bilan
 
 > [!retenir] Les points se perdent surtout sur les hypothèses oubliées : « continue sur un intervalle » pour le TVI, « croissante **et** majorée » pour la limite monotone, « continue sur $[a,b]$, dérivable sur $]a,b[$ » pour le TAF.
+
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Fais cet examen blanc en 1 h 30, sans calculatrice et sans le corrigé, puis note-toi avec le barème.
+
+```etapes
+Lire tout :: 5 minutes, en repérant les questions de cours
+Ordre :: commencer par l'exercice le plus sûr
+Temps :: environ 15 à 20 minutes par exercice
+Relire :: chaque théorème cité, avec ses hypothèses
+```
+
+> [!astuce] Si tu bloques sur une question, admets son résultat et passe à la suite : les questions suivantes restent notées.
+
+> [!attention] Ce qui coûte des points : une limite calculée avant d'avoir prouvé la convergence, et un TVI sans continuité.
+
+## Pour viser 18+ : huit questions éclair
+
+```exercice Borne supérieure
+? Quelle est la borne supérieure de $\{x \in \mathbb Q \mid x^2 < 2\}$ ? Donne une valeur à 0,001 près.
+reponse: 1.414 ~0.001
+= C'est $\sqrt2 \approx 1{,}414$, qui n'est pas rationnel : l'ensemble a un sup dans $\mathbb R$ mais pas dans $\mathbb Q$.
+```
+
+```exercice Point fixe
+? $u_{n+1} = \frac12 u_n + 1$. Si la suite converge, quelle est sa limite ?
+reponse: 2
+= $\ell = \frac12\ell + 1$ donne $\ell = 2$.
+```
+
+```exercice Somme télescopique
+? Quelle est la limite de $S_n = \sum_{k=1}^n \frac{1}{k(k+1)}$ ?
+reponse: 1
+= $\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}$, donc $S_n = 1 - \frac{1}{n+1} \to 1$.
+```
+
+```exercice Équation cos x = x
+? Combien de solutions réelles a l'équation $\cos x = x$ ?
+reponse: 1
+= $g(x) = \cos x - x$ est strictement décroissante ($g'(x) = -\sin x - 1 \le 0$, nul seulement en des points isolés), $g(0) = 1 > 0$ et $g(1) = \cos 1 - 1 < 0$. Une seule solution.
+```
+
+```exercice Quantité conjuguée
+? Calcule $\lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{x}$.
+reponse: 0.5 ~0.001
+= $\frac{\sqrt{1 + x} - 1}{x} = \frac{1}{\sqrt{1 + x} + 1} \to \frac12$.
+```
+
+```exercice Autre conjuguée
+? Calcule $\lim_{n \to +\infty} n\left(\sqrt{n^2 + 1} - n\right)$.
+reponse: 0.5 ~0.001
+= $n(\sqrt{n^2 + 1} - n) = \frac{n}{\sqrt{n^2 + 1} + n} \to \frac12$.
+```
+
+```exercice Inégalité des accroissements finis
+? Le TAF appliqué à $\sqrt{\ }$ sur $[100, 101]$ majore $\sqrt{101} - 10$ par quel nombre ?
+reponse: 0.05 ~0.0001
+= La dérivée $\frac{1}{2\sqrt x}$ est au plus $\frac{1}{20}$ sur l'intervalle : majorant $0{,}05$.
+```
+
+```exercice Dérivabilité en 0
+? Que vaut la dérivée de $x \mapsto x|x|$ en 0 ?
+reponse: 0
+= Le taux d'accroissement vaut $\frac{h|h|}{h} = |h| \to 0$. La fonction est dérivable en 0, de dérivée nulle.
+```

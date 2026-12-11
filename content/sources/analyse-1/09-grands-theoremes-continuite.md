@@ -78,6 +78,21 @@ La différence avec la continuité : ici, $\delta$ ne dépend que de $\varepsilo
 
 **Exemple.** $x \mapsto x^2$ n'est pas uniformément continue sur $\mathbb R$ : avec $x_n = n + \tfrac1n$, $y_n = n$, on a $x_n - y_n \to 0$ mais $x_n^2 - y_n^2 = 2 + \tfrac1{n^2} \ge 2$.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type (examen blanc, exercice 4) : montrer qu'une équation a une solution, ou exactement une, sur un intervalle.
+
+```etapes
+Fonction :: écrire l'équation sous la forme $f(x) = 0$
+Continuité :: justifier que $f$ est continue sur $[a, b]$
+Signes :: $f(a)$ et $f(b)$ de signes contraires, donc une solution (TVI)
+Unicité :: $f$ strictement monotone, donc la solution est unique (théorème de la bijection)
+```
+
+> [!astuce] Teste d'abord les valeurs 0, 1, $-1$ et 2 : dans un sujet, l'intervalle est presque toujours entre deux de ces entiers.
+
+> [!attention] Ce qui coûte des points : appliquer le TVI sans citer la continuité, et conclure à l'unicité sans la monotonie stricte.
+
 ## S'exercer
 
 ```exercice Les grands théorèmes
@@ -110,14 +125,14 @@ Lipschitzienne :: $|f(x) - f(y)| \le k|x - y|$ ; elle implique la continuité un
 ```qcm
 ? Le TVI demande :
 + $f$ continue sur un intervalle
-- $f$ dérivable
-- $f$ monotone
+- $f$ dérivable sur un intervalle ouvert
+- $f$ monotone sur un segment
 = La continuité suffit.
 
 ? $x^5 + x - 1 = 0$ admet une solution dans :
 + $]0, 1[$
 - $]1, 2[$
-- aucune
+- $]-1, 0[$
 = $f(0) = -1$, $f(1) = 1$.
 
 ? $\frac1x$ sur $[-1, 1] \setminus\{0\}$ ne s'annule pas car :
@@ -127,9 +142,9 @@ Lipschitzienne :: $|f(x) - f(y)| \le k|x - y|$ ; elle implique la continuité un
 = Le domaine est coupé en 0.
 
 ? Une fonction continue sur $]0, 1]$ est :
-- toujours bornée
+- bornée, car $]0, 1]$ est borné
 + pas forcément bornée
-- toujours atteinte en son max
+- bornée et atteint son maximum
 = $\frac1x$ est un contre-exemple.
 
 ? L'unicité d'une solution vient en général de :
@@ -146,8 +161,8 @@ Lipschitzienne :: $|f(x) - f(y)| \le k|x - y|$ ; elle implique la continuité un
 
 ? $x^2$ sur $\mathbb R$ est :
 + continue mais pas uniformément continue
-- uniformément continue
-- lipschitzienne
+- uniformément continue, car continue sur $\mathbb R$
+- lipschitzienne de constante 2
 = Sa pente grandit sans limite.
 
 ? Théorème de Heine : continue sur un segment implique :
@@ -167,4 +182,19 @@ Lipschitzienne :: $|f(x) - f(y)| \le k|x - y|$ ; elle implique la continuité un
 - n'a pas de point fixe
 - a exactement un point fixe
 = TVI sur $f(x) - x$ ; il peut y en avoir plusieurs.
+```
+
+## Pour viser 18+
+
+```exercice Une étape de dichotomie
+? $f(x) = x^3 + x - 1$ change de signe sur $[0, 1]$. Calcule $f(0{,}5)$.
+reponse: -0.375 ~0.001
+= $f(0{,}5) = 0{,}125 + 0{,}5 - 1 = -0{,}375 < 0$. Avec $f(1) = 1 > 0$, la racine est dans $[0{,}5 ; 1]$.
+```
+
+```exercice Compter les solutions
+? Combien de solutions réelles a $x^3 - 3x + 1 = 0$ ?
+reponse: 3
+indice: Calcule f en −2, 0, 1 et 2.
+= $f(-2) = -1$, $f(0) = 1$, $f(1) = -1$, $f(2) = 3$ : trois changements de signe, donc trois solutions par le TVI. Un polynôme de degré 3 n'en a pas plus.
 ```

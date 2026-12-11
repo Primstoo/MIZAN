@@ -74,6 +74,20 @@ Une partie $D$ de $\mathbb R$ est **dense** si elle rencontre tout intervalle $]
 
 **Exemple.** $\mathbb Q$ est dense : pour $x$ réel, $r_n = \dfrac{E(nx)}{n}$ est rationnel et $x - \tfrac1n < r_n \le x$, donc $r_n \to x$ par les gendarmes.
 
+## Ce qui tombe à l'examen
+
+> [!retenir] Ce cours ne suit pas un prof en particulier. Ce qui suit s'appuie sur l'examen blanc du module et sur le vrai contrôle FST Béni Mellal 2021 (dernier chapitre) : 1 h 30 et quatre ou cinq exercices qui mêlent définitions avec $\varepsilon$, suites, continuité et dérivation. En analyse, une réponse juste sans justification rapporte peu : chaque étape s'appuie sur un théorème que tu nommes. Question type : montrer qu'une suite n'est pas de Cauchy (souvent $\sum \frac1k$), ou calculer une somme géométrique.
+
+```etapes
+Écrire :: $u_{2n} - u_n$ pour une somme partielle
+Minorer :: chaque terme par le plus petit, ici $\frac{1}{2n}$
+Conclure :: $u_{2n} - u_n \ge \frac12$, donc pas de Cauchy, donc divergente
+```
+
+> [!astuce] Retiens le réflexe « $u_{2n} - u_n$ » : c'est le test standard pour une somme qui diverge lentement.
+
+> [!attention] Ce qui coûte des points : croire que $u_{n+1} - u_n \to 0$ suffit pour être de Cauchy. C'est faux pour $\sum \frac1k$.
+
 ## S'exercer
 
 ```exercice Cauchy en pratique
@@ -149,9 +163,9 @@ Série harmonique :: $\sum_{k=1}^n \tfrac1k \to +\infty$ car $u_{2n} - u_n \ge \
 = Prérequis du chapitre : on passe par $\ell$ avec $\frac\varepsilon2$.
 
 ? $D$ est dense dans $\mathbb R$ si :
-- $D$ contient tous les rationnels
+- $D$ contient une infinité de rationnels
 + tout réel est limite d'une suite d'éléments de $D$
-- $D$ est infini
+- $D$ est infini et non majoré
 = $\mathbb N$ est infini et pas dense.
 
 ? La suite $\frac{E(nx)}{n}$ tend vers :
@@ -165,4 +179,12 @@ Série harmonique :: $\sum_{k=1}^n \tfrac1k \to +\infty$ car $u_{2n} - u_n \ge \
 + diverge
 - est bornée
 = Elle tend vers $\pm\infty$ selon le signe de $r$.
+```
+
+## Pour viser 18+
+
+```exercice Somme arithmétique
+? Calcule la somme des 10 premiers termes de la suite arithmétique de premier terme 1 et de raison 2.
+reponse: 100
+= $1 + 3 + \dots + 19 = \frac{10 \times (1 + 19)}{2} = 100$. La somme des $n$ premiers impairs vaut $n^2$.
 ```
