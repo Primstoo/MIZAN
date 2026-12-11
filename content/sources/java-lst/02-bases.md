@@ -259,6 +259,16 @@ public class Surcharge {
 
 > [!piege] Le **type de retour seul** ne suffit pas à surcharger : `int f(int x)` et `double f(int x)` dans la même classe, c'est une erreur de compilation. Ne confonds pas non plus **surcharge** (même classe, paramètres différents) et **redéfinition** (sous-classe, même signature : chapitre 3).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles utilisent toujours les mêmes briques de ce chapitre : la méthode `clavier()` avec `Scanner` et `nextLine()`, la conversion par `Integer.parseInt` ou `Double.parseDouble`, les tableaux d'objets et les comparaisons de chaînes (recherche par login en 2022-2023).
+
+> [!retenir] Les trois réflexes sur les chaînes : `equals` pour comparer le contenu (jamais `==`), `compareTo` pour l'ordre alphabétique, `charAt(i)` et `length()` pour parcourir caractère par caractère (chiffrement par décalage en 2022-2023).
+
+> [!astuce] Pour un chiffrement par décalage, pense au caractère comme à un nombre : `(char) ('a' + (c - 'a' + k) % 26)` décale la lettre `c` de `k` rangs en restant dans l'alphabet.
+
+> [!piege] `17 / 5` vaut 3 entre deux `int`. Pour une moyenne, écris `somme / (double) n` ou déclare `somme` en `double`.
+
 ## S'exercer
 
 ```exercice Prédire la sortie
@@ -359,4 +369,17 @@ Que contient new Etudiant[10] juste après sa création ? :: 10 références nul
 - `"inform"`
 - `"infor"`
 = De l'indice 0 inclus à 4 **exclu** : 4 caractères.
+```
+
+## Pour viser 18+
+
+```exercice
+? On chiffre le mot "zebre" par décalage de 3 avec `(char) ('a' + (c - 'a' + 3) % 26)`. Quel mot obtient-on ?
+indice: z est la 26e lettre : avec le modulo, z + 3 revient à c.
+reponse: cheuh
+= z donne c, e donne h, b donne e, r donne u, e donne h : "cheuh". Sans le `% 26`, z deviendrait un caractère après z dans la table, pas une lettre.
+? Que vaut l'expression `17 / 5 + 17 % 5` en Java ?
+indice: Division entière entre deux int, puis reste.
+reponse: 5
+= 17 / 5 vaut 3 (division entière) et 17 % 5 vaut 2 : le total fait 5.
 ```

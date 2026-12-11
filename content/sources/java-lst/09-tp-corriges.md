@@ -330,6 +330,14 @@ Prix total des volailles à abattre : 153.0 DH
 
 **TP 3, exercice 2 (fichier de personnes)** : voir le chapitre 5, idée 3. **TP 4** (formes et éditeur) : chapitre 6. **TP 5** (JDBC) : chapitre 7.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le TP 2 (Etudiant et Etablissement) est **la répétition générale des contrôles** : la classe de gestion avec `max`, `nb`, un tableau, `ajouter` qui renvoie un `boolean`, l'affichage, les filtres et le tri par sélection reviennent chaque année.
+
+> [!retenir] Toutes les boucles d'une classe de gestion vont jusqu'à `nb`, jamais jusqu'à `max` : les cases au-delà de `nb` valent `null` et provoquent une `NullPointerException`.
+
+> [!astuce] Pour un filtre (« les candidats admis »), crée un tableau résultat de taille `nb`, remplis-le avec un compteur `k`, et renvoie aussi `k` (ou affiche avec `afficher(tab, k)`), comme le fait la méthode `afficher(tab, d)` du prof.
+
 ## S'exercer
 
 ```exercice Refais sans regarder

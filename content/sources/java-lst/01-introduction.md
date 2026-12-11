@@ -330,6 +330,21 @@ ali répète : reposons nous
 
 > [!retenir] `System.out.println(objet)` appelle automatiquement `objet.toString()`. Les contrôles demandent presque toujours une méthode `public String toString()`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les trois contrôles (2019-2020, 2020-2021, 2022-2023) ne posent pas de question de cours sur ce chapitre, mais chaque exercice commence par une classe à écrire : attributs privés, constructeur avec `this`, `toString()`. C'est la base de chaque point.
+
+```etapes Écrire une classe comme le correcteur l'attend
+Attributs :: privés, avec le type exact de l'énoncé (`String nom`, `double note`).
+Constructeur :: mêmes noms de paramètres que les attributs, et `this.nom = nom;` pour chacun.
+toString :: `public String toString()` (t minuscule) qui renvoie une chaîne, sans `println` dedans.
+Test :: un `main` qui crée deux objets et les affiche : il rapporte souvent 2 points à lui seul.
+```
+
+> [!retenir] Un attribut `static` est partagé par tous les objets : c'est l'outil pour un compteur d'objets créés (`nbEtudiants++` dans le constructeur).
+
+> [!piege] `valeur = valeur;` dans un constructeur ne fait rien : le paramètre masque l'attribut. Écris `this.valeur = valeur;`.
+
 ## S'exercer
 
 ```exercice Prédire la sortie

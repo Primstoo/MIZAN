@@ -358,6 +358,21 @@ Nom : Alami Prénom : Sara CIN : IA1234
 
 > [!retenir] Les attributs `nom`, `prenom`, `cin` sont **privés** dans `Personne` : `Candidat` ne peut pas les modifier directement. Elle passe par `super(n, p, c)` pour les initialiser et par `super.toString()` pour les afficher. L'énoncé liste à nouveau « nom, prénom, cin » dans la classe fille : il ne faut **pas** les redéclarer, ils sont hérités.
 
+## Ce qui tombe à l'examen
+
+> [!prof] C'est **la première question de chaque contrôle** (environ 3 points) : une classe qui hérite de `Personne` (`Candidat`, `CitoyenVac`, `Etudiant`), avec `super(...)`, une méthode `lire()` et `toString()`.
+
+```etapes La classe fille de Personne en 5 minutes
+En-tête :: `public class Candidat extends Personne`.
+Attributs :: seulement les **nouveaux** (les attributs de Personne ne se redéclarent pas).
+Constructeur :: `super(nom, prenom, cin);` en **première ligne**, puis les nouveaux attributs.
+toString :: `return super.toString() + " " + note;` pour réutiliser l'affichage de Personne.
+```
+
+> [!retenir] `instanceof` puis cast : `if (p instanceof Candidat) { Candidat c = (Candidat) p; … }`. C'est le schéma du prof quand un tableau mélange plusieurs sous-classes.
+
+> [!piege] Avec `A a = new B();`, la **méthode** appelée est celle de B (redéfinition), mais l'**attribut** lu est celui de A (masquage). Les deux tombent en QCM et en « qu'affiche ce programme ».
+
 ## S'exercer
 
 ```exercice Applique
@@ -471,4 +486,13 @@ Peut-on écrire new Forme[4] si Forme est abstraite ? :: Oui : c'est un tableau 
 + Non, ils sont hérités et initialisés par `super(n, p, c)`
 - Oui, mais en `public` pour que Candidat les voie
 = Les redéclarer créerait des attributs **masquants** inutiles. On les initialise par `super`.
+```
+
+## Pour viser 18+
+
+```exercice
+? Avec `class A { int x = 1; int f() { return 10; } }` et `class B extends A { int x = 2; int f() { return 20; } }`, qu'affiche `A o = new B(); System.out.println(o.f() + o.x);` ?
+indice: La méthode suit l'objet réel, l'attribut suit le type déclaré.
+reponse: 21
+= `o.f()` appelle la méthode de B (redéfinition) et renvoie 20 ; `o.x` lit l'attribut de A (masquage), qui vaut 1. Total : 21.
 ```

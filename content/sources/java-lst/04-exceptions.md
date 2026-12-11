@@ -223,6 +223,14 @@ inscrit, âge 20
 Refusé : âge négatif : -3
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les contrôles n'ont pas d'exercice dédié aux exceptions, mais `throws IOException` apparaît dès qu'on lit au clavier ou qu'on écrit un fichier (relevé dans un fichier en 2022-2023). Un `main` sans `throws` ni `try` ne compile pas : c'est un point perdu bêtement.
+
+> [!retenir] Ordre des `catch` : du plus **précis** au plus **général** (`NumberFormatException` avant `Exception`). Dans l'autre sens, le compilateur refuse le second `catch`.
+
+> [!astuce] Une saisie de nombre robuste en trois lignes : `try { return Integer.parseInt(s); } catch (NumberFormatException e) { return -1; }`. Le correcteur apprécie qu'une saisie fausse ne fasse pas planter le programme.
+
 ## S'exercer
 
 ```exercice Prédire

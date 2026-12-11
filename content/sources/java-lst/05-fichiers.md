@@ -226,6 +226,19 @@ public class CopieTxt {
 
 > [!astuce] Pour lire des **nombres** dans un fichier texte (exemple 7 : faire la somme des entiers d'un fichier), le cours utilise `StreamTokenizer`. Une solution plus simple et plus courante aujourd'hui : `Scanner sc = new Scanner(new File("nombres.txt")); while (sc.hasNextInt()) somme += sc.nextInt();`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Contrôle 2022-2023, dernière question : écrire le relevé d'un étudiant dans un **fichier texte**. Les fichiers peuvent aussi remplacer les threads comme second exercice.
+
+```etapes Écrire puis relire un fichier texte
+Écrire :: `PrintWriter pw = new PrintWriter(new FileWriter("releve.txt"));` puis `pw.println(...)` pour chaque ligne.
+Fermer :: `pw.close();` : sans lui, le fichier peut rester vide.
+Lire :: `BufferedReader br = new BufferedReader(new FileReader("releve.txt"));` puis la boucle `while ((ligne = br.readLine()) != null)`.
+Découper :: `String[] champs = ligne.split(" ");` puis `Double.parseDouble(champs[2])`.
+```
+
+> [!piege] Relire un fichier binaire dans un autre ordre que celui de l'écriture (`writeUTF` puis `writeInt`, relu avec `readInt` puis `readUTF`) : les octets sont mal interprétés. On relit **dans le même ordre**.
+
 ## S'exercer
 
 ```exercice Applique

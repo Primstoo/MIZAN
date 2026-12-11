@@ -285,6 +285,21 @@ public class Course {
 
 > [!retenir] Le `Math.random()` dans `sleep` simule des vitesses différentes : à chaque exécution, le podium change. C'est normal, et c'est ce que l'énoncé attend.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Contrôle 2019-2020 : second exercice sur 4 points, une **course d'athlètes** en threads (chaque athlète est un thread, le main affiche le classement). La correction du prof sur la multiplication de matrices par threads est aussi à connaître.
+
+```etapes Le squelette d'une simulation en threads
+Classe :: `class Athlete extends Thread` avec un constructeur qui reçoit le nom.
+run :: une boucle avec `Thread.sleep(...)` dans un `try/catch (InterruptedException e)`.
+Lancer :: une boucle de `start()` sur tous les threads.
+Attendre :: une **seconde** boucle de `join()`, puis l'affichage final.
+```
+
+> [!retenir] `start()` lance un nouveau thread ; `run()` appelé directement s'exécute dans le thread courant, sans parallélisme.
+
+> [!piege] `t.start(); t.join();` dans la **même** boucle : chaque thread attend la fin du précédent, l'exécution redevient séquentielle. C'est l'erreur de la correction des matrices.
+
 ## S'exercer
 
 ```exercice Applique

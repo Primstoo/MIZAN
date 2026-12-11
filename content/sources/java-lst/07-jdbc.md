@@ -145,6 +145,14 @@ ps.setDouble(5, Double.parseDouble(t5.getText()));
 int r = ps.executeUpdate();
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] JDBC n'apparaît pas dans les trois contrôles disponibles ; il est travaillé en TP 5 et dans la correction « formulaire AWT + MySQL ». S'il tombe, on te demandera le squelette connexion, requête, parcours du `ResultSet`, fermeture.
+
+> [!retenir] `executeQuery` pour un `SELECT` (renvoie un `ResultSet`), `executeUpdate` pour `INSERT`, `UPDATE`, `DELETE` (renvoie le **nombre de lignes** touchées). Les confondre est l'erreur classique.
+
+> [!astuce] Sur ta copie, préfère `PreparedStatement` avec des `?` : c'est plus court qu'une chaîne concaténée et cela évite l'injection SQL. Le cours le présente comme la requête paramétrée.
+
 ## S'exercer
 
 ```exercice Applique

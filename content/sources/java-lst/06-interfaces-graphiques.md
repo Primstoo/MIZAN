@@ -240,6 +240,14 @@ Décoration : `ImageIcon` pour une image dans un `JLabel`, et des cadres créés
 
 > [!retenir] Le **mini-projet** du module demande une application **Swing** (NetBeans ou Eclipse) reliée à une base **MySQL** d'une seule table, avec recherche, ajout, mise à jour et suppression : c'est la réunion de ce chapitre et du chapitre 7.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les trois contrôles disponibles n'ont pas d'exercice d'interface graphique. Le chapitre compte pour les TP (calculatrice, formulaire AWT relié à MySQL). Révise-le après les classes, l'héritage et les threads.
+
+> [!retenir] Les trois lignes d'un bouton qui réagit : `Button b = new Button("Valider");`, `add(b);`, `b.addActionListener(this);`, et la classe écrit `implements ActionListener` avec la méthode `actionPerformed`.
+
+> [!astuce] Pour savoir quel bouton a été cliqué, compare `e.getSource()` au bouton. C'est la forme la plus courte, et celle des corrections du prof.
+
 ## S'exercer
 
 ```exercice Applique
