@@ -114,6 +114,16 @@ Liste : 4 7 8
 
 > [!prof] Le TP1 demande la même liste avec un **tableau alloué dynamiquement** : `int *data = malloc(capacite * sizeof(int));` au lieu de `int data[MAX]`, et `free(data)` à la fin.
 
+## Ce qui tombe à l'examen
+
+> [!prof] La liste en tableau n'est pas tombée à l'examen 2024-2025. Elle sert surtout de point de comparaison : on peut te demander pourquoi une insertion au début coûte O(n) dans un tableau et O(1) dans une liste chaînée.
+
+> [!retenir] Insérer à l'indice i dans un tableau de n éléments demande **n − i décalages** ; supprimer à l'indice i en demande **n − i − 1**. Le pire cas est l'indice 0.
+
+> [!astuce] Pour insérer, on décale **en partant de la fin** (sinon on écrase les valeurs) ; pour supprimer, on décale **en partant de l'indice supprimé**. Moyen de s'en souvenir : on décale toujours « vers le trou ».
+
+> [!piege] Oublier `lst->taille++` ou `lst->taille--` : les valeurs sont au bon endroit, mais l'affichage s'arrête trop tôt ou montre une case de trop.
+
 ## S'exercer
 
 ```exercice Exercices types (TD1 ex. 1.1)
@@ -201,8 +211,19 @@ Coût d'une insertion au milieu :: O(n) à cause du décalage.
 = Décalage à gauche, puis taille passe de 4 à 3.
 
 ? La diapo `supprimerElement` a un défaut de syntaxe :
-- un `;` en trop
+- un `;` en trop après la condition du `for`
 + une accolade non fermée après le test « liste vide »
-- un mauvais type de retour
+- un type de retour `int` au lieu de `void`
 = Il faut fermer le `if` juste après `return;`.
+```
+
+## Pour viser 18+
+
+```exercice Compter les décalages
+? Liste [4, 7, 8, 12, 15] (taille 5). Combien de décalages pour `insererA(lst, 9, 1)` ?
+reponse: 4
+= **4** : les cases 1 à 4 (7, 8, 12, 15) glissent d'un cran vers la droite. Résultat : [4, 9, 7, 8, 12, 15].
+? Sur la liste obtenue (taille 6), combien de décalages pour supprimer l'élément d'indice 0 ?
+reponse: 5
+= **5** = 6 − 0 − 1 : les cinq éléments suivants reculent d'une case. Supprimer au début est le pire cas.
 ```

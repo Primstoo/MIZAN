@@ -151,6 +151,23 @@ ABR ? 0
 
 > [!attention] Les fonctions `minABR`/`maxABR` du TD3 ne testent pas `r == NULL` : sur un arbre vide elles plantent. Les versions du cours (`minimum`, `maximum`) retournent `NULL` dans ce cas. Autre écart : la `hauteur` du TD3 retourne 0 pour un arbre vide (elle compte les niveaux), celle du cours retourne -1 (elle compte les liens). Sur l'arbre initial ci-dessus : 3 avec le TD3, 2 avec le cours.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2024-2025 a consacré **le deuxième exercice entier** à l'ABR : structure du nœud, arbre vide, insertion, recherche, affichage, hauteur, suppression, libération. Avec la liste simple, c'est la moitié du sujet.
+
+```etapes Insérer une suite de valeurs à la main
+Première valeur :: c'est la racine, et elle ne bouge plus.
+Valeur suivante :: on part de la racine, à gauche si plus petite, à droite si plus grande.
+Place vide :: on s'arrête au premier NULL et on y accroche le nœud.
+Contrôle :: le parcours infixe doit donner les valeurs **triées**. Sinon, une insertion est fausse.
+```
+
+> [!retenir] Suppression d'un nœud à deux fils : on copie le **minimum du sous-arbre droit** (le nœud le plus à gauche à droite), puis on supprime ce minimum, qui a au plus un fils. C'est la méthode du cours ; le maximum du sous-arbre gauche marche aussi, mais garde celle du prof sur ta copie.
+
+> [!astuce] Vérification express d'un ABR dessiné : lis-le en infixe. Si la suite n'est pas croissante, ce n'est pas un ABR.
+
+> [!piege] Oublier de récupérer le retour : `supprimer(r->gauche, v);` au lieu de `r->gauche = supprimer(r->gauche, v);`. Le nœud est libéré, mais son père pointe encore dessus.
+
 ## S'exercer
 
 ```exercice Exercices types (TD3, examen 2025)
@@ -201,8 +218,8 @@ Hauteur avec vide = -1 :: Une feuille a hauteur 0 ; on compte les liens.
 
 ? Pour chercher 25 dans `30(20,40)`, on va :
 + à gauche de 30, puis à droite de 20, et on trouve NULL
-- à droite de 30
-- on parcourt tout l'arbre
+- à droite de 30, puis on s'arrête sur 40
+- on parcourt tous les nœuds, de gauche à droite
 = 25 < 30 puis 25 > 20 : le fils droit de 20 est vide, 25 est absent.
 
 ? On insère 50, 30, 70, 20 dans un ABR vide. Où est 20 ?
@@ -212,21 +229,21 @@ Hauteur avec vide = -1 :: Une feuille a hauteur 0 ; on compte les liens.
 = 20 < 50 → gauche ; 20 < 30 → gauche.
 
 ? Le minimum d'un ABR est :
-- toujours la racine
+- la racine de l'arbre
 + le nœud le plus à gauche
-- toujours une feuille de droite
+- la feuille la plus à droite
 = On descend à gauche tant que possible.
 
 ? Supprimer un nœud à deux fils : on le remplace par
-- son fils gauche
+- son fils gauche, sans autre changement
 + le plus petit nœud de son sous-arbre droit
-- la racine
+- la racine de l'arbre entier
 = C'est le successeur (choix du cours).
 
 ? Insérer 1, 2, 3, 4, 5 dans cet ordre donne un arbre :
-- équilibré
+- équilibré, de hauteur 2
 + dégénéré (comme une liste)
-- vide
+- complet, avec 3 comme racine
 = Chaque valeur va à droite de la précédente : recherche en O(n).
 
 ? Dans le cours, insérer une valeur déjà présente :
@@ -246,4 +263,21 @@ Hauteur avec vide = -1 :: Une feuille a hauteur 0 ; on compte les liens.
 + 2
 - 3
 = Deux liens de la racine aux feuilles.
+```
+
+## Pour viser 18+
+
+```exercice ABR à la main
+? On insère 50, 30, 70, 20, 40, 60, 80 dans un ABR vide. Combien de nœuds faut-il comparer pour trouver 60 ?
+reponse: 3
+= 50 (60 > 50, à droite), 70 (60 < 70, à gauche), 60 : **3** comparaisons. Dans un arbre équilibré, c'est environ log₂(n).
+? Quel est le premier nœud affiché par le parcours postfixe de cet arbre ?
+reponse: 20
+= Postfixe : 20 40 30 60 80 70 50. Le premier est la feuille la plus à gauche, **20** ; la racine 50 sort en dernier.
+? On insère 8, 3, 10, 1, 6, 14, 4, 7, 13 dans un ABR vide. Quelle est sa hauteur (convention du cours) ?
+reponse: 3
+= Le plus long chemin est 8 → 3 → 6 → 4 (ou 8 → 10 → 14 → 13) : **3** liens.
+? On insère 1, 2, 3, 4, 5, 6, 7 dans cet ordre. Combien de comparaisons pour trouver 7 ?
+reponse: 7
+= L'arbre est dégénéré (chaque valeur à droite de la précédente) : **7** comparaisons, comme dans une liste. C'est pourquoi la recherche dans un ABR est en O(h), et h peut valoir n − 1.
 ```

@@ -155,6 +155,21 @@ vide ? 1
 
 > [!attention] Diapo `push` : en cas d'échec de `malloc`, elle fait `return ;` dans une fonction qui retourne `Noeud*`. On retourne plutôt `pile` inchangée. La diapo écrit aussi `Nœud**` (avec œ) dans `pop` : ce n'est pas un identifiant C valide, c'est `Noeud`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] La pile a été travaillée en TD2 et TP2 (pile chaînée complète). Elle n'était pas dans l'examen 2024-2025, mais c'est la structure la plus probable pour un troisième exercice : elle se code en peu de lignes et se vérifie bien.
+
+```etapes Simuler une pile sur ta copie
+Dessine :: une colonne verticale, le sommet en haut, et écris `top` à côté.
+Empiler :: `top++` puis on écrit la valeur (version tableau) ; nouveau nœud devant la tête (version chaînée).
+Dépiler :: on lit la valeur du sommet, puis `top--` ; on sauve la tête, on avance, on `free`.
+Contrôle :: à la fin, le nombre d'éléments vaut `top + 1`.
+```
+
+> [!retenir] Les deux tests à écrire **avant** toute opération : `estVide` avant `depiler` et `sommet`, `estPleine` avant `empiler` (version tableau seulement).
+
+> [!astuce] Pour aller plus loin (hors programme) : la pile sert à vérifier les parenthèses d'une expression et à évaluer une expression postfixée. Ce sont les deux exemples d'utilisation qu'on donne le plus souvent quand on te demande « à quoi sert une pile ? ».
+
 ## S'exercer
 
 ```exercice Exercices types (TD2, TP2)
@@ -206,9 +221,9 @@ viderPile :: Dépiler jusqu'à ce que la pile soit vide (libère chaque nœud).
 = Indices 0 à 4.
 
 ? Pourquoi le sommet d'une pile chaînée est-il la tête ?
-- par convention arbitraire
+- par simple convention, la queue marcherait aussi bien
 + parce que l'insertion et la suppression en tête sont en O(1)
-- parce que la queue est NULL
+- parce que le pointeur de queue vaut NULL
 = En queue, il faudrait parcourir toute la liste.
 
 ? Quelle opération n'existe que pour la pile en tableau ?
@@ -242,8 +257,26 @@ viderPile :: Dépiler jusqu'à ce que la pile soit vide (libère chaque nœud).
 = Explicite (DFS itératif) ou implicite (pile d'appels récursifs).
 
 ? Diapo `peek` : `return ;` dans une fonction `int` est :
-- correct
+- correct, le compilateur renvoie 0 par défaut
 + une erreur (valeur de retour indéfinie)
-- obligatoire
+- obligatoire quand la pile est vide
 = Il faut retourner une valeur d'erreur, par exemple -1.
+```
+
+## Pour viser 18+
+
+```exercice Simulations de pile
+? Pile tableau vide (top = -1). Empiler 5, 3, 8 ; dépiler ; empiler 1, 6 ; dépiler. Que vaut top ?
+reponse: 2
+= La pile contient 5, 3, 1 (de bas en haut) : **top = 2**, l'indice du dernier élément, et il y a top + 1 = 3 éléments.
+? Quelle valeur est au sommet à ce moment ?
+reponse: 1
+= **1** : le 6 a été dépilé juste après avoir été empilé.
+? Hors programme. On évalue l'expression postfixée « 5 3 + 2 * 4 - » avec une pile. Quel résultat ?
+indice: Un nombre : on l'empile. Un opérateur : on dépile deux valeurs b puis a, et on empile a op b.
+reponse: 12
+= 5 3 + → 8 ; 8 2 * → 16 ; 16 4 - → **12**. Attention à l'ordre : la première valeur dépilée est l'opérande de **droite**.
+? Hors programme. Quelle hauteur maximale atteint la pile en vérifiant les parenthèses de « (()(())) » ?
+reponse: 3
+= On empile à chaque « ( » et on dépile à chaque « ) ». La pile atteint **3** au 6e caractère, et elle est vide à la fin : l'expression est bien parenthésée.
 ```

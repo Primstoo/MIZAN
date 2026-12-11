@@ -123,6 +123,16 @@ Le problème :: pleine si `fin == MAX - 1`. Après 1 enfilement de plus, la file
 
 La file sert aussi au **parcours en largeur** d'un arbre (chapitre 7).
 
+## Ce qui tombe à l'examen
+
+> [!prof] La file n'est pas tombée à l'examen 2024-2025. Si elle tombe, la question type est d'écrire `enfiler` et `defiler` en version chaînée, avec les deux pointeurs `tete` et `queue`.
+
+> [!retenir] Le cas qui fait perdre des points : défiler le **dernier** élément. Il faut remettre `queue` à NULL en plus de `tete`, sinon `queue` pointe sur un nœud libéré et le prochain `enfiler` plante.
+
+> [!astuce] Moyen mnémotechnique : on **entre par la queue** et on **sort par la tête**, comme dans une vraie file d'attente.
+
+> [!piege] Écrire un `enfiler` qui parcourt la liste jusqu'au dernier nœud : ça marche, mais c'est O(n). Le pointeur `queue` existe justement pour enfiler en O(1).
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -212,4 +222,18 @@ Défaut de la file tableau du cours :: Les cases libérées au début ne sont pa
 + « File pleine ! » car fin == MAX - 1
 - 4 remplace 3
 = La case 0 libérée n'est pas réutilisée.
+```
+
+## Pour viser 18+
+
+```exercice File en tableau du cours
+? File tableau du cours avec MAX = 6 (debut = 0, fin = -1). On enfile 1, 2, 3, 4, 5, on défile deux fois, puis on enfile 6. Quelle valeur est en tête ?
+reponse: 3
+= Les deux défilements retirent 1 et 2 : **debut = 2**, la tête vaut **3**. Après l'enfilement de 6, fin = 5.
+? Combien d'éléments contient alors la file ?
+reponse: 4
+= **4** = fin − debut + 1 = 5 − 2 + 1 (valeurs 3, 4, 5, 6).
+? Combien de cases du tableau sont libres mais inutilisables dans la version du cours ?
+reponse: 2
+= **2** (les cases 0 et 1). Comme fin = MAX − 1, la file se déclare pleine alors qu'il reste deux places : c'est exactement le défaut que corrige la file circulaire.
 ```

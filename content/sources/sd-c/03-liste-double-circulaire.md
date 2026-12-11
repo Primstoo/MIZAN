@@ -193,6 +193,16 @@ Le tour de 7 pas montre bien la boucle : après 3, on revient à 1.
 
 > [!retenir] Insertion en début et en fin d'une circulaire : **le même code**. Seule la valeur retournée change (`n` = nouvelle tête, ou `head`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2024-2025 n'a pas posé d'exercice sur la liste double ni sur la liste circulaire. Le cours les présente et elles peuvent revenir sous forme de question courte : savoir écrire l'insertion et la suppression, et le parcours circulaire avec `do … while`.
+
+> [!retenir] Liste double : une insertion au milieu modifie **4 pointeurs** (2 dans le nouveau nœud, 1 dans son voisin de gauche, 1 dans son voisin de droite). Si tu en comptes moins sur ta copie, il en manque un.
+
+> [!astuce] Dessine toujours le nœud avant, le nœud après et le nouveau nœud, puis numérote les flèches dans l'ordre où ton code les écrit. Une flèche écrite trop tôt écrase une adresse dont tu as encore besoin.
+
+> [!piege] Parcourir une liste circulaire avec `while (p != NULL)` : la condition n'est jamais fausse, la boucle tourne sans fin. On s'arrête quand on **revient à la tête**.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -242,9 +252,9 @@ Insérer en début vs en fin d'une circulaire :: Même chaînage ; on retourne l
 = On fait alors `tete = temp->suivant`.
 
 ? Pourquoi tester `temp->suivant != NULL` avant `temp->suivant->precedent = …` ?
-- pour gagner du temps
+- pour éviter un parcours inutile de la liste
 + parce que la queue n'a pas de suivant
-- ce test est inutile
+- ce test est inutile, le C le vérifie seul
 = Sinon on déréférence NULL.
 
 ? Dans une liste circulaire, `while (p != NULL)` :
@@ -260,8 +270,8 @@ Insérer en début vs en fin d'une circulaire :: Même chaînage ; on retourne l
 = 1,2,3,1,2,3 : le 6ᵉ nœud visité (5 pas) est 3.
 
 ? Une liste circulaire peut être :
-- seulement simplement chaînée
-- seulement doublement chaînée
+- simplement chaînée, mais pas doublement
+- doublement chaînée, mais pas simplement
 + simplement ou doublement chaînée
 = Le cours présente les deux variantes.
 
@@ -282,4 +292,19 @@ Insérer en début vs en fin d'une circulaire :: Même chaînage ; on retourne l
 + O(n)
 - O(log n)
 = On avance jusqu'à `t->next == head`.
+```
+
+## Pour viser 18+
+
+```exercice Pointeurs doubles et circulaires
+? Combien de champs pointeurs faut-il modifier pour insérer un nœud entre deux nœuds d'une liste doublement chaînée ?
+reponse: 4
+= **4** : `n->precedent`, `n->suivant`, `avant->suivant`, `apres->precedent`.
+? Liste circulaire 10 → 20 → 30 → 40 (40 pointe sur 10). On part de la tête et on suit 10 fois le pointeur suivant. Sur quelle valeur arrive-t-on ?
+indice: Tous les 4 pas, on revient au point de départ.
+reponse: 30
+= 10 pas = 2 tours complets (8 pas) + 2 pas : 10 → 20 → **30**. Le reste de la division par la longueur donne la position.
+? Liste double 10 ⇄ 20 ⇄ 30. Que vaut `tete->suivant->suivant->precedent->donnee` ?
+reponse: 20
+= `tete->suivant->suivant` est le nœud 30, son `precedent` est le nœud **20**.
 ```

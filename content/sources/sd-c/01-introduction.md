@@ -78,6 +78,16 @@ Chaque structure a son usage : la **pile** gère le « dernier entré, premier s
 
 > [!retenir] Liste chaînée : **taille dynamique**, insertion/suppression faciles. Prix à payer : **accès séquentiel O(n)** et un pointeur de plus par élément.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2024-2025 (1 h 30) ne pose pas de question de cours sur ce chapitre. Il demande d'écrire du code. Ce chapitre sert à choisir la bonne structure et à justifier une complexité en une phrase.
+
+> [!retenir] Les trois phrases qui rapportent des points quand on te demande « pourquoi une liste chaînée ? » : la taille n'est pas connue à l'avance ; l'insertion en tête coûte O(1) sans décalage ; en contrepartie, l'accès au i-ème élément coûte O(n).
+
+> [!astuce] Pour comparer tableau et liste, pose-toi une seule question : « est-ce que je dois **décaler** ou **parcourir** ? » Décaler, c'est le coût du tableau ; parcourir, c'est le coût de la liste.
+
+> [!piege] Écrire `struct Noeud *next` sans le mot `struct` dans la définition, avant que le `typedef` soit terminé. Le nom court n'existe qu'**après** la fin du `typedef`.
+
 ## S'exercer
 
 ```exercice Choisir une structure
@@ -108,9 +118,9 @@ Deux inconvénients d'une liste chaînée :: Accès O(n) et mémoire en plus pou
 
 ```qcm
 ? Une structure de données définit :
-- seulement le type des variables
-+ l'organisation des données et les opérations possibles
-- uniquement l'algorithme de tri
+- le type des variables, sans rien dire des opérations
++ l'organisation des données et leurs opérations
+- l'algorithme de tri qu'on applique aux données
 = C'est la définition du cours : forme + opérations.
 
 ? Laquelle est non linéaire ?
@@ -162,8 +172,20 @@ Deux inconvénients d'une liste chaînée :: Accès O(n) et mémoire en plus pou
 = Cité dans le cours parmi les structures non linéaires.
 
 ? Un avantage de la liste chaînée sur le tableau statique :
-- l'accès direct par indice
+- l'accès direct au i-ème élément par indice
 + pas besoin de connaître la taille à l'avance
-- la mémoire contiguë
+- des éléments rangés côte à côte en mémoire
 = Les nœuds sont alloués au fur et à mesure.
+```
+
+## Pour viser 18+
+
+```exercice Mémoire et coûts
+? Sur une machine 64 bits (gcc), que vaut sizeof d'un nœud `struct node { int data; struct node *next; }` ?
+indice: Un int fait 4 octets, un pointeur 8. Le pointeur doit commencer à une adresse multiple de 8.
+reponse: 16
+= **16 octets** : 4 pour `data`, 4 octets de **remplissage** (alignement), 8 pour `next`. Une liste de 1000 entiers occupe donc environ 16 000 octets, contre 4 000 pour un tableau : c'est le prix des pointeurs.
+? Dans une liste chaînée de 1000 nœuds, combien de fois suit-on un `next` pour atteindre le 1000e nœud depuis la tête ?
+reponse: 999
+= **999** : on part du 1er nœud et chaque `next` avance d'une case. Dans un tableau, `t[999]` est immédiat : c'est la différence O(n) contre O(1).
 ```

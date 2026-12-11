@@ -168,6 +168,14 @@ Droite 70 :: 50 < 70 < INT_MAX : ok.
 Résultat :: 1, c'est un ABR. Il faut `#include <limits.h>` pour INT_MIN et INT_MAX.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux exercices de l'examen 2024-2025 reprennent directement le TD1 (liste simple) et le TD3 (ABR). Refaire ces deux TD sans regarder la correction est la meilleure préparation possible.
+
+> [!retenir] Ce qui distingue une copie à 18 : tous les cas limites traités (liste vide, un seul élément, valeur absente), aucune fuite (un `free` par `malloc`), et une ligne de commentaire qui annonce la méthode avant chaque fonction.
+
+> [!astuce] Garde 10 minutes à la fin pour « exécuter » chaque fonction à la main sur la liste vide et sur une liste d'un élément. C'est là que se cachent les `NULL->next`.
+
 ## S'exercer
 
 ```exercice TP1 et variantes
@@ -260,4 +268,15 @@ Tester une fonction de liste :: Liste vide, un élément, plusieurs éléments.
 - une liste sans doublon
 - une liste de 2 éléments égaux
 = `actuel->next` avec `actuel == NULL`.
+```
+
+## Pour viser 18+
+
+```exercice Fusion et doublons
+? On fusionne les listes triées 1 → 4 → 7 et 2 → 3 → 9. Quelle est la 4e valeur de la liste fusionnée ?
+reponse: 4
+= Résultat : 1 2 3 **4** 7 9. On prend à chaque étape la plus petite des deux têtes.
+? On supprime les doublons de la liste triée 1 1 2 3 3 3 5. Combien de nœuds restent ?
+reponse: 4
+= Il reste 1 2 3 5 : **4** nœuds. Comme la liste est triée, il suffit de comparer chaque nœud à son **suivant**.
 ```

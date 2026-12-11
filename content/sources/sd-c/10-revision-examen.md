@@ -140,6 +140,21 @@ int main(void) {
 
 > [!attention] Le barème ci-dessus (8 + 12 pts) est **une hypothèse** de ToumaiLearn : l'énoncé 2025 n'indique pas de points. Demande le barème au prof.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Format de l'examen 2024-2025 (session ordinaire, 1 h 30) : **deux exercices de code**, une liste simple complète puis un ABR complet, sans question de cours isolée. Le barème n'était pas indiqué sur le sujet.
+
+```etapes Gérer l'heure et demie
+0 à 5 min :: lis les deux exercices et écris toutes les structures et toutes les signatures.
+5 à 40 min :: liste simple, dans l'ordre des questions : chaque fonction fait moins de 10 lignes.
+40 à 80 min :: ABR : insertion et recherche d'abord, suppression en dernier (c'est la plus longue).
+80 à 90 min :: relis les cas vides et ajoute les `free` oubliés.
+```
+
+> [!retenir] Une signature juste et un cas vide traité rapportent des points même si le reste de la fonction est incomplet. Ne laisse jamais une question blanche.
+
+> [!astuce] Si tu bloques sur la suppression dans l'ABR, écris au moins les trois cas en commentaires (feuille, un fils, deux fils) : le correcteur voit que tu connais la méthode.
+
 ## S'exercer
 
 ```exercice Questions éclair
@@ -229,4 +244,15 @@ Libérer un arbre :: Parcours postfixe avec free.
 - supprimer en tête
 - libérer
 = L'affichage ne fait que lire.
+```
+
+## Pour viser 18+
+
+```exercice Questions de contrôle sur l'examen blanc
+? Après insertion de 45, 12, 60, 3, 20, combien l'ABR a-t-il de feuilles ?
+reponse: 3
+= 3, 20 et 60 : **3** feuilles. 12 a deux fils, 45 a deux fils.
+? Dans le même arbre, combien de comparaisons pour constater que 15 est absent ?
+reponse: 3
+= 45 (à gauche), 12 (à droite), 20 (à gauche) puis NULL : **3** comparaisons avant de tomber sur un fils vide.
 ```

@@ -191,6 +191,21 @@ NULL
 
 > [!attention] La fonction `supprimerFin` de la diapo plante si la liste n'a **qu'un seul nœud** : `precedent` reste `NULL` et `precedent->next = NULL` déréférence `NULL`. La version ci-dessus traite ce cas à part (et remet la tête à `NULL`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen 2024-2025 a consacré **un exercice entier** à la liste simplement chaînée : définir le nœud, créer une liste vide, insérer, supprimer, rechercher, afficher, libérer. C'est le chapitre le plus rentable du module avec les ABR.
+
+```etapes Rédiger une fonction de liste qui rapporte tous les points
+Signature :: dis si tu **retournes la nouvelle tête** (`Noeud* f(Noeud *tete, …)`) ou si tu passes `Noeud **liste`. Choisis une méthode et garde-la partout.
+Cas liste vide :: commence toujours par `if (tete == NULL)` : c'est le premier point que regarde le correcteur.
+Cas général :: un parcours `while (p->next != NULL)` pour s'arrêter **avant** le nœud visé quand on doit modifier son `next`.
+Mémoire :: `malloc` vérifié à l'insertion, `free` à la suppression, et on sauve l'adresse **avant** de la perdre.
+```
+
+> [!retenir] Les quatre fonctions à savoir écrire sans réfléchir : insertion en tête (3 lignes), insertion en queue (parcours jusqu'au dernier), suppression d'une valeur (cas tête à part), libération (`while` avec un pointeur de sauvegarde).
+
+> [!piege] `free(p); p = p->next;` : on lit un nœud déjà libéré. L'ordre correct est `suivant = p->next; free(p); p = suivant;`. C'est l'erreur la plus fréquente sur les copies.
+
 ## S'exercer
 
 ```exercice Exercices types (TD1, examen 2025)
@@ -261,8 +276,8 @@ Libérer une liste :: Sauver `next`, `free` du nœud courant, passer au suivant 
 
 ? Dans `supprimer_tete`, pourquoi sauver `p = *liste` avant d'avancer ?
 + pour pouvoir faire `free(p)` sur l'ancienne tête
-- pour l'afficher
-- pour le remettre en queue
+- pour pouvoir afficher la tête supprimée
+- pour la remettre ensuite en queue de liste
 = Après `*liste = (*liste)->next`, on n'aurait plus son adresse.
 
 ? La condition de la boucle `for (p = liste; p->next != NULL; p = p->next);` sur une liste vide :
@@ -282,4 +297,19 @@ Libérer une liste :: Sauver `next`, `free` du nœud courant, passer au suivant 
 + ne pas appeler `free` sur les nœuds
 - utiliser `->` au lieu de `.`
 = Chaque `malloc` doit avoir son `free`.
+```
+
+## Pour viser 18+
+
+```exercice Simuler une liste à la main
+? Liste vide. On insère en tête 5, puis 8, puis 2, puis on insère 7 en queue. Quelle est la 3e valeur affichée ?
+indice: Chaque insertion en tête passe devant les précédentes.
+reponse: 5
+= Affichage : **2 8 5 7**. La 3e valeur est **5**. Les insertions en tête apparaissent dans l'ordre inverse de leur arrivée.
+? On supprime ensuite la valeur 5 de cette liste, puis on inverse la liste. Quelle est la nouvelle tête ?
+reponse: 7
+= Après suppression : 2 8 7. Après inversion : **7** 8 2. L'ancienne queue devient la tête.
+? Combien de free faut-il pour libérer entièrement une liste de 6 nœuds ?
+reponse: 6
+= **6** : un `free` par `malloc`. `free(tete)` seul ne libère que le premier nœud et perd l'adresse des cinq autres (fuite de mémoire).
 ```

@@ -160,6 +160,16 @@ Enfiler la racine -> Défiler un nœud -> Le traiter -> Enfiler son fils gauche 
 
 Niveau par niveau, de gauche à droite : 1 2 3 4 5 6 7 8. Pas de récursion : c'est une **file** qui retient les nœuds à visiter (le DFS itératif, lui, utilise une **pile**).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les parcours ont été utilisés à l'examen 2024-2025 dans l'exercice ABR (« affiche l'arbre » = parcours infixe). Les questions classiques : donner les trois parcours d'un arbre dessiné, écrire `hauteur`, compter les nœuds ou les feuilles.
+
+> [!retenir] Les trois parcours ne diffèrent que par la **place de la racine** : avant (préfixe, RGD), au milieu (infixe, GRD), après (postfixe, GDR). Le code est le même, seul le `printf` bouge.
+
+> [!astuce] Pour écrire un parcours à la main sans erreur, fais le tour de l'arbre en longeant les branches par la gauche, et note chaque nœud quand tu passes **à sa gauche** (préfixe), **en dessous** (infixe) ou **à sa droite** (postfixe).
+
+> [!piege] La hauteur dépend de la convention : le cours compte les liens (arbre vide = −1, une feuille = 0), le TD3 compte les niveaux (arbre vide = 0, une feuille = 1). Écris toujours la convention en une ligne avant ta réponse.
+
 ## S'exercer
 
 ```exercice Parcours à la main
@@ -254,4 +264,22 @@ Quel parcours pour libérer un arbre ? :: Postfixe : les fils avant le père.
 - un nœud de valeur 0
 - un nœud sans fils
 = Convention du cours.
+```
+
+## Pour viser 18+
+
+```exercice Compter dans un arbre
+? Combien de feuilles a l'arbre A(B(D,E(H,I)),C(F,G)) ?
+reponse: 5
+= **5** : D, H, I, F, G. Un nœud est une feuille quand ses deux fils sont NULL.
+? Quel est le nombre maximal de nœuds d'un arbre binaire de hauteur 3 (convention du cours : une feuille seule a la hauteur 0) ?
+indice: Le niveau k contient au plus 2 puissance k nœuds.
+reponse: 15
+= Niveaux 0 à 3 : 1 + 2 + 4 + 8 = **15** = 2⁴ − 1. Formule à retenir : 2 puissance (h + 1), moins 1.
+? Donne le parcours en largeur de A(B(D,E(H,I)),C(F,G)), sans espaces.
+reponse: ABCDEFGHI
+= Niveau par niveau, de gauche à droite : A ; B C ; D E F G ; H I. Il s'écrit avec une **file** (chapitre 6).
+? Combien de nœuds se trouvent à la profondeur 2 dans cet arbre ?
+reponse: 4
+= D, E, F, G : **4**. La racine est à la profondeur 0.
 ```
