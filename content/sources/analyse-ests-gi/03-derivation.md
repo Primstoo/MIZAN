@@ -77,6 +77,21 @@ Devoir, ex. 10 : $f(x) = \cos 4x$ donne $f' = -4\sin4x$, $f'' = -16\cos 4x$, $f^
 
 > [!attention] Devoir, ex. 3 : $g(x) = x^2\cos\frac1x$ prolongée par $g(0) = 0$ est **dérivable** sur $\mathbb R$ ($g'(0) = 0$) mais $g'(x) = 2x\cos\frac1x + \sin\frac1x$ n'a pas de limite en 0 : $g$ n'est pas $C^1$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Le TAF tombe à chaque sujet, souvent pour encadrer : $\frac{1}{x+1} < \ln(x+1) - \ln x < \frac1x$ (sujet 2022-2023).
+
+```etapes
+Fonction et intervalle :: choisir $f$ et $[a, b]$
+Hypothèses :: continue sur $[a, b]$, dérivable sur $]a, b[$
+TAF :: $f(b) - f(a) = f'(c)(b - a)$ avec $a < c < b$
+Encadrer :: borner $f'(c)$ grâce à $a < c < b$
+```
+
+> [!astuce] Pour un point de raccord, regarde d'abord la continuité : si $f$ n'est pas continue, elle n'est pas dérivable, et la question est réglée en une ligne.
+
+> [!attention] Ce qui coûte des points : oublier les hypothèses du TAF, et confondre point critique et extremum.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -113,8 +128,8 @@ Signe de $f'$ difficile :: étudier $f''$ et le minimum de $f'$.
 ```qcm
 ? Le TAF exige que $f$ soit…
 + continue sur $[a,b]$ et dérivable sur $]a,b[$
-- dérivable sur $\mathbb R$
-- croissante
+- dérivable sur $[a,b]$ et nulle aux bornes
+- continue et croissante sur $[a,b]$
 = Hypothèses du théorème.
 
 ? Rolle donne un point où…
@@ -160,14 +175,14 @@ Signe de $f'$ difficile :: étudier $f''$ et le minimum de $f'$.
 = Composée : $4 \times (-\sin 4x)$.
 
 ? Si $f'(c) = 0$, alors $c$ est…
-- forcément un extremum
+- un extremum, dès que $f$ est dérivable
 + un point critique, pas toujours un extremum
-- un point d'inflexion
+- un point d'inflexion de la courbe
 = Exemple : $x^3$ en 0.
 
 ? Le TAF sur $\ln$ entre $x$ et $x+1$ donne…
 + $\frac{1}{x+1} < \ln(x+1) - \ln x < \frac1x$
-- $\ln(x+1) - \ln x = 1$
-- $\ln(x+1) < \ln x$
+- $\ln(x+1) - \ln x = \frac1x$ exactement
+- $\frac1x < \ln(x+1) - \ln x < \frac{1}{x+1}$
 = $\ln'(c) = \frac1c$ avec $x < c < x+1$.
 ```

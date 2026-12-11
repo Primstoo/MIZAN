@@ -76,6 +76,21 @@ Racines :: $X = 2 \pm \sqrt3$, toutes deux positives.
 Solutions :: $x = \ln(2 + \sqrt3)$ ou $x = \ln(2 - \sqrt3) = -\ln(2 + \sqrt3)$ (logique : $\mathrm{ch}$ est paire).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Les fonctions réciproques et hyperboliques arrivent en fin de sujet : simplifier $\arcsin\frac{2x}{1+x^2}$, ou résoudre $\mathrm{ch}(x) = 2$.
+
+```etapes
+Domaine :: écrire où l'expression est définie et dérivable
+Dériver :: calculer la dérivée et la simplifier
+Reconnaître :: une dérivée connue (par exemple $\frac{2}{1+x^2}$, celle de $2\arctan x$)
+Constante :: la fixer en évaluant en un point simple, souvent $x = 0$
+```
+
+> [!astuce] Pour $\mathrm{ch}(x) = a$, pose $X = e^x$ : l'équation devient $X^2 - 2aX + 1 = 0$, un simple second degré. Tu trouves $x = \pm\ln(a + \sqrt{a^2 - 1})$.
+
+> [!attention] Ce qui coûte des points : écrire $\arcsin(\sin x) = x$ hors de $[-\frac\pi2, \frac\pi2]$, et dériver $\arcsin(u)$ sans vérifier que $|u| < 1$.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -166,8 +181,8 @@ $\mathrm{ch}(x+y)$ :: $\mathrm{ch}x\,\mathrm{ch}y + \mathrm{sh}x\,\mathrm{sh}y$.
 = $a^b = e^{b \ln a}$.
 
 ? Pour simplifier $\arcsin\frac{2x}{1+x^2}$, la méthode des sujets est…
-- de remplacer $x$ par 0
+- de remplacer $x$ par 0 puis de généraliser
 + de dériver puis de reconnaître une dérivée connue
-- de développer en série
+- de développer en série entière autour de 0
 = Puis on fixe la constante.
 ```

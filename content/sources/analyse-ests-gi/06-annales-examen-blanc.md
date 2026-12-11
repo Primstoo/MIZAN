@@ -64,6 +64,21 @@ Simplification :: $f(x) = 2\arctan x$ sur $[-1, 1]$ ; $\pi - 2\arctan x$ pour $x
 
 Examen 2023-2024, ex. 1 : $f(x) = \frac{e^x}{e^x + x}$ a pour point fixe $\alpha \approx 0{,}739$ dans $[\frac12, 1]$, et $f'(x) = \frac{e^x(x - 1)}{(e^x + x)^2} \le 0$ sur cet intervalle.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Refais l'examen blanc en 1 h 30, sans documents, puis compare ta rédaction aux corrigés courts.
+
+```etapes
+Lire :: repérer les quatre blocs (fonction, suite, DL, réciproque)
+Ordre :: commencer par le DL, le plus mécanique
+Enchaîner :: dans l'exercice de suite, admettre une question ratée pour faire les suivantes
+Relire :: les hypothèses des théorèmes cités
+```
+
+> [!astuce] Les sujets se ressemblent d'une année à l'autre : refais les cinq corrigés, puis l'examen blanc. Tu reconnaîtras chaque question du vrai sujet.
+
+> [!attention] Ce qui coûte des points : recalculer ce que l'énoncé donne au lieu de l'utiliser, et l'unicité justifiée par le TVI seul.
+
 ## S'exercer
 
 ```exercice Examen blanc (1 h 30)
@@ -149,9 +164,9 @@ Format des sujets :: 1 h 30, 3 ou 4 exercices, sans document.
 = Dérivée de $e^{1/x}$.
 
 ? Dans les sujets, l'unicité de α vient…
-- du TVI seul
+- du TVI seul, appliqué sur $[a, b]$
 + du TVI et de la stricte monotonie
-- du DL
+- du DL de $f$ au voisinage de α
 = Phrase type.
 
 ? $f'(x) = \frac{e^x(x-1)}{(e^x+x)^2}$ sur $[\frac12, 1]$ est…

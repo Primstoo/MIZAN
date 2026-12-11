@@ -4051,8 +4051,8 @@
    "q": "$\\frac00$ est…",
    "o": [
     "une forme indéterminée",
-    "toujours égal à 1",
-    "toujours égal à 0"
+    "égal à 1, car $\\frac aa = 1$",
+    "égal à 0, car le numérateur est nul"
    ],
    "a": 0,
    "e": "Il faut transformer l'expression."
@@ -4062,8 +4062,8 @@
    "q": "Le TAF exige que $f$ soit…",
    "o": [
     "continue sur $[a,b]$ et dérivable sur $]a,b[$",
-    "dérivable sur $\\mathbb R$",
-    "croissante"
+    "dérivable sur $[a,b]$ et nulle aux bornes",
+    "continue et croissante sur $[a,b]$"
    ],
    "a": 0,
    "e": "Hypothèses du théorème."

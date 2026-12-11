@@ -72,6 +72,21 @@ Devoir, ex. 10 : $\cos 4x = 1 - 8x^2 + \frac{32}{3}x^4 + o(x^4)$, donc $\lim_{x\
 
 Devoir, ex. 11 : $\sqrt x = 2 + \frac{x - 4}{4} - \frac{(x-4)^2}{64} + \frac{(x - 4)^3}{512} + o((x-4)^3)$ en 4.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Question type : établir un DL en 0, puis s'en servir pour une limite, la position par rapport à la tangente ou une dérivée $f^{(n)}(0)$.
+
+```etapes
+Ordre :: choisir l'ordre d'après le dénominateur ou la question
+Développer :: avec les DL usuels, en tronquant à chaque étape
+Utiliser :: limite (premier terme non nul), tangente (termes d'ordre 0 et 1), position (signe du terme suivant)
+Dérivée :: $f^{(n)}(0) = n! \times a_n$, coefficient de $x^n$
+```
+
+> [!astuce] Si le sujet donne le DL (« montrer que $f(x) = \dots + o(x^3)$ »), les questions suivantes se font à partir de cette formule, même si tu n'as pas réussi à la démontrer.
+
+> [!attention] Ce qui coûte des points : un DL tronqué trop tôt (tout s'annule et la limite reste indéterminée), et oublier le $n!$ dans $f^{(n)}(0)$.
+
 ## S'exercer
 
 ```exercice Exercices types

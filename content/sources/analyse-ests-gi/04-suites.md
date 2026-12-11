@@ -71,6 +71,21 @@ Conclure :: $|u_n - \alpha| \le \left(\frac49\right)^n|u_0 - \alpha| \to 0$, don
 
 > [!retenir] Les trois questions (a), (b), (c) sont toujours : $u_n \in I$ ; $|u_{n+1} - \alpha| \le k|u_n - \alpha|$ ; donc $u_n \to \alpha$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Exercice type : $u_{n+1} = f(u_n)$, montrer que $|u_{n+1} - \alpha| \le k|u_n - \alpha|$, puis $|u_n - \alpha| \le k^n|u_0 - \alpha|$, et conclure.
+
+```etapes
+Stabilité :: montrer par récurrence que $u_n$ reste dans $I$
+Majorer f' :: $|f'(x)| \le k < 1$ sur $I$
+IAF :: $|f(u_n) - f(\alpha)| \le k|u_n - \alpha|$, avec $f(\alpha) = \alpha$
+Itérer :: $|u_n - \alpha| \le k^n|u_0 - \alpha| \to 0$, donc $u_n \to \alpha$
+```
+
+> [!astuce] Les questions s'enchaînent : chaque résultat sert à la suivante. Même si tu bloques sur une étape, admets-la et continue, la fin de l'exercice reste notée.
+
+> [!attention] Ce qui coûte des points : oublier de montrer que $u_n$ reste dans $I$, et écrire $|u_n - \alpha| \le k^n$ sans le facteur $|u_0 - \alpha|$.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -161,7 +176,7 @@ Suite de Cauchy (réelle) :: converge.
 
 ? Pour montrer que l'équation $f(x) = x$ a une unique solution, on étudie…
 + $g(x) = f(x) - x$ (TVI + monotonie)
-- $f'(x) = 0$
-- $f(x) = 0$
+- les zéros de $f'$ (points critiques)
+- les solutions de $f(x) = 0$
 = On se ramène à $g(x) = 0$.
 ```

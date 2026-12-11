@@ -71,6 +71,21 @@ Conclure :: par le TVI et la stricte croissance, il existe un unique $\alpha \in
 
 > [!retenir] Phrase type : « $f$ est **continue** et **strictement croissante** sur $[a, b]$, $f(a) < k < f(b)$, donc il existe un **unique** $c$… ». Les trois éléments rapportent des points.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cinq sujets fournis (CC et examens 2022-2023 à 2024-2025, 1 h 30, documents interdits) suivent un schéma stable : une étude de fonction avec $f(x) = x$ et le TVI, une suite récurrente contrôlée par l'inégalité des accroissements finis, un développement limité utilisé pour une limite ou une dérivée en 0, et une fonction réciproque ou hyperbolique. Question type : montrer que $f(x) = x$ a une unique solution $\alpha$ dans un intervalle, souvent la première question de l'étude de fonction.
+
+```etapes
+Poser :: $g(x) = f(x) - x$
+Continuité :: $g$ est continue sur $[a, b]$
+Signes :: $g(a)$ et $g(b)$ de signes contraires, donc existence (TVI)
+Unicité :: $g$ strictement monotone sur $[a, b]$, donc solution unique
+```
+
+> [!astuce] Écris la phrase type : « $g$ est continue et strictement décroissante sur $[a, b]$, et $g(a)g(b) < 0$ : d'après le théorème de la bijection, l'équation $g(x) = 0$ a une unique solution $\alpha$. » Elle donne tous les points de la question.
+
+> [!attention] Ce qui coûte des points : conclure à l'unicité avec le TVI seul, et traiter $\frac00$ ou $1^\infty$ comme des valeurs.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -108,8 +123,8 @@ Gendarmes :: $|f - \ell| \le g$ et $g \to 0$ ⇒ $f \to \ell$.
 ```qcm
 ? $\frac00$ est…
 + une forme indéterminée
-- toujours égal à 1
-- toujours égal à 0
+- égal à 1, car $\frac aa = 1$
+- égal à 0, car le numérateur est nul
 = Il faut transformer l'expression.
 
 ? $\lim_{x\to+\infty}\frac{e^x}{x^5}$ vaut…
@@ -161,8 +176,8 @@ Gendarmes :: $|f - \ell| \le g$ et $g \to 0$ ⇒ $f \to \ell$.
 = Théorème des bornes atteintes.
 
 ? La forme $1^\infty$ est…
-- toujours égale à 1
+- égale à 1, car $1^n = 1$
 + indéterminée
-- toujours infinie
+- infinie, car l'exposant tend vers l'infini
 = Exemple : $(1 + \frac1x)^x \to e$.
 ```
