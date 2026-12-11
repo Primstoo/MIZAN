@@ -154,6 +154,42 @@
       "chapitre": "annales-fstbm-bcg"
     }
   ],
+  "examen": {
+    "source": "11 sujets de la FSABM, de 2016-2017 à 2023-2024 (sessions ordinaires et de rattrapage) ; le sujet 2017-2018 est en partie illisible",
+    "duree": "1 h 30 (2 h jusqu'en 2019-2020)",
+    "documents": "interdits",
+    "repartition": {
+      "Normale, Gamma, Khi-deux et loi de g(X)": 27,
+      "densité 2/a(1 - x/a), maximum et minimum": 16,
+      "couple discret des trois pièces": 15,
+      "lois discrètes usuelles (loi en p, géométrique, hypergéométrique)": 12,
+      "covariance, linéarité et indépendance": 11,
+      "uniforme et taux de hasard": 8,
+      "fonction génératrice et Poisson conditionnelle": 8,
+      "couple continu": 3
+    },
+    "types": [
+      "montrer que aX+b suit N(am+b, aσ), puis centrer-réduire",
+      "montrer que le carré d'une normale centrée réduite suit le Khi-deux à 1 degré",
+      "Γ(p)=(p-1)!, espérance et variance de la loi Gamma, loi de θX et de la somme d'exponentielles",
+      "fonction de répartition, espérance, variance et maximum de la densité 2/a(1 - x/a)",
+      "tableau des trois pièces : marges, indépendance, covariance, loi de (min, max)",
+      "covariance nulle sans indépendance, et cas des variables de Bernoulli",
+      "loi en p de type binomiale B(2,p) et transformation affine",
+      "tirages avec remise jusqu'à la carte n (loi géométrique)",
+      "P(x1 ≤ X ≤ x2) pour la loi uniforme, avec discussion complète"
+    ],
+    "pieges": [
+      "écrire V(aX+b)=aV(X) au lieu de a²V(X)",
+      "prendre le deuxième paramètre de N(m, σ) pour la variance",
+      "conclure à l'indépendance à partir d'une covariance nulle",
+      "oublier les zones hors du support dans F",
+      "oublier le mot indépendantes au moment du produit pour le maximum",
+      "ne donner que x2 - x1 pour la loi uniforme",
+      "recopier E et V de la loi Gamma sans la démonstration demandée"
+    ],
+    "calibre": false
+  },
   "chapitres": [
     "01-denombrement.md",
     "02-probas.md",

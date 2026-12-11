@@ -23,6 +23,19 @@ importance: 2
 <p>$\iint (x+y)=1$ donc $k=1$. $F(x,y)=\frac{xy(x+y)}2$ sur $[0,1]^2$. $f_X(x)=x+\frac12$, $f_Y(y)=y+\frac12$. Non indépendantes. $f_{Y\mid X=x}(y)=\dfrac{x+y}{x+\frac12}$.</p>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé en 2016-17 ratt. (6 points) : $f(x,y)=\frac{xy}2$ sur le triangle $0\le y\le x\le2$ ; fonction de répartition, marginales, indépendance, loi de $Y$ sachant $X=x$.
+
+```etapes
+Dessiner :: le domaine, pour lire les bornes des intégrales
+Marginales :: $f_X(x)=\int_0^x f\,dy$ et $f_Y(y)=\int_y^2 f\,dx$
+Indépendance :: un point où $f=0$ mais $f_Xf_Y>0$
+Conditionnelle :: $\frac{f(x,y)}{f_X(x)}$ sur $0\le y\le x$
+```
+
+> [!astuce] Si le domaine n'est pas un rectangle, la réponse est « pas indépendantes » avant tout calcul : le produit des marginales serait non nul sur un rectangle entier. Il reste à donner le point qui le prouve.
+
 ## Flashcards
 
 ```cartes
@@ -45,7 +58,8 @@ reponse: 2 ~0.001
 
 ```qcm
 ? {couplec} Un couple de densité non nulle seulement sur un triangle peut-il être indépendant ?
-- Oui
+- Oui, comme sur un rectangle
 + Non
+- Oui, si la densité y est constante
 = Le produit des marginales serait non nul sur tout un rectangle.
 ```

@@ -5,6 +5,25 @@ seance: C · Variables aléatoires continues
 importance: 5
 ---
 
+## Avant de commencer
+
+Il te faut savoir que pour des événements indépendants, $P(A_1\cap\dots\cap A_n)=P(A_1)\cdots P(A_n)$.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Trois ampoules indépendantes tiennent chacune un an avec probabilité 0,9. Probabilité que les trois tiennent ?</summary><p>$0{,}9^3=0{,}729$. Le maximum et le minimum reposent sur ce produit.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « tous » : $M_n\le x$ veut dire que tous sont $\le x$, $m_n>x$ veut dire que tous sont $>x$. Ces deux phrases donnent les deux formules.
+
+> [!piege] Écrire $P(m_n\le x)=F(x)^n$. Pour le minimum, on passe par le complémentaire.
+
+À la fin, tu sais trouver la répartition et la densité du max et du min, et leur espérance pour la loi uniforme.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : 5 examens sur 11, 3 à 8 pts</p>
 <p>$X_1,\dots,X_n$ indépendantes, de même fonction de répartition $F$ et même densité $f$. On note $M_n=\max X_i$ et $m_n=\min X_i$.</p>
@@ -23,6 +42,21 @@ $$E(M_n)=\int_0^1 x\cdot nx^{n-1}dx=\frac n{n+1},\qquad E(m_n)=\int_0^1 xn(1-x)^
 <p><b>$m_n$ et $1-M_n$ ont la même loi</b> : $P(1-M_n\le x)=P(M_n\ge1-x)=1-(1-x)^n=H(x)$. On en déduit $E(m_n)=E(1-M_n)=1-E(M_n)$.</p>
 <div class="box trap"><b>Pièges.</b> Écrire le mot « indépendantes » au moment de transformer l'intersection en produit (c'est là que sont les points). Ne pas oublier les zones $x<0$ et $x>a$.</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé en 2016-17 ratt. (8 points, uniforme : max, min et espérances) et en dernière question de la densité $\frac2a(1-\frac xa)$ (2022-23 ratt. et ses variantes).
+
+```etapes
+Traduire :: $\{M_n\le x\}=\bigcap_i\{X_i\le x\}$, écrit en toutes lettres
+Indépendance :: le mot écrit au moment du produit
+Répartition :: les trois zones, comme pour $F$
+Densité :: dériver $F^n$ en $nfF^{n-1}$, et 0 hors du support
+```
+
+> [!astuce] Pour $\mathcal U[0,1]$, retiens l'image : $n$ points jetés au hasard découpent $[0,1]$ en $n+1$ morceaux de même longueur moyenne $\frac1{n+1}$. D'où $E(m_n)=\frac1{n+1}$ et $E(M_n)=\frac n{n+1}$.
+
+> [!attention] Ce qui coûte des points : oublier le mot « indépendantes » au moment du produit, c'est là que le barème met le point.
 
 ## Flashcards
 
@@ -54,4 +88,24 @@ reponse: 0.125 ~0.001
 + $F(x)^n$
 - $nF(x)$
 = Tous les $X_i\le x$, indépendance, produit.
+```
+
+## Pour viser 18+
+
+```exercice
+? {minmax} Densité $\frac2a(1-\frac xa)$ avec $a=2$, $n=2$. Calcule $P(M_2\le1)$.
+reponse: 0.5625 ~0.001
+= $F(1)=1-\frac14=\frac34$, donc $G(1)=F(1)^2=\frac9{16}=0{,}5625$.
+? {minmax} $X_i\sim\mathcal U[0,1]$, $n=3$. Calcule $P(m_3>0{,}5)$.
+reponse: 0.125 ~0.001
+= Tous les $X_i$ dépassent 0,5 : $(1-0{,}5)^3=0{,}125$.
+? {minmax} $X_1,X_2,X_3$ indépendantes de loi $\mathcal E(1)$. Calcule $E(\min(X_1,X_2,X_3))$ à 3 décimales.
+reponse: 0.333 ~0.002
+= $P(m_3>x)=(e^{-x})^3=e^{-3x}$ : le minimum suit $\mathcal E(3)$, d'espérance $\frac13$.
+? {minmax} $X_i\sim\mathcal U[0,1]$, $n=5$. Calcule $E(M_5-m_5)$ à 3 décimales.
+reponse: 0.667 ~0.002
+= $\frac n{n+1}-\frac1{n+1}=\frac46$ (vérifié par simulation : 0,666).
+? {minmax} Densité $\frac2a(1-\frac xa)$ avec $a=3$ et $n=2$. Calcule la densité $g$ de $M_2$ en $x=1$, à 4 décimales.
+reponse: 0.4938 ~0.0005
+= $g(x)=2f(x)F(x)$ avec $f(1)=\frac49$ et $F(1)=\frac59$ : $\frac{40}{81}\approx0{,}4938$.
 ```

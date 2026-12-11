@@ -5,6 +5,25 @@ seance: C · Variables aléatoires continues
 importance: 5
 ---
 
+## Avant de commencer
+
+Il te faut savoir dériver une fonction composée : $[F(u(y))]'=u'(y)\,f(u(y))$.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que vaut la dérivée de $F(\sqrt y)$ ?</summary><p>$\frac1{2\sqrt y}f(\sqrt y)$, avec $f=F'$. C'est l'étape « dériver » de la méthode, utilisée pour $Y=X^2$ et le Khi-deux.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « on ne transforme jamais la densité directement, on passe par $F$ ». Quatre étapes, toujours les mêmes : $G(y)=P(Y\le y)$, isoler $X$, dériver, reconnaître.
+
+> [!piege] Écrire $g(y)=f(g^{-1}(y))$ en oubliant le facteur de dérivation $\frac1{|a|}$ ou $\frac1{2\sqrt y}$.
+
+À la fin, tu sais trouver la loi de $aX+b$, $|X|$, $X^2$, $\ln|X|$, et tu sais reconnaître la loi obtenue.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : Cœur des exercices Gamma et Normale (10 à 12 pts) · TD 12</p>
 <p>Presque toutes les questions « donner la loi de $Y$ » ou « montrer que $Y\sim\dots$ » se font avec <b>une seule méthode</b> :</p>
@@ -27,6 +46,21 @@ Les deux cas ensemble : $g(y)=\dfrac1{|a|}f\left(\dfrac{y-b}a\right)$.</p>
 <p>Pour $y>0$ : $G(y)=P(-\sqrt y\le U\le\sqrt y)=F(\sqrt y)-F(-\sqrt y)$, donc $g(y)=\frac1{2\sqrt y}\big(f(\sqrt y)+f(-\sqrt y)\big)$.</p>
 <div class="box prof"><b>Ce que le correcteur attend.</b> La ligne $G(y)=P(Y\le y)$ écrite explicitement, la discussion sur le signe de $a$ quand il n'est pas imposé, et la conclusion « on reconnaît la densité de … ».</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Cette méthode est le cœur des exercices Normale et Gamma (10 à 12 points) : « montrer que $aX+b\sim\mathcal N(am+b,a\sigma)$ », « loi de $\theta X$ », « loi de $2Y$ », « loi de $U^2$ ». Elle sert dans **6 sujets sur 11**.
+
+```etapes
+Écrire :: $G(y)=P(Y\le y)$, toujours en premier
+Isoler $X$ :: en disant pourquoi l'inégalité garde son sens ($a>0$, $\theta>0$)
+Dériver :: avec le facteur de la composée
+Reconnaître :: réécrire la densité sous la forme exacte de la loi annoncée, puis conclure « on reconnaît… »
+```
+
+> [!astuce] Contrôle express : intègre mentalement le résultat. Si ta densité finale n'a pas de facteur $\frac1a$ ou $\frac1{2\sqrt y}$, elle n'intègre pas à 1, donc elle est fausse.
+
+> [!attention] Ce qui coûte des points : ne pas traiter les $y$ hors du support ($G(y)=0$ pour $y\le0$ dans le cas $Y=X^2$), et sauter la ligne $G(y)=P(Y\le y)$.
 
 ## Flashcards
 
@@ -65,4 +99,27 @@ reponse: 2 ~0
 + $G(y)=P(Y\le y)$
 - $E(Y)=g(E(X))$
 = On part toujours de la fonction de répartition.
+```
+
+## Pour viser 18+
+
+```exercice
+? {transfo} $X\sim\mathcal U[0,1]$ et $Y=-\ln X$. Tu montres que $Y\sim\mathcal E(1)$. Calcule $P(Y>2)$ à 4 décimales.
+reponse: 0.1353 ~0.0005
+= $G(y)=P(-\ln X\le y)=P(X\ge e^{-y})=1-e^{-y}$ pour $y\ge0$. Donc $P(Y>2)=e^{-2}\approx0{,}1353$.
+? {transfo} $X\sim\mathcal U[0,1]$ et $Y=X^2$. Calcule $P(Y\le0{,}25)$.
+reponse: 0.5 ~0.001
+= $G(y)=P(X\le\sqrt y)=\sqrt y$ sur $[0,1]$, donc $\sqrt{0{,}25}=0{,}5$.
+? {transfo} $X$ de densité $f$ et $Y=-2X+3$. On a $g(1)=\frac12f(c)$. Que vaut $c$ ?
+reponse: 1 ~0.001
+= $g(y)=\frac1{|a|}f\left(\frac{y-b}a\right)$ avec $a=-2$, $b=3$ : $\frac{1-3}{-2}=1$.
+? {transfo} $X\sim\mathcal U[-1,1]$ et $Z=|X|$. Calcule $E(Z)$.
+reponse: 0.5 ~0.001
+= $h(z)=f(z)+f(-z)=\frac12+\frac12=1$ sur $[0,1]$ : $Z\sim\mathcal U[0,1]$ et $E(Z)=\frac12$.
+? {transfo} $X\sim\mathcal E(2)$ et $Y=3X$. $Y$ suit une loi exponentielle de paramètre $\lambda$. Que vaut $\lambda$ (3 décimales) ?
+reponse: 0.667 ~0.002
+= $G(y)=F\left(\frac y3\right)=1-e^{-2y/3}$ : $\lambda=\frac23$. Multiplier par 3 divise le paramètre par 3.
+? {transfo} $U\sim\mathcal N(0,1)$ et $Y=U^2$. Calcule la densité de $Y$ en $y=1$, à 4 décimales.
+reponse: 0.242 ~0.001
+= $g(y)=\frac{\varphi(\sqrt y)}{\sqrt y}=\frac{e^{-y/2}}{\sqrt{2\pi y}}$, donc $g(1)=\frac{e^{-1/2}}{\sqrt{2\pi}}\approx0{,}2420$.
 ```

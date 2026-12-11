@@ -5,6 +5,25 @@ seance: B · Variables aléatoires discrètes
 importance: 4
 ---
 
+## Avant de commencer
+
+Il te faut savoir calculer une somme finie et développer $(a+b)^2$.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que vaut $(1-p)^2+2p(1-p)+p^2$ ?</summary><p>$\big((1-p)+p\big)^2=1^2=1$ : c'est l'identité remarquable, et c'est exactement la vérification « la somme vaut 1 » de l'exercice d'examen.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « tableau » : une ligne pour les valeurs $x_i$, une pour les $p_i$, une pour $x_ip_i$, une pour $x_i^2p_i$. Les sommes des deux dernières lignes te donnent $E(X)$ et $E(X^2)$ sans rien oublier.
+
+> [!piege] Écrire $V(aX+b)=aV(X)+b$. La constante disparaît et $a$ passe au carré : $V(-3X+1)=9V(X)$.
+
+À la fin, tu sais vérifier qu'une suite est une loi, calculer $E$, $V$ et l'effet d'une transformation affine, en moins de 10 minutes.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : Examens 2020-21 ord., 2022-23 ratt. (4 pts)</p>
 <p>Une <b>variable aléatoire discrète</b> $X$ associe un nombre à chaque résultat ; elle prend des valeurs $x_1,x_2,\dots$ en nombre fini ou dénombrable. Sa <b>loi</b> est la liste des couples $(x_i,\,p_i)$ avec $p_i=P(X=x_i)$.</p>
@@ -24,6 +43,21 @@ $$E(aX+b)=aE(X)+b\qquad V(aX+b)=a^2\,V(X)\qquad \sigma(X)=\sqrt{V(X)}$$
 <div class="box prof"><b>Remarque qui rapporte.</b> Cette loi est la binomiale $\mathcal B(2,p)$ : on retrouve $E=np=2p$ et $V=np(1-p)$. Le dire en une ligne montre que tu as compris.</div>
 <div class="box trap"><b>Pièges.</b> $V(-3X+1)=9V(X)$, jamais $-3V(X)$ ; la constante $+1$ disparaît dans la variance. Et $V(X)=E(X^2)-E(X)^2$, pas $E(X)^2-E(X^2)$.</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé 2 fois sur 11 sujets (2020-21 ord., 2022-23 ratt.), toujours en **exercice 1, sur 4 points**, avec la même loi $(1-p)^2,\ 2p(1-p),\ p^2$. C'est le cadeau du sujet : à faire en premier, en 10 minutes.
+
+```etapes
+Loi :: écrire les deux conditions (positivité et somme égale à 1), chacune avec sa justification
+Espérance :: poser le calcul $\sum x_ip_i$ en entier, puis simplifier
+Variance :: König $E(X^2)-E(X)^2$, avec $E(X^2)$ calculé à part
+Transformée :: $E(aX+b)=aE(X)+b$ et $V(aX+b)=a^2V(X)$, formules citées avant de remplacer
+```
+
+> [!astuce] Reconnaître $\mathcal B(2,p)$ te donne un contrôle gratuit : $E=2p$ et $V=2p(1-p)$. Si ton calcul ne donne pas ça, l'erreur est dans ton tableau.
+
+> [!attention] Ce qui coûte des points : oublier la positivité (on ne vérifie que la somme), et le signe de $a$ gardé dans la variance.
 
 ## Flashcards
 
@@ -63,4 +97,21 @@ reponse: 0.6 ~0.001
 - $E(X)$ existe
 - que $F$ est continue
 = Positivité (donc $\le1$) et somme égale à 1.
+```
+
+## Pour viser 18+
+
+```exercice
+? {vad} $P(X=k)=c\,k$ pour $k\in\{1,2,3,4\}$. Quelle valeur de $c$ fait de cette suite une loi ?
+reponse: 0.1 ~0.001
+= $c(1+2+3+4)=10c=1$ donc $c=\frac1{10}$, et chaque $p_k=\frac k{10}\ge0$.
+? {vad} Même loi ($c=\frac1{10}$). Calcule $E(X)$.
+reponse: 3 ~0.001
+= $E(X)=\frac{1^2+2^2+3^2+4^2}{10}=\frac{30}{10}=3$.
+? {vad} Même loi. Calcule $V(-2X+5)$.
+reponse: 4 ~0.001
+= $E(X^2)=\frac{1+8+27+64}{10}=10$, $V(X)=10-9=1$, puis $V(-2X+5)=(-2)^2\times1=4$.
+? {vad} Loi $(1-p)^2,\ 2p(1-p),\ p^2$ : pour quelle valeur de $p$ a-t-on $E(X)=0{,}8$ ?
+reponse: 0.4 ~0.001
+= $E(X)=2p=0{,}8$ donc $p=0{,}4$.
 ```

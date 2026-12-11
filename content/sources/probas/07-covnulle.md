@@ -5,6 +5,25 @@ seance: B · Variables aléatoires discrètes
 importance: 4
 ---
 
+## Avant de commencer
+
+Il te faut savoir calculer une covariance sur un tableau et savoir qu'une intégrale d'une fonction impaire sur un intervalle symétrique est nulle.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que vaut $\int_{-1}^{1}x^3\,dx$, et pourquoi sans calcul ?</summary><p>0, car $x\mapsto x^3$ est impaire et l'intervalle est symétrique. C'est l'argument qui montre $E(Z^3)=0$ pour $Z\sim\mathcal N(0,1)$.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « sens de la flèche » : indépendance ⇒ covariance nulle, toujours. Covariance nulle ⇒ indépendance, seulement pour deux Bernoulli. Avant chaque question, demande-toi dans quel sens on te fait aller.
+
+> [!piege] Conclure à l'indépendance parce que $\text{Cov}=0$. Le contre-exemple $Z$ et $Z^2$ est fait pour te piéger.
+
+À la fin, tu sais prouver le sens direct, donner le contre-exemple et traiter le cas Bernoulli, comme dans les sujets de rattrapage.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : Examens 2020-21 ratt., 2021-22 ratt. (5 à 8 pts)</p>
 $$\text{Cov}(X,Y)=E\big[(X-E X)(Y-E Y)\big]=E(XY)-E(X)E(Y)$$
@@ -30,6 +49,21 @@ $$E(XY)=\iint xy\,f_X(x)f_Y(y)\,dx\,dy=\int x f_X(x)dx\int yf_Y(y)dy=E(X)E(Y),$$
 $P(1,0)=p_1-p_1p_2=p_1(1-p_2)$ ; $P(0,1)=p_2-p_1p_2=(1-p_1)p_2$ ; $P(0,0)=1-p_1-p_2+p_1p_2=(1-p_1)(1-p_2)$. Les 4 cases sont des produits : $X$ et $Y$ sont indépendantes.</li></ol>
 <div class="box prof">Le prof a aussi donné en TD un tableau ($X\in\{0,1\}$, $Y\in\{0,1,2\}$, cases 1/20, 1/4, 0 / 17/60, 1/4, 1/6) où $\text{Cov}=0$ mais $P(X=0,Y=2)=0\neq\frac3{10}\cdot\frac16$ : non indépendantes. Même message.</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé en 2020-21 ratt. (5 points, Bernoulli) et en 2021-22 ratt. (8 points, les trois parties). C'est un exercice de **démonstration** : la rédaction compte plus que les calculs.
+
+```etapes
+Sens direct :: CNS d'indépendance $f(x,y)=f_X(x)f_Y(y)$, séparer l'intégrale double, conclure $\text{Cov}=0$
+Contre-exemple :: $Z\sim\mathcal N(0,1)$, $T=Z^2$, $E(Z^3)=0$ par imparité (dire que l'intégrale converge)
+Cas Bernoulli :: $E(XY)=P(X=1,Y=1)$, puis déduire les quatre cases à partir de $\text{Cov}=0$
+Conclusion :: une phrase qui dit ce qui a été montré, dans quel sens
+```
+
+> [!astuce] Pour réfuter une indépendance, cherche une case nulle du tableau dont les marges ne sont pas nulles : $0\ne P(X=i)P(Y=j)$ se voit tout de suite.
+
+> [!attention] Ce qui coûte des points : dans le cas Bernoulli, ne vérifier que la case $(1,1)$. Il faut écrire les quatre cases comme des produits.
 
 ## Flashcards
 
@@ -58,7 +92,25 @@ reponse: 0.1 ~0.001
 
 ```qcm
 ? {covnulle} $\text{Cov}(X,Y)=0$. Peut-on conclure que $X$ et $Y$ sont indépendantes ?
-- Oui
-+ Non en général ; oui si ce sont deux Bernoulli
+- Oui, c'est la définition de l'indépendance
++ Non en général ; oui pour deux Bernoulli
+- Oui, si les deux variables sont continues
 = Contre-exemple $Z$ et $Z^2$. Exception : variables de Bernoulli.
+```
+
+## Pour viser 18+
+
+```exercice
+? {covnulle} Tableau du TD : $P(0,0)=\frac1{20}$, $P(0,1)=\frac14$, $P(0,2)=0$, $P(1,0)=\frac{17}{60}$, $P(1,1)=\frac14$, $P(1,2)=\frac16$. Calcule $P(X=0)\,P(Y=2)$.
+reponse: 0.05 ~0.001
+= $P(X=0)=\frac1{20}+\frac14=\frac3{10}$ et $P(Y=2)=\frac16$, produit $\frac1{20}=0{,}05$. Or $P(X=0,Y=2)=0$ : pas indépendantes, alors que $\text{Cov}=0$ ($E(XY)=\frac7{12}=E(X)E(Y)=\frac7{10}\cdot\frac56$).
+? {covnulle} $X$, $Y$ de Bernoulli avec $p_1=P(X=1)=0{,}5$, $p_2=P(Y=1)=0{,}4$ et $P(X=1,Y=1)=0{,}3$. Calcule $\text{Cov}(X,Y)$.
+reponse: 0.1 ~0.001
+= $E(XY)=P(X=1,Y=1)=0{,}3$, donc $\text{Cov}=0{,}3-0{,}5\times0{,}4=0{,}1$.
+? {covnulle} Tableau Bernoulli du cours avec $p_1=0{,}5$, $p_2=0{,}4$ : quelle valeur de $p=P(X=0,Y=0)$ rend $X$ et $Y$ indépendantes ?
+reponse: 0.3 ~0.001
+= $\text{Cov}=p_1+p_2+p-1-p_1p_2=p-0{,}3$. Pour deux Bernoulli, $\text{Cov}=0$ équivaut à l'indépendance : $p=0{,}3=(1-p_1)(1-p_2)$.
+? {covnulle} $Z\sim\mathcal N(0,1)$ (on admet $E(Z^4)=3$). Calcule $\text{Cov}(Z,Z^3)$.
+reponse: 3 ~0.001
+= $\text{Cov}(Z,Z^3)=E(Z^4)-E(Z)E(Z^3)=3-0=3$. Ici la dépendance se voit sur la covariance ; avec $Z^2$ elle se cache.
 ```

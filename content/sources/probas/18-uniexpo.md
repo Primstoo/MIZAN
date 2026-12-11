@@ -20,6 +20,19 @@ importance: 3
 <li>$f(x)=\alpha\lambda x^{\alpha-1}e^{-\lambda x^\alpha}$ (loi de Weibull) : $F(x)=1-e^{-\lambda x^\alpha}$, donc $g(x)=\alpha\lambda x^{\alpha-1}$.</li></ol>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'uniforme sert de question courte (2019-20, 2022-23 : $P(x_1\le X\le x_2)$ avec discussion). Le taux de hasard est tombé en 2016-17 ord. (7 points) : montrer $F(x)=1-e^{-G(x)}$, puis calculer le taux pour l'exponentielle et pour la loi de Weibull.
+
+```etapes
+Taux de hasard :: $g(x)=\frac{f(x)}{1-F(x)}=-\frac d{dx}\ln(1-F(x))$
+Intégrer :: $G(x)=-\ln(1-F(x))$ car $F(0)=0$, donc $F=1-e^{-G}$
+Exponentielle :: $g(x)=\lambda$, taux constant
+Weibull :: $F(x)=1-e^{-\lambda x^\alpha}$, donc $g(x)=\alpha\lambda x^{\alpha-1}$
+```
+
+> [!astuce] « Sans mémoire » se démontre en une ligne : $P(X>s+t\mid X>s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}$. C'est la traduction du taux constant.
+
 ## Flashcards
 
 ```cartes

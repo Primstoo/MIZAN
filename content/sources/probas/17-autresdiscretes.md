@@ -27,6 +27,19 @@ $$P(X=k)=\frac{C_{N_A}^k\,C_{N-N_A}^{n-k}}{C_N^n},\qquad \max\{0,\,n-(N-N_A)\}\l
 <div class="box trap">Le poly dit que les indicatrices $X_i$ de l'hypergéométrique sont « indépendantes » : c'est inexact (sans remise, elles sont dépendantes). Le calcul de $E(X)$ reste juste, car la linéarité de l'espérance n'a pas besoin d'indépendance. Ne recopie pas cette phrase.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé en 2020-21 ord. (8 points) : loi hypergéométrique du nombre de garçons choisis, valeurs extrêmes $m$ et $M$, $P(X=k)$, puis les différences entre binomiale, binomiale négative, géométrique et hypergéométrique.
+
+```etapes
+Reconnaître :: tirage sans remise dans une population à deux catégories
+Bornes :: $M=\min(n,N_1)$ et $m=\max(0,\,n-N+N_1)$, chacune justifiée par une phrase
+Loi :: $P(X=k)=\frac{C_{N_1}^k\,C_{N-N_1}^{n-k}}{C_N^n}$
+Différences :: ce qui est fixé et ce qui est compté (succès ou épreuves), avec ou sans remise
+```
+
+> [!astuce] Une phrase par loi suffit pour la question des différences : « binomiale : on compte les succès en $n$ épreuves fixées » ; « binomiale négative : on compte les épreuves pour $r$ succès » ; « géométrique : cas $r=1$ » ; « hypergéométrique : comme la binomiale mais sans remise ».
+
 ## Flashcards
 
 ```cartes

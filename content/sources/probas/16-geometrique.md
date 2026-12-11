@@ -21,6 +21,19 @@ $$P(X=k)=p\,(1-p)^{k-1},\ k\in\mathbb N^*,\qquad E(X)=\frac1p,\qquad V(X)=\frac{
 <div class="box prof">Si tu préfères la somme : $P(X>50)=\sum_{k\ge51}p(1-p)^{k-1}=p(1-p)^{50}\cdot\frac1{1-(1-p)}=(1-p)^{50}$. C'est la démarche du poly ; montre-la pour avoir tous les points.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les cartes tirées avec remise jusqu'à la carte $n$ : 2021-22 ratt. et 2022-23 ord. (5 points). Loi géométrique $\mathcal G(\frac1n)$, puis $P(X\le50)$ avec $n=100$.
+
+```etapes
+Justifier :: tirages indépendants (remise) et même probabilité $\frac1n$
+Loi :: $k-1$ échecs puis un succès, $P(X=k)=(1-\frac1n)^{k-1}\frac1n$
+Probabilité cumulée :: passer par le complémentaire $P(X>50)=(1-\frac1n)^{50}$
+Application :: $1-0{,}99^{50}\approx0{,}395$
+```
+
+> [!astuce] $P(X>k)=(1-p)^k$ se lit directement : « les $k$ premiers tirages sont ratés ». Tu évites une somme de 50 termes.
+
 ## Flashcards
 
 ```cartes
@@ -47,7 +60,7 @@ reponse: 0.125 ~0.001
 ```qcm
 ? {geometrique} Les tirages des cartes se font avec remise. Pourquoi est-ce indispensable pour la loi géométrique ?
 + Pour que $p$ reste constant et les épreuves indépendantes
-- Pour que $X$ soit fini
-- Ce n'est pas indispensable
+- Pour que $X$ prenne un nombre fini de valeurs
+- Ce n'est pas indispensable, la loi reste la même
 = Sans remise, la probabilité changerait à chaque tirage.
 ```

@@ -200,19 +200,19 @@
    "n": "couple",
    "q": "Pour montrer que $X$ et $Y$ ne sont pas indépendantes, il faut…",
    "o": [
-    "vérifier toutes les cases",
+    "vérifier que $p_{ij}=p_{i\\bullet}p_{\\bullet j}$ dans toutes les cases",
     "trouver une seule case où $p_{ij}\\neq p_{i\\bullet}p_{\\bullet j}$",
-    "montrer que $\\text{Cov}\\neq0$ uniquement"
+    "montrer que les lois marginales de $X$ et $Y$ sont différentes"
    ],
    "a": 1,
-   "e": "Un seul contre-exemple suffit (et $\\text{Cov}\\neq0$ marche aussi, mais un contre-exemple est plus rapide)."
+   "e": "Un seul contre-exemple suffit. Des marges différentes ne prouvent rien ; $\\text{Cov}\\neq0$ suffirait aussi, mais le contre-exemple est plus rapide."
   },
   {
    "n": "densite",
    "q": "Pour une v.a continue, $P(X=2)$ vaut…",
    "o": [
     "$f(2)$",
-    "$F(2)$",
+    "$P(X\\le2)$",
     "0"
    ],
    "a": 2,

@@ -5,6 +5,25 @@ seance: C · Variables aléatoires continues
 importance: 5
 ---
 
+## Avant de commencer
+
+Il te faut savoir intégrer un polynôme et connaître la formule de König $V(X)=E(X^2)-E(X)^2$.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Que vaut $\int_0^a\left(x-\frac{x^2}a\right)dx$ ?</summary><p>$\frac{a^2}2-\frac{a^3}{3a}=\frac{a^2}2-\frac{a^2}3=\frac{a^2}6$. Multiplié par $\frac2a$, cela donne $E(X)=\frac a3$ pour la densité phare.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « même formule qu'en discret, avec $\int$ à la place de $\sum$ et $f(x)dx$ à la place de $p_i$ ». Rien de nouveau à apprendre, seulement à intégrer proprement.
+
+> [!piege] Intégrer $x f(x)$ sans développer d'abord. Développe, puis intègre terme à terme.
+
+À la fin, tu sais calculer $E$ et $V$ d'une densité donnée et tu as en tête les résultats de la densité $\frac2a(1-\frac xa)$.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : 4 examens sur 11 (densité $\frac2a(1-\frac xa)$), 5 à 8 pts</p>
 $$E(X)=\int_{-\infty}^{+\infty}x f(x)\,dx\qquad E(g(X))=\int g(x)f(x)\,dx\qquad V(X)=E(X^2)-E(X)^2$$
@@ -19,6 +38,21 @@ $$E(X^2)=\int_0^a\frac2a\left(x^2-\frac{x^3}a\right)dx=\frac2a\left(\frac{a^3}3-
 <p>La question 3 (le maximum $M_n$) est traitée dans la notion « Min et max ».</p>
 <div class="box trap"><b>Piège de calcul.</b> Développe d'abord $x\cdot\frac2a(1-\frac xa)=\frac2a(x-\frac{x^2}a)$, puis intègre terme à terme. Vérifie toujours que $F(a)=1$ : si ce n'est pas le cas, l'erreur est dans l'intégrale.</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] La densité $f(x)=\frac2a\left(1-\frac xa\right)$ sur $[0,a]$ est tombée **4 fois sur 11** (2016-17 ord., 2017-18, 2020-21 ratt., 2022-23 ratt.), pour 5 à 8 points : répartition, espérance, variance, puis le maximum de $n$ copies.
+
+```etapes
+Répartition :: trois zones et le contrôle $F(a)=1$
+Espérance :: $\int_0^a xf(x)dx$ développé, résultat $\frac a3$
+Variance :: $E(X^2)=\frac{a^2}6$ calculé à part, puis $V=\frac{a^2}{18}$
+Maximum :: $G=F^n$ en citant l'indépendance (notion « Min et max »)
+```
+
+> [!astuce] Contrôle de vraisemblance : la densité décroît de $\frac2a$ à 0, la masse est donc à gauche et $E(X)$ doit être plus petit que $\frac a2$. $\frac a3$ passe le test.
+
+> [!attention] Ce qui coûte des points : donner $E$ et $V$ sans les intégrales (l'énoncé dit souvent « montrer que »), et oublier de vérifier que $f$ est une densité quand c'est demandé.
 
 ## Flashcards
 
@@ -49,4 +83,27 @@ reponse: 0.75 ~0.001
 - $E(X)^2-E(X^2)$
 - $\int x^2f-\int xf$
 = Formule de König.
+```
+
+## Pour viser 18+
+
+```exercice
+? {momentsc} Densité $\frac2a(1-\frac xa)$ avec $a=6$. Calcule l'écart-type $\sigma(X)$ à 3 décimales.
+reponse: 1.414 ~0.002
+= $V=\frac{a^2}{18}=2$, donc $\sigma=\sqrt2\approx1{,}414$.
+? {momentsc} Même densité, $a=3$. Calcule $P(X\le E(X))$ à 3 décimales.
+reponse: 0.556 ~0.002
+= $E(X)=1$ et $F(1)=\frac23-\frac19=\frac59\approx0{,}556$ : plus de la moitié de la masse est sous la moyenne.
+? {momentsc} $f(x)=2x$ sur $[0,1]$. Calcule $V(X)$ à 4 décimales.
+reponse: 0.0556 ~0.0005
+= $E(X)=\int_0^12x^2dx=\frac23$, $E(X^2)=\int_0^12x^3dx=\frac12$, $V=\frac12-\frac49=\frac1{18}$.
+? {momentsc} $X\sim\mathcal U[2,8]$. Calcule $V(X)$.
+reponse: 3 ~0.001
+= $V=\frac{(b-a)^2}{12}=\frac{36}{12}=3$.
+? {momentsc} $f(x)=\frac34(1-x^2)$ sur $[-1,1]$. Calcule $V(X)$.
+reponse: 0.2 ~0.001
+= $E(X)=0$ par symétrie, $E(X^2)=\frac34\left(\frac23-\frac25\right)=\frac15$.
+? {momentsc} $f(x)=2x$ sur $[0,1]$. Calcule $E\left(\frac1X\right)$.
+reponse: 2 ~0.001
+= Formule de transfert : $\int_0^1\frac1x\cdot2x\,dx=\int_0^12\,dx=2$.
 ```

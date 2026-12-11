@@ -5,6 +5,25 @@ seance: B · Variables aléatoires discrètes
 importance: 5
 ---
 
+## Avant de commencer
+
+Il te faut savoir lister les issues d'une expérience simple et calculer $E(X)$ pour une loi discrète.
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> On lance deux pièces. Combien d'issues équiprobables, et quelle probabilité pour chacune ?</summary><p>4 issues (FF, FP, PF, PP), chacune de probabilité $\frac14$. Avec trois pièces, 8 issues de probabilité $\frac18$.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « une case = un événement ». Le tableau est le résumé de tout l'exercice : une fois qu'il est juste et qu'il somme à 1, marges, indépendance, covariance et loi de la somme se lisent dessus.
+
+> [!piege] Oublier que la pièce du milieu compte à la fois dans $X$ et dans $Y$. C'est elle qui crée la dépendance.
+
+À la fin, tu sais faire l'exercice des trois pièces en entier, en 20 minutes, avec la rédaction attendue.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : 5 examens sur 11 (les « trois pièces »), 4 à 8 pts</p>
 <p>C'est l'exercice le plus répété du module. Méthode en 6 étapes, toujours la même.</p>
@@ -40,6 +59,22 @@ $$\text{Cov}(X,Y)=E(XY)-E(X)E(Y)=\tfrac34-1=-\tfrac14.$$
 <p>$P(X+Y=k)=\sum_{i}P(X=i,\,Y=k-i)$ : on additionne les cases d'une même « anti-diagonale ».</p>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'exercice le plus répété : **5 sujets sur 11** (2016-17 ratt., 2019-20, 2020-21 ratt., 2021-22, 2023-24), entre 4 et 8 points. Les questions sont toujours dans cet ordre : tableau, marges, indépendance, covariance, parfois loi de (min, max) ou de $X+Y$.
+
+```etapes
+Lister les 8 issues :: une ligne par issue avec la valeur de $X$ et de $Y$ (le correcteur veut voir d'où viennent les cases)
+Remplir le tableau :: avec les marges, et vérifier que le total vaut 1
+Indépendance :: un seul contre-exemple, écrit avec les nombres
+Covariance :: $E(X)$, $E(Y)$, $E(XY)$ séparément, puis $E(XY)-E(X)E(Y)$
+Question bonus :: (min, max) ou $X+Y$, en regroupant les cases du tableau
+```
+
+> [!astuce] Contrôle en 10 secondes : $X$ et $Y$ ont la même loi $\mathcal B(2,\frac12)$, donc $E=1$ et $V=\frac12$. Et une covariance négative est logique : la pièce du milieu en face augmente $X$ et diminue $Y$.
+
+> [!attention] Ce qui coûte des points : conclure « indépendantes » parce que les marges sont égales, et écrire $E(XY)=E(X)E(Y)$ sans avoir prouvé l'indépendance.
+
 ## Flashcards
 
 ```cartes
@@ -74,8 +109,28 @@ reponse: 0.5 ~0.001
 
 ```qcm
 ? {couple} Pour montrer que $X$ et $Y$ ne sont pas indépendantes, il faut…
-- vérifier toutes les cases
+- vérifier que $p_{ij}=p_{i\bullet}p_{\bullet j}$ dans toutes les cases
 + trouver une seule case où $p_{ij}\neq p_{i\bullet}p_{\bullet j}$
-- montrer que $\text{Cov}\neq0$ uniquement
-= Un seul contre-exemple suffit (et $\text{Cov}\neq0$ marche aussi, mais un contre-exemple est plus rapide).
+- montrer que les lois marginales de $X$ et $Y$ sont différentes
+= Un seul contre-exemple suffit. Des marges différentes ne prouvent rien ; $\text{Cov}\neq0$ suffirait aussi, mais le contre-exemple est plus rapide.
+```
+
+## Pour viser 18+
+
+```exercice
+? {couple} Trois pièces ($X$ faces sur les pièces 1-2, $Y$ piles sur les pièces 2-3). Calcule $P(X+Y=2)$.
+reponse: 0.5 ~0.001
+= Anti-diagonale $i+j=2$ : $P(0,2)+P(1,1)+P(2,0)=\frac18+\frac28+\frac18=\frac12$.
+? {couple} Même expérience. Calcule $P(X=Y)$.
+reponse: 0.25 ~0.001
+= Diagonale : $P(0,0)+P(1,1)+P(2,2)=0+\frac28+0=\frac14$.
+? {couple} Même expérience. Calcule $V(X+Y)$.
+reponse: 0.5 ~0.001
+= $V(X+Y)=V(X)+V(Y)+2\text{Cov}(X,Y)=\frac12+\frac12-\frac12=\frac12$. Sans le terme de covariance, tu trouverais 1 : c'est l'erreur classique.
+? {couple} Même expérience. Calcule le coefficient de corrélation $\rho=\frac{\text{Cov}(X,Y)}{\sigma_X\sigma_Y}$.
+reponse: -0.5 ~0.001
+= $\rho=\frac{-1/4}{\sqrt{1/2}\sqrt{1/2}}=-\frac12$.
+? {couple} Même expérience. Calcule $P(X=1\mid Y=1)$.
+reponse: 0.5 ~0.001
+= $\frac{P(X=1,Y=1)}{P(Y=1)}=\frac{2/8}{4/8}=\frac12$.
 ```

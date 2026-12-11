@@ -5,6 +5,25 @@ seance: E · Lois usuelles continues
 importance: 5
 ---
 
+## Avant de commencer
+
+Il te faut savoir lire la table de $\Phi$ et appliquer la méthode de la fonction de répartition (notion « Loi de $Y=g(X)$ »).
+
+```html
+<details class="prereq"><summary><b>Vérifie ton prérequis.</b> Avec $\Phi(1)=0{,}8413$, que vaut $\Phi(-1)$ ?</summary><p>$1-0{,}8413=0{,}1587$, par symétrie de la courbe en cloche.</p></details>
+```
+
+## Comment aborder ce chapitre
+
+> [!astuce] Pense « tout se ramène à $U\sim\mathcal N(0,1)$ » : centre, réduis, lis la table. Et rappelle-toi que dans ce cours le deuxième paramètre est l'écart-type.
+
+> [!piege] Écrire $\mathcal N(am+b,\,a^2\sigma)$ : avec la notation du cours, c'est $a\sigma$.
+
+À la fin, tu sais démontrer la loi de $aX+b$, centrer-réduire, utiliser la table et résoudre un problème inverse.
+
+## Le cours
+
+
 ```html
 <p class="small muted">Source : 5 examens sur 11, souvent 10 à 12 pts</p>
 <p>$X\sim\mathcal N(m,\sigma)$ (attention : dans ce cours, le 2<sup>e</sup> paramètre est l'<b>écart-type</b> $\sigma$, pas la variance) :</p>
@@ -29,6 +48,21 @@ $$P(X\le x)=\Phi\left(\frac{x-m}\sigma\right).$$</p>
 <p>Soustraction : $\frac{10}\sigma=2{,}5$, donc $\sigma=4$, $m=8$. Puis $P\big((X-8)^2<a\big)=P\left(|U|<\frac{\sqrt a}4\right)=2\Phi\left(\frac{\sqrt a}4\right)-1=0{,}95$ ⇒ $\Phi\left(\frac{\sqrt a}4\right)=0{,}975$ ⇒ $\frac{\sqrt a}4=1{,}96$ ⇒ $a=7{,}84^2\approx61{,}47$.</p>
 <div class="box trap"><b>Erreur dans le corrigé du TD 15</b> (« exercices_proba », page 19). Avec $P(X<3)=0{,}1587$ et $P(X>12)=0{,}0228$, il faut $\frac{3-m}\sigma=-1$ et $\frac{12-m}\sigma=2$, donc $\sigma=3$ et $m=6$, puis $P(1<X<10)=\Phi(1{,}33)-\Phi(-1{,}67)\approx0{,}9082+0{,}9525-1=0{,}861$. Le corrigé trouve $m=1{,}9$, $\sigma=5{,}05$ et $0{,}51$ : c'est faux (il a lu la table à l'envers). Vérifié par calcul.</div>
 ```
+
+## Ce qui tombe à l'examen
+
+> [!prof] Tombée dans **4 sujets sur 11** : la table et le problème inverse en 2016-17 ord. (5 points), les questions a, b, c en 2019-20, 2021-22 et 2022-23 ratt., chaque fois en exercice 1 enchaîné avec le Khi-deux (10 à 12 points).
+
+```etapes
+a) $aX+b$ :: méthode de la répartition, puis faire apparaître $(y-(am+b))^2$ et $(a\sigma)^2$
+b) $\frac{X-m}\sigma$ :: cas particulier de a) avec $a=\frac1\sigma$, $b=-\frac m\sigma$
+c) $\sigma Z+m$ :: cas particulier de a) appliqué à $\mathcal N(0,1)$
+Table :: centrer-réduire, puis $\Phi(-x)=1-\Phi(x)$ si besoin
+```
+
+> [!astuce] Les questions b et c se font en deux lignes chacune si a est bien rédigée : écris « d'après a) avec $a=\dots$, $b=\dots$ ». C'est ce que le correcteur attend, pas un nouveau calcul.
+
+> [!attention] Ce qui coûte des points : laisser l'exposant sous la forme $\frac{(\frac{y-b}a-m)^2}{2\sigma^2}$ sans le transformer ; le point est dans la mise en forme qui fait apparaître les nouveaux paramètres.
 
 ## Flashcards
 
@@ -65,4 +99,24 @@ reponse: 0.86 ~0.006
 + $\mathcal N(3m-2,\,3\sigma)$
 - $\mathcal N(3m,\,3\sigma)$
 = $\mathcal N(am+b,\,a\sigma)$ avec le 2e paramètre = écart-type.
+```
+
+## Pour viser 18+
+
+```exercice
+? {normale} $X\sim\mathcal N(8,4)$. Calcule $P(4<X<12)$ avec la table ($\Phi(1)=0{,}8413$).
+reponse: 0.6826 ~0.001
+= $P(-1<U<1)=2\Phi(1)-1=0{,}6826$.
+? {normale} TD 15 : $P(X<3)=0{,}1587$ et $P(X>12)=0{,}0228$. Valeur de $m$ ?
+reponse: 6 ~0.001
+= $\frac{3-m}\sigma=-1$ et $\frac{12-m}\sigma=2$, donc $\frac9\sigma=3$, $\sigma=3$ et $m=6$.
+? {normale} $X\sim\mathcal N(8,4)$. Trouve $a$ tel que $P\big((X-8)^2<a\big)=0{,}95$ (2 décimales, $\Phi(1{,}96)=0{,}975$).
+reponse: 61.47 ~0.05
+= $P\left(|U|<\frac{\sqrt a}4\right)=2\Phi\left(\frac{\sqrt a}4\right)-1=0{,}95$, donc $\frac{\sqrt a}4=1{,}96$ et $a=7{,}84^2\approx61{,}47$.
+? {normale} $X\sim\mathcal N(1,2)$ et $Y=3X-2$. Calcule $V(Y)$.
+reponse: 36 ~0.001
+= $Y\sim\mathcal N(1,6)$ : l'écart-type est $3\times2=6$, la variance $36$.
+? {normale} $X\sim\mathcal N(50,10)$. Valeur $x$ telle que $P(X\le x)=0{,}975$ ?
+reponse: 69.6 ~0.05
+= $\frac{x-50}{10}=1{,}96$, donc $x=69{,}6$.
 ```

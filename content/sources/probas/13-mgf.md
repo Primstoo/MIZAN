@@ -22,6 +22,21 @@ $$M_X(t)=\frac1{\sqrt{2\pi}}\int e^{-\frac{(x-t)^2}2}e^{\frac{t^2}2}dx=e^{t^2/2}
 <div class="box trap"><b>Pièges.</b> Tes notes manuscrites écrivent $\frac{-\theta}{t-\theta}$ : c'est juste, c'est la même chose que $\frac\theta{\theta-t}$. Le piège est d'oublier la condition $t<\theta$ (l'intégrale diverge si $t\ge\theta$) et le cas $t=0$ pour l'uniforme (on ne peut pas diviser par $t$).</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Tombée en 2017-18 et en 2020-21 ord. (8 points) avec la même question : calculer $M_X(t)=E(e^{tX})$ pour $\mathcal U[a,b]$, $\mathcal E(\theta)$ et $\mathcal N(0,1)$.
+
+```etapes
+Définir :: $M_X(t)=\int e^{tx}f(x)\,dx$, écrit avant tout calcul
+Uniforme :: $\frac{e^{bt}-e^{at}}{t(b-a)}$ pour $t\ne0$, et $M_X(0)=1$ à part
+Exponentielle :: $\frac\theta{\theta-t}$ avec la condition $t<\theta$ (sinon l'intégrale diverge)
+Normale :: forme canonique $tx-\frac{x^2}2=-\frac{(x-t)^2}2+\frac{t^2}2$, puis $e^{t^2/2}$
+```
+
+> [!astuce] Les trois résultats se contrôlent en 5 secondes : $M_X(0)$ doit valoir 1 et $M_X'(0)$ doit redonner l'espérance ($\frac{a+b}2$, $\frac1\theta$, 0).
+
+> [!attention] Ce qui coûte des points : oublier le cas $t=0$ pour l'uniforme et la condition $t<\theta$ pour l'exponentielle. Le barème donne un point à chacun.
+
 ## Flashcards
 
 ```cartes

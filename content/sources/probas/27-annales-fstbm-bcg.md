@@ -143,8 +143,8 @@ reponse: 37.48
 = F est une primitive de f.
 
 ? Si $\int f = 5{,}17$ sur une partie du domaine, alors :
-- on divise par 5,17 et c'est fini
+- on divise f par 5,17 et on obtient la densité cherchée
 + f ne peut pas être une densité si le reste est positif
-- a vaut 5,17
+- la constante a vaut forcément 5,17
 = L'intégrale totale dépasserait déjà 1.
 ```

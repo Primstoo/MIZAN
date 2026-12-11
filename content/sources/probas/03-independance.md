@@ -43,7 +43,8 @@ importance: 2
 = $P(A\cap B)=0\neq P(A)P(B)>0$.
 
 ? {independance} Trois événements indépendants deux à deux sont-ils mutuellement indépendants ?
-- Toujours
+- Oui, d'après la définition
 + Pas forcément
+- Oui, si $P(A)=P(B)=P(C)$
 = Il faut en plus $P(A\cap B\cap C)=P(A)P(B)P(C)$.
 ```

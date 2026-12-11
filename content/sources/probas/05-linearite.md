@@ -17,6 +17,21 @@ $$E(XY)=\sum_i\sum_j x_iy_j\,p_{ij}=\sum_i\sum_j x_iy_j\,p_{i\bullet}p_{\bullet 
 <div class="box trap"><b>Piège.</b> La première égalité n'a besoin d'aucune hypothèse. La seconde exige l'indépendance : la réciproque est fausse ($E(XY)=E(X)E(Y)$ n'entraîne pas l'indépendance, voir la notion « Covariance nulle »).</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Tombé en 2023-24 (exercice 2, 4 points) : les deux démonstrations, mot pour mot. Une question de cours pure, donc des points sûrs si la rédaction est complète.
+
+```etapes
+Écrire la loi du couple :: poser $p_{ij}=P(X=x_i,Y=y_j)$
+Développer :: écrire la double somme, puis la séparer en deux sommes
+Reconnaître les marges :: $\sum_jp_{ij}=P(X=x_i)$, à écrire explicitement
+Citer l'hypothèse :: écrire « par indépendance » sur la ligne où $p_{ij}$ devient un produit
+```
+
+> [!astuce] Une seule phrase à retenir : la somme n'a besoin de rien, le produit a besoin de l'indépendance. Tu peux le vérifier en 5 secondes sur l'exemple $X=Y$ Bernoulli : $E(X\cdot X)=p\ne p^2$.
+
+> [!attention] Le correcteur enlève des points quand « indépendance » n'apparaît pas au bon endroit, ou quand la preuve de $E(XY)$ commence par « on sait que $\text{Cov}=0$ » (c'est un raisonnement circulaire).
+
 ## QCM du chapitre
 
 ```qcm
@@ -31,4 +46,21 @@ $$E(XY)=\sum_i\sum_j x_iy_j\,p_{ij}=\sum_i\sum_j x_iy_j\,p_{i\bullet}p_{\bullet 
 + $p_{ij}=p_{i\bullet}\,p_{\bullet j}$
 - $\sum_j p_{ij}=1$
 = C'est la définition de l'indépendance pour un couple discret.
+```
+
+## Pour viser 18+
+
+```exercice
+? {linearite} $E(X)=2$, $E(Y)=-3$, sans autre hypothèse. Calcule $E(X+Y)$.
+reponse: -1 ~0.001
+= Linéarité, toujours vraie : $2+(-3)=-1$.
+? {linearite} $E(X)=2$, $E(Y)=-3$, $X$ et $Y$ indépendantes. Calcule $E(XY)$.
+reponse: -6 ~0.001
+= Indépendance : $E(XY)=E(X)E(Y)=-6$.
+? {linearite} $E(X)=2$, $E(Y)=-3$. Calcule $E(2X-3Y+1)$.
+reponse: 14 ~0.001
+= $2\times2-3\times(-3)+1=4+9+1=14$.
+? {linearite} $X$, $Y$ indépendantes, $V(X)=1$, $V(Y)=4$. Calcule $V(X-Y)$.
+reponse: 5 ~0.001
+= Par indépendance $\text{Cov}=0$, et $V(X-Y)=V(X)+(-1)^2V(Y)=5$ : les variances s'ajoutent même pour une différence.
 ```

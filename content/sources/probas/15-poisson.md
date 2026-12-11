@@ -22,6 +22,19 @@ $$P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\ k\in\mathbb N,\qquad E(X)=V(X)=\lamb
 <p>Une machine tombe en panne 2 fois par mois en moyenne : $X\sim\mathcal P(2)$. $P(X=0)=e^{-2}\approx0{,}135$ ; $P(X\ge2)=1-e^{-2}(1+2)\approx0{,}594$.</p>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Tombée en 2017-18 (8 points avec la fonction génératrice) : loi de $X$ sachant $X+Y=s$ pour deux Poisson indépendantes, puis la fonction de régression $E(X\mid S=s)$. Résultat à connaître : $\mathcal B\left(s,\frac\lambda{\lambda+\mu}\right)$.
+
+```etapes
+Somme :: $S=X+Y\sim\mathcal P(\lambda+\mu)$, en citant l'indépendance
+Conditionnelle :: $P(X=x\mid S=s)=\frac{P(X=x)P(Y=s-x)}{P(S=s)}$ pour $0\le x\le s$
+Simplifier :: les exponentielles disparaissent, il reste $C_s^x$
+Régression :: $E(X\mid S=s)=\frac{\lambda s}{\lambda+\mu}$, une droite en $s$
+```
+
+> [!astuce] Contrôle de bon sens : si $\lambda=\mu$, chaque événement de la somme vient de $X$ avec probabilité $\frac12$, donc $\mathcal B(s,\frac12)$.
+
 ## Flashcards
 
 ```cartes
@@ -47,8 +60,8 @@ reponse: 4 ~0
 
 ```qcm
 ? {poisson} $X\sim\mathcal P(\lambda)$, $Y\sim\mathcal P(\mu)$ indépendantes. Loi de $X$ sachant $X+Y=s$ :
-- $\mathcal P(\lambda)$
+- $\mathcal P(\lambda)$, comme sans condition
 + $\mathcal B(s,\frac\lambda{\lambda+\mu})$
-- $\mathcal P(\lambda+\mu)$
+- $\mathcal P(\lambda+\mu)$, la loi de la somme
 = Calcul direct avec la définition de la probabilité conditionnelle.
 ```
