@@ -95,6 +95,21 @@ L'emboutissage transforme une **tôle mince** (le flan) en **pièce creuse** non
 
 Applications : canettes et conserves, carrosseries, électroménager, lavabos et bacs de douche.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions types : décrire le forgeage, l'estampage, le laminage et l'emboutissage, et dire ce qui les distingue.
+
+```etapes
+Forgeage :: déformer un métal chaud par chocs ou pression
+Estampage et matriçage :: lopin chaud entre deux matrices gravées, aciers d'un côté, non ferreux de l'autre
+Laminage :: faire passer le métal entre des cylindres pour réduire son épaisseur
+Emboutissage :: former une tôle mince en creux avec un poinçon et une matrice
+```
+
+> [!astuce] Pour chaque procédé, donne la matière de départ (lopin, lingot, tôle) et un produit fini. C'est ce qui montre au correcteur que tu as compris.
+
+> [!attention] Ce qui coûte des points : confondre estampage et matriçage, et décrire l'emboutissage sans dire qu'il part d'une tôle mince.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -52,6 +52,21 @@ reponse: 1
 | 8-11. Fonderie, sable, coquille, défauts | 6 |
 | 12-16. Déformation plastique, estampage, matriçage, laminage, emboutissage | 7 |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Reprends la feuille « Questions de cours » sans regarder les corrigés, puis compare.
+
+```etapes
+Répondre :: une définition en une phrase pour chaque question
+Illustrer :: un exemple ou un schéma simple
+Comparer :: un petit tableau quand la question oppose deux notions
+Relire :: les mots clés techniques sont-ils tous présents ?
+```
+
+> [!astuce] Les questions de la feuille du prof sont celles qu'il pose : si tu sais répondre à chacune en trois phrases, tu as l'essentiel des 80 % de cours.
+
+> [!attention] Ce qui coûte des points : une réponse sans le mot technique attendu, et une comparaison qui ne cite qu'un seul des deux procédés.
+
 ## S'exercer
 
 ```exercice Entraînement supplémentaire

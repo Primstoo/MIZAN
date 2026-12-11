@@ -100,6 +100,21 @@ Liens à retenir du cours :
 
 > [!piege] « Plus tendre » ne veut pas dire « plus facile à usiner » : un métal trop tendre fait des copeaux qui collent à l'outil.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions types : définir une propriété mécanique (dureté, ténacité, élasticité, ductilité, résilience) et donner un matériau qui l'illustre.
+
+```etapes
+Nommer la famille :: mécanique, physique, chimique ou technologique
+Définir :: en une phrase, ce que la propriété mesure
+Illustrer :: un matériau qui l'a beaucoup et un qui l'a peu
+Préciser :: l'essai qui la mesure quand tu le connais (dureté, traction, choc)
+```
+
+> [!astuce] Le couple verre et acier doux règle beaucoup de questions : le verre est dur mais fragile, l'acier doux est moins dur mais tenace et ductile.
+
+> [!attention] Ce qui coûte des points : confondre dureté et ténacité, et répondre par un exemple sans définition.
+
 ## S'exercer
 
 ```exercice Exercices types

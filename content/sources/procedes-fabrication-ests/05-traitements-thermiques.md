@@ -81,6 +81,21 @@ Méthode de choix du cours en cinq étapes : fonction → forme → fabrication 
 
 > [!attention] Ac₁ vaut environ 727 °C pour les aciers au carbone (valeur classique du diagramme fer-carbone, non donnée dans les diapositives) ; elle varie selon la nuance.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions types : décrire les étapes de la trempe, puis dire à quoi servent le revenu, le recuit et la normalisation.
+
+```etapes
+Trempe :: chauffer au-dessus de la température d'austénitisation, maintenir, puis refroidir rapidement (eau, huile)
+Effet de la trempe :: l'acier devient très dur mais fragile
+Revenu :: réchauffer à température modérée après la trempe pour retrouver de la ténacité
+Recuit et normalisation :: chauffer puis refroidir lentement pour adoucir ou homogénéiser
+```
+
+> [!astuce] Retiens le couple « trempe dure, revenu adoucit » : une trempe n'est presque jamais laissée seule, le revenu la suit.
+
+> [!attention] Ce qui coûte des points : réduire la trempe au chauffage, et oublier le maintien en température.
+
 ## S'exercer
 
 ```exercice Exercices types

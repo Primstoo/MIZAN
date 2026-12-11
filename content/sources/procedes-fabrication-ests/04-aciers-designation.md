@@ -79,6 +79,21 @@ Autres exemples du cours : **100Cr6** = 1 % C et 6/4 = 1,5 % Cr (roulements) ; *
 
 > [!attention] Le coefficient 10 du molybdène et la liste des coefficients viennent de la norme EN 10027-1 ; le cours donne les exemples, nous avons ajouté la liste pour que tu puisses décoder d'autres nuances.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Exercice type : décoder une désignation d'acier normalisée (S235, C45, 42CrMo4, X5CrNi18-10) et dire à quel usage il sert.
+
+```etapes
+Lettre S ou E :: acier de construction, le nombre donne la limite d'élasticité en MPa
+Lettre C :: acier non allié, le nombre divisé par 100 donne le pourcentage de carbone
+Sans lettre (faiblement allié) :: carbone divisé par 100, puis les éléments avec leur coefficient (4 pour Cr, Ni, Mn, Si)
+Préfixe X (fortement allié) :: carbone divisé par 100, puis les pourcentages des éléments lus directement
+```
+
+> [!astuce] Dans 42CrMo4, le 4 se divise par 4 : il y a environ 1 % de chrome. Dans X5CrNi18-10, rien ne se divise : 18 % de chrome et 10 % de nickel, c'est l'inox des couverts.
+
+> [!attention] Ce qui coûte des points : diviser les pourcentages après X, et oublier de diviser le carbone par 100.
+
 ## S'exercer
 
 ```exercice Décoder des désignations

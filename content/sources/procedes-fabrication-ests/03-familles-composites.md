@@ -77,6 +77,21 @@ Durcir et démouler :: Laisser polymériser, démouler, puis finir (ébarbage, p
 
 Autres procédés du cours : **projection simultanée** (résine + fibres courtes projetées ensemble), **injection de résine** (moule fermé, pièces complexes), **compression** à chaud ou à froid (moule et contre-moule).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions types : citer les familles de matériaux avec leurs propriétés, et expliquer le rôle des fibres et de la matrice dans un composite.
+
+```etapes
+Familles :: métaux, polymères, céramiques et verres, composites
+Composite :: un renfort (fibres) noyé dans une matrice
+Rôle des fibres :: apporter la résistance et la rigidité
+Rôle de la matrice :: lier, protéger, répartir les efforts et donner la forme
+```
+
+> [!astuce] Pense au béton armé : l'acier (le renfort) reprend la traction, le béton (la matrice) l'enrobe et tient la forme. C'est un exemple que tout le monde comprend.
+
+> [!attention] Ce qui coûte des points : attribuer la rigidité à la matrice, et oublier un exemple d'usage.
+
 ## S'exercer
 
 ```exercice Exercices types

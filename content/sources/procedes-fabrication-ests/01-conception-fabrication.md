@@ -65,6 +65,21 @@ Matériau (dureté, ductilité, coulabilité, usinabilité, soudabilité), pièc
 
 > [!retenir] La fabrication **ajoute de la valeur** : c'est l'augmentation de valeur économique d'une matière transformée en produit utile.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions de cours probables : les étapes du besoin au produit, les types de conception, et les grandes familles de procédés.
+
+```etapes
+Besoin :: exprimer ce que la pièce doit faire, dans quelles conditions
+Conception :: originale, adaptée ou variante, selon ce qui change par rapport à l'existant
+Choix couplé :: matériau, forme et procédé se choisissent ensemble
+Familles de procédés :: moulage, déformation plastique, enlèvement de matière, assemblage
+```
+
+> [!astuce] Pour chaque famille de procédés, retiens un objet du quotidien : un bloc moteur (moulage), une canette (emboutissage), un axe tourné (enlèvement de matière). L'exemple rend ta réponse concrète.
+
+> [!attention] Ce qui coûte des points : dire qu'on choisit le matériau puis le procédé, et confondre conception adaptée et conception variante.
+
 ## S'exercer
 
 ```exercice Exercices types

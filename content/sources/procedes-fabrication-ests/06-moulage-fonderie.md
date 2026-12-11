@@ -90,6 +90,21 @@ Métaux : surtout alliages d'aluminium, de magnésium et de cuivre. Bon état de
 | Inclusion | particule étrangère piégée | laitier, oxydes, sable, réfractaires |
 | Crique | fissure irrégulière | retrait contrarié en fin de solidification (défaut mécanique à chaud) |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le prof a donné un guide de révision et une feuille « Questions de cours » (2026-2027) : l'examen porte surtout sur des questions de cours (environ 80 %), et un peu d'exercices. Une définition juste et complète, avec un exemple, vaut tous les points ; une définition floue en vaut la moitié. Questions types : décrire le moulage en sable ou en coquille, comparer les procédés, et citer les défauts de moulage.
+
+```etapes
+Modèle :: la forme de la pièce, qui sert à créer l'empreinte
+Moule :: le sable tassé (ou le métal pour la coquille) qui garde l'empreinte
+Coulée :: le métal liquide entre par le système d'alimentation et remplit l'empreinte
+Défauts :: retassures, soufflures, criques, et la cause de chacun
+```
+
+> [!astuce] Compare sable et coquille sur trois critères : moule détruit ou réutilisé, nombre de pièces, précision de surface. Une comparaison en tableau rapporte vite des points.
+
+> [!attention] Ce qui coûte des points : confondre modèle et moule, et citer un défaut sans sa cause.
+
 ## S'exercer
 
 ```exercice Exercices types
