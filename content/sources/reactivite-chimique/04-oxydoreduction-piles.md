@@ -48,6 +48,22 @@ $$E = E° + \frac{0{,}06}{n}\log\frac{[Ox]}{[Red]}$$
 
 fem = E(cathode) − E(anode). Constante : $\log K = \frac{n\,(E°_{cathode} - E°_{anode})}{0{,}06}$. À l'équilibre (pile usée), les deux potentiels sont égaux.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 du Pr Hafid tient en trois exercices courts : un pH (ampholyte), un produit de solubilité et une pile (potentiels, fem, constante). Les fiches de révision 2021 ajoutent mélanges, dosages, équilibrage redox et cinétique. Partout, le correcteur note l'approximation annoncée et sa vérification. La pile est l'exercice 3 du devoir 2 : potentiel de chaque électrode par Nernst, polarités, fem, réaction de fonctionnement et constante d'équilibre. Un équilibrage en milieu acide l'accompagne souvent.
+
+```etapes
+Nernst pour chaque électrode :: $E = E° + \frac{0{,}06}{n}\log[Ox]$ pour un couple métal/ion
+Polarités :: le potentiel le plus élevé est la cathode (+), l'autre l'anode (−)
+fem :: E(cathode) − E(anode), toujours positive
+Réaction :: oxydant de la cathode + réducteur de l'anode, avec le bon nombre d'électrons
+Constante :: $\log K = \frac{n\,\Delta E°}{0{,}06}$
+```
+
+> [!astuce] Ne te fie pas à l'ordre d'écriture de la pile dans l'énoncé : calcule les deux potentiels et laisse les valeurs désigner la cathode. Le sujet de révision 12 est écrit à l'envers exprès.
+
+> [!attention] Ce qui coûte des points : oublier n dans le facteur 0,06/n, et utiliser les potentiels de Nernst au lieu des E° dans log K.
+
 ## S'exercer
 
 ```exercice Révision, exercice 12 : Cu/Cu²⁺ (0,1 M) // Fe²⁺ (0,1 M)/Fe
@@ -121,9 +137,9 @@ Constante d'une pile :: $\log K = n\Delta E°/0{,}06$.
 = Devoir 2.
 
 ? Rôle du pont salin :
-+ fermer le circuit et garder la neutralité
-- fournir des électrons
-- stocker l'énergie
++ fermer le circuit
+- fournir les électrons
+- stocker l'énergie de la pile
 = Migration d'ions.
 
 ? Un réducteur :
@@ -137,4 +153,30 @@ Constante d'une pile :: $\log K = n\Delta E°/0{,}06$.
 - baisser E(Ag⁺/Ag)
 - rien
 = Log croissant.
+```
+
+## Pour viser 18+
+
+```exercice Pile Daniell
+? Pile Zn | Zn²⁺ (1 M) || Cu²⁺ (1 M) | Cu, avec E°(Zn²⁺/Zn) = −0,76 V et E°(Cu²⁺/Cu) = 0,34 V. fem, en volts ?
+reponse: 1.1 ~0.01
+= fem = 0,34 − (−0,76) = 1,10 V ; le cuivre est la cathode.
+```
+
+```exercice Constante de la pile Daniell
+? Valeur de log K pour $Cu^{2+} + Zn \to Cu + Zn^{2+}$ ?
+reponse: 36.67 ~0.1
+= log K = 2 × 1,10 / 0,06 ≈ 36,7 : réaction totale.
+```
+
+```exercice Nernst avec deux ions
+? Couple Fe³⁺/Fe²⁺ (E° = 0,77 V) avec [Fe³⁺] = 10 × [Fe²⁺]. Potentiel, en volts ?
+reponse: 0.83 ~0.01
+= E = 0,77 + 0,06 × log 10 = 0,83 V (n = 1).
+```
+
+```exercice Nombre d'oxydation
+? Nombre d'oxydation du manganèse dans MnO₄⁻ ?
+reponse: 7
+= x + 4 × (−2) = −1, donc x = +7. Il passe à +2 dans Mn²⁺ : 5 électrons échangés.
 ```

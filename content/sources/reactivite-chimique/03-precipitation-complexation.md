@@ -47,6 +47,22 @@ reponse: 2
 
 Un complexe = un ion central + des ligands. Constante de formation $\beta = \frac{[ML_n]}{[M][L]^n}$. Former un complexe peut redissoudre un précipité (AgCl dans l'ammoniac : $Ag(NH_3)_2^+$).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 du Pr Hafid tient en trois exercices courts : un pH (ampholyte), un produit de solubilité et une pile (potentiels, fem, constante). Les fiches de révision 2021 ajoutent mélanges, dosages, équilibrage redox et cinétique. Partout, le correcteur note l'approximation annoncée et sa vérification. Le Ks tombe comme au devoir 2 : solution saturée dont on donne le pH ou la solubilité, puis calcul du Ks ou de la solubilité dans une autre solution.
+
+```etapes
+Équilibre de dissolution :: l'écrire avec les coefficients
+Tableau en s :: exprimer chaque ion en fonction de s (attention aux coefficients 2 et 3)
+Ks :: produit des concentrations à la puissance de leur coefficient
+Ion commun ou pH :: remplacer la concentration imposée par sa valeur
+Précipitation :: comparer Q à Ks (Q > Ks : précipité)
+```
+
+> [!astuce] Ion commun : si l'ion ajouté est beaucoup plus concentré que s, la solubilité vaut Ks divisé par sa concentration (pour un sel AB). Pas besoin de résoudre une équation.
+
+> [!attention] Ce qui coûte des points : écrire Ks = s² pour Cu(OH)₂ ou Ag₂CrO₄ (c'est 4s³), et oublier le carré sur [OH⁻].
+
 ## S'exercer
 
 ```exercice Devoir 2, exercice 2
@@ -114,9 +130,9 @@ Complexe et précipité :: La complexation peut redissoudre un précipité.
 = À formule comparable.
 
 ? Un ligand est :
-+ une espèce qui donne un doublet au métal
-- un cation
-- un précipité
++ un donneur de doublet
+- un accepteur de doublet
+- un précipité insoluble
 = Base de Lewis.
 
 ? Solubilité de AgCl (Ks = 1,8·10⁻¹⁰) :
@@ -130,4 +146,24 @@ Complexe et précipité :: La complexation peut redissoudre un précipité.
 - de solubilité
 - d'acidité
 = Plus elle est grande, plus le complexe est stable.
+```
+
+## Pour viser 18+
+
+```exercice Sel du type A₂B
+? Ag₂CrO₄ avec Ks = 4·10⁻¹². Solubilité dans l'eau pure, en mmol/L ?
+reponse: 0.1 ~0.001
+= $K_s = 4s^3$, donc $s = \sqrt[3]{10^{-12}} = 10^{-4}$ mol/L = 0,1 mmol/L.
+```
+
+```exercice Effet d'ion commun
+? AgCl (Ks = 1,8·10⁻¹⁰) dans NaCl à 0,1 mol/L. Solubilité, en nmol/L ?
+reponse: 1.8 ~0.01
+= s = Ks / [Cl⁻] = 1,8·10⁻⁹ mol/L = 1,8 nmol/L, environ 7 400 fois moins que dans l'eau pure.
+```
+
+```exercice Début de précipitation d'un hydroxyde
+? [Mg²⁺] = 0,01 mol/L et Ks(Mg(OH)₂) = 1,8·10⁻¹¹. À quel pH le précipité apparaît-il ?
+reponse: 9.63 ~0.02
+= $[OH^-] = \sqrt{K_s / 0{,}01} \approx 4{,}24\cdot10^{-5}$ M, pOH ≈ 4,37, donc pH ≈ 9,63.
 ```

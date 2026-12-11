@@ -52,6 +52,22 @@ $$k = A\,e^{-E_a/RT} \qquad \ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1
 4. t½ = ln2 / k ≈ 81,5 min.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 du Pr Hafid tient en trois exercices courts : un pH (ampholyte), un produit de solubilité et une pile (potentiels, fem, constante). Les fiches de révision 2021 ajoutent mélanges, dosages, équilibrage redox et cinétique. Partout, le correcteur note l'approximation annoncée et sa vérification. La cinétique arrive en fin de fiche de révision : déterminer l'ordre à partir d'un tableau de mesures, puis k, t½ et l'énergie d'activation avec deux températures.
+
+```etapes
+Tester un ordre :: calculer k par la loi intégrée pour chaque point
+Conclure :: k constant, ordre confirmé ; k qui dérive, ordre rejeté
+Demi-vie :: avec la formule de l'ordre trouvé
+Arrhenius :: $E_a = \frac{R\ln(k_2/k_1)}{1/T_1 - 1/T_2}$ avec T en kelvins
+Unités :: l'unité de k dit l'ordre ; vérifie qu'elle est cohérente
+```
+
+> [!astuce] Ordre 1 : t½ ne dépend pas de la concentration initiale. Si le sujet dit que la demi-vie reste la même quand on double [A]₀, c'est l'ordre 1, sans calcul.
+
+> [!attention] Ce qui coûte des points : laisser les températures en °C dans Arrhenius, et confondre ln et log dans les lois intégrées.
+
 ## S'exercer
 
 ```exercice Application
@@ -136,4 +152,24 @@ Unité de k (ordre 1) :: s⁻¹ ou min⁻¹.
 - 0,06 V
 - 6,02·10²³
 = Constante des gaz.
+```
+
+## Pour viser 18+
+
+```exercice Demi-vie d'ordre 1
+? Réaction d'ordre 1 avec k = 0,02 min⁻¹. Demi-vie, en minutes ?
+reponse: 34.66 ~0.1
+= t½ = ln 2 / 0,02 ≈ 34,7 min.
+```
+
+```exercice Demi-vie d'ordre 2
+? Réaction d'ordre 2, k = 0,5 L·mol⁻¹·s⁻¹ et [A]₀ = 0,1 mol/L. Demi-vie, en secondes ?
+reponse: 20 ~0.1
+= t½ = 1 / (k[A]₀) = 1 / 0,05 = 20 s. Elle double si [A]₀ est divisé par deux.
+```
+
+```exercice Arrhenius
+? Ea = 50 kJ/mol. Par combien la constante de vitesse est-elle multipliée de 25 °C à 35 °C ?
+reponse: 1.93 ~0.02
+= $\ln\frac{k_2}{k_1} = \frac{50\,000}{8{,}314}\left(\frac{1}{298} - \frac{1}{308}\right) \approx 0{,}655$, soit un facteur ≈ 1,93. C'est la règle « 10 degrés de plus, vitesse presque doublée ».
 ```

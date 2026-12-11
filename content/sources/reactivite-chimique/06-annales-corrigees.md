@@ -27,6 +27,19 @@ reponse: 1.18
 reponse: 40
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 compte trois exercices indépendants, un par grande partie du cours (acide-base, précipitation, oxydoréduction). La durée et le barème ne sont pas dans les fichiers fournis : compte un tiers du temps par exercice.
+
+```etapes
+Ordre conseillé :: commencer par l'exercice le plus mécanique (souvent la pile), puis le pH, puis le Ks
+Formules :: écrire la formule littérale avant chaque application numérique
+Approximations :: les annoncer et les vérifier à la fin de chaque calcul de pH
+Résultats :: deux chiffres significatifs pour Ks, deux décimales pour un pH ou une fem
+```
+
+> [!astuce] Garde 5 minutes pour relire les signes des potentiels : une fem négative signale toujours une cathode et une anode inversées.
+
 ## Exercices de révision (avril 2021)
 
 ```exercice Révision
@@ -108,4 +121,18 @@ reponse: 4.15
 - 0,80 V
 - 0,86 V
 = 0,80 + 0,06 log 0,2.
+```
+
+## Pour viser 18+
+
+```exercice Demi-équivalence
+? 20 mL d'acide acétique 0,1 M et 10 mL de NaOH 0,1 M (pKa = 4,75). pH du mélange ?
+reponse: 4.75 ~0.01
+= On a ajouté la moitié du volume équivalent : autant d'acide que de base conjuguée, donc pH = pKa = 4,75.
+```
+
+```exercice Pile zinc-argent
+? Zn | Zn²⁺ (0,1 M) || Ag⁺ (0,01 M) | Ag, avec E°(Zn²⁺/Zn) = −0,76 V et E°(Ag⁺/Ag) = 0,80 V. fem, en volts ?
+reponse: 1.47 ~0.01
+= E(Ag) = 0,80 + 0,06 log 0,01 = 0,68 V ; E(Zn) = −0,76 + 0,03 log 0,1 = −0,79 V ; fem = 1,47 V.
 ```

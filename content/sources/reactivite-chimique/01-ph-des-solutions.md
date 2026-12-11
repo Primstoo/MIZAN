@@ -55,6 +55,22 @@ $\alpha = \frac{[A^-]}{C}$. Pour un acide faible peu dissocié, $\alpha \approx 
 
 Une espèce à la fois acide et base (HCO₃⁻) : pH = ½(pKa1 + pKa2). Pour NaHCO₃ : ½(6,30 + 10,33) ≈ **8,32**, quelle que soit la concentration.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 du Pr Hafid tient en trois exercices courts : un pH (ampholyte), un produit de solubilité et une pile (potentiels, fem, constante). Les fiches de révision 2021 ajoutent mélanges, dosages, équilibrage redox et cinétique. Partout, le correcteur note l'approximation annoncée et sa vérification. Le calcul de pH est présent dans presque tous les exercices : seul, ou comme première question d'un dosage ou d'un mélange.
+
+```etapes
+Classer l'espèce :: acide ou base, fort ou faible, ampholyte ; écrire la réaction avec l'eau
+Choisir la formule :: celle du formulaire qui correspond, et l'écrire littéralement
+Annoncer l'approximation :: « acide faiblement dissocié » ou « on néglige l'autoprotolyse de l'eau »
+Calculer :: pH avec deux décimales
+Vérifier :: α < 5 % ou pH < pKa − 1 ; sinon refaire sans approximation ($K_a = \frac{h^2}{C - h}$)
+```
+
+> [!astuce] Repère en 5 secondes : si le sujet donne un seul pKa et une concentration, c'est un acide ou une base faible ; deux pKa et une espèce « au milieu » (HCO₃⁻, HPO₄²⁻), c'est un ampholyte et la concentration ne sert à rien.
+
+> [!attention] Ce qui coûte des points : donner un pH sans vérifier l'approximation, et appliquer la formule de l'acide faible à l'acide formique 10⁻² M, trop dissocié (α ≈ 12 %).
+
 ## S'exercer
 
 ```exercice Exercices de révision
@@ -138,4 +154,30 @@ Coefficient de dissociation :: α = [A⁻]/C ≈ √(Ka/C).
 - un acide fort
 - un ion indifférent
 = Base de H₂CO₃, acide de CO₃²⁻.
+```
+
+## Pour viser 18+
+
+```exercice Acide fort
+? pH d'une solution de HCl à 0,02 mol/L ?
+reponse: 1.7 ~0.01
+= Acide fort totalement dissocié : pH = −log 0,02 ≈ 1,70.
+```
+
+```exercice Base forte
+? pH d'une solution de NaOH à 5·10⁻³ mol/L ?
+reponse: 11.7 ~0.01
+= pH = 14 + log(5·10⁻³) ≈ 11,70.
+```
+
+```exercice Acide faible ammonium
+? pH de NH₄Cl à 0,1 mol/L (pKa = 9,25) ?
+reponse: 5.13 ~0.01
+= NH₄⁺ est un acide faible : pH = ½(9,25 + 1) ≈ 5,13. Vérification : 5,13 < 9,25 − 1, l'approximation tient.
+```
+
+```exercice Coefficient de dissociation
+? Acide faible à 0,01 mol/L avec Ka = 10⁻⁵. Coefficient de dissociation α, en % ?
+reponse: 3.16 ~0.05
+= $\alpha \approx \sqrt{K_a / C} = \sqrt{10^{-3}} \approx 3{,}2$ % < 5 % : l'approximation est justifiée.
 ```

@@ -55,6 +55,22 @@ reponse: 5
 
 Un mélange acide faible + base conjuguée en quantités proches : le pH varie peu par ajout d'acide, de base ou par dilution. pH = pKa + log([A⁻]/[HA]).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir 2 du Pr Hafid tient en trois exercices courts : un pH (ampholyte), un produit de solubilité et une pile (potentiels, fem, constante). Les fiches de révision 2021 ajoutent mélanges, dosages, équilibrage redox et cinétique. Partout, le correcteur note l'approximation annoncée et sa vérification. Mélanges et dosages forment l'exercice le plus long des fiches de révision : volume équivalent, pH à quelques points remarquables, puis tracé de la courbe.
+
+```etapes
+Réaction de dosage :: l'écrire et dire qu'elle est totale
+Volume équivalent :: $C_aV_a = C_bV_e$
+Repérer la zone :: avant, à la demi-équivalence, à l'équivalence ou après
+Formule de la zone :: tampon, base faible seule ou base forte en excès
+Volume total :: diviser par $V_a + V_b$, jamais par le seul volume initial
+```
+
+> [!astuce] À la demi-équivalence, pH = pKa sans aucun calcul. C'est aussi la méthode pour lire un pKa sur une courbe de dosage.
+
+> [!attention] Ce qui coûte des points : oublier la dilution à l'équivalence (la base conjuguée est dans 60 mL, pas 50), et utiliser la formule de l'acide faible pour un mélange qui est en réalité un tampon.
+
 ## S'exercer
 
 ```exercice Révision, exercice 6
@@ -96,9 +112,9 @@ Mélange : quel volume ? :: Toujours le volume total.
 = Il reste la base conjuguée.
 
 ? Un tampon résiste à :
-+ l'ajout modéré d'acide ou de base
-- toute réaction
-- la chaleur
++ un ajout modéré d'acide
+- toute réaction chimique
+- une dilution infinie
 = pH quasi constant.
 
 ? Ve se calcule par :
@@ -142,4 +158,24 @@ Mélange : quel volume ? :: Toujours le volume total.
 - le rend neutre
 - double son pH
 = Le rapport [A⁻]/[HA] ne change pas.
+```
+
+## Pour viser 18+
+
+```exercice Tampon acétique
+? 0,10 mol d'acide acétique et 0,05 mol d'acétate de sodium dans 1 L (pKa = 4,75). pH ?
+reponse: 4.45 ~0.01
+= pH = pKa + log(0,05 / 0,10) = 4,75 − 0,30 ≈ 4,45.
+```
+
+```exercice Dosage d'un acide fort
+? 20 mL de HCl 0,1 M, on ajoute 10 mL de NaOH 0,1 M. pH ?
+reponse: 1.48 ~0.01
+= Reste 2 − 1 = 1 mmol de H₃O⁺ dans 30 mL : [H₃O⁺] ≈ 0,033 M, pH ≈ 1,48.
+```
+
+```exercice Avant la demi-équivalence
+? Dosage d'un acide faible (pKa = 4,75) à x = V/Ve = 0,25. pH ?
+reponse: 4.27 ~0.01
+= pH = pKa + log(0,25 / 0,75) = 4,75 − 0,48 ≈ 4,27.
 ```
