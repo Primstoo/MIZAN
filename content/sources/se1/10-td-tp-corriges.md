@@ -48,6 +48,19 @@ TD 5, ex. 3 :: le compteur d'appels de fibonacci affiche 0, pas 25 (incrément p
 Examen blanc, q. 35 :: `for ligne in $(head -n 3 f)` parcourt des **mots**, pas des lignes (voir chapitre suivant).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les TD 1 à 5 couvrent exactement les exercices courts de l'examen blanc : refais-les sans regarder la correction, en écrivant les commandes à la main.
+
+```etapes
+Lire :: repérer ce qui est demandé (une commande, sa sortie, ou un script)
+Écrire :: la commande complète, options comprises, comme si tu la tapais
+Vérifier :: dans un terminal après coup, et noter chaque option ratée
+Retenir :: les erreurs des corrections signalées dans ce chapitre, pour ne pas les recopier
+```
+
+> [!astuce] Garde une page « mes erreurs » : chaque option fausse trouvée en TP y va. La relire la veille de l'examen rapporte plus que relire tout le cours.
+
 ## S'exercer
 
 ```exercice TD 1 · liens (exercice 2)
@@ -178,8 +191,8 @@ Extraire un zip ailleurs :: unzip archive.zip -d dossier/
 
 ? `unzip logs.zip -d archives/` :
 + extrait le contenu de logs.zip dans archives/
-- supprime logs.zip
-- liste le contenu
+- supprime logs.zip après l'avoir extrait dans le dossier courant
+- liste le contenu de l'archive sans rien extraire
 = `-d` précise le dossier de destination ; `-l` liste.
 
 ? Dans le TP 1, `:%s/true/false/g` dans vim :

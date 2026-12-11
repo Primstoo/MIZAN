@@ -159,6 +159,21 @@ Exemple (question 29 de l'examen) : `tar -czf logs.tar.gz /var/log`.
 
 > [!piege] `gzip repertoire/` ne marche pas : gzip compresse **un seul fichier**. Pour un répertoire, on passe par tar (`-z`).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. C'est l'exercice 2 de l'examen blanc (utilisateurs et fichiers) et une partie de l'exercice 3 (archives) : on attend la commande exacte, options comprises.
+
+```etapes
+Utilisateur :: `sudo useradd -m nom`, `sudo passwd nom`, ajout à un groupe sans perdre les autres avec `usermod -aG groupe nom`
+Fichiers :: `mkdir -p`, `cp -r` pour un dossier, `mv` pour déplacer ou renommer, `rm -r` pour un dossier
+Archives :: `tar -czf archive.tar.gz dossier/` pour créer, `tar -xzf` pour extraire, `tar -tzf` pour lister
+Vérifier :: relire chaque option : une lettre fausse coûte toute la question
+```
+
+> [!astuce] Pour `tar`, retiens la phrase « **c**rée, **z**ippe, **f**ichier » (`-czf`) et « e**x**trait, **z**ip, **f**ichier » (`-xzf`). Le `f` est toujours en dernier, juste avant le nom de l'archive.
+
+> [!attention] Ce qui coûte des points : `usermod -G` sans `-a` (l'utilisateur sort de tous ses autres groupes), `cp` sans `-r` sur un dossier, et `tar -cf` quand la consigne demande une archive compressée.
+
 ## S'exercer
 
 ```exercice Exercices du TD 1, du TD 2 et de l'examen
@@ -226,9 +241,9 @@ Lister une archive sans l'extraire :: tar -tzf archive.tar.gz (zip : unzip -l)
 = Il faut `-m` pour créer le home.
 
 ? `cd` est une commande interne parce que :
-- elle est trop courte pour être un fichier
+- son nom est trop court pour être un fichier exécutable du disque
 + un processus fils ne pourrait pas changer le répertoire du shell parent
-- elle est dans /bin
+- son programme est rangé dans /bin avec les commandes de base
 = Le répertoire courant appartient au processus shell : seul lui peut le changer.
 
 ? Dans vi, quelle commande quitte sans sauvegarder ?
@@ -260,4 +275,24 @@ Lister une archive sans l'extraire :: tar -tzf archive.tar.gz (zip : unzip -l)
 + `find . -mtime -7`
 - `ls -t 7`
 = `-mtime -7` : modifié il y a moins de 7 jours.
+```
+
+## Pour viser 18+
+
+```exercice Lister une archive
+? `rep/` contient 4 fichiers. Après `tar -czf a.tar.gz rep/`, combien de lignes affiche `tar -tzf a.tar.gz` ?
+reponse: 5
+= Le répertoire `rep/` lui-même plus ses 4 fichiers : 5 entrées (vérifié dans bash).
+```
+
+```exercice Répertoire vide
+? Combien de lignes affiche `ls -a` dans un répertoire qui vient d'être créé ?
+reponse: 2
+= `.` (le répertoire lui-même) et `..` (son parent). Sans `-a`, ces deux entrées cachées n'apparaissent pas.
+```
+
+```exercice head puis tail
+? `seq 10 > s` puis `head -n 3 s | tail -n 1`. Quel nombre s'affiche ?
+reponse: 3
+= `head -n 3` garde 1, 2, 3 et `tail -n 1` garde la dernière : la 3e ligne. C'est la façon classique d'extraire la ligne n.
 ```

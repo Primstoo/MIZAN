@@ -91,6 +91,21 @@ Lignes contenant 'erreur' : 2
 
 > [!attention] L'en-tête de l'examen blanc porte « 2024-2025, semestre II, M9 », alors que le module est le M17 du S3 2025-2026. Ce n'est qu'une erreur d'en-tête : le contenu correspond bien au cours de cette année.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. L'ordre conseillé le jour J : les 20 QCU en 20 minutes au plus, puis les quatre exercices courts, puis le script, qui vaut à lui seul autant que deux exercices.
+
+```etapes
+QCU :: une lecture, une réponse ; marque les doutes et reviens-y à la fin
+Exercices 1 à 4 :: chemins et liens, utilisateurs et fichiers, archives et droits et redirections, processus
+Script :: contrôle des arguments, contrôle du fichier, calculs, boucle, messages
+Relecture :: options exactes, espaces dans les `[ ]`, guillemets autour des variables
+```
+
+> [!astuce] Répartis le temps au barème : sur 1 h 30 et 20 points, environ 4 minutes par point. Les QCU (8 points) méritent donc 30 minutes au maximum, et le script (4 points) un bon quart d'heure.
+
+> [!attention] Ce qui coûte des points : la boucle `for` de la correction sans `IFS`, une option approximative (`-G` au lieu de `-aG`), et un script sans contrôle d'arguments.
+
 ## S'exercer
 
 ```exercice Exercices 1 à 4 de l'examen blanc (8 points)
@@ -140,9 +155,9 @@ Compter les lignes contenant un mot sans casse :: grep -ic "mot" fichier
 
 ? (Q5) La philosophie Unix :
 + Chaque programme fait une seule chose, mais la fait bien
-- Un seul outil doit tout faire
-- L'interface graphique est essentielle
-- Les données doivent être en binaire
+- Un seul outil doit tout faire, pour éviter de combiner des programmes
+- L'interface graphique est essentielle pour administrer le système
+- Les données doivent être stockées en binaire plutôt qu'en texte
 = KISS et petits outils combinés par des pipes.
 
 ? (Q7) Créer un lien symbolique :
@@ -198,4 +213,24 @@ Compter les lignes contenant un mot sans casse :: grep -ic "mot" fichier
 - f est un fichier lisible
 - f est un répertoire lisible seulement
 = C'est la condition d'erreur du script : on quitte avec exit 2.
+```
+
+## Pour viser 18+
+
+```exercice Compter sans la casse
+? Un fichier contient « erreur 1 », « ok », « ERREUR 2 » et « fin ». Que renvoie `grep -ic erreur` ?
+reponse: 2
+= `-i` ignore la casse, `-c` compte les lignes : « erreur 1 » et « ERREUR 2 » (vérifié dans bash).
+```
+
+```exercice Lignes sans le mot
+? Même fichier : que renvoie `grep -vc erreur` (sans `-i`) ?
+reponse: 3
+= `-v` inverse la sélection. Sans `-i`, « ERREUR 2 » ne contient pas « erreur » en minuscules : ok, ERREUR 2 et fin font 3 lignes.
+```
+
+```exercice umask sur un fichier
+? Avec `umask 027`, quels droits octaux a un fichier créé par `touch` ?
+reponse: 640
+= 666 moins les droits masqués : rw-r-----, soit 640 (vérifié avec stat).
 ```

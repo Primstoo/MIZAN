@@ -118,6 +118,21 @@ kill %1              # SIGTERM au job 1
 
 > [!retenir] Essaie toujours `kill` (SIGTERM) avant `kill -9` : SIGKILL ne laisse pas le processus fermer proprement ses fichiers et connexions.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les redirections tombent dans l'exercice 3 et les processus dans l'exercice 4 de l'examen blanc : écrire une composition de commandes, ou dire ce qu'affiche un pipe.
+
+```etapes
+Flux :: 0 entrée, 1 sortie, 2 erreurs ; `>` écrase, `>>` ajoute, `2>` redirige les erreurs
+Pipe :: la sortie de la commande de gauche devient l'entrée de celle de droite
+Filtres :: `sort`, `uniq` (après `sort`), `wc -l`, `cut`, `grep`, `head`, `tail`
+Processus :: `ps aux` pour lister, `kill PID` pour arrêter, `&` pour lancer en arrière-plan, `jobs`, `fg`, `bg`
+```
+
+> [!astuce] `uniq` ne supprime que les doublons **voisins** : mets toujours `sort` avant. Pour un classement des plus fréquents, la chaîne à connaître est `sort | uniq -c | sort -rn | head`.
+
+> [!attention] Ce qui coûte des points : `>` à la place de `>>` (le fichier est vidé), `2>&1` écrit avant `> fichier` (les erreurs restent à l'écran), et `uniq` sans `sort`.
+
 ## S'exercer
 
 ```exercice TD 3, TP 3 et examen blanc
@@ -178,8 +193,8 @@ Plage des valeurs nice :: De −20 (priorité max) à +19 (priorité min), défa
 
 ? Que fait `ps aux | grep firefox` ?
 + Affiche les processus dont la ligne contient « firefox »
-- Lance Firefox en arrière-plan
-- Tue Firefox
+- Lance Firefox en arrière-plan et affiche son numéro de processus
+- Arrête tous les processus de Firefox en cours
 = ps liste tous les processus, grep filtre (question 33).
 
 ? Que signifie `2>&1` ?
@@ -217,4 +232,24 @@ Plage des valeurs nice :: De −20 (priorité max) à +19 (priorité min), défa
 + les noms d'utilisateurs
 - les shells
 = Champ 1 avec le séparateur `:`. Le shell est le champ 7.
+```
+
+## Pour viser 18+
+
+```exercice Valeurs distinctes
+? Combien de lignes affiche `printf "b\na\nb\nc\na\nb\n" | sort | uniq | wc -l` ?
+reponse: 3
+= Après tri, `uniq` garde a, b, c : 3 valeurs distinctes (vérifié dans bash).
+```
+
+```exercice Le plus fréquent
+? Même entrée avec `sort | uniq -c | sort -rn | head -1` : quel nombre s'affiche devant b ?
+reponse: 3
+= b apparaît 3 fois, a 2 fois, c une fois ; le tri numérique décroissant met b en tête.
+```
+
+```exercice Code de retour
+? Que vaut `$?` juste après `ls /nexiste 2>/dev/null` sous Linux ?
+reponse: 2
+= `ls` rend 2 quand un fichier demandé n'existe pas (0 = succès). `2>/dev/null` cache le message, pas le code de retour.
 ```

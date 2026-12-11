@@ -121,6 +121,21 @@ Exemple du TD 1. Fichiers : rapport_2020.txt, rapport_2021.txt, rapport_2022.bak
 
 > [!attention] La correction du TD 1 range `rapport_2022.txt` dans le résultat de `ls rapport_*.txt`. Ce fichier n'existe pas : c'est `rapport_2022.bak`, qui ne se termine pas par `.txt`. Le bon résultat compte **4** fichiers, pas 5.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les expressions régulières tombent dans l'exercice 1 de l'examen blanc et dans les QCU : écrire le motif `grep` qui sélectionne des lignes, ou dire quels fichiers un motif du shell désigne.
+
+```etapes
+Où :: `grep` lit une expression régulière, le shell lit un motif (`*`, `?`, `[...]`) : ce ne sont pas les mêmes règles
+Ancres :: `^` début de ligne, `$` fin de ligne, sans elles le motif peut être n'importe où
+Quantificateurs :: `*` zéro ou plus, `+` une ou plus (avec `grep -E`), `?` zéro ou une
+Tester :: vérifier le motif sur une ligne qui doit passer et une qui ne doit pas
+```
+
+> [!astuce] Le piège du `*` : dans le shell il veut dire « n'importe quelle suite de caractères », dans une expression régulière il veut dire « le caractère d'avant, répété zéro fois ou plus ». `a*` en regex trouve donc aussi les lignes sans `a`.
+
+> [!attention] Ce qui coûte des points : oublier les guillemets autour du motif de `grep` (le shell le transforme avant), utiliser `+` sans `-E`, et confondre `[^a]` (tout sauf a) avec `^a` (commence par a).
+
 ## S'exercer
 
 ```exercice Exercices du TD 1 et de l'examen blanc
@@ -214,4 +229,24 @@ Classe POSIX des chiffres :: [[:digit:]]
 - Parce que `$` doit toujours être précédé de `\`
 - Il n'y a aucune différence
 = `.log$` trouverait aussi « catalog ».
+```
+
+## Pour viser 18+
+
+```exercice Étoile en regex
+? Un fichier contient les lignes `x1`, `x22`, `ab` et `x`. Combien de lignes sort `grep -c '^x[0-9]*$'` ?
+reponse: 3
+= `[0-9]*` accepte zéro chiffre : `x1`, `x22` et `x` passent, pas `ab` (vérifié dans bash).
+```
+
+```exercice Plus en regex étendue
+? Même fichier : combien de lignes sort `grep -cE '^x[0-9]+$'` ?
+reponse: 2
+= `+` exige au moins un chiffre : `x` n'est plus pris, il reste `x1` et `x22`.
+```
+
+```exercice Motif du shell
+? Le dossier contient `a1.txt`, `a2.txt`, `b1.txt` et `a10.txt`. Combien de fichiers désigne `a?.txt` ?
+reponse: 2
+= `?` remplace exactement un caractère : `a1.txt` et `a2.txt`. `a10.txt` a deux caractères à cet endroit, `a*.txt` l'aurait pris.
 ```

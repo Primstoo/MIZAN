@@ -180,6 +180,21 @@ Exemple : `rm fichier.txt`, puis `cat lien_dur` affiche toujours le texte (le co
 
 Pourquoi pas de lien physique sur un répertoire ? Pour éviter des **boucles** dans l'arbre, qui casseraient `find`, `du` ou `rm -r`. Diagnostic d'un lien cassé : `file lien` répond « broken symbolic link » ; `readlink lien` affiche la cible.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. C'est l'exercice 1 de l'examen blanc (2 points) : chemins absolus et relatifs, lien physique ou symbolique, avec la commande exacte.
+
+```etapes
+Chemin absolu :: commence par `/`, se lit depuis la racine
+Chemin relatif :: part du répertoire courant, `..` remonte d'un niveau
+Lien physique :: `ln cible nom`, même inode, compteur de liens + 1, impossible pour un répertoire ou entre deux partitions
+Lien symbolique :: `ln -s cible nom`, nouvel inode qui contient le chemin, cassé si la cible disparaît
+```
+
+> [!astuce] Pour savoir si deux noms sont le même fichier : `ls -i` affiche l'inode. Même numéro = liens physiques du même fichier. Un lien symbolique a son propre numéro et commence par `l` dans `ls -l`.
+
+> [!attention] Ce qui coûte des points : inverser les arguments de `ln` (la cible vient **en premier**), oublier `-s` pour un lien symbolique, et dire que `rm` efface les données d'un fichier qui a encore d'autres liens physiques.
+
 ## S'exercer
 
 ```exercice Exercices du TD 1
@@ -237,9 +252,9 @@ Unix et Linux :: Linux est Unix-like (non certifié) ; macOS est certifié UNIX�
 = `ls -i` affiche l'inode en première colonne. (`stat` l'affiche aussi, mais la réponse attendue à l'examen est `ls -i`.)
 
 ? Un fichier a 3 liens physiques. On supprime l'un des noms avec `rm`. Que deviennent les données ?
-- Elles sont effacées
+- Elles sont effacées dès le premier rm
 + Elles restent, accessibles par les 2 autres noms
-- Elles deviennent un lien cassé
+- Elles deviennent un lien symbolique cassé
 = Les données ne sont libérées qu'à 0 lien.
 
 ? Dans `ls -l`, la ligne commence par `l`. C'est :
@@ -275,7 +290,21 @@ Unix et Linux :: Linux est Unix-like (non certifié) ; macOS est certifié UNIX�
 
 ? Le répertoire `/tmp` :
 + contient des fichiers temporaires effacés au redémarrage
-- contient les répertoires personnels
-- contient le noyau
+- contient les répertoires personnels des utilisateurs
+- contient le noyau et les fichiers de démarrage
 = Les répertoires personnels sont dans /home, le noyau dans /boot.
+```
+
+## Pour viser 18+
+
+```exercice Compteur de liens
+? Un fichier a 3 liens physiques. On fait `rm` sur l'un de ses noms. Que vaut son compteur de liens ?
+reponse: 2
+= Chaque `rm` enlève un nom. Les données ne sont libérées qu'à 0 lien (vérifié avec `stat -c %h`).
+```
+
+```exercice Liens d'un répertoire
+? Après `mkdir -p rep/sous`, combien de liens physiques le répertoire `rep` a-t-il ?
+reponse: 3
+= Son nom dans le parent, son entrée `.`, et l'entrée `..` de `sous`. Règle : 2 + nombre de sous-répertoires (vérifié avec stat).
 ```

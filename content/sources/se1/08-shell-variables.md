@@ -127,6 +127,21 @@ Lancement :: `./prog_debut` si le répertoire courant n'est pas dans PATH (cas l
 
 Exemple : `./test un deux … onze douze` avec `echo $10` affiche « un0 » à la place de « dix » : le shell lit `$1` suivi de « 0 ». Il faut `${10}`.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les variables et le calcul préparent le script final (4 points). Dans les QCU, on te demande ce qu'affiche un `echo` avec des quotes, ou la valeur d'un calcul `$(( ))`.
+
+```etapes
+Affecter :: `nom=valeur` sans espace autour du `=`
+Lire :: `$nom`, ou `${nom}` collé à du texte, toujours entre guillemets doubles dans un script
+Quotes :: simples = rien n'est remplacé, doubles = les `$` sont remplacés, `$(commande)` = la sortie de la commande
+Calculer :: `$((expression))` sur des entiers, la division est entière
+```
+
+> [!astuce] Dans un script de l'examen, commence toujours par contrôler `$#` (nombre d'arguments) et donne `$1` à une variable au nom clair (`fichier="$1"`). Le correcteur lit plus vite et toi, tu ne te trompes plus de paramètre.
+
+> [!attention] Ce qui coûte des points : des espaces autour du `=`, un `$` devant le nom au moment de l'affectation, et des variables sans guillemets qui se coupent aux espaces.
+
 ## S'exercer
 
 ```exercice Exercices du cours, du TP 4 et de l'examen
@@ -224,4 +239,24 @@ $* et $@ entre guillemets :: "$*" = un seul mot ; "$@" = un mot par argument.
 - 1
 - 255
 = Toute valeur différente de 0 indique une erreur.
+```
+
+## Pour viser 18+
+
+```exercice Calcul entier
+? Qu'affiche `echo $((7 % 3 * 2 + 1))` ?
+reponse: 3
+= `%` et `*` ont la même priorité, de gauche à droite : (7 % 3) × 2 + 1 = 3 (vérifié dans bash).
+```
+
+```exercice Longueur d'une variable
+? `s="Bonjour"` puis `echo ${#s}`. Qu'est-ce qui s'affiche ?
+reponse: 7
+= `${#variable}` donne le nombre de caractères de sa valeur.
+```
+
+```exercice Nombre de paramètres
+? Après `set -- a b "c d"`, que vaut `$#` ?
+reponse: 3
+= Les guillemets font de `c d` un seul paramètre : a, b, « c d ».
 ```

@@ -87,6 +87,21 @@ Exemple chiffré avec umask 022 : fichier 666 − 022 = **644** (rw-r--r--), ré
 
 > [!attention] Le cours présente le calcul comme une soustraction. Ça marche pour 022 et 007, mais le vrai calcul retire des **bits** : droits = base ET (NON umask). Avec umask 033, la soustraction donnerait 666 − 033 = 633, alors que bash crée réellement des fichiers en **644** (vérifié). Méthode sûre : pour chaque chiffre, enlève les droits présents dans le umask, sans jamais descendre « sous » zéro bit.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les droits tombent dans l'exercice 3 de l'examen blanc et dans plusieurs QCU : passer du symbolique à l'octal, écrire le `chmod` demandé, calculer l'effet d'un `umask`.
+
+```etapes
+Lire :: `rwxr-xr--` se lit par blocs de 3 : propriétaire, groupe, autres
+Convertir :: r = 4, w = 2, x = 1, on additionne dans chaque bloc
+Écrire :: `chmod 754 fichier` ou `chmod u=rwx,g=rx,o=r fichier`, les deux sont acceptés
+umask :: droits par défaut = 666 pour un fichier, 777 pour un répertoire, moins les bits du masque
+```
+
+> [!astuce] Pour un `umask`, ne fais pas une soustraction chiffre par chiffre à l'aveugle : enlève les droits. Avec `umask 027`, le groupe perd w (2) et les autres perdent tout (7) : un fichier passe de rw-rw-rw- à rw-r-----, soit 640.
+
+> [!attention] Ce qui coûte des points : `chmod 777` proposé comme solution, oublier que `x` sur un répertoire permet d'y entrer, et `chown` utilisé par un simple utilisateur (il faut root).
+
 ## S'exercer
 
 ```exercice TD 1, TD 2 et examen blanc
@@ -168,8 +183,8 @@ Base de calcul umask :: 666 pour un fichier, 777 pour un répertoire.
 
 ? Pourquoi éviter `chmod 777` en production ?
 + Tout le monde peut lire, modifier et exécuter le fichier
-- Le fichier devient invisible
-- Le fichier n'est plus exécutable
+- Le fichier devient invisible pour tous, sauf pour root
+- Le fichier n'est plus exécutable par son propriétaire
 = C'est un risque de sécurité majeur sur une machine partagée.
 
 ? Un fichier privé (clé SSH) doit avoir :
@@ -183,4 +198,18 @@ Base de calcul umask :: 666 pour un fichier, 777 pour un répertoire.
 + 700
 - 755
 = 777 sans les bits de 077 : rwx------.
+```
+
+## Pour viser 18+
+
+```exercice umask sur un répertoire
+? Avec `umask 027`, quels droits octaux a un répertoire créé par `mkdir` ?
+reponse: 750
+= 777 moins les droits masqués : rwxr-x---, soit 750. Un fichier créé avec le même masque a 640 (vérifié avec stat).
+```
+
+```exercice Symbolique vers octal
+? Quel nombre octal correspond à `chmod u=rwx,g=rx,o=r` ?
+reponse: 754
+= rwx = 7, r-x = 5, r-- = 4. Vérifié avec `stat -c %a`.
 ```

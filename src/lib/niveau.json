@@ -1991,10 +1991,10 @@
    "n": "role-se",
    "q": "Quelle est la définition principale d'un système d'exploitation ?",
    "o": [
-    "Un logiciel qui remplace le processeur pour accélérer les calculs",
+    "Un logiciel qui remplace le processeur pour accélérer les calculs des programmes lancés par l'utilisateur",
     "Un ensemble de programmes qui gère les ressources matérielles, fournit une interface et permet l'exécution des programmes",
     "Un pilote qui contrôle directement les périphériques sans intermédiaire",
-    "Un outil de développement réservé aux programmeurs système"
+    "Un outil de développement réservé aux programmeurs système pour écrire et compiler leurs programmes"
    ],
    "a": 1,
    "e": "C'est la définition du cours, reprise mot pour mot à la question 1 de l'examen blanc."

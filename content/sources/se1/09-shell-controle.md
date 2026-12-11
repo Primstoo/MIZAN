@@ -161,6 +161,21 @@ Exemple du cours avec `i=0 ; j=0` : dans `modif`, `i=5` et `local j=8`. Après l
 
 Exemple chiffré : somme = 12 + 15 + 8 + 17 + 14 + 9 = 75, moyenne entière `$((75 / 6))` = **12**. Après `unset notes[2]`, les indices sont 0 1 3 4 5 : il y a un trou. `notes=("${notes[@]}")` renumérote de 0 à 4.
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Le script final (question 35, 4 points) se note sur les structures de ce chapitre : contrôle des arguments avec `if`, tests sur fichiers, boucle, et sortie avec un code d'erreur.
+
+```etapes
+Tester :: `[ ... ]` avec des espaces partout, `-eq` `-lt` pour les nombres, `=` pour les chaînes, `-f` `-r` `-d` pour les fichiers
+Choisir :: `if` pour une ou deux conditions, `case` pour une valeur à comparer à plusieurs motifs
+Boucler :: `for` sur une liste, `while` tant qu'une condition est vraie, `break` sort, `continue` passe au tour suivant
+Sortir :: `exit 1` (ou un autre code non nul) en cas d'erreur, après un message clair
+```
+
+> [!astuce] Avant de rendre le script, déroule-le à la main sur deux cas : un argument manquant (il doit s'arrêter avec un message) et un fichier normal. C'est exactement ce que fait le correcteur.
+
+> [!attention] Ce qui coûte des points : `[$a -eq 1]` sans espaces, `==` ou `<` pour comparer des nombres dans `[ ]`, une boucle `for` sur `$(cat fichier)` qui découpe aux espaces (le piège de la correction de l'examen blanc), et un `fi` ou un `done` oublié.
+
 ## S'exercer
 
 ```exercice Exercices du cours, des TD 4-5 et du TP 4
@@ -252,8 +267,34 @@ Indices d'un tableau :: ${!tab[@]}
 = Les indices, c'est `${!tab[@]}`.
 
 ? Que fait `continue` dans une boucle ?
-- Arrête le script
-- Sort de la boucle
+- Arrête le script tout entier, avec le code de retour 0
+- Sort de la boucle et passe à la commande qui suit le done
 + Passe directement à l'itération suivante
 = `break` sort, `exit` arrête le script.
+```
+
+## Pour viser 18+
+
+```exercice continue
+? `v=0; for i in 1 2 3 4 5; do [ $((i % 2)) -eq 0 ] && continue; v=$((v + i)); done; echo $v`. Qu'est-ce qui s'affiche ?
+reponse: 9
+= Les nombres pairs sont sautés : 1 + 3 + 5 = 9 (vérifié dans bash).
+```
+
+```exercice while
+? `n=0; while [ $n -lt 10 ]; do n=$((n + 3)); done; echo $n`. Qu'est-ce qui s'affiche ?
+reponse: 12
+= n vaut 3, 6, 9, puis 12 ; à 12 la condition devient fausse. La boucle s'arrête **après** avoir dépassé 10.
+```
+
+```exercice Taille d'un tableau
+? `t=(un deux trois quatre)` puis `echo ${#t[@]}`. Qu'est-ce qui s'affiche ?
+reponse: 4
+= `${#t[@]}` compte les éléments ; `${#t}` donnerait la longueur du premier (2).
+```
+
+```exercice return
+? `f() { return 3; }; f; echo $?`. Qu'est-ce qui s'affiche ?
+reponse: 3
+= `return` fixe le code de retour de la fonction, lu juste après dans `$?`.
 ```

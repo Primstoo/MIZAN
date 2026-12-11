@@ -147,6 +147,21 @@ Le **système de fichiers** organise les données en fichiers et dossiers (arbre
 
 Caractéristiques d'un SE moderne : **multitâche préemptif** (le SE reprend la main de force ; le coopératif, où chaque programme rend la main, c'était Windows 3.x), **multi-utilisateur**, **temps partagé**, **portable** (grâce à une couche d'abstraction matérielle, HAL).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Ce chapitre se joue dans les QCU : la définition du SE est la question 1 de l'examen blanc, et les fonctions (processus, mémoire, fichiers, entrées/sorties) reviennent en questions de cours.
+
+```etapes
+Définition :: un ensemble de programmes qui gère les ressources matérielles, fournit une interface et permet l'exécution des programmes
+Fonctions :: processus, mémoire, fichiers, entrées/sorties, sécurité : une phrase chacune
+États d'un processus :: prêt, élu, bloqué, et la transition qui fait passer de l'un à l'autre
+Mémoire :: une adresse = numéro de page + déplacement dans la page
+```
+
+> [!astuce] Dans un QCU, élimine d'abord les réponses qui donnent au SE un rôle matériel (« remplace le processeur », « accélère les calculs ») : le SE est du **logiciel** qui gère le matériel, jamais l'inverse.
+
+> [!attention] Ce qui coûte des points : confondre programme (fichier inerte) et processus (programme en cours d'exécution), et dire que la mémoire virtuelle est « de la RAM en plus » (c'est une partie du disque utilisée comme mémoire, beaucoup plus lente).
+
 ## S'exercer
 
 ```exercice Questions du type examen
@@ -183,10 +198,10 @@ SE temps réel :: SE qui garantit une réponse dans un délai fixé (aéronautiq
 
 ```qcm
 ? Quelle est la définition principale d'un système d'exploitation ?
-- Un logiciel qui remplace le processeur pour accélérer les calculs
+- Un logiciel qui remplace le processeur pour accélérer les calculs des programmes lancés par l'utilisateur
 + Un ensemble de programmes qui gère les ressources matérielles, fournit une interface et permet l'exécution des programmes
 - Un pilote qui contrôle directement les périphériques sans intermédiaire
-- Un outil de développement réservé aux programmeurs système
+- Un outil de développement réservé aux programmeurs système pour écrire et compiler leurs programmes
 = C'est la définition du cours, reprise mot pour mot à la question 1 de l'examen blanc.
 
 ? Quel mécanisme donne l'illusion d'une mémoire plus grande que la RAM ?
@@ -243,8 +258,22 @@ SE temps réel :: SE qui garantit une réponse dans un délai fixé (aéronautiq
 = Coopératif (Windows 3.x) : chacun rend la main. Préemptif : le SE la reprend.
 
 ? Qui a créé Unix, et où ?
-- Linus Torvalds, à Helsinki
+- Linus Torvalds, à l'université d'Helsinki
 + Ken Thompson et Dennis Ritchie, aux Bell Labs
-- Microsoft, à Redmond
+- Bill Gates et Paul Allen, chez Microsoft
 = Unix est né en 1969 aux Bell Labs (AT&T). Torvalds a créé le noyau Linux en 1991.
+```
+
+## Pour viser 18+
+
+```exercice Numéro de page
+? Avec des pages de 4 Kio (4 096 octets), dans quelle page se trouve l'adresse 10 000 (pages numérotées à partir de 0) ?
+reponse: 2
+= 10 000 ÷ 4 096 = 2 reste 1 808 : page 2, déplacement 1 808. Le numéro de page est le quotient, le déplacement le reste.
+```
+
+```exercice Déplacement
+? Même question : quel est le déplacement de l'adresse 10 000 dans sa page ?
+reponse: 1808
+= 10 000 − 2 × 4 096 = 1 808. Vérifie toujours que le déplacement est plus petit que la taille d'une page.
 ```

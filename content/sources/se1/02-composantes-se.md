@@ -84,6 +84,21 @@ Le cours cite aussi les gestionnaires internes : de **processus**, de **mémoire
 - macOS : depuis Mac OS X (2001), basé sur Darwin. XNU = « X is Not Unix ».
 - Linux : noyau de Linus Torvalds (1991), base de milliers de distributions (Ubuntu, Fedora…).
 
+## Ce qui tombe à l'examen
+
+> [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les composantes tombent en QCU : rôle du noyau, différence entre interface graphique et ligne de commande, démons, et l'histoire de Windows, macOS et Linux.
+
+```etapes
+Noyau :: la partie du SE qui reste en mémoire et parle directement au matériel (mode privilégié)
+Interfaces :: ligne de commande (shell), interface graphique, appels système pour les programmes
+Pilotes et démons :: un pilote fait parler le noyau à un périphérique, un démon est un service qui tourne en arrière-plan
+Les trois familles :: Windows (NT depuis 1993), macOS (base Unix), Linux (noyau de Torvalds, 1991)
+```
+
+> [!astuce] Les démons Unix finissent souvent par **d** : `sshd`, `httpd`, `crond`. Si un QCU te montre un nom en « d », pense service d'arrière-plan.
+
+> [!attention] Ce qui coûte des points : dire que Linux est un système complet créé par Torvalds (il a écrit le **noyau**, les outils viennent surtout de GNU), et que Windows 3.11 était un vrai SE (c'était une interface graphique sur MS-DOS).
+
 ## S'exercer
 
 ```exercice Questions de cours
@@ -168,8 +183,8 @@ SE certifié UNIX® :: macOS, AIX, HP-UX. Linux et FreeBSD sont Unix-like.
 
 ? Avant Windows NT, Windows 1.0 à 3.11 étaient :
 + une interface graphique sur MS-DOS
-- un micro-noyau
-- un dérivé d'Unix
+- un micro-noyau autonome, sans MS-DOS
+- un dérivé d'Unix écrit par Microsoft
 = Le cours dit : « pas un vrai SE ». NT (1993) est le premier vrai SE moderne de Microsoft.
 
 ? Un pilote de périphérique s'exécute généralement :
