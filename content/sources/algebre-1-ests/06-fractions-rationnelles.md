@@ -81,6 +81,21 @@ Dans $\mathbb C(X)$ :: $\frac{3X + 4}{X^2 + 1} = \frac{\frac32 - 2i}{X - i} + \f
 - ex. 7.1 : $\frac{4 - X}{(X-2)^3(X^2 - 5X + 7)} = \frac{2}{(X-2)^3} + \frac{1}{(X-2)^2} - \frac{1}{X-2} + \frac{X - 4}{X^2 - 5X + 7}$ ;
 - ex. 8 : $X^5 - 3X^4 + 5X^3 - 7X^2 + 6X - 2 = (X - 1)^3(X^2 + 2)$, et $\frac{X^2 + 3}{\dots} = \frac{4}{3(X-1)^3} - \frac{2}{9(X-1)^2} + \frac{1}{27(X-1)} - \frac{X - 5}{27(X^2 + 2)}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Exercice type : décomposer une fraction rationnelle en éléments simples dans $\mathbb R(X)$, puis dans $\mathbb C(X)$.
+
+```etapes
+Partie entière :: division euclidienne si le degré du numérateur est au moins celui du dénominateur
+Factoriser le dénominateur :: dans le corps demandé
+Écrire la forme :: un terme par puissance de chaque facteur
+Coefficients :: multiplier par un facteur puis évaluer en sa racine, puis limite en l'infini ou valeur particulière
+```
+
+> [!astuce] Après avoir trouvé les coefficients faciles, multiplie par $X$ et fais tendre $X$ vers l'infini : cela donne une relation entre les coefficients restants, sans aucun développement.
+
+> [!attention] Ce qui coûte des points : la partie entière oubliée, et un élément de seconde espèce écrit $\frac{a}{X^2 + 1}$ au lieu de $\frac{aX + b}{X^2 + 1}$.
+
 ## S'exercer
 
 ```exercice Exercices types

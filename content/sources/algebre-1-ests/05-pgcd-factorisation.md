@@ -68,6 +68,21 @@ Pgcd et ppcm :: $P \wedge Q = (X - 1)(X + 1) = X^2 - 1$ ; $P \vee Q = (X-1)^2(X+
 
 > [!retenir] Pgcd = facteurs **communs** avec le **plus petit** exposant. Ppcm = **tous** les facteurs avec le **plus grand** exposant.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Exercices types : pgcd et relation de Bézout de deux polynômes, ordre de multiplicité d'une racine, factorisation dans $\mathbb R[X]$ puis dans $\mathbb C[X]$.
+
+```etapes
+Pgcd :: algorithme d'Euclide, divisions successives jusqu'à un reste nul ; le pgcd est le dernier reste non nul, rendu unitaire
+Bézout :: remonter les divisions pour écrire $D = AU + BV$
+Multiplicité :: Hörner répété, ou $P(a) = P'(a) = \dots = 0$ et $P^{(k)}(a) \neq 0$
+Factoriser :: sortir les racines trouvées, puis casser les facteurs de degré 2 selon le corps demandé
+```
+
+> [!astuce] Le ppcm vient sans nouveau calcul : $\mathrm{pgcd}(A, B) \times \mathrm{ppcm}(A, B) = AB$, au coefficient dominant près.
+
+> [!attention] Ce qui coûte des points : un pgcd non unitaire, et un facteur $X^2 + 1$ laissé dans une factorisation demandée dans $\mathbb C[X]$.
+
 ## S'exercer
 
 ```exercice Exercices types

@@ -82,6 +82,21 @@ Forme exponentielle :: $2$, $2\sqrt2\,e^{i\frac{3\pi}{4}}$ et $2\sqrt2\,e^{-i\fr
 
 **Suite de l'exercice 7.** $A(-2-2i)$, $B(2)$, $D(-2+2i)$ : $z_C = 2 + (-2+2i) - (-2-2i) = 2 + 4i$. Rotation de centre $B$, angle $-\frac{\pi}{2}$ : $z_E = 2 - i(2 + 4i - 2) = 6$. Rotation de centre $D$, angle $\frac{\pi}{2}$ : $z_F = -2 + 2i + i(4 + 2i) = -4 + 6i$. Alors $\frac{z_F - z_A}{z_E - z_A} = \frac{-2 + 8i}{8 + 2i} = i$ : $AEF$ est rectangle isocèle en $A$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Exercice type : résoudre une équation du second degré dans $\mathbb C$, souvent après avoir trouvé une racine évidente d'un polynôme de degré 3.
+
+```etapes
+Discriminant :: $\Delta = b^2 - 4ac$
+Racine de $\Delta$ :: chercher $\delta = x + iy$ avec $x^2 - y^2 = \mathrm{Re}\,\Delta$, $2xy = \mathrm{Im}\,\Delta$ et $x^2 + y^2 = |\Delta|$
+Solutions :: $z = \frac{-b \pm \delta}{2a}$
+Vérifier :: la somme des racines vaut $-\frac{b}{a}$ et leur produit $\frac{c}{a}$
+```
+
+> [!astuce] L'équation $x^2 + y^2 = |\Delta|$ est celle que l'on oublie. Avec elle, $x^2$ et $y^2$ sortent par simple addition et soustraction, sans résoudre de système du quatrième degré.
+
+> [!attention] Ce qui coûte des points : écrire $\sqrt{\Delta}$ pour un $\Delta$ complexe, et oublier de vérifier la racine évidente avant de factoriser.
+
 ## S'exercer
 
 ```exercice Exercices types

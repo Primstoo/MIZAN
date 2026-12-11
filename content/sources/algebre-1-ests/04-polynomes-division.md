@@ -76,6 +76,21 @@ On range les polynômes par puissances **croissantes** et on divise jusqu'à l'o
 
 **Reste par un produit (ex. 3 et 5).** Le reste par $(X-a)^2$ est $R = P(a) + P'(a)(X - a)$. Avec $P(2) = P'(2) = P(-1) = 3$ et $X^3 - 3X^2 + 4 = (X-2)^2(X+1)$ : $R = X^2 - X + 1$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Questions types : division euclidienne de deux polynômes, tableau de Hörner, formule de Taylor en un point.
+
+```etapes
+Ordonner :: écrire les deux polynômes par puissances décroissantes, avec des zéros pour les termes absents
+Diviser :: diviser le terme de plus haut degré, multiplier, soustraire, recommencer
+S'arrêter :: quand le degré du reste est strictement inférieur à celui du diviseur
+Vérifier :: $A = BQ + R$ en un point simple comme $X = 1$
+```
+
+> [!astuce] Pour diviser par $X - a$, Hörner donne le quotient et le reste $P(a)$ en une seule ligne. Ne pose pas une division complète quand le diviseur est de degré 1.
+
+> [!attention] Ce qui coûte des points : un terme absent oublié qui décale toutes les colonnes, et une erreur de signe dans la soustraction.
+
 ## S'exercer
 
 ```exercice Exercices types

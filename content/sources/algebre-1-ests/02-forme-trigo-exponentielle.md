@@ -85,6 +85,21 @@ Identifier :: $\cos\frac{\pi}{12} = \frac{\sqrt6 + \sqrt2}{4} \approx 0{,}966$ e
 
 L'exercice 4 donne la même chose autrement : $z = \sqrt{2+\sqrt3} + i\sqrt{2-\sqrt3}$ vérifie $z^2 = 2\sqrt3 + 2i = 4e^{i\frac{\pi}{6}}$, donc $z = 2e^{i\frac{\pi}{12}}$ et $\cos\frac{\pi}{12} = \frac{\sqrt{2+\sqrt3}}{2}$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Questions types : forme exponentielle d'un complexe, puissance avec Moivre, et la valeur exacte de $\cos\frac{\pi}{12}$ par un quotient de deux complexes.
+
+```etapes
+Module :: calculer $r = |z|$
+Argument :: $\cos\theta = \frac{a}{r}$ et $\sin\theta = \frac{b}{r}$, puis placer $z$ dans son quadrant
+Forme exponentielle :: $z = r e^{i\theta}$
+Puissance :: $z^n = r^n e^{in\theta}$, puis revenir à la forme algébrique si on te la demande
+```
+
+> [!astuce] Pour $\cos\frac{\pi}{12}$, écris $\frac{\pi}{12} = \frac{\pi}{3} - \frac{\pi}{4}$, calcule le quotient des deux complexes sous les deux formes, et identifie les parties réelles. Tu obtiens $\frac{\sqrt6 + \sqrt2}{4}$.
+
+> [!attention] Ce qui coûte des points : un argument pris avec arctan sans vérifier le quadrant, et un argument donné sans « à $2\pi$ près ».
+
 ## S'exercer
 
 ```exercice Exercices types

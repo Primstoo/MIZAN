@@ -78,6 +78,21 @@ Exercice 2 :: Hörner en 1 : $1, -2, 2, -2, 1$ → $1, -1, 1, -1$, reste 0 ; pui
 Exercice 3 :: forme $\frac{a}{X - 1} + \frac{b}{(X - 1)^2} + \frac{cX + d}{X^2 + 1}$ ; $b = \frac{4}{2} = 2$ ; $\lim XF = 0$ donne $a + c = 0$ ; $F(0) = 3 = -a + b + d$ et $F(-1) = \frac{2}{4 \cdot 2} = \frac14 = -\frac{a}{2} + \frac{b}{4} + \frac{d - c}{2}$ ; on trouve $a = -\frac32$, $c = \frac32$, $d = -\frac12$ : $F = -\frac{3}{2(X-1)} + \frac{2}{(X-1)^2} + \frac{3X - 1}{2(X^2 + 1)}$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Fais l'examen blanc en 1 h 30, sans document, puis compare ta copie au corrigé ligne par ligne.
+
+```etapes
+Lire :: tout le sujet et repérer les trois blocs (complexes, polynômes, fractions)
+Commencer :: par le bloc où tu es le plus sûr
+Rédiger :: annoncer la méthode, faire le calcul, encadrer le résultat
+Vérifier :: une racine, un produit ou une décomposition se contrôlent en une ligne
+```
+
+> [!astuce] Garde cinq minutes à la fin pour remplacer $X$ par une valeur simple dans chaque décomposition et chaque factorisation. Une erreur repérée ainsi vaut souvent tout l'exercice.
+
+> [!attention] Ce qui coûte des points : une factorisation laissée à moitié, et un résultat sans la phrase qui conclut.
+
 ## S'exercer
 
 ```exercice Refais les sujets

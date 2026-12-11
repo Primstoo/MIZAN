@@ -81,6 +81,21 @@ $z_4 = \bar z'$ :: $-1 - 2i$.
 $z_5 = \frac{3z}{z'}$ :: $\frac{3(3 + i\sqrt3)(-1 - 2i)}{5} = \frac{-9 + 6\sqrt3}{5} - i\,\frac{18 + 3\sqrt3}{5}$.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets « Contrôle », « Normal » et « Rattrapage » 2023-2024 du Pr Benslimane sont repris dans les séries de TD : chaque type d'exercice ci-dessous y figure. L'examen est fait d'exercices à rédiger. Le correcteur note la méthode ligne par ligne, un résultat juste sans justification rapporte peu. Question type : mettre un quotient sous forme algébrique $a + ib$, calculer un module, ou résoudre une petite équation en $z$ et $\bar z$.
+
+```etapes
+Quotient :: multiplier en haut et en bas par le conjugué du dénominateur
+Développer :: utiliser $i^2 = -1$ et regrouper parties réelle et imaginaire
+Module :: $|z| = \sqrt{a^2 + b^2}$, ou $|z_1 z_2| = |z_1|\,|z_2|$ sans développer
+Équation en $z$ et $\bar z$ :: poser $z = x + iy$ et identifier parties réelle et imaginaire
+```
+
+> [!astuce] Pour un module de quotient, n'écris jamais la forme algébrique : $\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}$ donne le résultat en une ligne.
+
+> [!attention] Ce qui coûte des points : une forme finale laissée en fraction de complexes, et l'oubli du signe moins devant $b$ dans le conjugué.
+
 ## S'exercer
 
 ```exercice Exercices types
