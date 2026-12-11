@@ -18,7 +18,7 @@ Il faut savoir appliquer la superposition : les couches les plus jeunes sont au-
 
 > [!astuce] **Pense « cœur ancien = anticlinal, cœur jeune = synclinal ».** C'est l'âge des couches au cœur qui définit le pli, pas sa forme.
 
-> [!piege] Définir l'anticlinal seulement comme « un pli en bosse ». Un pli en bosse avec un cœur jeune serait un synforme renversé : c'est l'âge qui compte.
+> [!piege] Définir l'anticlinal seulement comme « un pli en bosse ». Un pli en bosse dont le cœur est jeune est un synclinal retourné (synclinal antiforme) : c'est l'âge qui compte.
 
 À la fin, tu sais décrire un pli et reconnaître une schistosité.
 
@@ -47,6 +47,21 @@ Par le plan axial : droit, déjeté, déversé, couché. Par la forme : isopaque
 
 Feuilletage acquis par une roche sous l'effet de la compression, souvent parallèle au plan axial des plis. Elle se superpose à la stratification. Observée dans les schistes paléozoïques de la région de Khénifra.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dans la synthèse de 2020, l'**anticlinal** est le piège à pétrole classique et le **synclinal** peut porter un aquifère. Les plis servent aussi de preuve de compression dans toute question sur l'histoire d'une région (sortie de Khénifra).
+
+```etapes Décrire un pli comme le correcteur l'attend
+Type :: anticlinal ou synclinal, d'après l'âge des couches au cœur.
+Plan axial :: droit, déjeté, déversé ou couché.
+Ouverture :: ouvert, serré ou isoclinal (flancs parallèles).
+Contexte :: compression perpendiculaire au plan axial ; schistosité parallèle au plan axial si la roche était ductile.
+```
+
+> [!retenir] Anticlinal = cœur **ancien**, synclinal = cœur **jeune**. Antiforme et synforme décrivent seulement la forme (bosse ou creux), sans parler de l'âge.
+
+> [!astuce] Sur une carte, un anticlinal érodé montre les couches les plus anciennes au centre et des couches de plus en plus jeunes vers l'extérieur, de façon symétrique. Repère la symétrie des âges avant de regarder les pendages.
+
 ## S'exercer
 
 ```exercice Sortie de Khénifra
@@ -72,14 +87,14 @@ Schistosité :: Feuilletage tectonique, parallèle au plan axial.
 ? Au cœur d'un synclinal :
 + les couches les plus jeunes
 - les plus anciennes
-- aucune couche
-= Définition.
+- des couches du même âge que les flancs
+= Le synclinal se définit par l'âge : les couches les plus jeunes sont au cœur, quelle que soit la forme du pli.
 
 ? La charnière est :
 + la zone de courbure maximale
-- un flanc
-- une faille
-= Sommet du pli.
+- la partie la moins courbée du pli
+- la faille qui coupe le pli
+= La charnière est la zone de courbure maximale ; les flancs, moins courbés, partent de part et d'autre.
 
 ? Un pli couché a un plan axial :
 + horizontal
@@ -125,7 +140,20 @@ Schistosité :: Feuilletage tectonique, parallèle au plan axial.
 
 ? La région de Khénifra appartient :
 + au Moyen Atlas et au Massif central
-- au Sahara
-- au Rif uniquement
-= Sortie du module.
+- à l'Anti-Atlas et au Sahara
+- au Rif et à sa zone alpine
+= Khénifra est dans le Massif central (Meseta), au contact du Moyen Atlas : on y voit les schistes plissés hercyniens de la sortie.
+```
+
+## Pour viser 18+
+
+```exercice
+? Une série de couches longue de 10 km a été plissée et n'occupe plus que 7 km. Quel est le raccourcissement, en pourcentage ?
+indice: Raccourcissement = (longueur initiale − longueur finale) / longueur initiale.
+reponse: 30
+= (10 − 7) / 10 = 0,30, soit 30 %. Ce calcul sert à comparer l'intensité de la compression entre deux régions.
+? Les deux flancs d'un pli droit plongent chacun de 40°, en sens opposés. Quel est l'angle entre les flancs, en degrés ?
+indice: Sur une coupe, l'angle entre les flancs vaut 180° moins la somme des deux pendages.
+reponse: 100
+= 180 − 40 − 40 = 100°. Avec la classification courante (Fleuty), un angle entre 70° et 120° donne un pli **ouvert**. Cette classification chiffrée est un ajout au cours : sur ta copie, dis simplement « pli ouvert » en citant l'angle.
 ```

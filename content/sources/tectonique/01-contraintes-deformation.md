@@ -47,6 +47,22 @@ Trois contraintes principales : σ1 (la plus forte), σ2, σ3 (la plus faible).
 
 Élastique (réversible), plastique ou ductile (permanente sans rupture), puis rupture. La profondeur, la température, la pression de confinement, l'eau et la lenteur favorisent le ductile.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le sujet de septembre 2020 est une **synthèse** (1 h 30) : montrer comment la tectonique aide à trouver et protéger l'eau, le pétrole, les métaux et les matériaux. Ce chapitre fournit la phrase d'ouverture de chaque partie : quel régime de contraintes a produit la structure dont tu parles.
+
+```etapes Relier une structure à ses contraintes en trois questions
+Quelle contrainte est verticale ? :: σ1 verticale = extension, σ3 verticale = compression, σ2 verticale = décrochement.
+Cassant ou ductile ? :: près de la surface et rapide : failles ; profond, chaud, lent : plis et schistosité.
+Quelle structure attendre ? :: extension : failles normales, grabens ; compression : plis, failles inverses, chevauchements ; décrochement : failles verticales à stries horizontales.
+```
+
+> [!retenir] σ1 > σ2 > σ3 : la roche se raccourcit dans la direction de σ1 et s'allonge dans celle de σ3. Le plan de schistosité est perpendiculaire à σ1.
+
+> [!astuce] Le régime d'Anderson se retient avec la gravité : en extension c'est le poids des roches (vertical) qui est la plus forte contrainte, donc σ1 est verticale.
+
+> [!piege] Confondre contrainte (une force par unité de surface, la cause) et déformation (le changement de forme, l'effet). Sur ta copie, « les contraintes compressives ont **produit** des plis », jamais l'inverse.
+
 ## S'exercer
 
 ```exercice Application
@@ -128,4 +144,13 @@ Ductile :: Déformation permanente sans rupture.
 - les fossiles
 - les minéraux seuls
 = Failles et plis.
+```
+
+## Pour viser 18+
+
+```exercice
+? Dans une région, la contrainte la plus faible σ3 est verticale. Quel type de faille attends-tu : N (normale), I (inverse) ou D (décrochante) ?
+indice: Regarde la grille des régimes : quelle contrainte est verticale en compression ?
+reponse: I
+= σ3 verticale veut dire que la roche peut s'allonger vers le haut : c'est le régime compressif. Les failles qui s'y forment sont inverses (et chevauchements), avec des plis si la roche est ductile.
 ```

@@ -44,6 +44,16 @@ Il faut savoir situer sur une carte le Rif, l'Atlas et l'Anti-Atlas.
 
 Une boutonnière est une fenêtre d'érosion qui fait affleurer le socle ancien au cœur d'un anticlinal de couverture (Kerdous dans l'Anti-Atlas, avec les plutons de Tafraout).
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les exemples marocains donnent de la valeur à la synthèse de 2020 : métaux de l'Anti-Atlas, schistes et granites de la Meseta, bassins de l'Atlas. Un exemple précis et bien placé vaut plus qu'une liste.
+
+> [!retenir] Du nord au sud : **Rif** (alpin), **Meseta** (hercynien), **Atlas** (bassins mésozoïques inversés au Cénozoïque), **Anti-Atlas** (socle précambrien en boutonnières). Plus on descend vers le sud, plus les roches qui affleurent sont anciennes.
+
+> [!astuce] Pour situer une observation, pose deux questions : quel âge ont les roches, et quelle déformation les touche ? Des schistes paléozoïques plissés : Meseta. Un granite précambrien dans un anticlinal érodé : Anti-Atlas.
+
+> [!piege] Mettre le Rif et l'Atlas dans le même sac. Le Rif est lié à la collision en Méditerranée ; l'Atlas est une chaîne intracontinentale née de l'inversion de bassins.
+
 ## S'exercer
 
 ```exercice Application
@@ -86,9 +96,9 @@ Boutonnière :: Fenêtre d'érosion sur le socle (Kerdous).
 
 ? L'Anti-Atlas montre des roches :
 + précambriennes
-- uniquement quaternaires
-- uniquement crétacées
-= Boutonnières.
+- quaternaires surtout
+- crétacées surtout
+= L'érosion des anticlinaux de l'Anti-Atlas fait affleurer le socle précambrien dans des boutonnières (Kerdous).
 
 ? Le rifting Trias-Jurassique est une phase :
 + d'extension
@@ -125,4 +135,17 @@ Boutonnière :: Fenêtre d'érosion sur le socle (Kerdous).
 - diminue
 - reste identique
 = Rif jeune, Anti-Atlas ancien.
+```
+
+## Pour viser 18+
+
+```exercice
+? Range les domaines du nord au sud avec leurs initiales : A (Anti-Atlas), H (Haut Atlas), M (Meseta), R (Rif). Écris les quatre lettres à la suite.
+indice: Le Rif borde la Méditerranée, l'Anti-Atlas touche le Sahara.
+reponse: RMHA
+= Rif, Meseta, Haut Atlas, Anti-Atlas. Ce gradient nord-sud est l'ossature de toute introduction sur la géologie du Maroc.
+? Range les trois événements du plus ancien au plus récent avec leurs initiales : A (compression alpine), H (orogenèse hercynienne), R (rifting Trias-Jurassique).
+indice: Paléozoïque, puis Mésozoïque, puis Cénozoïque.
+reponse: HRA
+= Hercynien (fin du Paléozoïque), puis rifting (Trias-Jurassique), puis compression alpine (Cénozoïque). Les failles normales du rifting rejouent en failles inverses pendant l'épisode alpin : c'est l'inversion.
 ```

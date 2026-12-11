@@ -47,6 +47,23 @@ Le rejet est le déplacement d'un repère (une couche) entre les deux compartime
 
 Diaclases : fractures sans déplacement. Fentes de tension : ouvertes et souvent remplies de calcite ou de quartz. Elles guident la circulation de l'eau et des minéralisations.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dans la synthèse de 2020, les failles sont partout : drains pour l'eau souterraine, pièges à pétrole, filons de métaux, danger pour les barrages. Un schéma de faille **annoté** (toit, mur, rejet, sens du mouvement) vaut des points à lui seul.
+
+```etapes Nommer une faille sur un schéma
+Repère le plan :: trace-le et dis s'il est incliné ou vertical.
+Repère le toit :: c'est le compartiment situé **au-dessus** du plan incliné.
+Suis un repère :: une même couche des deux côtés : le toit est-il descendu ou monté ?
+Conclus :: toit descendu = normale (extension) ; toit monté = inverse (compression) ; décalage horizontal = décrochement, dextre ou senestre.
+```
+
+> [!retenir] Les stries sur le miroir de faille donnent la **direction** du mouvement ; les petits ressauts (marches) donnent le **sens**.
+
+> [!astuce] Pour dextre ou senestre, mets-toi debout sur un compartiment face à la faille : si l'autre compartiment est parti vers ta droite, la faille est dextre. Le résultat est le même depuis les deux côtés.
+
+> [!piege] Parler de faille sans rejet : sans déplacement des deux compartiments, c'est une diaclase, même si la fracture est longue.
+
 ## S'exercer
 
 ```exercice Application
@@ -96,9 +113,9 @@ Stries :: Indiquent la direction du mouvement sur le miroir de faille.
 
 ? Dextre signifie :
 + le compartiment d'en face part vers la droite
-- vers la gauche
-- vers le haut
-= Décrochement.
+- le compartiment d'en face part vers la gauche
+- le compartiment d'en face monte
+= Debout sur un compartiment, face à la faille : si l'autre part vers ta droite, la faille est dextre. Vers la gauche, elle est senestre.
 
 ? Le rejet est :
 + le déplacement d'un repère
@@ -120,13 +137,30 @@ Stries :: Indiquent la direction du mouvement sur le miroir de faille.
 
 ? Un horst est :
 + un bloc soulevé entre deux failles normales
-- un pli
-- un fossé
-= Contraire du graben.
+- un pli anticlinal sans faille
+- un fossé effondré entre deux failles
+= Le horst est le bloc resté haut entre deux failles normales ; le fossé effondré est le graben, son contraire.
 
 ? Les fractures guident :
 + la circulation de l'eau souterraine
 - la photosynthèse
 - la sédimentation marine
 = Perméabilité.
+```
+
+## Pour viser 18+
+
+```exercice
+? Une faille normale a un pendage de 60°. Les stries indiquent un mouvement dans le sens de la pente, et le déplacement mesuré le long du plan vaut 10 m. Quel est le rejet vertical, en mètres ?
+indice: Le rejet vertical est le côté opposé à l'angle de pendage dans le triangle rectangle : 10 × sin 60°.
+reponse: 8.66 ~0.05
+= Rejet vertical = 10 × sin 60° ≈ 8,66 m, et rejet horizontal = 10 × cos 60° = 5 m. Fais toujours le petit triangle sur ta copie : le correcteur voit la méthode même si tu te trompes de calcul.
+? Un graben est bordé par deux failles normales de pendage 60°, chacune avec un rejet vertical de 100 m. De combien de mètres la région s'est-elle allongée (arrondi au mètre) ?
+indice: Chaque faille apporte un rejet horizontal égal à 100 / tan 60°.
+reponse: 115 ~1
+= Une faille de pendage 60° et de rejet vertical 100 m déplace horizontalement de 100 / tan 60° ≈ 57,7 m. Deux failles : environ 115 m d'extension. C'est ainsi qu'on mesure l'étirement d'un rift.
+? Un chevauchement a un pendage de 30° et un rejet vertical de 50 m. Quel est le déplacement le long du plan, en mètres ?
+indice: Déplacement = rejet vertical / sin 30°.
+reponse: 100 ~1
+= 50 / sin 30° = 50 / 0,5 = 100 m. Plus la faille est plate, plus le déplacement réel dépasse le rejet vertical : c'est pourquoi les chevauchements transportent les nappes sur de grandes distances.
 ```
