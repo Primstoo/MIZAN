@@ -73,6 +73,19 @@ reponse: 995 ~1
 = $\Omega = \sqrt{1000^2 - 100^2} = \sqrt{990000} \approx 995\ \text{rad/s}$ (légèrement inférieure à $\omega_0$).
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Un problème type enchaîne les chapitres : valeurs initiales et finales, équation du premier ordre (RC ou RL) avec sa résolution, puis un RLC à classer selon son régime, et un bilan d'énergie.
+
+```etapes
+Schémas :: $t = 0^-$, $t = 0^+$, $t \to \infty$ pour chaque commutation
+Équation :: loi des mailles, forme canonique, identification de $\tau$ ou de $\omega_0$ et $Q$
+Solution :: régime libre + régime permanent, constantes par continuité
+Contrôle :: valeur en $t = 0$, valeur à l'infini, unités
+```
+
+> [!astuce] Termine chaque question par une phrase de contrôle (« à $t = 0$ on retrouve bien $u = 0$ »). Elle prend 10 secondes et montre au correcteur que ton résultat est vérifié.
+
 ## Flashcards
 
 ```cartes
@@ -124,10 +137,10 @@ Trois régimes du RLC série ? :: $Q > \tfrac12$ pseudo-périodique ; $Q = \tfra
 = $u = L\,di/dt = 0$.
 
 ? Quelle est la différence essentielle entre l'énergie dissipée à la charge d'un RC et à l'établissement d'un RL ?
-- aucune
+- RC et RL dissipent chacun exactement 50 % de l'énergie fournie, quelle que soit la résistance
 + RC : 50 % dissipés à la charge, quelle que soit $R$ ; RL : après le stockage, tout ce que le générateur fournit est dissipé dans $R$
-- RC ne dissipe rien
-- RL dissipe 50 %
+- RC ne dissipe rien, car toute l'énergie fournie reste stockée dans le condensateur
+- RL dissipe 50 % au total, comme le RC, et la bobine stocke l'autre moitié
 = C'est le point du bilan énergétique du cours : pas de partage « moitié-moitié » pour la bobine.
 
 ? La pulsation propre du circuit LC est…

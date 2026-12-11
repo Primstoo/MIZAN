@@ -968,10 +968,10 @@
    "n": "regime-transitoire",
    "q": "Le régime transitoire est…",
    "o": [
-    "le régime stable atteint après longtemps",
+    "le régime stable atteint après longtemps, quand plus rien ne varie dans le circuit",
     "la phase pendant laquelle le circuit évolue entre son ancien équilibre et son nouveau régime permanent",
-    "le régime obtenu avec un générateur alternatif",
-    "le régime d'un circuit sans composants"
+    "le régime obtenu avec un générateur alternatif sinusoïdal de fréquence fixe",
+    "le régime d'un circuit purement résistif, sans condensateur ni bobine"
    ],
    "a": 1,
    "e": "C'est la période d'évolution après une commutation, avant que les grandeurs se stabilisent."
@@ -983,7 +983,7 @@
     "une",
     "deux",
     "trois",
-    "aucune"
+    "quatre"
    ],
    "a": 1,
    "e": "La valeur de la fonction et celle de sa dérivée en $t = 0$."

@@ -98,6 +98,21 @@ La solution est $u(t) = u_1(t) + E$ : $E$ est la solution particulière (régime
 
 > [!retenir] **Bilan d'énergie.** Multiplier $L\dfrac{di}{dt} + R\,i + u = E$ par $i\,dt = C\,du$ et intégrer de $0$ à $\infty$ : $E \cdot CE = \tfrac12 C E^2 + W_J$, donc $W_J = \tfrac12 C E^2$. La bobine n'intervient pas dans le bilan global ($i(0) = i(\infty) = 0$). Comme pour RC, l'énergie $C E^2$ fournie se partage à égalité entre le condensateur et la résistance, quelles que soient $R$ et $L$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le RLC série est la question longue d'un problème : établir l'équation, l'écrire sous forme canonique, identifier $\omega_0$ et $Q$, déterminer le régime, puis exploiter une courbe pseudo-périodique.
+
+```etapes
+Forme canonique :: $\ddot u + \dfrac{\omega_0}{Q}\dot u + \omega_0^2 u = \omega_0^2 E$, identifier $\omega_0$ et $Q$
+Régime :: comparer $Q$ à $\tfrac12$, ou $R$ à $R_c = 2\sqrt{L/C}$
+Pseudo-périodique :: $\omega = \sqrt{\omega_0^2 - \lambda^2}$ avec $\lambda = R/2L$, enveloppe en $e^{-\lambda t}$
+Conditions initiales :: $u(0^+)$ et $\dot u(0^+) = i(0^+)/C$, puis les deux constantes
+```
+
+> [!astuce] Pour trouver le régime en un coup d'œil, compare $R$ à $R_c = 2\sqrt{L/C}$ : $R < R_c$ pseudo-périodique, $R = R_c$ critique, $R > R_c$ apériodique. C'est plus rapide que de calculer $Q$ et ça évite les erreurs de racine.
+
+> [!attention] Ce qui coûte des points : confondre pseudo-période $T$ et période propre $T_0$, écrire $\omega = \omega_0$ alors que l'amortissement la diminue, et oublier que la solution pseudo-périodique a **deux** constantes à déterminer.
+
 ## S'exercer
 
 ```exercice Exercice 3.3 du cours · RLC série soumis à un échelon
@@ -238,4 +253,24 @@ Bilan d'énergie RLC à l'échelon ? :: $C E^2$ fournie : moitié stockée dans 
 - $0$
 - $\tfrac12 L E^2$
 = $E \cdot CE = \tfrac12 C E^2 + W_J$ donc $W_J = \tfrac12 C E^2$.
+```
+
+## Pour viser 18+
+
+```exercice Résistance critique
+? $L = 10\ \text{mH}$ et $C = 1\ \mu\text{F}$. Que vaut $R_c$, en Ω ?
+reponse: 200
+= $R_c = 2\sqrt{L/C} = 2\sqrt{10^4} = 200\ \Omega$.
+```
+
+```exercice Facteur de qualité
+? Même circuit avec $R = 50\ \Omega$. Que vaut $Q$ ?
+reponse: 2
+= $Q = L\omega_0 / R = 10^{-2} \times 10^4 / 50 = 2 > \tfrac12$ : régime pseudo-périodique, ce que confirme $R < R_c$.
+```
+
+```exercice Pseudo-période
+? Toujours avec $R = 50\ \Omega$ : que vaut la pseudo-période $T$, en ms (deux décimales) ?
+reponse: 0.65 ~0.01
+= $\lambda = R/2L = 2500\ \text{s}^{-1}$, $\omega = \sqrt{10^8 - 2500^2} \approx 9682\ \text{rad/s}$, donc $T = 2\pi/\omega \approx 0{,}65\ \text{ms}$, un peu plus que $T_0 \approx 0{,}63\ \text{ms}$.
 ```

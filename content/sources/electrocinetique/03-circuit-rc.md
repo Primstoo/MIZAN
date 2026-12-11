@@ -96,6 +96,21 @@ Idée : on multiplie la loi des mailles par $i\,dt = dq$ : $E\,i\,dt = R\,i^2\,d
 
 > [!retenir] À la charge, la moitié de l'énergie fournie est stockée et l'autre moitié dissipée par effet Joule, **quelle que soit la valeur de $R$**. À la décharge, toute l'énergie stockée $\tfrac12 C E^2$ est dissipée dans $R$.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit RC est le plus probable des exercices : équation différentielle, résolution avec la condition initiale, constante de temps lue sur une courbe, puis bilan d'énergie. Tout cela tient dans l'exercice 3.1 du cours.
+
+```etapes
+Équation :: loi des mailles + $i = C\,du/dt$, mise sous la forme $\tau\,u' + u = E$
+Solution :: régime libre $B\,e^{-t/\tau}$ + régime permanent, $B$ fixé par $u(0^+)$
+Lecture graphique :: tangente à l'origine qui coupe l'asymptote en $t = \tau$, ou 63 % de l'évolution
+Énergie :: fournie $CE^2$, stockée $\tfrac12 CE^2$, dissipée $\tfrac12 CE^2$ quelle que soit $R$
+```
+
+> [!astuce] Deux valeurs à connaître sans calculatrice : à $t = \tau$ la charge a fait 63 % du chemin, à $t = 3\tau$ 95 %, à $t = 5\tau$ 99 %. Elles te permettent de vérifier n'importe quel résultat numérique en 5 secondes.
+
+> [!attention] Ce qui coûte des points : la constante d'intégration fixée **avant** d'avoir ajouté le régime permanent (on trouve $u = -E\,e^{-t/\tau}$), et le courant de charge écrit croissant alors qu'il décroît de $E/R$ à 0.
+
 ## S'exercer
 
 ```exercice Exercice 3.1 du cours · Charge d'un condensateur
@@ -200,10 +215,10 @@ Homogénéité de $RC$ ? :: $\Omega \cdot \text{F} = \text{s}$ : $RC$ est bien u
 = Moitié stockée, moitié dissipée, quelle que soit $R$.
 
 ? Comment lit-on $\tau$ graphiquement sur la courbe de charge ?
-- c'est la valeur de $u$ en $t = 0$
+- c'est l'abscisse où la courbe de charge coupe l'axe des temps
 + la tangente à l'origine coupe l'asymptote $u = E$ en $t = \tau$
-- c'est l'instant où $u = E$
-- c'est le maximum de $i$
+- c'est l'instant où la courbe atteint exactement l'asymptote $u = E$
+- c'est l'instant où le courant $i$ atteint son maximum
 = La tangente à l'origine de $E(1 - e^{-t/\tau})$ a pour pente $E/\tau$ : elle atteint $E$ en $t = \tau$.
 
 ? En régime permanent continu, le condensateur est…
@@ -212,4 +227,18 @@ Homogénéité de $RC$ ? :: $\Omega \cdot \text{F} = \text{s}$ : $RC$ est bien u
 - une source de tension
 - un conducteur ohmique
 = $i = C\,du/dt = 0$.
+```
+
+## Pour viser 18+
+
+```exercice 95 % de la charge
+? Au bout de combien de constantes de temps la charge d'un RC atteint-elle 95 % de $E$ (une décimale) ?
+reponse: 3 ~0.05
+= $1 - e^{-t/\tau} = 0{,}95$ donne $t = \tau \ln 20 \approx 3{,}0\,\tau$.
+```
+
+```exercice Courant à t = τ
+? Charge sous $E = 12\ \text{V}$ à travers $R = 10\ \text{k}\Omega$. Que vaut le courant à $t = \tau$, en mA (deux décimales) ?
+reponse: 0.44 ~0.01
+= $i = \dfrac{E}{R}\,e^{-t/\tau}$, donc $i(\tau) = 1{,}2 \times e^{-1} \approx 0{,}44\ \text{mA}$ : il a perdu 63 % de sa valeur initiale.
 ```

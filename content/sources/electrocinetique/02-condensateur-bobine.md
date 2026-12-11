@@ -74,6 +74,21 @@ Déduis les tensions :: $U_{C_2} = Q_2/C_2 \approx 3{,}54\ \text{V}$ et $U_{C_3}
 
 > [!retenir] Condensateurs : parallèle = somme, série = inverse des inverses. En série, même charge $Q$. En parallèle, même tension.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Les relations $i = C\,du/dt$ et $u = L\,di/dt$ servent à écrire toutes les équations différentielles du chapitre. Les associations tombent en question rapide de début de problème (« calculer la capacité équivalente »).
+
+```etapes
+Convention :: flécher en convention récepteur avant d'écrire $i = C\,du/dt$ ou $u = L\,di/dt$
+Série et parallèle :: les condensateurs s'associent comme des conductances, les bobines comme des résistances
+Régime continu :: condensateur = interrupteur ouvert, bobine idéale = fil (bobine réelle = résistance $r$)
+Vérifier :: les unités ($\tau = RC$ en secondes, $L/R$ en secondes)
+```
+
+> [!astuce] Pour deux condensateurs en série, $C_{eq} = \dfrac{C_1 C_2}{C_1 + C_2}$ (« produit sur somme »), et le résultat est toujours **plus petit** que le plus petit des deux. Si ton calcul donne plus, tu t'es trompé de formule.
+
+> [!attention] Ce qui coûte des points : un signe faux parce que la convention n'est pas fléchée, et la résistance interne $r$ de la bobine oubliée quand l'énoncé la donne.
+
 ## S'exercer
 
 ```exercice Exemple du cours : condensateurs en série et en parallèle (circuit b)
@@ -184,4 +199,18 @@ Quand un condensateur est-il récepteur ? :: Quand son énergie augmente ($p = u
 - est toujours nulle
 - ne dépend que de $R$
 = $e = -L\,di/dt$ : le signe moins traduit l'opposition à la variation.
+```
+
+## Pour viser 18+
+
+```exercice Condensateurs en série
+? Deux condensateurs de $2\ \mu\text{F}$ et $3\ \mu\text{F}$ sont en série. Capacité équivalente, en µF ?
+reponse: 1.2 ~0.01
+= $C_{eq} = \dfrac{2 \times 3}{2 + 3} = 1{,}2\ \mu\text{F}$, plus petit que 2 µF comme prévu.
+```
+
+```exercice Bobines en parallèle
+? Deux bobines de $4\ \text{mH}$ sont en parallèle (sans couplage). Inductance équivalente, en mH ?
+reponse: 2
+= Les bobines s'associent comme des résistances : $\dfrac{4 \times 4}{4 + 4} = 2\ \text{mH}$.
 ```

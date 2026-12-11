@@ -82,6 +82,21 @@ L'énergie passe du condensateur à la bobine en un quart de période, puis revi
 
 > [!retenir] LC : $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $T_0 = 2\pi\sqrt{LC}$, $u_C = E\cos\omega_0 t$, $i$ en quadrature, énergie totale constante.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit LC sert surtout d'introduction au second ordre : on attend l'équation $\ddot u + \omega_0^2 u = 0$, sa solution avec les deux conditions initiales, et l'échange d'énergie entre condensateur et bobine.
+
+```etapes
+Équation :: loi des mailles, puis dériver pour éliminer $i$ : $\ddot u + \omega_0^2\,u = 0$ avec $\omega_0 = 1/\sqrt{LC}$
+Solution :: $u = A\cos(\omega_0 t) + B\sin(\omega_0 t)$
+Deux conditions :: $u(0^+)$ par continuité, et $\dot u(0^+) = i(0^+)/C$
+Énergie :: $\tfrac12 C u^2 + \tfrac12 L i^2$ reste constante
+```
+
+> [!astuce] La seconde condition initiale vient toujours du courant : $\dot u_C(0^+) = i(0^+)/C$, et $i(0^+)$ est connu parce que $i_L$ est continu. C'est la question que la plupart des copies laissent vide.
+
+> [!attention] Ce qui coûte des points : confondre $\omega_0$ (en rad/s) et $f_0 = \omega_0 / 2\pi$ (en Hz), et ne donner qu'une condition initiale pour une équation du second ordre.
+
 ## S'exercer
 
 ```exercice Application · circuit LC
@@ -126,7 +141,7 @@ Solutions de l'équation homogène du 2ᵉ ordre selon $\Delta$ ? :: $\Delta > 0
 - une
 + deux
 - trois
-- aucune
+- quatre
 = La valeur de la fonction et celle de sa dérivée en $t = 0$.
 
 ? Si $\Delta > 0$ pour l'équation caractéristique, le régime libre est…
@@ -191,4 +206,24 @@ Solutions de l'équation homogène du 2ᵉ ordre selon $\Delta$ ? :: $\Delta > 0
 - augmenter
 - devenir apériodiques à coup sûr
 = La résistance dissipe de l'énergie : l'amplitude décroît.
+```
+
+## Pour viser 18+
+
+```exercice Pulsation propre
+? $L = 10\ \text{mH}$ et $C = 1\ \mu\text{F}$. Que vaut $\omega_0$, en rad/s ?
+reponse: 10000
+= $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{10^{-8}} = 10^4\ \text{rad/s}$.
+```
+
+```exercice Fréquence propre
+? Même circuit : que vaut $f_0$, en Hz (arrondi à l'unité) ?
+reponse: 1592 ~1
+= $f_0 = \omega_0 / 2\pi \approx 1592\ \text{Hz}$, soit une période d'environ $0{,}63\ \text{ms}$.
+```
+
+```exercice Courant maximal
+? Le condensateur ($C = 1\ \mu\text{F}$), chargé sous $10\ \text{V}$, se décharge dans la bobine ($L = 10\ \text{mH}$). Courant maximal, en A ?
+reponse: 0.1 ~0.001
+= Toute l'énergie passe dans la bobine : $\tfrac12 C E^2 = \tfrac12 L I_m^2$, donc $I_m = E\sqrt{C/L} = 10 \times 10^{-2} = 0{,}1\ \text{A}$.
 ```

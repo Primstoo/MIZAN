@@ -82,6 +82,21 @@ Idée : on multiplie la loi des mailles par $i\,dt$ : $e\,i\,dt = R\,i^2\,dt + d
 
 > [!retenir] RC : $u_C$ continue, $\tau = RC$, interrupteur ouvert en régime permanent. RL : $i_L$ continu, $\tau = L/R$, fil en régime permanent.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit RL tombe en miroir du RC : établissement du courant, puis rupture, souvent avec la surtension à l'ouverture et la diode de roue libre en question de réflexion.
+
+```etapes
+Équation :: loi des mailles + $u_L = L\,di/dt$, mise sous la forme $\tau\,i' + i = E/R$ avec $\tau = L/R$
+Établissement :: $i = \dfrac{E}{R}\,(1 - e^{-t/\tau})$ et $u_L = E\,e^{-t/\tau}$
+Rupture :: le courant garde sa valeur à $0^+$ et décroît dans la résistance qui reste, avec la nouvelle $\tau$
+Énergie :: la bobine stocke $\tfrac12 L I^2$, la résistance dissipe tout le reste
+```
+
+> [!astuce] À la rupture, recalcule $\tau$ avec la résistance **du nouveau circuit**. Si le courant passe dans une grande résistance, $\tau$ devient petite et la tension $u_L(0^+) = R\,I$ devient énorme : c'est la surtension que la diode de roue libre évite.
+
+> [!attention] Ce qui coûte des points : écrire que le courant tombe à 0 à l'ouverture (il est continu), oublier la résistance interne $r$ de la bobine dans $\tau$, et reprendre la $\tau$ de l'établissement pour la rupture.
+
 ## S'exercer
 
 ```exercice Exercice 3.2 du cours · Établissement du courant dans une bobine
@@ -158,7 +173,7 @@ Bilan d'énergie RL à l'établissement ? :: La bobine stocke $\tfrac12 L (E/R)^
 - le courant $i$
 + la tension $u_L$ aux bornes de la bobine
 - l'énergie $W_L$
-- aucune
+- la tension $u_R$ aux bornes de la résistance
 = $i$ est continu, $u_L$ saute de $0$ à $E$.
 
 ? À la rupture du courant (générateur remplacé par un fil), la tension aux bornes de $L$ à $0^+$ vaut…
@@ -176,17 +191,17 @@ Bilan d'énergie RL à l'établissement ? :: La bobine stocke $\tfrac12 L (E/R)^
 = $0{,}5/100 = 0{,}005\ \text{s}$.
 
 ? À quoi sert une diode de roue libre ?
-- à augmenter le courant
+- à augmenter le courant maximal qui traverse la bobine
 + à éviter la surtension à l'ouverture d'un circuit inductif
-- à charger la bobine
-- à remplacer la résistance
+- à charger plus vite la bobine à la fermeture
+- à remplacer la résistance de protection du circuit
 = Elle donne un chemin au courant de la bobine, qui ne peut pas s'annuler instantanément.
 
 ? Dans un circuit RL, à l'établissement, qui dissipe l'énergie fournie après que la bobine a stocké $\tfrac12 L I^2$ ?
-- la bobine
+- la bobine, par sa résistance interne nulle
 + la résistance $R$ (puissance $E^2/R$)
-- le générateur
-- personne
+- le générateur, qui la reprend par sa borne négative
+- le condensateur parasite des fils de liaison
 = En régime permanent, tout ce que fournit le générateur est dissipé par effet Joule dans $R$.
 
 ? À $t = \tau$ lors de l'établissement, $i$ vaut environ…
@@ -195,4 +210,24 @@ Bilan d'énergie RL à l'établissement ? :: La bobine stocke $\tfrac12 L (E/R)^
 - $0{,}99\,E/R$
 - $E/R$
 = $1 - e^{-1} \approx 0{,}63$.
+```
+
+## Pour viser 18+
+
+```exercice Constante de temps
+? $L = 0{,}5\ \text{H}$ et $R = 100\ \Omega$. Que vaut $\tau$, en ms ?
+reponse: 5
+= $\tau = L/R = 0{,}5/100 = 5\ \text{ms}$. Le régime permanent est pratiquement atteint en $5\tau = 25\ \text{ms}$.
+```
+
+```exercice Énergie en régime permanent
+? Même circuit sous $E = 12\ \text{V}$. Énergie stockée dans la bobine en régime permanent, en mJ (une décimale) ?
+reponse: 3.6 ~0.01
+= $I = E/R = 0{,}12\ \text{A}$, puis $W_L = \tfrac12 L I^2 = \tfrac12 \times 0{,}5 \times 0{,}0144 = 3{,}6\ \text{mJ}$.
+```
+
+```exercice Surtension à la rupture
+? Le courant de $0{,}12\ \text{A}$ est brusquement forcé à passer dans une résistance de $1\ \text{k}\Omega$. Que vaut $|u_L(0^+)|$, en V ?
+reponse: 120
+= $i_L$ est continu, donc $|u_L(0^+)| = R\,I = 1000 \times 0{,}12 = 120\ \text{V}$, dix fois la tension du générateur.
 ```

@@ -71,6 +71,21 @@ Idée : pour étudier un transitoire, on change la tension d'une valeur constant
 
 > [!attention] **Ajout hors cours.** Le cours donne deux grandeurs pour décrire un transitoire : la constante de temps $\tau$ (systèmes du premier ordre, évolution en $e^{-t/\tau}$) et le facteur de qualité $Q$ (systèmes oscillants). On les retrouve aux chapitres suivants du module.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Ce chapitre ne fait presque jamais un exercice à lui seul, mais il ouvre chaque problème : la première question demande les valeurs en $t = 0^+$ et en $t \to \infty$, et elle se rate souvent.
+
+```etapes
+Avant la commutation :: le circuit est en régime permanent : condensateur = interrupteur ouvert, bobine = fil
+Continuité :: reporter $u_C(0^+) = u_C(0^-)$ et $i_L(0^+) = i_L(0^-)$
+Juste après :: calculer les autres grandeurs à $0^+$ avec ces deux valeurs imposées
+Très longtemps après :: refaire le schéma en régime permanent pour la valeur finale
+```
+
+> [!astuce] Dessine trois petits schémas côte à côte : $t = 0^-$, $t = 0^+$ et $t \to \infty$. C'est la méthode la plus rapide pour ne jamais rater une valeur initiale, et le correcteur voit tout de suite ton raisonnement.
+
+> [!attention] Ce qui coûte des points : supposer que **toutes** les grandeurs sont continues ($i_C$ et $u_L$ peuvent sauter), et oublier de justifier la continuité par l'énergie.
+
 ## S'exercer
 
 ```exercice Continuité : qui saute, qui ne saute pas
@@ -101,10 +116,10 @@ Comment produit-on un échelon ? :: Avec un interrupteur (fermeture $0 \to E$, o
 
 ```qcm
 ? Le régime transitoire est…
-- le régime stable atteint après longtemps
+- le régime stable atteint après longtemps, quand plus rien ne varie dans le circuit
 + la phase pendant laquelle le circuit évolue entre son ancien équilibre et son nouveau régime permanent
-- le régime obtenu avec un générateur alternatif
-- le régime d'un circuit sans composants
+- le régime obtenu avec un générateur alternatif sinusoïdal de fréquence fixe
+- le régime d'un circuit purement résistif, sans condensateur ni bobine
 = C'est la période d'évolution après une commutation, avant que les grandeurs se stabilisent.
 
 ? Quelle grandeur est toujours continue aux bornes d'un condensateur ?
@@ -118,7 +133,7 @@ Comment produit-on un échelon ? :: Avec un interrupteur (fermeture $0 \to E$, o
 - la tension $u_L$
 + le courant $i_L$
 - la tension et le courant à la fois
-- aucune
+- la puissance $u_L\,i_L$ reçue par la bobine
 = $W_L = \tfrac12 L i_L^2$ ne peut pas sauter : $i_L$ est continu.
 
 ? Parmi ces grandeurs, laquelle peut subir une discontinuité ?
@@ -136,10 +151,10 @@ Comment produit-on un échelon ? :: Avec un interrupteur (fermeture $0 \to E$, o
 = Un générateur ne peut pas fournir une puissance infinie.
 
 ? Un échelon de tension est…
-- une tension qui croît progressivement
+- une tension qui croît progressivement et linéairement d'une valeur à une autre
 + un changement brusque de la tension d'une valeur constante à une autre, en un temps considéré comme nul
-- une tension sinusoïdale
-- une tension nulle
+- une tension sinusoïdale appliquée à partir de $t = 0$
+- une suite d'impulsions brèves de même amplitude
 = C'est l'excitation de base pour provoquer un transitoire.
 
 ? Comment obtient-on expérimentalement des échelons répétés pour les voir à l'oscilloscope ?
@@ -169,4 +184,18 @@ Comment produit-on un échelon ? :: Avec un interrupteur (fermeture $0 \to E$, o
 - $I_0/2$
 - $L\,I_0$
 = $i_L$ est continu : $i_L(0^+) = i_L(0^-) = I_0$.
+```
+
+## Pour viser 18+
+
+```exercice Énergie d'un condensateur
+? Un condensateur de $2\ \mu\text{F}$ est chargé sous $5\ \text{V}$. Quelle énergie stocke-t-il, en µJ ?
+reponse: 25
+= $W_C = \tfrac12 C u^2 = \tfrac12 \times 2\cdot10^{-6} \times 25 = 25\ \mu\text{J}$.
+```
+
+```exercice Énergie d'une bobine
+? Une bobine de $0{,}2\ \text{H}$ est parcourue par $0{,}5\ \text{A}$. Quelle énergie stocke-t-elle, en mJ ?
+reponse: 25
+= $W_L = \tfrac12 L i^2 = \tfrac12 \times 0{,}2 \times 0{,}25 = 0{,}025\ \text{J} = 25\ \text{mJ}$. C'est cette énergie qui interdit à $i_L$ de sauter.
 ```
