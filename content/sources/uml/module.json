@@ -21,6 +21,34 @@
       "titre": "Outils d'origine intégrés aux chapitres"
     }
   ],
+  "examen": {
+    "source": "cours, exercices, TD 1 et 2, TP 1 et 2 du module ; aucun sujet d'examen vu",
+    "duree": "2 h (supposé)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "cours": 20,
+      "exercices": 80
+    },
+    "types": [
+      "questions de cours : UML langage ou méthode, MOA / MOE, agrégation / composition, include / extend",
+      "diagramme de cas d'utilisation à partir d'un énoncé",
+      "diagramme de classes avec attributs, opérations, multiplicités, héritage et classe-association",
+      "diagramme d'objets conforme au diagramme de classes",
+      "diagramme de séquence d'un scénario avec alt, opt, loop, création et destruction",
+      "diagramme de collaboration déduit de la séquence",
+      "diagramme d'activités avec décisions, parallélisme et couloirs"
+    ],
+    "pieges": [
+      "dire que UML est une méthode",
+      "inverser les flèches include et extend",
+      "multiplicité côté composite supérieure à 1",
+      "multiplicité écrite du mauvais côté",
+      "attribut qui dépend de deux classes au lieu d'une classe-association",
+      "message reçu sans opération dans la classe",
+      "fusion au lieu d'union après une bifurcation"
+    ],
+    "calibre": false
+  },
   "notions": [
     {
       "id": "ch1",

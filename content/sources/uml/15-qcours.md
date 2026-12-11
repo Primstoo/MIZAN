@@ -42,3 +42,25 @@ importance: 4
 = 1) Noms → classes ; 2) verbes → associations ; 3) substantifs fins et adjectifs → attributs et valeurs ; 4) héritage pour factoriser ; 5) tester les chemins d’accès ; 6) itérer et raffiner (diapo 78).
 ```
 
+
+## Réponses courtes vérifiées
+
+> [!astuce] Ces questions éclair ont une réponse d'un mot : elles comptent dans ta maîtrise. Réponds sans regarder, puis relis la question de cours complète correspondante plus haut.
+
+```exercice Questions éclair
+? {qcours} Quel losange (plein ou vide) marque une composition ?
+reponse: plein | losange plein
+= **Plein**, côté composite. Le losange vide marque l'agrégation.
+? {qcours} Quelle relation entre cas d'utilisation est obligatoire : include ou extend ?
+reponse: include
+= **include** : le cas inclus s'exécute à chaque fois. extend est optionnel, sous condition.
+? {qcours} Un diagramme d'objets représente-t-il les multiplicités ? Réponds oui ou non.
+reponse: non
+= **Non** : un lien relie deux objets précis, il n'a pas de multiplicité.
+? {qcours} Quel nœud du diagramme d'activités attend que tous les flots parallèles soient arrivés ?
+reponse: join | union
+= L'**union (join)**, une barre épaisse avec plusieurs entrées et une sortie.
+? {qcours} Quel diagramme dynamique met l'accent sur l'ordre des messages dans le temps ?
+reponse: sequence | diagramme de sequence | séquence | diagramme de séquence
+= Le diagramme de **séquence**. La collaboration met l'accent sur l'organisation des objets et numérote les messages.
+```
