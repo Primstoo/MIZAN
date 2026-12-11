@@ -152,6 +152,22 @@ numéro de la machine : 9
 
 > [!astuce] Raccourci : avec un masque en 224, les sous-réseaux avancent de **256 − 224 = 32** (0, 32, 64, 96, 128…). 137 tombe entre 128 et 159 : sous-réseau .128, broadcast .159.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Exercice presque certain : pour une adresse IP, donner la classe, le masque par défaut, l'adresse réseau, le broadcast et le nombre d'hôtes.
+
+```etapes
+Classe :: premier octet (A : 1 à 126, B : 128 à 191, C : 192 à 223)
+Masque :: /8, /16 ou /24 par défaut
+Adresse réseau :: ET logique entre l'adresse et le masque
+Broadcast :: tous les bits hôte à 1
+Hôtes :: $2^h - 2$, avec $h$ le nombre de bits hôte
+```
+
+> [!astuce] Pour savoir si deux machines sont dans le même sous-réseau, calcule l'adresse réseau de chacune avec le même masque : identiques, elles communiquent sans routeur.
+
+> [!attention] Ce qui coûte des points : oublier de retirer 2 adresses (réseau et broadcast), et appliquer le masque par défaut alors que le sujet en donne un autre.
+
 ## S'exercer
 
 ```exercice Exercices types

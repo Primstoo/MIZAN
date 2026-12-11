@@ -140,6 +140,21 @@ for debit in (10, 100, 1000):
 
 La fibre guide la lumière par **réflexion totale** : loi de Snell-Descartes n₁ sin α = n₂ sin β. Si l'angle d'incidence dépasse l'angle limite (sin α_lim = n₂ / n₁, avec n₁ > n₂), il n'y a plus de réfraction : la lumière reste dans le cœur.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Questions probables : rôle et couche de chaque équipement, et remplir la table MAC d'un switch après quelques échanges.
+
+```etapes
+Hub :: couche 1, recopie la trame sur tous les ports
+Switch :: couche 2, apprend les adresses MAC et envoie au bon port
+Routeur :: couche 3, relie des réseaux IP différents
+Table MAC :: à chaque trame reçue, noter l'adresse MAC source et son port
+```
+
+> [!astuce] Pour la table MAC, le switch apprend uniquement l'adresse **source** de chaque trame. Une destination inconnue est envoyée sur tous les ports sauf celui d'arrivée.
+
+> [!attention] Ce qui coûte des points : dire qu'un hub envoie au bon ordinateur, et noter l'adresse de destination dans la table MAC.
+
 ## S'exercer
 
 ```exercice Exercices types

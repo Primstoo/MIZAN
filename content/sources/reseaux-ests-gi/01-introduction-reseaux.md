@@ -76,6 +76,21 @@ print(taille_Mo * 8 / debit_Mbits, "s")
 | avec connexion | appel téléphonique : établir, parler, raccrocher | TCP |
 | sans connexion | lettre postée avec une adresse | UDP, IP |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Questions probables : définir un réseau, classer LAN, MAN et WAN, et calculer une durée de transfert.
+
+```etapes
+Définir :: des équipements reliés pour échanger des données
+Classer :: par taille (PAN, LAN, MAN, WAN) avec un exemple chacun
+Durée de transfert :: taille du fichier en bits divisée par le débit en bit/s
+Latence :: ajouter le délai de propagation si le sujet le donne
+```
+
+> [!astuce] Convertis tout en bits avant de diviser : 1 octet = 8 bits. Un fichier de 100 Mo sur un lien de 100 Mbit/s met 8 secondes, pas 1.
+
+> [!attention] Ce qui coûte des points : mélanger bits et octets, et donner un temps sans unité.
+
 ## S'exercer
 
 ```exercice Exercices types

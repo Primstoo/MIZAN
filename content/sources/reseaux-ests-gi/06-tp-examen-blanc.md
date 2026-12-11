@@ -102,6 +102,21 @@ Admin 192.168.10.128 192.168.10.129 192.168.10.148 192.168.10.191
 172.20.64.0/20 172.20.79.255 4094
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Refais l'examen blanc sur 20 sans calculatrice, puis compare avec le corrigé.
+
+```etapes
+Cours :: couches et équipements, en quelques lignes
+Adressage :: un tableau par adresse (classe, masque, réseau, broadcast, hôtes)
+Plan d'adressage :: un tableau par sous-réseau (identifiant, première et dernière machine, broadcast)
+Relire :: chaque adresse, octet par octet
+```
+
+> [!astuce] Présente le plan d'adressage en tableau : le correcteur vérifie une colonne d'un coup d'œil, et toi aussi.
+
+> [!attention] Ce qui coûte des points : un octet hors de 0 à 255, et un plan sans adresse de broadcast.
+
 ## S'exercer
 
 ```exercice Exercices types

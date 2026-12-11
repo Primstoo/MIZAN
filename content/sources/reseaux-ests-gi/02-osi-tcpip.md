@@ -72,6 +72,21 @@ Points communs : deux modèles en couches, avec encapsulation. TCP/IP est le mod
 | vitesse | plus lent | plus rapide |
 | usages | web, mail, transfert de fichiers | vidéo en direct, jeux, DNS, voix |
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Question presque certaine : citer les 7 couches OSI dans l'ordre, les comparer aux 4 couches TCP/IP, et placer des protocoles.
+
+```etapes
+OSI :: physique, liaison, réseau, transport, session, présentation, application
+TCP/IP :: accès réseau, internet, transport, application
+Protocoles :: HTTP, FTP, DNS en application ; TCP, UDP en transport ; IP en réseau ; Ethernet en liaison
+Encapsulation :: chaque couche ajoute son en-tête (segment, paquet, trame, bits)
+```
+
+> [!astuce] Retiens l'ordre OSI de bas en haut avec une phrase dont chaque mot commence par la lettre de la couche : Pour Le Réseau, Tout Se Passe Automatiquement (physique, liaison, réseau, transport, session, présentation, application).
+
+> [!attention] Ce qui coûte des points : donner 7 couches à TCP/IP, et inverser TCP (fiable, avec connexion) et UDP (rapide, sans connexion).
+
 ## S'exercer
 
 ```exercice Exercices types

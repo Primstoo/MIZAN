@@ -158,6 +158,22 @@ for s in list(ipaddress.ip_network("172.16.0.0/16").subnets(new_prefix=19))[:5]:
 172.16.128.0/19 255.255.224.0 172.16.128.1 -> 172.16.159.254
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni pour les réseaux du Pr Hilmani : ce qui suit s'appuie sur le cours et les TP de la filière. Attends-toi à quelques questions de cours (OSI, TCP/IP, équipements) et surtout à de l'adressage IPv4 : classe, masque, réseau, broadcast, sous-réseaux, plan d'adressage. Ce sont des points de calcul, rapides si la méthode est posée. Exercice type : découper un réseau en $n$ sous-réseaux, donner le masque, le nombre d'hôtes et les identifiants, puis un plan d'adressage.
+
+```etapes
+Bits empruntés :: le plus petit $n$ tel que $2^n$ couvre le nombre de sous-réseaux
+Masque :: masque par défaut plus $n$ bits
+Pas :: $256 - $ valeur de l'octet du masque modifié
+Identifiants :: 0, pas, 2 × pas… dans l'octet concerné
+Plage :: première machine = identifiant + 1, dernière = broadcast − 1
+```
+
+> [!astuce] Le pas donne tout le plan d'adressage : avec un masque /26, le pas vaut 64, donc les sous-réseaux commencent en .0, .64, .128 et .192.
+
+> [!attention] Ce qui coûte des points : attribuer l'identifiant du sous-réseau à une machine, et confondre $2^n$ (sous-réseaux) avec $2^h - 2$ (hôtes).
+
 ## S'exercer
 
 ```exercice Exercices types
