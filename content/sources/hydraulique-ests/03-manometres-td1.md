@@ -68,6 +68,21 @@ Manomètre à mercure (niveau 4 m) : $p = 4300 + 1600 \times 2 + 1600 \times 2 =
 
 > [!attention] Corrigé ToumaiLearn : la répartition des couches est lue sur la figure scannée (air jusqu'à 15 m). Si ta figure diffère, refais le même chemin avec tes cotes.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Exercice type (TD 1) : trouver la pression d'un réservoir avec un manomètre en U ou des piézomètres, souvent avec deux liquides.
+
+```etapes
+Partir d'un point connu :: souvent l'extrémité ouverte à l'air libre
+Avancer dans le tube :: $+\rho g h$ en descendant, $-\rho g h$ en montant, liquide par liquide
+Égalité à niveau égal :: seulement dans un même liquide continu
+Arriver au point cherché :: et isoler la pression demandée
+```
+
+> [!astuce] Écris une seule équation qui suit le tube d'un bout à l'autre, sans t'arrêter : $p_A + \rho_1 g h_1 - \rho_2 g h_2 = p_{atm}$. Elle se lit comme un trajet et se vérifie terme par terme.
+
+> [!attention] Ce qui coûte des points : sauter d'un liquide à l'autre à niveau égal, et oublier la densité du mercure (13,6).
+
 ## S'exercer
 
 ```exercice Exercices types

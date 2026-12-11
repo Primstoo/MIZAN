@@ -84,6 +84,21 @@ Puis $F = \sqrt{F_x^2 + F_y^2 + F_z^2}$. Exemple du cours : sur une demi-sphère
 
 **Exemple.** Un cube de bois de 10 cm de côté (ρ = 600 kg/m³) : poids $= 600 \times 0{,}001 \times 9{,}81 \approx 5{,}9$ N ; totalement immergé, $F_A = 9{,}81$ N : il remonte et flotte avec 60 % de son volume sous l'eau.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Exercice type : calculer la poussée sur une paroi plane (verticale ou inclinée) et la position de son centre de poussée, ou une poussée d'Archimède.
+
+```etapes
+Poussée :: $F = \rho g h_G S$, avec $h_G$ la profondeur du centre de gravité de la paroi
+Centre de poussée :: $y_C = y_G + \frac{I_G}{y_G S}$, distances comptées le long de la paroi depuis la surface libre
+Rectangle :: $I_G = \frac{b h^3}{12}$ avec $h$ le côté dans le sens de la pente
+Archimède :: $F_A = \rho_{fluide}\, g\, V_{immergé}$, verticale vers le haut
+```
+
+> [!astuce] Contrôle ton résultat : le centre de poussée est toujours sous $G$. Pour un rectangle vertical qui affleure la surface, il est aux deux tiers de la hauteur.
+
+> [!attention] Ce qui coûte des points : prendre la profondeur du bas de la paroi au lieu de celle de $G$, et utiliser la masse volumique du corps dans Archimède.
+
 ## S'exercer
 
 ```exercice Exercices types

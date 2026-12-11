@@ -64,6 +64,21 @@ Puissance électrique :: $W_E = 7848/0{,}7 \approx 11\,211$ W, soit environ 11,2
 
 **Montage en dépression** (pompe au-dessus du bassin d'aspiration) : la pression à l'entrée de la pompe est inférieure à la pression atmosphérique. Si elle descend trop bas, l'eau se vaporise (cavitation) : il faut limiter la hauteur d'aspiration et les pertes à l'aspiration.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Exercice type : calculer la hauteur manométrique totale d'une pompe, puis sa puissance hydraulique et sa puissance consommée.
+
+```etapes
+HMT :: Bernoulli entre l'aspiration et le refoulement, la pompe ajoutant la hauteur $H$
+Puissance hydraulique :: $W_H = \rho g Q H$
+Rendement :: $\eta = \frac{W_H}{W_E}$, toujours inférieur à 1
+Puissance consommée :: $W_E = \frac{W_H}{\eta}$
+```
+
+> [!astuce] Vérifie l'ordre de grandeur : pour de l'eau, $\rho g \approx 10^4$, donc $W_H \approx 10^4\, Q\, H$ watts. Un débit de 10 L/s monté de 20 m demande environ 2 kW au liquide.
+
+> [!attention] Ce qui coûte des points : un débit en L/s ou en m³/h non converti, et un rendement appliqué dans le mauvais sens.
+
 ## S'exercer
 
 ```exercice Exercices types

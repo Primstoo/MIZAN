@@ -52,6 +52,21 @@ Exercice 3 :: À l'équilibre, poids = poussée : $0{,}9\,\rho_e V g = \rho_e V_
 Exercice 4 :: $HMT = 25 + 3 = 28$ m ; $W_H = 1000 \times 9{,}81 \times 0{,}02 \times 28 = 5494$ W ; $W_E = 5494/0{,}65 \approx 8452$ W ≈ 8,5 kW.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Fais l'examen blanc en temps limité, puis compare ta copie au corrigé.
+
+```etapes
+Lire :: tout le sujet et convertir toutes les données en SI
+Poser :: la loi utilisée avant chaque calcul
+Calculer :: avec l'unité à chaque ligne
+Vérifier :: l'ordre de grandeur et le sens physique (une pression qui augmente en descendant)
+```
+
+> [!astuce] Un schéma du dispositif avec les points numérotés et les altitudes notées vaut souvent un point à lui seul, et il évite les erreurs de signe.
+
+> [!attention] Ce qui coûte des points : un résultat sans unité, et une conversion kgf/cm² ou mm de mercure oubliée.
+
 ## S'exercer
 
 ```exercice Refais le sujet seul

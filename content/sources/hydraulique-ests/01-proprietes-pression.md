@@ -61,6 +61,21 @@ $$\overrightarrow{\text{grad}}\,U = \frac{\partial U}{\partial x}\vec i + \frac{
 
 Propriétés : il est **normal aux surfaces de niveau** ($U$ = cte), il indique le sens où $U$ **augmente**, il ne dépend pas du repère.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Questions types : calculer une masse volumique, une densité ou un poids volumique, et convertir une pression d'une unité à l'autre.
+
+```etapes
+Masse volumique :: $\rho = \frac{m}{V}$ en kg/m³
+Densité :: $d = \frac{\rho}{\rho_{eau}}$, sans unité, avec $\rho_{eau} = 1000$ kg/m³
+Poids volumique :: $\varpi = \rho g$ en N/m³
+Pression :: $p = \frac{F}{S}$ en Pa, avec $1$ bar $= 10^5$ Pa et $1$ kgf/cm² $\approx 0{,}981 \times 10^5$ Pa
+```
+
+> [!astuce] Écris toutes les données en unités SI dans une colonne avant de calculer. La moitié des erreurs du module sont des conversions oubliées.
+
+> [!attention] Ce qui coûte des points : confondre pression absolue et effective, et donner une densité avec une unité.
+
 ## S'exercer
 
 ```exercice Exercices types

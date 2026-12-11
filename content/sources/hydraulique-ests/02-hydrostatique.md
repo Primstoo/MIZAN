@@ -66,6 +66,21 @@ Les surfaces isobares (et la surface libre) sont des **paraboloïdes de révolut
 
 **Exemple.** À $\omega = 10$ rad/s, à 0,1 m de l'axe, la surface est plus haute qu'au centre de $\frac{100 \times 0{,}01}{2 \times 9{,}81} \approx 5{,}1$ cm.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Question type : calculer la pression en un point d'un liquide au repos, ou la différence de pression entre deux points.
+
+```etapes
+Repérer :: la surface libre et la pression qui s'y exerce (souvent $p_{atm}$)
+Appliquer :: $p_B - p_A = \rho g (z_A - z_B)$ entre deux points du même liquide
+Plusieurs liquides :: avancer interface par interface, un liquide à la fois
+Conclure :: préciser si la pression est absolue ou effective
+```
+
+> [!astuce] En descendant de $h$ dans un liquide, la pression augmente de $\rho g h$ ; en montant, elle diminue. Dis-le à voix basse à chaque interface et le signe ne te trompera plus.
+
+> [!attention] Ce qui coûte des points : prendre $h$ depuis le fond du récipient, et utiliser la masse volumique du mauvais liquide.
+
 ## S'exercer
 
 ```exercice Exercices types

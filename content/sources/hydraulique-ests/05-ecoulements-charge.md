@@ -88,6 +88,21 @@ Résoudre :: une seule inconnue à la fois.
 
 > [!prof] Données de l'exercice 5 du TD : crépine 3,5 ; coude 0,5 ; clapet 1,5 ; vanne 0,2 ; entrée en B 1 ; $K = 4 \times 10^{-4}$. Somme des $\xi$ d'une conduite = on additionne les accidents qu'elle contient.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen n'a été fourni : ce qui suit s'appuie sur les séries de TD 1 et 2. L'examen est fait de problèmes chiffrés. Le correcteur regarde la loi posée, les conversions d'unités et le résultat avec son unité : une valeur juste sans unité perd des points. Exercice type (TD 2) : calculer un débit, un nombre de Reynolds, puis appliquer Bernoulli avec pertes de charge entre deux points d'une conduite.
+
+```etapes
+Débit :: $Q = U S$, d'où la vitesse $U = \frac{4Q}{\pi D^2}$
+Régime :: $Re = \frac{U D}{\nu}$, laminaire en dessous d'environ 2000
+Pertes singulières :: $\Delta H = \xi \frac{U^2}{2g}$, en additionnant les $\xi$ des accidents
+Bernoulli :: $z_1 + \frac{p_1}{\rho g} + \frac{U_1^2}{2g} = z_2 + \frac{p_2}{\rho g} + \frac{U_2^2}{2g} + \Delta H_{1 \to 2}$
+```
+
+> [!astuce] Choisis les points 1 et 2 là où tu connais le plus de termes : à la surface libre d'un réservoir, la pression vaut $p_{atm}$ et la vitesse est presque nulle.
+
+> [!attention] Ce qui coûte des points : un diamètre laissé en mm, et des pertes de charge ajoutées du mauvais côté de l'égalité.
+
 ## S'exercer
 
 ```exercice Exercices types
