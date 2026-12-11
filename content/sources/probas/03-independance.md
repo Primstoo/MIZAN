@@ -20,6 +20,21 @@ importance: 2
 <div class="box trap"><b>Piège.</b> Incompatibles ($A\cap B=\emptyset$) n'est pas indépendants. Si $P(A)>0$ et $P(B)>0$, deux événements incompatibles sont même forcément <b>dépendants</b> ($0\neq P(A)P(B)$).</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les 11 sujets de la FSABM (2016 à 2024) ne posent presque pas de question à part sur ce chapitre : il sert d'outil dans les exercices sur les lois. Il doit donc être rapide et sûr, pour garder ton temps pour les questions qui rapportent le plus. Usage type : justifier un produit de probabilités, par exemple pour la loi du maximum de variables indépendantes.
+
+```etapes
+Définition :: $A$ et $B$ indépendants si $P(A \cap B) = P(A)\, P(B)$
+Vérifier :: calculer les deux membres séparément
+Plusieurs événements :: l'indépendance mutuelle demande l'égalité pour toutes les intersections
+Rédiger :: écrire le mot « indépendants » au moment où tu fais le produit
+```
+
+> [!astuce] Le correcteur cherche le mot « indépendants » juste avant chaque produit : sans lui, le produit n'est pas justifié et la ligne perd ses points.
+
+> [!attention] Ce qui coûte des points : confondre indépendants et incompatibles, et un produit fait sans citer l'indépendance.
+
 ## Flashcards
 
 ```cartes

@@ -19,6 +19,21 @@ importance: 3
 <div class="box trap"><b>Piège</b> (exercice du poly) : $P(X=1{,}5)=0$ pour une binomiale, car 1,5 n'est pas une valeur possible.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Dans les sujets de la FSABM, la binomiale revient surtout sous la forme d'une « loi en $p$ » de type $B(2, p)$, puis d'une transformation affine $aX + b$.
+
+```etapes
+Reconnaître :: $n$ épreuves identiques et indépendantes, deux issues, $X$ compte les succès
+Loi :: $P(X = k) = \binom{n}{k}\, p^k (1 - p)^{n - k}$ pour $k$ de 0 à $n$
+Moments :: $E(X) = np$ et $V(X) = np(1 - p)$
+Transformation affine :: $E(aX + b) = aE(X) + b$ et $V(aX + b) = a^2 V(X)$
+```
+
+> [!astuce] Avant de conclure, vérifie que la somme des probabilités vaut 1. Pour $B(2, p)$ : $(1 - p)^2 + 2p(1 - p) + p^2 = 1$.
+
+> [!attention] Ce qui coûte des points : écrire $V(aX + b) = aV(X)$, et oublier de citer l'indépendance des épreuves.
+
 ## Flashcards
 
 ```cartes
@@ -41,4 +56,3 @@ reponse: 0 ~0
 reponse: 22.22222222222222 ~0.01
 = $100\cdot\frac13\cdot\frac23=22{,}22$.
 ```
-

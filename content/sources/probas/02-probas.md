@@ -25,6 +25,21 @@ $$P(B)=\sum_{j=1}^n P(A_j)\,P(B\mid A_j)\qquad\qquad P(A_i\mid B)=\frac{P(A_i)\,
 <div class="box trap"><b>Piège.</b> $P(A\mid B)\neq P(B\mid A)$ en général. Bayes sert justement à « retourner » le conditionnement.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les 11 sujets de la FSABM (2016 à 2024) ne posent presque pas de question à part sur ce chapitre : il sert d'outil dans les exercices sur les lois. Il doit donc être rapide et sûr, pour garder ton temps pour les questions qui rapportent le plus. Usage type : une probabilité conditionnelle ou la formule de Bayes dans un exercice en plusieurs étapes.
+
+```etapes
+Nommer les événements :: une lettre par événement, définie en une phrase
+Système complet :: vérifier que les cas sont disjoints et couvrent tout
+Probabilités totales :: $P(B) = \sum_i P(B \mid A_i)\, P(A_i)$
+Bayes :: $P(A_i \mid B) = \frac{P(B \mid A_i)\, P(A_i)}{P(B)}$
+```
+
+> [!astuce] Dessine un arbre pondéré : les probabilités totales se lisent en suivant les branches, et Bayes revient à diviser une branche par la somme des branches qui mènent à $B$.
+
+> [!attention] Ce qui coûte des points : confondre $P(A \mid B)$ et $P(B \mid A)$, et des événements jamais définis.
+
 ## Flashcards
 
 ```cartes
