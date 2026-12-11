@@ -59,6 +59,33 @@ Aucun calcul ici. Il suffit de savoir ce qu'est un message, et qu'une **clé** e
 <div class="tip">Garde ce tableau sous les yeux pour tous les exercices des chapitres suivants.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet d'examen du Pr Farchane n'a encore été vu sur ToumaiLearn. Ce qui suit vient de son cours et de ses TD : c'est ce qu'il est le plus probable de retrouver. Dès qu'une annale arrive, on recalibre.
+
+**Question de cours quasi sûre (2 à 4 points) :** « Citez et expliquez les objectifs de la cryptographie » ou « Quelle différence entre chiffrement symétrique et asymétrique ? ». Le tableau ci-dessous est la réponse complète, et il te donne en plus l'outil qui assure chaque objectif.
+
+| Objectif | Ce qu'Oscar essaie de faire | Ce qui le protège |
+|---|---|---|
+| Confidentialité | lire le message (attaque passive) | le chiffrement |
+| Intégrité | modifier le message (attaque active) | le hachage, le MAC (partie 2) |
+| Authentification | se faire passer pour Alice | le MAC, la signature (partie 2) |
+| Non-répudiation | (Alice) nier avoir envoyé | la signature numérique, donc l'asymétrique |
+
+> [!retenir] Pour avoir tous les points d'une définition : **la définition + un exemple concret d'une ligne**. « Intégrité : Bob peut détecter qu'un message a été modifié. Exemple : Oscar change le montant d'un virement. » Le correcteur cherche le mot-clé (« détecter une modification ») et l'exemple prouve que tu as compris.
+
+> [!astuce] **La question piège classique :** « Le chiffrement symétrique assure-t-il la non-répudiation ? » Non. Alice et Bob ont la même clé : si Bob montre un message chiffré à un juge, Alice peut répondre « c'est Bob qui l'a écrit, il a la clé ». Seule la clé privée, que personne d'autre ne possède, permet de prouver qui a signé.
+
+**Le calcul qui distingue une bonne copie :** combien de clés faut-il pour que n personnes communiquent deux à deux ?
+- en symétrique : une clé par paire, soit **n(n − 1) / 2** (100 personnes → 4 950 clés) ;
+- en asymétrique : une paire de clés par personne, soit **n paires** (100 personnes → 100 paires).
+
+C'est pour cela qu'en pratique on combine les deux (**chiffrement hybride**, ce que fait HTTPS) : l'asymétrique sert à échanger une clé de session, puis le symétrique, beaucoup plus rapide, chiffre les données. *Pour aller plus loin : hors diapos, mais c'est la réponse attendue partout ailleurs.*
+
+> [!astuce] **Principe de Kerckhoffs** (hors diapos, à citer pour faire la différence) : un cryptosystème doit rester sûr même si l'ennemi connaît l'algorithme. Tout le secret est dans la **clé**. C'est pour cela que DES et AES sont publics.
+
+**Erreurs qui coûtent des points :** écrire « crypter » (le mot correct est chiffrer) ; confondre déchiffrer (avec la clé) et décrypter (sans la clé) ; dire que l'asymétrique chiffre avec la clé privée (on chiffre avec la clé **publique** du destinataire ; la clé privée sert à déchiffrer et à signer) ; laisser un résultat négatif dans un calcul modulo (−3 mod 26 = 23, pas −3).
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#bases
@@ -120,4 +147,59 @@ reponse: 23
 - Il n'y a pas de clé
 - Seul le destinataire a une clé
 = Symétrique = une clé partagée. Asymétrique = clé publique + clé privée.
+
+? {bases} Avec un chiffrement symétrique, pourquoi Bob ne peut-il pas prouver à un juge qu'Alice a écrit un message ?
++ Bob a la même clé et aurait pu l'écrire
+- Le message n'est pas vraiment chiffré
+- La clé symétrique est toujours trop courte
+- Un juge n'a pas le droit de déchiffrer
+= Avec une clé partagée, les deux personnes peuvent produire le même chiffré. Seule une clé privée (asymétrique) prouve qui a signé : c'est la non-répudiation.
+
+? {bases} 10 personnes veulent toutes pouvoir se parler deux à deux en chiffrement symétrique. Combien de clés secrètes ?
+- 10
+- 20
++ 45
+- 100
+= Une clé par paire : 10 × 9 / 2 = 45.
+
+? {bases} Ces mêmes 10 personnes passent à l'asymétrique. Combien de paires de clés (publique + privée) ?
++ 10
+- 45
+- 90
+- 20
+= Une paire par personne suffit : chacun publie sa clé publique.
+
+? {bases} Selon le principe de Kerckhoffs, la sécurité d'un cryptosystème doit reposer sur :
++ le secret de la clé
+- le secret de l'algorithme
+- la longueur du message
+- la vitesse de calcul
+= L'algorithme peut être public (DES, AES le sont). Hors diapos, mais c'est un classique.
+
+? {bases} Que vaut −7 mod 26 ?
+- 7
++ 19
+- 33
+- −7
+= On ajoute 26 : −7 + 26 = 19.
+
+? {bases} Alice chiffre un message avec la clé publique de Bob. Qui peut le déchiffrer ?
++ Bob seul, avec sa clé privée
+- Tout le monde, la clé est publique
+- Alice et Bob
+- Oscar, s'il a la clé publique
+= La clé publique sert à chiffrer ; seule la clé privée de Bob déchiffre.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {bases} Une entreprise de 50 salariés veut que chacun puisse parler en secret avec chacun, en chiffrement symétrique. Combien de clés secrètes faut-il ?
+reponse: 1225
+indice: Chaque paire de salariés partage sa propre clé. Combien y a-t-il de paires ?
+= 50 × 49 / 2 = **1 225** clés. En asymétrique, 50 paires suffisent. C'est l'argument classique pour l'asymétrique, et la raison du chiffrement hybride : l'asymétrique échange une clé de session, le symétrique chiffre les données.
+? {bases} Calcule (−53) mod 26.
+reponse: 25
+indice: Ajoute 26 autant de fois qu'il faut pour tomber entre 0 et 25.
+= −53 + 3 × 26 = −53 + 78 = **25**.
 ```

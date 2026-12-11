@@ -54,6 +54,32 @@ Le **XOR**, et l'idée de permutation de bits. Une propriété sert partout : fa
 <div class="trap"><b>Il manque les S-boxes du MiniDES</b> dans le document du TD : sans elles, on ne peut pas aller jusqu'au chiffré final. Demande-les au prof ; les étapes calculables sont corrigées dans les exercices ci-dessous.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+**Probable :** une question de cours sur la **structure de Feistel** (« pourquoi le déchiffrement marche-t-il même si f n'est pas inversible ? »), les **chiffres clés de DES**, et un calcul court : une ronde de Feistel sur quelques bits, ou la lecture d'une boîte S. Le TD 2 (exercices 5 et 6) en est le modèle.
+
+| DES en chiffres | Valeur |
+|---|---|
+| Bloc | 64 bits |
+| Clé | 64 bits dont 8 de parité → **56 bits utiles** |
+| Rondes | 16 |
+| Sous-clés | 48 bits chacune |
+| Expansion E | 32 → 48 bits |
+| Boîte S | 6 bits → 4 bits (8 boîtes) |
+
+> [!retenir] **La preuve à écrire pour le déchiffrement :** on connaît (Lᵢ, Rᵢ). Comme Lᵢ = Rᵢ₋₁, on récupère Rᵢ₋₁. Puis Lᵢ₋₁ = Rᵢ ⊕ f(Rᵢ₋₁, kᵢ), car X ⊕ f ⊕ f = X. On ne calcule que f, **jamais** son inverse. C'est la phrase qui donne les points.
+
+```etapes Lire une boîte S du DES (6 bits → 4 bits)
+Ligne = bits extrêmes :: le 1er et le 6e bit, lus ensemble. 101100 → 1 et 0 → 10 = ligne 2.
+Colonne = les 4 bits du milieu :: 0110 = colonne 6.
+Lis la table :: S1, ligne 2, colonne 6 = 2.
+Écris le résultat sur 4 bits :: 0010. Oublier les zéros de tête coûte le point.
+```
+
+> [!astuce] **Double DES ne double pas la sécurité** (hors programme, excellent pour une question ouverte) : l'attaque « par le milieu » (meet-in-the-middle) casse un double chiffrement avec environ 2⁵⁷ opérations au lieu de 2¹¹². C'est pour cela qu'on est passé au **triple DES** (EDE, 2 ou 3 clés), puis à AES.
+
+**Erreurs qui coûtent des points :** dire que la clé fait 64 bits « utiles » ; inverser L et R dans la formule ; oublier qu'au déchiffrement les sous-clés passent dans l'ordre **k₁₆ → k₁** ; lire la ligne d'une boîte S avec les deux premiers bits.
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#des
@@ -135,4 +161,59 @@ reponse: 0001
 - 3
 - 4
 = 1 position aux rondes 1, 2, 9 et 16, sinon 2.
+
+? {des} Taille effective de la clé de DES :
+- 64 bits
++ 56 bits
+- 48 bits
+- 128 bits
+= 64 bits dont 8 bits de parité.
+
+? {des} Boîte S1 du DES, entrée 101100. Sortie ?
++ 0010
+- 0110
+- 1100
+- 1010
+= Ligne 10 = 2 (bits extrêmes), colonne 0110 = 6 : S1(2, 6) = 2 → 0010.
+
+? {des} Boîte S1, entrée 000000. Sortie ?
+- 0000
++ 1110
+- 0001
+- 1111
+= Ligne 0, colonne 0 : S1(0, 0) = 14 → 1110.
+
+? {des} Feistel : L₀ = 1010, R₀ = 0110, f(R, K) = R ⊕ K avec K = 0011. Que vaut R₁ ?
+- 0110
+- 0101
++ 1111
+- 1001
+= f = 0110 ⊕ 0011 = 0101 ; R₁ = L₀ ⊕ f = 1010 ⊕ 0101 = 1111.
+
+? {des} Combien de rondes dans DES ?
+- 10
++ 16
+- 12
+- 32
+= 16 rondes de Feistel, encadrées par la permutation initiale et son inverse.
+
+? {des} Pourquoi le double DES n'apporte-t-il presque rien ?
+- La clé reste de 56 bits
++ L'attaque par le milieu le casse en environ 2⁵⁷
+- Deux chiffrements DES s'annulent
+- Le DES ne se compose pas bien
+= Meet-in-the-middle : on chiffre d'un côté, on déchiffre de l'autre et on cherche une rencontre.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {des} Feistel, une ronde : L₀ = 1010, R₀ = 0110, K = 0011 et f(R, K) = R ⊕ K. Donne R₁ (4 bits).
+reponse: 1111
+indice: L₁ = R₀ et R₁ = L₀ ⊕ f(R₀, K).
+= L₁ = R₀ = **0110**. f = 0110 ⊕ 0011 = 0101. R₁ = 1010 ⊕ 0101 = **1111**. Pour déchiffrer : R₀ = L₁ = 0110, puis L₀ = R₁ ⊕ f(R₀, K) = 1111 ⊕ 0101 = 1010. On retrouve bien L₀.
+? {des} Boîte S1 du DES, entrée 011011. Donne la sortie sur 4 bits.
+reponse: 0101
+indice: Ligne = 1er et 6e bits ; colonne = les 4 bits du milieu.
+= Ligne 01 = 1, colonne 1101 = 13. S1(1, 13) = 5 → **0101**.
 ```

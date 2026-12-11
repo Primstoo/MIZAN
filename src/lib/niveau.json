@@ -324,8 +324,9 @@
    "q": "Avec OpenSSL 3, pourquoi openssl enc -des-ecb peut-il échouer ?",
    "o": [
     "DES n'existe plus dans OpenSSL",
-    "DES est dans le fournisseur legacy, non chargé par défaut",
-    "Il faut être administrateur"
+    "DES est passé dans « legacy »",
+    "Il faut être administrateur",
+    "La clé DES est trop longue"
    ],
    "a": 1,
    "e": "Ajouter -provider legacy -provider default."
@@ -346,10 +347,10 @@
    "n": "cesar",
    "q": "Dans le chiffre affine, pourquoi k1 = 13 est-il interdit ?",
    "o": [
-    "13 est premier",
-    "pgcd(13, 26) ≠ 1 : deux lettres donneraient le même chiffré",
-    "13 dépasse 12",
-    "Il redonne César"
+    "13 est un nombre premier",
+    "13 n'est pas premier avec 26",
+    "13 dépasse la valeur 12",
+    "Il redonne le chiffre de César"
    ],
    "a": 1,
    "e": "pgcd(13, 26) = 13, donc 13 n'a pas d'inverse modulo 26 et le déchiffrement est impossible."
@@ -359,12 +360,12 @@
    "q": "Laquelle de ces conditions est obligatoire pour un masque jetable (Vernam) ?",
    "o": [
     "Clé courte et facile à retenir",
-    "Clé aléatoire, aussi longue que le message, jamais réutilisée",
+    "Clé aléatoire, à usage unique",
     "Clé égale au mot de passe",
-    "Clé publique"
+    "Clé publique de Bob"
    ],
    "a": 1,
-   "e": "C'est ce qui le rend inconditionnellement sûr."
+   "e": "Aléatoire, aussi longue que le message, jamais réutilisée : c'est ce qui le rend inconditionnellement sûr."
   },
   {
    "n": "play",

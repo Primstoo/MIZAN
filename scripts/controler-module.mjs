@@ -43,7 +43,7 @@ function analyser(slug) {
     const chId = /^id:\s*(\S+)/m.exec(fm)?.[1] ?? f;
     const chImp = Number(/^importance:\s*(\d)/m.exec(fm)?.[1] ?? 3);
     const chT = /^titre:\s*(.+)$/m.exec(fm)?.[1] ?? chId;
-    const def = declarees ? null : N(chId, chT, chImp);
+    const def = declarees ? (notions.get(chId) ?? null) : N(chId, chT, chImp);   // comme le constructeur : un item sans {notion} appartient au chapitre
     for (const [, kind, , corps] of txt.matchAll(/```(\w+)([^\n]*)\n([\s\S]*?)```/g)) {
       if (kind === "qcm") {
         for (const bloc of corps.split(/\n(?=\? )/)) {

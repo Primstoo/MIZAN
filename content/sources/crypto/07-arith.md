@@ -57,6 +57,25 @@ La **division euclidienne** : écrire a = b × q + r avec un reste r plus petit 
 <p>Une fonction est <b>à sens unique</b> si calculer y = f(x) est facile mais retrouver x à partir de y est très difficile. Exemple : multiplier deux grands nombres premiers p × q = N est facile, mais <b>factoriser</b> N pour retrouver p et q est extrêmement long. Une fonction <b>à trappe</b> devient facile à inverser si l'on connaît un secret (la trappe). C'est le principe de RSA.</p>
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** un calcul d'inverse modulaire par **Euclide étendu** (souvent dans un exercice RSA), une **exponentiation modulaire** avec Fermat ou Euler, et un calcul de **φ(n)**. Ce chapitre est le socle de tout le TD 4 : chaque point perdu ici se perd deux fois.
+
+```etapes Rédiger Euclide étendu pour avoir tous les points (17⁻¹ mod 60)
+Divisions successives :: 60 = 3 × 17 + 9 ; 17 = 1 × 9 + 8 ; 9 = 1 × 8 + 1. Le dernier reste non nul est 1, donc pgcd = 1 et l'inverse existe : écris-le.
+Remonte en exprimant 1 :: 1 = 9 − 8 = 9 − (17 − 9) = 2 × 9 − 17 = 2 × (60 − 3 × 17) − 17 = 2 × 60 − 7 × 17.
+Lis le coefficient de 17 :: −7. On le ramène dans 0..59 : −7 + 60 = 53.
+Vérifie (la ligne que le correcteur adore) :: 17 × 53 = 901 = 15 × 60 + 1. Donc 17⁻¹ ≡ 53 (mod 60).
+```
+
+> [!astuce] **Réduire l'exposant avant de calculer :** si pgcd(a, n) = 1, on remplace l'exposant par son reste modulo φ(n) (modulo p − 1 si n = p est premier). 7²²² mod 11 : 222 = 22 × 10 + 2, donc 7²²² ≡ 7² = 49 ≡ **5**. Sans cette astuce, le calcul est impossible à la main.
+
+> [!astuce] **φ(n) en 5 secondes :** p premier → p − 1. n = p × q (p ≠ q premiers) → (p − 1)(q − 1). n = pᵏ → pᵏ − pᵏ⁻¹. Donc φ(77) = 6 × 10 = 60, φ(9) = 9 − 3 = 6, φ(15) = 2 × 4 = 8.
+
+> [!retenir] **Exponentiation rapide (« carré et multiplication ») :** écris l'exposant en binaire. 13 = 8 + 4 + 1, donc a¹³ = a⁸ · a⁴ · a. On calcule a², a⁴, a⁸ par carrés successifs, en réduisant modulo n **à chaque étape**. C'est ce qui rend RSA praticable.
+
+**Erreurs qui coûtent des points :** donner un inverse négatif (−7 au lieu de 53) ; appliquer Fermat avec un module qui n'est pas premier ; oublier de vérifier pgcd(a, n) = 1 avant d'écrire « l'inverse existe » ; réduire l'exposant modulo n au lieu de φ(n).
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#arith
@@ -115,4 +134,83 @@ reponse: 4
 - un générateur
 - un LFSR
 = La factorisation est difficile, principe de RSA.
+
+? {arith} Inverse de 17 modulo 60 :
+- 7
+- 17
++ 53
+- 43
+= Euclide étendu : 1 = 2 × 60 − 7 × 17, donc 17⁻¹ ≡ −7 ≡ 53. Vérification : 17 × 53 = 901 = 15 × 60 + 1.
+
+? {arith} Combien vaut φ(77) ?
+- 76
++ 60
+- 70
+- 66
+= 77 = 7 × 11 : φ = 6 × 10 = 60.
+
+? {arith} Combien vaut φ(9) ?
+- 8
++ 6
+- 3
+- 9
+= 9 = 3² : φ = 9 − 3 = 6 (1, 2, 4, 5, 7, 8).
+
+? {arith} Que vaut 7²²² mod 11 ?
+- 1
+- 7
++ 5
+- 3
+= Fermat : 7¹⁰ ≡ 1. 222 mod 10 = 2, donc 7²²² ≡ 49 ≡ 5.
+
+? {arith} Que vaut 5¹⁰⁰ mod 13 ?
++ 1
+- 5
+- 12
+- 8
+= 5¹² ≡ 1 et 100 mod 12 = 4 : 5⁴ = 625 = 48 × 13 + 1.
+
+? {arith} 4 a-t-il un inverse modulo 26 ?
+- Oui, c'est 7
++ Non, car pgcd(4, 26) = 2
+- Oui, c'est 13
+- Oui, c'est 4
+= Un nombre est inversible modulo n si et seulement s'il est premier avec n.
+
+? {arith} Dans l'exponentiation rapide, a¹³ se calcule comme :
++ a⁸ · a⁴ · a
+- a⁸ · a⁵
+- a¹⁰ · a³
+- (a⁶)² · a²
+= 13 = 1101 en binaire = 8 + 4 + 1.
+
+? {arith} Dans (ℤ/5ℤ)*, 2 est un générateur car ses puissances donnent :
++ 2, 4, 3, 1 : tous les éléments
+- seulement 2 et 4
+- 2, 4, 1 et pas 3
+- 0, 1, 2, 3, 4
+= 2¹ = 2, 2² = 4, 2³ = 8 ≡ 3, 2⁴ = 16 ≡ 1.
+
+? {arith} Le théorème d'Euler permet de réduire l'exposant modulo :
+- n
++ φ(n)
+- n − 1, quel que soit n
+- 2
+= Si pgcd(a, n) = 1, a^φ(n) ≡ 1. n − 1 ne marche que si n est premier (Fermat).
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {arith} Calcule l'inverse de 17 modulo 60 par Euclide étendu.
+reponse: 53
+indice: 60 = 3 × 17 + 9, puis 17 = 9 + 8, puis 9 = 8 + 1.
+= On remonte : 1 = 9 − 8 = 2 × 9 − 17 = 2 × 60 − 7 × 17. Donc 17⁻¹ ≡ −7 ≡ **53**. Vérification : 17 × 53 = 901 = 15 × 60 + 1.
+? {arith} Calcule 7²²² mod 11.
+reponse: 5
+indice: 11 est premier et ne divise pas 7 : Fermat donne 7¹⁰ ≡ 1.
+= 222 = 22 × 10 + 2, donc 7²²² = (7¹⁰)²² × 7² ≡ 1 × 49 ≡ **5** (mod 11).
+? {arith} Calcule φ(77).
+reponse: 60
+= 77 = 7 × 11 avec 7 et 11 premiers distincts : φ(77) = 6 × 10 = **60**. C'est exactement le calcul de φ(n) dans RSA.
 ```

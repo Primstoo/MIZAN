@@ -34,6 +34,36 @@
       "titre": "Outils d'origine intégrés aux chapitres"
     }
   ],
+  "examen": {
+    "source": "cours, TD 1 à 4 et TP 1-2 du Pr Farchane ; aucun sujet d'examen vu",
+    "duree": "1 h 30 (supposé)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "cours": 20,
+      "exercices": 80
+    },
+    "types": [
+      "définitions et objectifs de la cryptographie",
+      "chiffrer / déchiffrer César, affine, Vigenère, Playfair, transposition",
+      "casser un affine par les fréquences",
+      "inverse modulaire par Euclide étendu, exponentiation modulaire",
+      "LFSR : suite chiffrante et période",
+      "modes opératoires sur un petit chiffrement",
+      "ronde de Feistel, boîte S du DES",
+      "calcul dans GF(2⁴), ronde de MiniAES",
+      "Diffie-Hellman, ElGamal, RSA (clés, chiffrement, signature)"
+    ],
+    "pieges": [
+      "déchiffrer l'affine en divisant au lieu de multiplier par l'inverse",
+      "résultat négatif non ramené dans 0..25",
+      "la clé de Vigenère avance sur les espaces",
+      "Playfair : inverser la règle du rectangle au déchiffrement",
+      "CFB, OFB, CTR n'utilisent jamais D",
+      "signer avec la clé publique au lieu de la privée",
+      "calculer d modulo n au lieu de φ(n)"
+    ],
+    "calibre": false
+  },
   "notions": [
     {
       "id": "bases",

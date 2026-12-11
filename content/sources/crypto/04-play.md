@@ -43,6 +43,23 @@ Aucun calcul. Il faut seulement savoir repérer une **ligne** et une **colonne**
 <p>Mêmes règles, à l'envers : même ligne → à <b>gauche</b> ; même colonne → <b>au-dessus</b> ; rectangle → coins opposés (la règle ne change pas). On retire ensuite les X qui n'ont pas de sens.</p>
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr si Playfair tombe :** construire la grille à partir d'une clé, puis chiffrer ou déchiffrer quelques digrammes. C'est long mais entièrement mécanique : c'est des points garantis si tu es rigoureux.
+
+```etapes Chiffrer en Playfair sans perdre de points
+Construis la grille :: la clé sans doublons, puis le reste de l'alphabet (W supprimé et remplacé par V, convention du cours). Vérifie que tu as bien 25 lettres.
+Découpe en digrammes :: deux lettres identiques dans une paire → insère X entre elles ; nombre impair de lettres → ajoute X à la fin.
+Applique la bonne règle à chaque paire :: même ligne → lettre de droite ; même colonne → lettre du dessous ; rectangle → chaque lettre prend la colonne de l'autre en restant sur sa ligne.
+Écris le résultat paire par paire :: EB MZ XY. Le correcteur compare paire par paire.
+```
+
+> [!astuce] **Deux vérifications gratuites :** en Playfair, une lettre n'est **jamais** chiffrée par elle-même. Et si AB donne XY par la règle du rectangle, alors BA donne YX. Si ton résultat viole l'une des deux, tu t'es trompé de règle.
+
+> [!piege] Au déchiffrement, les règles « ligne » et « colonne » s'inversent (lettre de **gauche**, lettre du **dessus**), mais la règle du rectangle est **identique**. Beaucoup inversent aussi le rectangle et perdent tous les points de l'exercice.
+
+**Question de cours possible :** « Pourquoi Playfair est-il plus sûr que César ? » Réponse : il chiffre des **paires** de lettres, donc il y a 25 × 24 = 600 digrammes possibles au lieu de 26 lettres, et l'analyse de fréquences des lettres ne suffit plus. Mais il reste cassable par l'analyse de fréquences des **digrammes** (ES, LE, DE… en français).
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#play
@@ -98,4 +115,73 @@ reponse: 625
 - remplace par W
 - laisse LL
 = On insère un X après la première lettre, puis on continue.
+
+? {play} Combien de lettres contient une grille de Playfair ?
+- 26
++ 25
+- 24
+- 36
+= 5 × 5 = 25 : on supprime une lettre (W dans le cours, remplacé par V).
+
+? {play} Avec la grille du cours (clé EXEMPLE PLAYFAIR), que donne SA ?
++ EB
+- BE
+- AS
+- SB
+= S et A sont dans la même colonne : chacun prend la lettre du dessous (S, en bas, revient en haut : E).
+
+? {play} Avec la même grille, que donne FI ?
+- FR
++ IR
+- RI
+- GO
+= F et I sont sur la même ligne : chacun prend la lettre de droite.
+
+? {play} Avec la même grille, que donne LU ?
++ MZ
+- ZM
+- LZ
+- MU
+= Rectangle : L reste sur sa ligne et prend la colonne de U (M) ; U prend la colonne de L (Z).
+
+? {play} Au déchiffrement, la règle du rectangle :
++ reste exactement la même
+- s'inverse (on échange les lignes)
+- n'existe plus
+- devient la règle de la colonne
+= Le rectangle est sa propre inverse. Seules les règles ligne et colonne s'inversent.
+
+? {play} Comment prépare-t-on le message BALLON ?
+- BA LL ON
++ BA LX LO NX
+- BA LO N
+- BAL LON
+= Deux L dans une même paire : on insère X. Le nombre de lettres devient impair, on complète avec X.
+
+? {play} Une lettre peut-elle être chiffrée par elle-même en Playfair ?
+- Oui, dans le cas du rectangle
+- Oui, si elle est seule dans sa ligne
++ Non, jamais
+- Seulement pour la lettre X
+= Aucune des trois règles ne renvoie la lettre de départ. C'est un réflexe de vérification.
+
+? {play} Si AB est chiffré en XY par la règle du rectangle, BA est chiffré en :
+- XY
++ YX
+- BA
+- On ne peut pas savoir
+= Le rectangle est symétrique : chaque lettre garde sa ligne.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {play} Avec la grille du cours (E X M P L / A Y F I R / B C D G H / J K N O Q / S T U V Z), chiffre SALUT.
+reponse: EBMZXY
+indice: SALUT a 5 lettres : ajoute X à la fin, puis SA, LU, TX.
+= SA (même colonne) → **EB** ; LU (rectangle) → **MZ** ; TX (même colonne, T sous X) → **XY**. Résultat : **EBMZXY**.
+? {play} Avec la même grille, déchiffre QI.
+reponse: OR
+indice: Q et I ne sont ni sur la même ligne ni dans la même colonne.
+= Rectangle, même règle qu'au chiffrement : Q garde sa ligne et prend la colonne de I → **O** ; I garde sa ligne et prend la colonne de Q → **R**. On vérifie : OR se chiffre bien en QI.
 ```

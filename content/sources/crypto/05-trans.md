@@ -45,6 +45,23 @@ Savoir ce qu'est une **permutation** : une façon de réordonner des positions.
 <p><b>Déchiffrer</b> : nombre de lignes = longueur du message ÷ longueur de la clé. On découpe le chiffré en morceaux de cette taille, on place le 1er morceau dans la colonne n°1, le 2e dans la colonne n°2…, puis on lit en lignes.</p>
 ```
 
+## Ce qui tombe à l'examen
+
+**Probable :** chiffrer ou déchiffrer un message avec une transposition à clé (comme DELIVRANCE dans le cours), ou la transposition par permutation du TD 1. Et une question de reconnaissance : « Ce chiffré a les fréquences du français. Quel type de chiffrement ? »
+
+> [!astuce] **Reconnaître une transposition en 10 secondes :** les fréquences des lettres du chiffré sont **exactement** celles du français (beaucoup de E, de S, de A), mais le texte est illisible. Une substitution changerait les lettres ; ici elles sont juste mélangées.
+
+```etapes Déchiffrer une transposition à clé (la question où on perd le plus de points)
+Numérote la clé :: ordre alphabétique, à lettres égales celle de gauche d'abord. ANANAS → A1 N4 A2 N5 A3 S6.
+Calcule le nombre de lignes :: longueur du chiffré ÷ longueur de la clé.
+Découpe le chiffré en morceaux de cette taille :: le 1er morceau va dans la colonne n° 1, le 2e dans la colonne n° 2, etc.
+Lis la grille en lignes :: et enlève les lettres de remplissage à la fin.
+```
+
+> [!retenir] Nombre de clés d'une transposition de n colonnes : **n!** permutations. 4 colonnes → 24, 5 → 120, 10 → 3 628 800. Petit pour un ordinateur, mais on combine souvent transposition et substitution : c'est l'idée de **diffusion** (mélanger les positions) qu'on retrouve dans DES et AES.
+
+**Erreurs qui coûtent des points :** numéroter les lettres répétées dans le désordre ; oublier les lettres de remplissage ou ne pas dire lesquelles on a ajoutées ; lire les colonnes dans l'ordre de la clé au lieu de l'ordre des numéros.
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#trans
@@ -91,4 +108,79 @@ reponse: 1
 - deviennent uniformes
 - dépendent de la clé
 = On ne change que l'ordre des lettres, pas les lettres elles-mêmes.
+
+? {trans} Numérotation de la clé CLE pour une transposition :
++ 1 3 2
+- 1 2 3
+- 3 1 2
+- 2 3 1
+= Ordre alphabétique : C = 1, E = 2, L = 3. Dans l'ordre du mot : C1 L3 E2.
+
+? {trans} Numérotation de ANANAS :
+- 1 2 3 4 5 6
++ 1 4 2 5 3 6
+- 1 3 5 2 4 6
+- 2 4 1 5 3 6
+= Les trois A reçoivent 1, 2, 3 de gauche à droite, les deux N 4 et 5, S reçoit 6.
+
+? {trans} Combien de clés différentes pour une transposition de 5 colonnes ?
+- 5
+- 25
++ 120
+- 3 125
+= 5! = 120 permutations des colonnes.
+
+? {trans} Un chiffré de 24 lettres, clé de 6 lettres. Combien de lignes dans la grille ?
+- 6
++ 4
+- 3
+- 24
+= 24 ÷ 6 = 4.
+
+? {trans} « BONJOUR » écrit en lignes de 4 colonnes, lu en colonnes de gauche à droite (remplissage X) :
+- BJROOUNX
++ BOOUNRJX
+- BONJOURX
+- BNOORUJX
+= Lignes BONJ / OURX. Colonnes : BO, OU, NR, JX.
+
+? {trans} Pour déchiffrer une transposition à clé, on place le premier morceau du chiffré :
+- dans la première colonne à gauche
++ dans la colonne numérotée 1
+- dans la dernière ligne
+- dans la colonne de la dernière lettre de la clé
+= On remplit les colonnes dans l'ordre des numéros, puis on lit en lignes.
+
+? {trans} Mélanger les positions des symboles pour disperser la structure du message s'appelle :
+- la confusion
++ la diffusion
+- la substitution
+- la compression
+= Diffusion (Shannon) : la transposition en est la forme la plus simple. La confusion est le rôle de la substitution.
+
+? {trans} Pourquoi combine-t-on souvent transposition et substitution ?
+- Pour raccourcir le message
++ Chacune seule se casse facilement
+- Pour pouvoir se passer de clé
+- Parce que c'est plus rapide
+= La substitution garde les positions, la transposition garde les lettres. Ensemble, elles cachent les deux : c'est le principe des chiffrements modernes.
+
+? {trans} Une transposition change-t-elle la lettre la plus fréquente du message ?
++ Non, elle reste la même
+- Oui, en général
+- Seulement si la clé est longue
+- Seulement si on ajoute des X
+= Seul l'ordre change ; les lettres et leurs nombres d'apparitions sont les mêmes (au remplissage près).
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {trans} Chiffre ATTAQUEZ avec la clé CLE (remplissage X), en lisant les colonnes dans l'ordre des numéros.
+reponse: AAETUXTQZ
+indice: Numérotation C1 L3 E2. Lignes de 3 : ATT / AQU / EZX.
+= Colonne n° 1 (sous C) : **AAE** ; colonne n° 2 (sous E) : **TUX** ; colonne n° 3 (sous L) : **TQZ**. Résultat : **AAETUXTQZ**. Vérification : 9 lettres, les mêmes que ATTAQUEZ plus un X.
+? {trans} Combien de clés pour une transposition de 4 colonnes ?
+reponse: 24
+= 4! = 4 × 3 × 2 × 1 = **24**. Une force brute se fait à la main.
 ```

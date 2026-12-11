@@ -66,6 +66,27 @@ Le chiffre de César du chapitre précédent : décaler une lettre de k position
 <div class="tip"><b>Le résumé en 3 lignes :</b> César = 1 roue, cassé par les fréquences. Vigenère = L roues qui tournent : on trouve L avec l'IC, puis on casse chaque roue comme un César. Vernam = une roue différente pour chaque lettre, jamais réutilisée : rien à casser.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** chiffrer ou déchiffrer un mot avec une clé-mot (2 à 4 points), et une question de cours sur la cryptanalyse : « Pourquoi Vigenère résiste-t-il à l'analyse de fréquences simple ? Comment le casse-t-on ? ». Le TP 1 te l'a fait coder : une question sur les espaces qui ne consomment pas la clé est possible.
+
+```etapes Rédiger un Vigenère sans erreur
+Écris le message, puis la clé répétée juste en dessous :: une lettre de clé sous chaque lettre du message. C'est là que se font 90 % des erreurs : un décalage d'une case fausse tout le reste.
+Une colonne = un César :: M(12) + C(2) = 14 → O. Écris le calcul, au moins pour les premières lettres.
+Pour déchiffrer, soustrais :: p = (c − k) mod 26, ou chiffre avec la clé inverse 26 − k (méthode du cours).
+Vérifie une lettre au hasard :: rechiffre-la. Une seule vérification suffit à rassurer le correcteur.
+```
+
+> [!astuce] **La clé inverse en 5 secondes :** chaque lettre devient son « opposé » modulo 26, et A reste A. B ↔ Z, C ↔ Y, D ↔ X… L'inverse de BAC est donc ZAY. C'est exactement la question du TD 1.
+
+> [!astuce] **Méthode de Kasiski** (hors diapos, à citer en bonus) : quand un même groupe de 3 lettres revient plusieurs fois dans le chiffré, la distance entre les répétitions est souvent un multiple de la longueur de clé. Distances 12, 18 et 30 → pgcd = 6, donc une clé de 6 lettres (ou 2, ou 3). Elle se combine très bien avec le test de Friedman du cours.
+
+**La réponse modèle sur la sécurité :** « Vigenère est polyalphabétique : une même lettre claire est chiffrée de plusieurs façons selon sa position, ce qui aplatit les fréquences. On le casse en trouvant d'abord la longueur L de la clé (indice de coïncidence, test de Friedman), puis en traitant chacune des L colonnes comme un César par analyse de fréquences. »
+
+> [!retenir] Si la clé est **aussi longue que le message, aléatoire et utilisée une seule fois**, on obtient le masque jetable (Vernam) : c'est le seul chiffrement prouvé incassable (Shannon). Les trois conditions sont exigées : une seule qui manque et il tombe.
+
+**Erreurs qui coûtent des points :** faire avancer la clé sur les espaces (dans le TP, les espaces ne consomment pas la clé) ; oublier de revenir dans 0..25 ; dire que Vigenère est « incassable ».
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#vig
@@ -105,16 +126,16 @@ reponse: 0.038 ~0.003
 ```qcm
 ? {vig} Laquelle de ces conditions est obligatoire pour un masque jetable (Vernam) ?
 - Clé courte et facile à retenir
-+ Clé aléatoire, aussi longue que le message, jamais réutilisée
++ Clé aléatoire, à usage unique
 - Clé égale au mot de passe
-- Clé publique
-= C'est ce qui le rend inconditionnellement sûr.
+- Clé publique de Bob
+= Aléatoire, aussi longue que le message, jamais réutilisée : c'est ce qui le rend inconditionnellement sûr.
 
 ? {vig} Pourquoi l'analyse de fréquences simple ne marche pas sur Vigenère ?
-- La clé est secrète
-+ Une même lettre claire est chiffrée de plusieurs façons
-- On utilise des chiffres
-- C'est asymétrique
+- La clé reste secrète
++ Une lettre a plusieurs chiffrés
+- On chiffre avec des nombres
+- C'est un chiffrement asymétrique
 = Le décalage dépend de la position, donc les fréquences sont brouillées.
 
 ? {vig} Première étape pour casser un Vigenère :
@@ -144,4 +165,51 @@ reponse: 0.038 ~0.003
 - un Vernam
 - une transposition
 = Toutes les lettres d'un paquet sont décalées par la même lettre de la clé : c'est un César, cassé par analyse de fréquences.
+
+? {vig} Vigenère, clé BAC : que donne LUNDI ?
+- LUNDI
++ MUPEI
+- MVPEJ
+- NWPFK
+= L+B = M, U+A = U, N+C = P, D+B = E, I+A = I.
+
+? {vig} Clé inverse de BAC pour déchiffrer en chiffrant :
+- CAB
+- YZX
++ ZAY
+- BAC
+= Chaque lettre k devient 26 − k : B(1) → Z(25), A → A, C(2) → Y(24).
+
+? {vig} Dans un chiffré Vigenère, le groupe XKT revient à des distances 12, 18 et 30. Longueur de clé la plus probable ?
+- 3
++ 6
+- 12
+- 30
+= pgcd(12, 18, 30) = 6 (méthode de Kasiski).
+
+? {vig} Avec la bonne longueur de clé L, chaque colonne du chiffré est :
++ un chiffré de César
+- un chiffré affine quelconque
+- un texte aléatoire
+- une transposition
+= Toutes les lettres d'une colonne sont décalées par la même lettre de clé.
+
+? {vig} Un texte a un indice de coïncidence de 0,075. C'est plutôt :
++ un texte monoalphabétique
+- un Vigenère à clé longue
+- un texte aléatoire
+- un masque jetable
+= IC proche de 0,07-0,08 : profil du français. Un Vigenère à clé longue tend vers 0,038.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {vig} Chiffre CRYPTO avec Vigenère, clé MAROC.
+reponse: ORPDVA
+indice: La clé se répète : MAROCM.
+= C+M = O, R+A = R, Y(24)+R(17) = 41 ≡ 15 = P, P(15)+O(14) = 29 ≡ 3 = D, T+C = V, O(14)+M(12) = 26 ≡ 0 = A. **ORPDVA**.
+? {vig} Les distances entre répétitions d'un même trigramme sont 12, 18 et 30. Quelle longueur de clé donne Kasiski ?
+reponse: 6
+= pgcd(12, 18, 30) = **6**. On confirme ensuite avec le test de Friedman : avec L = 6, l'IC de chaque colonne doit remonter vers 0,07-0,08.
 ```

@@ -45,6 +45,25 @@ L'addition **modulo 2** : 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0. C'est le « ou exclus
 <ul><li>Un LFSR seul est <b>prévisible</b>, donc ce n'est pas un GPACS. Connaissant m bits consécutifs et les coefficients, on calcule tous les suivants. Connaissant <b>2m bits</b> consécutifs sans les coefficients, on les retrouve avec l'algorithme de <b>Berlekamp-Massey</b> (ou en résolvant un système linéaire).</li><li>Parades : combiner plusieurs LFSR avec une fonction non linéaire ; filtrer un LFSR par une fonction non linéaire ; utiliser une horloge irrégulière commandée par un autre LFSR.</li><li><b>A5/1 (GSM)</b> : 3 LFSR de degrés 19, 22 et 23. Chaque registre a un bit de déclenchement (positions 8, 10, 10). À chaque top, un registre n'avance que si son bit de déclenchement est égal à la <b>majorité</b> des trois : Maj(s1, s2, s3) = (s1∧s2) ⊕ (s1∧s3) ⊕ (s2∧s3).</li></ul>
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** faire tourner un LFSR à la main (polynôme ou coefficients donnés, germe donné), écrire la suite chiffrante, trouver la **période**, puis chiffrer un message par XOR. Le TD 2 (exercices 1 et 2) en est le modèle exact.
+
+```etapes Rédiger un LFSR sans erreur
+Écris la règle de rétroaction :: x³ + x² + 1 ↔ (p₂, p₁, p₀) = (1, 0, 1), donc nouveau bit = s₂ ⊕ s₀. Cette ligne montre au correcteur que tu as compris le polynôme.
+Fais un tableau état par état :: une ligne par top d'horloge : l'état (s₂, s₁, s₀), le bit qui sort (s₀), le nouveau bit.
+Arrête-toi quand l'état de départ revient :: le nombre de lignes = la période. Écris-la clairement.
+Chiffre par XOR, bit par bit :: c = m ⊕ z. Aligne les trois lignes m, z, c l'une sous l'autre.
+```
+
+> [!astuce] **Vérifier une période en une seconde :** un LFSR de degré m a une période au plus **2ᵐ − 1**. Si tu trouves plus, tu t'es trompé. Si le polynôme est **primitif** (x³ + x + 1, x³ + x² + 1, x⁴ + x + 1, x⁴ + x³ + 1), tu dois trouver exactement 2ᵐ − 1 depuis tout germe non nul. x⁴ + x² + 1 n'est pas primitif : périodes plus courtes (6 depuis (0, 1, 0, 1)).
+
+> [!astuce] **Déchiffrer = rechiffrer :** comme m ⊕ z ⊕ z = m, le même XOR sert dans les deux sens. Et avec un clair connu, c ⊕ m redonne directement la suite chiffrante z : c'est l'attaque du TD 2.
+
+**La question de cours qui revient :** « Pourquoi un LFSR seul n'est-il pas sûr ? » Réponse : il est **linéaire**. Avec 2m bits de suite chiffrante (obtenus par clair connu), on écrit m équations linéaires et on retrouve ses coefficients (algorithme de Berlekamp-Massey). D'où les combinaisons non linéaires de plusieurs LFSR, comme A5/1 dans le GSM.
+
+**Erreurs qui coûtent des points :** faire sortir le mauvais bit (dans ce cours, s₀ sort en premier) ; confondre l'ordre des coefficients ; compter une période en incluant deux fois l'état de départ ; partir de l'état tout à zéro (le LFSR reste bloqué à 0).
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#lfsr
@@ -108,10 +127,10 @@ reponse: 3
 = On garde x⁴ et les termes dont le coefficient vaut 1 : x (p₁) et 1 (p₀).
 
 ? {lfsr} Pourquoi n'utilise-t-on pas un LFSR seul ?
-- Il est trop lent
-+ Il est prévisible : 2m bits suffisent pour retrouver ses coefficients
-- Il n'a pas de période
-- Il faut une clé publique
+- Il est beaucoup trop lent
++ Il est linéaire, donc prévisible
+- Il n'a pas de période fixe
+- Il exige une clé publique
 = Berlekamp-Massey retrouve les coefficients à partir de 2m bits.
 
 ? {lfsr} A5/1 est utilisé dans :
@@ -120,4 +139,58 @@ reponse: 3
 + le GSM
 - SSL
 = RC4 : SSL et Wi-Fi ; E0 : Bluetooth ; A5 : GSM.
+
+? {lfsr} Période maximale d'un LFSR de degré 4 ?
+- 4
+- 8
++ 15
+- 16
+= 2⁴ − 1 = 15 (l'état tout à zéro est exclu).
+
+? {lfsr} LFSR x³ + x² + 1, germe (s₂, s₁, s₀) = (0, 0, 1), s₀ sort en premier. Les 7 premiers bits sont :
++ 1001110
+- 1000111
+- 0010111
+- 1110100
+= Nouveau bit = s₂ ⊕ s₀. On obtient 1, 0, 0, 1, 1, 1, 0 puis l'état de départ revient : période 7.
+
+? {lfsr} Quel est le défaut d'un LFSR démarré à l'état (0, 0, 0) ?
++ Il ne produit que des 0
+- Il produit une suite de période maximale
+- Il ne peut pas être décrit par un polynôme
+- Il produit des 1 seulement
+= Le XOR de zéros vaut zéro : la suite est constante.
+
+? {lfsr} Message 1001110, suite chiffrante 1010101. Le chiffré vaut :
+- 1011011
++ 0011011
+- 1100100
+- 0110001
+= XOR bit à bit : 1⊕1 = 0, 0⊕0 = 0, 0⊕1 = 1, 1⊕0 = 1, 1⊕1 = 0, 1⊕0 = 1, 0⊕1 = 1.
+
+? {lfsr} Avec un clair connu m et son chiffré c, on obtient la suite chiffrante par :
+- m + c
++ m ⊕ c
+- c − m
+- m · c
+= c = m ⊕ z, donc z = c ⊕ m.
+
+? {lfsr} Combien de bits de suite chiffrante suffisent pour retrouver un LFSR de degré m ?
+- m
++ 2m
+- 2ᵐ − 1
+- m²
+= Berlekamp-Massey : 2m bits donnent les m coefficients.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {lfsr} LFSR de polynôme x³ + x² + 1, germe (s₂, s₁, s₀) = (0, 0, 1), s₀ sort en premier. Donne les 7 premiers bits de sortie.
+reponse: 1001110
+indice: (p₂, p₁, p₀) = (1, 0, 1) : nouveau bit = s₂ ⊕ s₀.
+= États successifs (s₂ s₁ s₀), bit sorti, nouveau bit : 001 → sort 1, nouveau 1 ; 100 → sort 0, nouveau 1 ; 110 → sort 0, nouveau 1 ; 111 → sort 1, nouveau 0 ; 011 → sort 1, nouveau 1 ; 101 → sort 1, nouveau 0 ; 010 → sort 0, nouveau 0 ; puis 001 revient. Suite : **1001110**, période 7 = 2³ − 1 : le polynôme est primitif.
+? {lfsr} Chiffre m = 1101 avec la suite chiffrante z = 0110.
+reponse: 1011
+= 1⊕0 = 1, 1⊕1 = 0, 0⊕1 = 1, 1⊕0 = 1 : **1011**. Pour déchiffrer, on refait exactement le même XOR.
 ```

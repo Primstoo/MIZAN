@@ -59,6 +59,29 @@ Deux choses : numéroter les lettres (**A = 0, B = 1, …, Z = 25**) et prendre 
 </ol>
 ```
 
+## Ce qui tombe à l'examen
+
+**Ce qui est quasi sûr :** un calcul à la main en César ou en affine (chiffrer un mot, déchiffrer un mot), et souvent la question « pourquoi k₁ doit-il être premier avec 26 ? ». L'exercice qui rapporte le plus est le **cassage d'un affine** à partir des deux lettres les plus fréquentes (diapos 26-27, c'est un exercice type du prof).
+
+```etapes Rédiger un chiffrement affine pour avoir tous les points
+Annonce la clé et vérifie-la :: « Clé (3, 11). pgcd(3, 26) = 1, la clé est valide. » Cette phrase vaut souvent un point à elle seule.
+Écris la formule :: c = (3p + 11) mod 26.
+Une ligne par lettre :: C = 2 → 3 × 2 + 11 = 17 → R. Le correcteur suit ton calcul : même avec une erreur de calcul, la méthode rapporte des points.
+Pour déchiffrer, calcule et justifie l'inverse :: 3 × 9 = 27 = 26 + 1, donc 3⁻¹ = 9. Puis p = 9 × (c − 11) mod 26.
+Vérifie :: rechiffre la première lettre trouvée. Si tu retombes sur le chiffré, tout le reste est juste.
+```
+
+> [!astuce] **Les inverses modulo 26 vont par paires** : (3, 9), (5, 21), (7, 15), (11, 19), (17, 23), et 1 et 25 sont leur propre inverse (25 ≡ −1, et (−1) × (−1) = 1). Apprends les 5 paires, tu gagnes 2 minutes par exercice. Pour en retrouver un en 10 secondes : cherche le multiple de 26 qui, plus 1, est divisible par ton nombre. Inverse de 7 : 27, 53, 79, 105 → 105 = 7 × 15, donc 7⁻¹ = 15.
+
+> [!astuce] **Reconnaître un César ou un affine en 10 secondes** : le chiffré garde le profil des fréquences du français (une lettre domine nettement, une poignée d'autres suivent). C'est le signe d'une substitution monoalphabétique. Si les fréquences sont plates, pense Vigenère.
+
+**Casser un affine, les pièges qui coûtent des points :**
+- Quand le coefficient n'est pas inversible (14k₁ ≡ 20), on **divise tout par 2, module compris** (7k₁ ≡ 10 mod 13), on obtient deux candidats modulo 26, et on garde celui qui est **impair et différent de 13**.
+- Toujours **conclure par une vérification** : « en déchiffrant avec (7, 4), on obtient TESTONS… qui a du sens ». Sans cette phrase, l'exercice n'est pas fini.
+- Si le texte n'a pas de sens, dire qu'on change d'hypothèse (E puis A, ou E puis S) : c'est la démarche attendue.
+
+> [!piege] Au déchiffrement, p = k₁⁻¹ × (c − k₂), et **pas** k₁⁻¹ × c − k₂. On défait les opérations dans l'ordre inverse : d'abord on retire k₂, ensuite on « divise » par k₁.
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#cesar
@@ -107,9 +130,85 @@ reponse: B
 
 ```qcm
 ? {cesar} Dans le chiffre affine, pourquoi k1 = 13 est-il interdit ?
-- 13 est premier
-+ pgcd(13, 26) ≠ 1 : deux lettres donneraient le même chiffré
-- 13 dépasse 12
-- Il redonne César
+- 13 est un nombre premier
++ 13 n'est pas premier avec 26
+- 13 dépasse la valeur 12
+- Il redonne le chiffre de César
 = pgcd(13, 26) = 13, donc 13 n'a pas d'inverse modulo 26 et le déchiffrement est impossible.
+
+? {cesar} César avec k = 3 : que devient Y ?
+- A
++ B
+- C
+- Z
+= Y = 24 ; 24 + 3 = 27 ≡ 1 → B.
+
+? {cesar} Combien de clés possède le chiffre affine modulo 26 ?
+- 26
+- 156
++ 312
+- 676
+= 12 valeurs de k₁ (premiers avec 26) × 26 valeurs de k₂.
+
+? {cesar} Inverse de 5 modulo 26 :
+- 5
++ 21
+- 15
+- 11
+= 5 × 21 = 105 = 4 × 26 + 1.
+
+? {cesar} Formule de déchiffrement de l'affine :
++ p = k₁⁻¹ · (c − k₂) mod 26
+- p = k₁⁻¹ · c − k₂ mod 26
+- p = (c − k₂) / k₁
+- p = k₁ · (c − k₂) mod 26
+= On retire d'abord k₂, puis on multiplie par l'inverse de k₁.
+
+? {cesar} Clé affine (5, 8) : que devient A ?
+- A
+- F
++ I
+- N
+= A = 0 → 5 × 0 + 8 = 8 → I. Avec un affine, A est toujours chiffré par la lettre de rang k₂.
+
+? {cesar} Le chiffre affine avec k₁ = 1 est :
++ un César
+- un Vigenère
+- indéchiffrable
+- un Playfair
+= c = p + k₂ : c'est exactement César.
+
+? {cesar} César est une substitution :
++ monoalphabétique
+- polyalphabétique
+- polygrammique
+- par transposition
+= Une lettre claire donne toujours la même lettre chiffrée.
+
+? {cesar} Dans un long chiffré César, la lettre la plus fréquente est H. Clé la plus probable ?
+- 7
++ 3
+- 4
+- 11
+= H = 7 vient probablement de E = 4 : k = 7 − 4 = 3.
+
+? {cesar} En cassant un affine, tu obtiens 14k₁ ≡ 20 (mod 26). Que fais-tu ?
++ Tout diviser par 2, le module aussi
+- Multiplier par 14⁻¹ modulo 26
+- Conclure qu'il n'y a pas de solution
+- Diviser seulement le membre de droite
+= 14 n'est pas inversible modulo 26. On obtient 7k₁ ≡ 10 (mod 13), puis deux candidats modulo 26.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {cesar} Un long chiffré affine a pour lettres les plus fréquentes C puis I. Tu supposes E → C et A → I. Trouve k₁.
+reponse: 5
+indice: A = 0, donc A → I donne directement k₂. Puis 4k₁ + k₂ ≡ 2.
+= A → I donne k₂ = 8. Puis 4k₁ + 8 ≡ 2, donc 4k₁ ≡ −6 ≡ 20 (mod 26). 4 n'est pas inversible : on divise tout par 2, module compris, 2k₁ ≡ 10 (mod 13), donc k₁ ≡ 5 (mod 13). Candidats 5 et 18 ; 18 est pair, refusé. **k₁ = 5**, clé (5, 8). On vérifie en déchiffrant quelques lettres.
+? {cesar} Avec la clé (5, 8), déchiffre IHHWVC.
+reponse: AFFINE
+indice: 5⁻¹ = 21, puis p = 21 × (c − 8) mod 26.
+= I = 8 → 21 × 0 = 0 → A ; H = 7 → 21 × (−1) = −21 ≡ 5 → F ; W = 22 → 21 × 14 = 294 ≡ 8 → I ; V = 21 → 21 × 13 = 273 ≡ 13 → N ; C = 2 → 21 × (−6) = −126 ≡ 4 → E. **AFFINE**.
 ```

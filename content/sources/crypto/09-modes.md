@@ -47,6 +47,26 @@ Le **XOR bit à bit**, et l'idée qu'un chiffrement par blocs transforme un bloc
 <div class="trap"><b>Piège repéré dans le TD2 (mode CFB) :</b> un XOR de deux numéros peut dépasser 25 (ex. 15 ⊕ 19 = 28). Le corrigé de classe écrit 28 mod 26 = 2 (C), mais alors le déchiffrement ne redonne plus le message (on retrouve AN au lieu de AT). Signale-le sur ta copie et demande au prof quelle convention il veut ; en ECB, CBC et OFB, les valeurs de ce TD restent sous 26 et tout se déchiffre correctement.</div>
 ```
 
+## Ce qui tombe à l'examen
+
+**Quasi sûr :** écrire les formules de chiffrement **et** de déchiffrement des modes (ECB, CBC, CFB, OFB, CTR), puis les appliquer à la main sur un petit chiffrement par blocs (Hill dans le TD 2, ou une fonction jouet). Et une question de cours : « Pourquoi ne faut-il pas utiliser ECB ? ».
+
+| Mode | Chiffrement | Déchiffrement | Utilise D ? |
+|---|---|---|---|
+| ECB | cᵢ = E(mᵢ) | mᵢ = D(cᵢ) | oui |
+| CBC | cᵢ = E(mᵢ ⊕ cᵢ₋₁), c₋₁ = IV | mᵢ = D(cᵢ) ⊕ cᵢ₋₁ | oui |
+| CFB | cᵢ = mᵢ ⊕ E(cᵢ₋₁) | mᵢ = cᵢ ⊕ E(cᵢ₋₁) | **non** |
+| OFB | zᵢ = E(zᵢ₋₁), cᵢ = mᵢ ⊕ zᵢ | mᵢ = cᵢ ⊕ zᵢ | **non** |
+| CTR | cᵢ = mᵢ ⊕ E(compteur + i) | mᵢ = cᵢ ⊕ E(compteur + i) | **non** |
+
+> [!astuce] **Le moyen mnémotechnique qui sauve :** dès que le bloc clair est **XORé à la sortie** de E (CFB, OFB, CTR), le mode fonctionne comme un chiffrement par flot, et on n'a **jamais** besoin de D. Seuls ECB et CBC font passer le message **dans** E, donc ils ont besoin de D pour revenir.
+
+> [!astuce] **Propagation des erreurs** (pour aller plus loin, souvent demandé ailleurs) : un bit faux dans cᵢ abîme tout le bloc mᵢ en ECB ; en CBC, il abîme mᵢ entier et un seul bit de mᵢ₊₁ ; en OFB et CTR, il n'abîme que le même bit de mᵢ. C'est pour cela qu'OFB sert aux liaisons bruitées (satellite).
+
+**Méthode de rédaction :** annonce le mode et sa formule, écris l'IV, puis calcule bloc par bloc en montrant l'entrée de E (« m₀ ⊕ IV = 0111 ⊕ 1001 = 1110 → E(1110) = … »). Une erreur sur le premier bloc se propage : le correcteur ne te pénalisera qu'une fois si ta méthode est visible.
+
+> [!piege] Avec Hill en mode CFB, le XOR de deux rangs de lettres peut dépasser 25 (15 ⊕ 19 = 28). Le corrigé du TD réduit modulo 26 et perd l'information : au déchiffrement, on ne retrouve pas le clair. Signale-le sur ta copie, c'est un vrai point de compréhension.
+
 ## S'exercer : exercices guidés et labo
 
 ```integre crypto-farchane-outils.html#modes
@@ -90,9 +110,9 @@ reponse: 00
 
 ```qcm
 ? {modes} Défaut majeur de ECB :
-- Il est lent
-+ Deux blocs clairs identiques donnent deux chiffrés identiques
-- Il exige un IV
+- Il est très lent
++ Blocs clairs égaux → chiffrés égaux
+- Il exige un IV secret
 - Il n'est pas réversible
 = La structure du message reste visible.
 
@@ -113,8 +133,8 @@ reponse: 00
 ? {modes} Pour déchiffrer en CFB, on utilise :
 - D\_k
 + E\_k
-- les deux
-- aucune fonction
+- E\_k puis D\_k
+- D\_k avec un IV
 = mᵢ = cᵢ ⊕ E\_k(cᵢ₋₁).
 
 ? {modes} Inverse de A = (2 1 / 1 1) modulo 26 :
@@ -125,9 +145,50 @@ reponse: 00
 = det(A) = 2 − 1 = 1, donc A⁻¹ = (1 −1 / −1 2).
 
 ? {modes} En CFB, pourquoi le TD2 pose problème avec le bloc AT ?
-- Hill n'a pas d'inverse
-+ 15 ⊕ 19 = 28 dépasse 25 et la réduction mod 26 empêche de retrouver le clair
-- Il manque l'IV
-- Le mode CFB n'existe pas pour Hill
+- Hill n'a pas d'inverse ici
++ 15 ⊕ 19 = 28 sort de 0..25
+- Il manque l'IV du TD
+- CFB n'existe pas pour Hill
 = 28 ramené à 2 : au déchiffrement on trouve AN au lieu de AT.
+
+? {modes} Quel mode n'a pas besoin d'IV ?
++ ECB
+- CBC
+- OFB
+- CFB
+= ECB chiffre chaque bloc indépendamment, sans valeur initiale.
+
+? {modes} Fonction jouet E(x) = (5x + 3) mod 16, IV = 9, mode CBC. Premier bloc m₀ = 7. Que vaut c₀ ?
+- 6
++ 9
+- 14
+- 10
+= m₀ ⊕ IV = 0111 ⊕ 1001 = 1110 = 14 ; E(14) = 73 mod 16 = 9.
+
+? {modes} En OFB, un bit erroné dans le chiffré cᵢ abîme :
++ seulement le même bit de mᵢ
+- tout le bloc mᵢ
+- tout le reste du message
+- mᵢ et mᵢ₊₁ entiers
+= Le flux zᵢ ne dépend pas du chiffré : l'erreur ne se propage pas.
+
+? {modes} Quels modes transforment un chiffrement par blocs en chiffrement par flot ?
+- ECB et CBC
++ CFB, OFB et CTR
+- Seulement CBC
+- Aucun
+= Dans ces trois modes, le message est XORé à une suite produite par E.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {modes} Fonction jouet E(x) = (5x + 3) mod 16 sur 4 bits, IV = 9. Chiffre m = (7, 2) en mode CBC. Donne c₁ (le second bloc), en décimal.
+reponse: 10
+indice: c₀ = E(m₀ ⊕ IV), puis c₁ = E(m₁ ⊕ c₀).
+= m₀ ⊕ IV = 0111 ⊕ 1001 = 1110 = 14 → c₀ = E(14) = 73 mod 16 = **9**. m₁ ⊕ c₀ = 0010 ⊕ 1001 = 1011 = 11 → c₁ = E(11) = 58 mod 16 = **10**. Chiffré : (9, 10).
+? {modes} Même fonction E, IV = 9, mode OFB. Chiffre m = (7, 2). Donne c₁, en décimal.
+reponse: 1
+indice: z₀ = E(IV), z₁ = E(z₀), puis cᵢ = mᵢ ⊕ zᵢ.
+= z₀ = E(9) = 48 mod 16 = 0 ; z₁ = E(0) = 3. c₀ = 7 ⊕ 0 = 7 ; c₁ = 0010 ⊕ 0011 = 0001 = **1**. Chiffré : (7, 1). On n'a jamais eu besoin d'inverser E.
 ```
