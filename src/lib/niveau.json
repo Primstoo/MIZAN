@@ -1659,7 +1659,7 @@
    "o": [
     "Le nouveau prend le CPU",
     "Le processus en cours continue",
-    "Les deux se partagent le CPU"
+    "Le CPU est partagé à tour de rôle entre eux"
    ],
    "a": 0,
    "e": "3 < 5 : le plus petit temps restant gagne."

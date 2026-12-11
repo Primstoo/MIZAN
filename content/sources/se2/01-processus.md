@@ -138,6 +138,16 @@ File des prêts -> Élu -> requête d'E/S -> File du périphérique -> File des 
 
 Une fois élu, le processus peut : faire une E/S (→ file du périphérique), créer un fils et attendre sa fin, être **réquisitionné** (→ retour dans la file des prêts), ou se terminer.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux sujets de 2025 (normale et rattrapage) n'ont pas de question de cours sur ce chapitre : les 4 exercices sont des calculs. Mais les états et la commutation servent à justifier un Gantt (pourquoi un processus bloqué en E/S quitte le CPU).
+
+> [!retenir] Les transitions à savoir dessiner sans hésiter : prêt → élu (choisi par l'ordonnanceur), élu → prêt (fin du quantum ou préemption), élu → bloqué (attente d'une E/S), bloqué → prêt (fin de l'E/S). Il n'existe **pas** de transition bloqué → élu.
+
+> [!astuce] Pour une question « vrai ou faux » sur la définition d'un processus, cherche le mot **chargé en mémoire** : un programme sur le disque n'est pas un processus.
+
+> [!piege] Dire qu'un processus bloqué « attend le CPU ». Il attend un **événement** (fin d'E/S) ; c'est le processus prêt qui attend le CPU.
+
 ## S'exercer
 
 ```exercice Exercices types (TD1, exercice 1)
@@ -214,10 +224,10 @@ Vrai et faux parallélisme :: Vrai : plusieurs CPU. Faux (pseudo-parallélisme) 
 = Une entrée par processus, dans la mémoire du système.
 
 ? Que fait une commutation de contexte ?
-- Elle compile le programme suivant
-- Elle copie le processus sur le disque
-+ Elle sauvegarde le contexte du processus sortant et charge celui du processus entrant
-- Elle crée un processus fils
+- Elle compile le programme qui doit s'exécuter ensuite
+- Elle copie le processus en cours sur le disque
++ Elle sauve le contexte du sortant et charge celui de l'entrant
+- Elle crée un processus fils pour le processus élu
 = C'est le passage du CPU d'un processus à un autre.
 
 ? Avec un seul processeur, plusieurs processus « en même temps » relèvent du :
@@ -239,4 +249,19 @@ Vrai et faux parallélisme :: Vrai : plusieurs CPU. Faux (pseudo-parallélisme) 
 - un fichier sur disque
 - un registre du processeur
 = Le cours le précise : chaque file chaîne des PCB.
+```
+
+## Pour viser 18+
+
+```exercice États et commutation
+? Un système monoprocesseur compte 6 processus prêts, 1 élu et 3 bloqués. Combien de PCB contient la table des processus ?
+reponse: 10
+= **10** : un PCB par processus, quel que soit son état. Seule la file où il est rangé change.
+? Sur une machine à 4 cœurs, combien de processus peuvent être élus en même temps ?
+reponse: 4
+= **4** : un processus élu par processeur. Sur un seul cœur, il n'y en a jamais plus d'un (pseudo-parallélisme).
+? Le quantum vaut 9 ms et chaque commutation de contexte coûte 1 ms. Quel pourcentage du temps CPU est perdu en commutations ?
+indice: Un cycle = un quantum + une commutation.
+reponse: 10
+= 1 ÷ (9 + 1) = **10 %**. C'est pourquoi un quantum trop petit est mauvais : avec 1 ms de quantum, on perdrait 50 %.
 ```

@@ -212,6 +212,23 @@ Exemple du cours | A demande 5 Ko, reçoit 2 pages de 4 Ko : 3 Ko perdus | assez
 Remède | pages plus petites | compactage (coûteux)
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux sujets 2025 ont un exercice de mémoire (3 à 5 points) : page et déplacement d'une adresse (2 Ko et 8 Ko en normale), traduction d'adresses segmentées, et allocation first-fit / next-fit en rattrapage.
+
+```etapes Traduire une adresse en 30 secondes
+Pagination :: page = adresse ÷ taille de page (quotient entier), déplacement = reste.
+Physique :: cadre de la page (table des pages) × taille + déplacement.
+Segmentation :: vérifie d'abord déplacement < limite ; sinon, écris « erreur d'adressage » (déroutement).
+Valide :: adresse physique = base + déplacement.
+```
+
+> [!retenir] Avec des tailles en puissances de 2, le déplacement est formé des **bits de poids faible** : pages de 4 Ko = 2¹² octets → 12 bits de déplacement. Pas besoin de diviser si l'adresse est donnée en binaire.
+
+> [!astuce] Pour diviser vite par 1024, 2048, 4096 ou 8192, apprends les multiples : 4096 × 3 = 12 288, × 4 = 16 384 ; 8192 × 2 = 16 384. Tu encadres l'adresse et tu soustrais.
+
+> [!piege] Tester « déplacement ≤ limite ». La limite est la **taille** du segment : les déplacements valides vont de 0 à limite − 1. Un déplacement égal à la limite est une erreur.
+
 ## S'exercer
 
 ```exercice TD3 et annales
@@ -312,4 +329,21 @@ Fragmentation interne vs externe :: Interne : place perdue DANS une zone alloué
 + (2, 2, 1200)
 - (2, 9, 392)
 = 9392 = 2 × 4096 + 1200.
+```
+
+## Pour viser 18+
+
+```exercice Adresses et allocation
+? Pages de 4 Ko. Numéro de page de l'adresse 15360 ?
+reponse: 3
+= 4096 × 3 = 12 288 ≤ 15 360 < 16 384 : page **3**, déplacement 15 360 − 12 288 = 3072.
+? Adresses logiques sur 32 bits, pages de 4 Ko. Combien de bits pour le déplacement ?
+reponse: 12
+= 4 Ko = 2¹² octets : **12 bits** de déplacement, et il reste 20 bits pour le numéro de page (2²⁰ pages possibles).
+? Segment 1 de base 1400 et de limite 400. Adresse physique de (1:120) ?
+reponse: 1520
+= 120 < 400, l'adresse est valide : 1400 + 120 = **1520**.
+? Zones libres Z1 = 4, Z2 = 12, Z3 = 9, Z4 = 6, Z5 = 5, Z6 = 8 Ko. Quelle zone reçoit une requête de 7 Ko en best-fit ?
+reponse: Z6
+= Best-fit prend la plus petite zone assez grande : **Z6** (8 Ko, il reste 1 Ko). First-fit prendrait Z2 et worst-fit aussi Z2 (la plus grande).
 ```

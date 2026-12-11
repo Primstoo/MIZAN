@@ -216,6 +216,21 @@ RR | ordre d'arrivée + quantum | *oui
 Priorités | priorité la plus forte | les deux versions
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] C'est **l'exercice le plus lourd** des deux sujets 2025 : SRTF en session normale (6 points), Round-Robin q = 2 en rattrapage (7 points). Entraîne-toi à faire un Gantt et son tableau en 15 minutes.
+
+```etapes Gantt préemptif en 15 minutes
+Événements :: liste toutes les dates d'arrivée ; en SRTF, on ne réfléchit qu'à ces dates et aux fins.
+File des prêts :: réécris-la à chaque événement, avec le temps restant de chacun.
+Round-Robin :: un processus qui arrive au moment où un autre finit son quantum passe **devant** lui dans la file (convention du cours).
+Tableau :: rotation = fin − arrivée, attente = rotation − exécution, puis les moyennes.
+```
+
+> [!retenir] Dans le cours, « SJF préemptif » compare les **durées totales** et SRTF les **temps restants**. Lis bien l'énoncé : les deux ne donnent pas toujours le même Gantt.
+
+> [!piege] Oublier que l'attente d'un processus préempté se compte **en plusieurs morceaux**. La formule rotation − exécution évite de les additionner à la main.
+
 ## S'exercer
 
 ```exercice TD2 et annales
@@ -261,7 +276,7 @@ Algorithmes préemptifs du cours :: SRTF, RR ; SJF et priorités existent dans l
 ? En SRTF, un processus de durée 3 arrive alors que le processus en cours a encore 5 unités à faire. Que se passe-t-il ?
 + Le nouveau prend le CPU
 - Le processus en cours continue
-- Les deux se partagent le CPU
+- Le CPU est partagé à tour de rôle entre eux
 = 3 < 5 : le plus petit temps restant gagne.
 
 ? En Round-Robin, un processus préempté va :
@@ -314,8 +329,23 @@ Algorithmes préemptifs du cours :: SRTF, RR ; SJF et priorités existent dans l
 = L'énoncé précise : nombre élevé = priorité plus importante.
 
 ? Quel inconvénient de SRTF le cours souligne-t-il ?
-- Il est non préemptif
+- Il est non préemptif, donc lent à réagir
 + Il pénalise les processus longs (famine possible)
-- Il ignore les durées
+- Il ignore les durées des processus
 = Les courts passent toujours devant.
+```
+
+## Pour viser 18+
+
+```exercice SRTF et Round-Robin
+? SRTF avec P1 (0, 8), P2 (1, 4), P3 (2, 9), P4 (3, 5). À quel instant P1 se termine-t-il ?
+indice: P2 interrompt P1 à t = 1 ; ensuite P4 passe avant P1.
+reponse: 17
+= Gantt : P1 [0-1], P2 [1-5], P4 [5-10], P1 [10-17], P3 [17-26]. P1 finit à **17**.
+? Même exercice : TMA ?
+reponse: 6.5
+= Attentes : P1 = 17 − 0 − 8 = 9, P2 = 0, P3 = 26 − 2 − 9 = 15, P4 = 10 − 3 − 5 = 2. TMA = 26 ÷ 4 = **6,5**.
+? Round-Robin q = 4, P1 (24), P2 (3), P3 (3) arrivés à t = 0 dans cet ordre. À quel instant P3 se termine-t-il ?
+reponse: 10
+= P1 [0-4], P2 [4-7], P3 [7-**10**], puis P1 seul jusqu'à 30. Les processus courts n'attendent plus derrière le long : RR corrige l'effet convoi de FCFS.
 ```

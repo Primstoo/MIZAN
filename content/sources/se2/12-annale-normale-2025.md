@@ -154,9 +154,9 @@ Taille de la FAT :: nombre de blocs × taille d'une entrée.
 = 15360 − 8192.
 
 ? (2:250) avec segment 2 (base 800, limite 180) donne :
-- 1050
+- 1050, soit base plus déplacement
 + une erreur d'adressage
-- 980
+- 980, soit base plus limite
 = 250 ≥ 180.
 
 ? (3:1500) avec segment 3 (base 5000, limite 2048) donne :

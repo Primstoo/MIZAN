@@ -176,6 +176,22 @@ Débit = 5/40 processus par unité de temps
 
 SJF existe en deux modes ; la version préemptive et SRTF sont au chapitre suivant.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux sujets 2025 ont un exercice d'ordonnancement de 6 à 7 points (SRTF en normale, Round-Robin en rattrapage), avec Gantt puis tableau rotation, attente et rendement. FCFS et SJF servent de base : leurs formules sont les mêmes.
+
+```etapes Remplir le tableau sans erreur
+Gantt :: d'abord la frise, avec la date de fin sous chaque processus.
+Rotation :: fin − arrivée, pour chaque processus.
+Attente :: rotation − durée d'exécution.
+Moyennes :: TMR et TMA = sommes divisées par le nombre de processus ; rendement = exécution ÷ rotation.
+Contrôle :: la somme des durées doit égaler la date de fin du dernier processus (si le CPU n'est jamais vide).
+```
+
+> [!retenir] SJF non préemptif donne le **plus petit temps d'attente moyen** parmi les algorithmes non préemptifs. Si ton TMA en SJF est plus grand qu'en FCFS sur les mêmes données, tu as fait une erreur.
+
+> [!piege] Choisir en SJF un processus qui n'est **pas encore arrivé** parce qu'il est court. À chaque fin de processus, ne regarde que ceux dont l'arrivée est passée.
+
 ## S'exercer
 
 ```exercice TD2, exercice 2 (a et b)
@@ -295,4 +311,18 @@ Ordonnanceur à long terme :: Contrôle nouveau → prêt : quels processus du d
 + 24
 - 8
 = 4! = 24.
+```
+
+## Pour viser 18+
+
+```exercice L'effet convoi
+? Trois processus arrivent à t = 0 dans l'ordre P1 (24), P2 (3), P3 (3). TMA en FCFS ?
+reponse: 17
+= Attentes 0, 24 et 27 : (0 + 24 + 27) ÷ 3 = **17**. Les deux processus courts attendent derrière le long : c'est l'**effet convoi**.
+? Mêmes données en SJF. TMA ?
+reponse: 3
+= Ordre P2, P3, P1 : attentes 0, 3 et 6, soit (0 + 3 + 6) ÷ 3 = **3**. Le même travail, presque six fois moins d'attente.
+? Toujours en SJF, que vaut le TMR ?
+reponse: 13
+= Fins à 3, 6 et 30 : (3 + 6 + 30) ÷ 3 = **13**. Vérification : TMR = TMA + durée moyenne = 3 + 10.
 ```

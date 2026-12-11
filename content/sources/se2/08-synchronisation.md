@@ -214,6 +214,21 @@ Lecteur() {                          Redacteur() {
 
 > [!retenir] Le **premier** lecteur ferme la porte aux rédacteurs, le **dernier** la rouvre. Les lecteurs suivants entrent sans attendre : conforme au cours (« si le fichier est déjà en lecture, toute nouvelle lecture est honorée, même si des rédacteurs attendent »). Revers : les rédacteurs peuvent subir une **famine**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Rattrapage 2025 : un exercice lecteurs/rédacteurs (3 points) avec une solution fausse à analyser puis à corriger. La session normale 2025 n'avait pas de synchronisation.
+
+```etapes Analyser une solution avec sémaphores
+Rôle :: pour chaque sémaphore, écris ce qu'il protège ou ce qu'il compte, et vérifie sa valeur initiale.
+Scénario :: fais tourner deux processus en entrelaçant leurs instructions ligne par ligne.
+Défaut :: cherche les trois pannes classiques : deux processus en section critique, interblocage, famine.
+Correction :: propose la modification minimale et dis pourquoi elle répare le scénario.
+```
+
+> [!retenir] Valeurs initiales : 1 pour un mutex, 0 pour « attendre un signal », N pour compter des places libres. L'ordre compte : on fait `Vide.P()` **avant** `Mutex.P()`, jamais l'inverse.
+
+> [!astuce] Dans un graphe de préséance : un `P()` par flèche **entrante** au début du processus, un `V()` par flèche **sortante** à la fin.
+
 ## S'exercer
 
 ```exercice TD5 et rattrapage 2025
@@ -283,9 +298,9 @@ Les 3 problèmes classiques du cours :: Section critique (exclusion mutuelle), l
 = Au départ, toutes les cases sont libres.
 
 ? Un producteur fait `Mutex.P(); Vide.P();` et le tampon est plein. Que se passe-t-il ?
-- Rien de grave
+- Rien de grave, il attend une case libre
 + Interblocage : il dort en tenant le mutex
-- Le message est perdu
+- Le message est perdu, le tampon déborde
 = Les consommateurs ne peuvent plus prendre le mutex pour libérer une case.
 
 ? Lecteurs/rédacteurs : qui peut accéder en même temps ?
@@ -301,9 +316,9 @@ Les 3 problèmes classiques du cours :: Section critique (exclusion mutuelle), l
 = L'attente indéfinie (on est toujours doublé) est la famine.
 
 ? Dans un graphe de préséance, S5 dépend de S2 et de S3. Le processus P5 commence par :
-- un seul P()
+- un seul P(), pour le dernier arrivé
 + deux P(), un par flèche entrante
-- un V()
+- un V() pour prévenir S2 et S3
 = Il doit attendre les deux signaux.
 
 ? Laquelle n'est pas un mécanisme de synchronisation ou de communication du cours ?
@@ -312,4 +327,21 @@ Les 3 problèmes classiques du cours :: Section critique (exclusion mutuelle), l
 - Les files de messages
 + La pagination
 = La pagination relève de la gestion mémoire.
+```
+
+## Pour viser 18+
+
+```exercice Sémaphores
+? Un sémaphore S est initialisé à 3. Cinq processus exécutent P(S) l'un après l'autre, sans V(). Combien sont bloqués ?
+reponse: 2
+= Les trois premiers passent (compteur 3 → 0), les deux suivants se bloquent : **2**. C'est le parking de 3 places du cours.
+? Producteurs / consommateurs avec un tampon de 5 cases. Valeur initiale du sémaphore Vide ?
+reponse: 5
+= **5** : Vide compte les cases libres, toutes libres au départ. Plein vaut 0 et Mutex 1.
+? Graphe de préséance du TD5 : S1 → S2, S3, S4 ; S2, S3 → S5 ; S5, S4 → S6. Combien de V() fait le processus de S1 ?
+reponse: 3
+= Un V() par flèche sortante : S1 en a **3** (vers S2, S3 et S4).
+? Dans ce graphe, combien de P() fait le processus de S6 avant de commencer ?
+reponse: 2
+= Deux flèches entrantes (de S5 et de S4) : **2** P().
 ```

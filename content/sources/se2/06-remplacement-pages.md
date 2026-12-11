@@ -138,6 +138,16 @@ FIFO 3 cadres : 9 / 4 cadres : 10
 LRU  3 cadres : 10 / 4 cadres : 8
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les sujets 2025 n'ont pas d'exercice de remplacement de pages. Le chapitre fait partie du cours et des TD : s'il tombe, c'est sous la forme « suite de références, n cadres, nombre de défauts en FIFO, LRU et OPT ».
+
+> [!retenir] Pour vérifier tes trois comptes : OPT donne toujours le moins de défauts, et LRU est entre OPT et FIFO sur la plupart des suites. Si LRU fait moins qu'OPT, recompte.
+
+> [!astuce] Présente ta réponse en tableau : une colonne par référence, une ligne par cadre, et une dernière ligne avec F pour chaque défaut. Le correcteur compte les F d'un coup d'œil.
+
+> [!piege] En FIFO, une page redemandée alors qu'elle est en mémoire **ne rajeunit pas**. En LRU, elle rajeunit. C'est la seule différence entre les deux.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -175,10 +185,10 @@ Objectif d'un algorithme de remplacement :: Minimiser le nombre de défauts de p
 
 ```qcm
 ? Un défaut de page se produit quand :
-- une page est modifiée
+- une page présente en mémoire est modifiée
 + la page demandée n'est pas en mémoire physique
-- la table des pages est pleine
-- le quantum est épuisé
+- la table des pages n'a plus d'entrée libre
+- le quantum du processus est épuisé
 = Bit de présence à 0.
 
 ? Quel algorithme est optimal ?
@@ -227,8 +237,8 @@ Objectif d'un algorithme de remplacement :: Minimiser le nombre de défauts de p
 
 ? En FIFO, les cadres sont remplacés :
 + à tour de rôle, dans l'ordre où ils ont été remplis
-- selon la dernière utilisation
-- au hasard
+- selon la dernière utilisation de chaque page
+- au hasard parmi les cadres occupés
 = Pratique pour vérifier un tableau FIFO.
 
 ? Avec 3 cadres vides au départ, les 3 premières pages différentes provoquent :
@@ -236,4 +246,18 @@ Objectif d'un algorithme de remplacement :: Minimiser le nombre de défauts de p
 - 1 défaut
 + 3 défauts
 = Chaque page absente provoque un défaut, même sans remplacement.
+```
+
+## Pour viser 18+
+
+```exercice La suite classique et l'anomalie de Belady
+? Suite 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1, 3 cadres. Nombre de défauts en FIFO ?
+reponse: 15
+= **15** défauts. Sur la même suite, LRU en fait 12 et OPT 9 : l'ordre OPT ≤ LRU ≤ FIFO est respecté.
+? Même suite en LRU ?
+reponse: 12
+= **12** défauts : LRU garde les pages 0 et 3, très demandées, que FIFO jette parce qu'elles sont anciennes.
+? Suite 1 2 3 4 1 2 5 1 2 3 4 5 en FIFO avec 4 cadres. Nombre de défauts ?
+reponse: 10
+= **10** défauts, alors qu'avec 3 cadres on n'en a que 9. Plus de mémoire, plus de défauts : c'est l'**anomalie de Belady**, propre à FIFO (LRU et OPT n'en souffrent pas).
 ```

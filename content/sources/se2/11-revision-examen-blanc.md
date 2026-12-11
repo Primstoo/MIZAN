@@ -5,7 +5,7 @@ seance: Annales 2025 (normale et rattrapage)
 importance: 5
 ---
 
-## Ce que tombe à l'examen
+## Ce qui tombe à l'examen
 
 Les deux sujets de 2025 (1 h 30, documents interdits) ont la même structure : **4 exercices de calcul**, presque pas de cours.
 
@@ -163,9 +163,9 @@ Correction lecteurs/rédacteurs :: Sémaphore Acces : premier lecteur P(Acces), 
 = 7 × 2048 = 14336 ; reste 1024.
 
 ? Dans la solution lecteurs/rédacteurs du rattrapage, le défaut est :
-- un interblocage entre lecteurs
+- un interblocage entre deux lecteurs concurrents
 + rien n'empêche un rédacteur d'écrire pendant une lecture
-- nb_lecteurs n'est pas protégé
+- le compteur nb_lecteurs n'est pas protégé
 = Mutex protège le compteur, pas la ressource.
 
 ? First-fit, zones 4, 12, 9, 6, 5, 8 Ko : où vont les 11 Ko ?

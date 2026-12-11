@@ -186,6 +186,21 @@ trajet([11, 12, 16, 34, 36, 1, 9])            # C-LOOK
 
 **Choisir** : SSTF est courant (simple) mais peut affamer les requêtes éloignées et **favorise le centre** du disque ; SCAN et C-SCAN sont meilleurs quand la charge est forte ; SSTF et LOOK sont de bons choix par défaut. Les disques modernes ordonnancent souvent eux-mêmes.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les deux sujets 2025 ont un exercice fichiers et disque (4 à 5 points) : déplacement du bras en FIFO, nombre de blocs et bits d'adresse d'un disque, taille de la FAT (normale) ; taille maximale d'un fichier et blocs utilisés avec un i-node (rattrapage).
+
+```etapes Calculs de disque en puissances de 2
+Convertir :: écris chaque taille en puissance de 2 (1 Ko = 2¹⁰, 1 Go = 2³⁰).
+Blocs :: nombre de blocs = taille du disque ÷ taille d'un bloc : on soustrait les exposants.
+Bits :: le nombre de bits d'une adresse de bloc est l'exposant obtenu.
+FAT :: une entrée par bloc ; taille = nombre de blocs × taille d'une entrée, puis ÷ taille d'un bloc pour avoir des blocs.
+```
+
+> [!retenir] i-node avec blocs de B octets et pointeurs de 4 octets : un bloc d'indirection contient N = B ÷ 4 pointeurs. Taille max en blocs = 12 + N + N² + N³.
+
+> [!piege] Le sujet 2025 contenait la requête 920 sur un disque de 800 cylindres (0 à 799). Une requête hors du disque est **invalide** : signale-la et ne la compte pas.
+
 ## S'exercer
 
 ```exercice TD4, TD5 et annales
@@ -293,4 +308,18 @@ C-SCAN :: Sert dans un seul sens ; au bout, retour au début sans servir.
 + 99
 - 12
 = 98 blocs de données (> 12), donc 1 bloc d'index simple en plus.
+```
+
+## Pour viser 18+
+
+```exercice Bras du disque et i-node (données de l'examen 2025)
+? Tête en 250, bras montant, 800 cylindres. File : 180, 45, 670, 300, 150, 580. Total parcouru en SSTF ?
+reponse: 930
+= 250 → 300 (50) → 180 (120) → 150 (30) → 45 (105) → 580 (535) → 670 (90) = **930**. SSTF ignore le sens du bras.
+? Mêmes données en LOOK (on monte d'abord) ?
+reponse: 1045
+= 250 → 300 → 580 → 670 (420), puis demi-tour à 670 → 180 → 150 → 45 (625) = **1045**.
+? Et en FIFO (requête 920 retirée car invalide) ?
+reponse: 1780
+= 70 + 135 + 625 + 370 + 150 + 430 = **1780**. Presque le double de SSTF.
 ```

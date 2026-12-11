@@ -275,6 +275,21 @@ Un **thread** est un fil d'exécution **à l'intérieur** d'un processus. Il **p
 
 Le cours cite trois défauts des processus lourds : gestion lourde par recopie, gaspillage de mémoire, perte de temps. Le **multithreading** permet d'exécuter plusieurs parties d'un même processus en (pseudo-)parallèle.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Session normale 2025 : exercice 1, « nombre total de processus engendrés » par une boucle avec `fork()` (2 points). C'est la question fork type : on te donne un programme, tu comptes.
+
+```etapes Compter les processus d'un programme avec fork
+Arbre :: dessine le processus de départ, puis une branche pour chaque fork exécuté par chacun.
+Valeur de retour :: sur chaque branche, note « père » (> 0) ou « fils » (0) : les conditions `if (fork() == 0)` ou `&&` coupent des branches.
+Boucle :: suis la variable de boucle **dans chaque processus** : le fils hérite de la valeur au moment du fork.
+Total :: compte les nœuds de l'arbre, en disant si tu inclus le processus de départ (« programme lancé compris »).
+```
+
+> [!retenir] Trois résultats à connaître par cœur : n fork à la suite donnent **2 puissance n** processus ; `for (i = 0; i < n; i++) if (fork() == 0) break;` donne **n + 1** processus (le père et n fils) ; `if (fork() && fork()) fork();` donne **4** processus.
+
+> [!piege] Le sujet 2025 tel qu'il était écrit bouclait sans fin (voir l'annale corrigée). Si un programme te semble ne jamais s'arrêter, dis-le avec la raison, puis donne le résultat de la lecture la plus probable : c'est ce qui rapporte les points.
+
 ## S'exercer
 
 ```exercice Exercices types (TD1 et TP1)
@@ -362,9 +377,9 @@ execlp vs execvp :: execlp : arguments en liste terminée par NULL. execvp : arg
 = Seul le père (qui reçoit un PID > 0) exécute le second fork.
 
 ? Le fils fait `x = 5;` après le fork. Que vaut `x` chez le père ?
-- 5
-+ La valeur qu'il avait avant, inchangée
-- Une valeur aléatoire
+- 5, car la variable est partagée
++ Sa valeur d'avant, inchangée
+- Une valeur aléatoire, selon l'ordonnancement
 = Les données sont dupliquées : chacun modifie sa propre copie.
 
 ? Avec `fork(); printf("A\n"); fork(); printf("B\n");` (sortie sur le terminal), combien de « B » ?
@@ -401,9 +416,9 @@ execlp vs execvp :: execlp : arguments en liste terminée par NULL. execvp : arg
 = exec ne crée pas de processus : il remplace le code du processus courant.
 
 ? Qu'est-ce qu'un thread partage avec son processus, contrairement à un fils créé par fork() ?
-- Rien
+- Rien, il reçoit une copie de tout
 + Son espace mémoire et ses variables
-- Uniquement son PID
+- Son PID, mais pas sa mémoire
 = Le thread n'est pas une copie : il travaille dans la même mémoire.
 
 ? Quelle fonction permet d'attendre la fin d'un fils précis ?
@@ -412,4 +427,20 @@ execlp vs execvp :: execlp : arguments en liste terminée par NULL. execvp : arg
 - exit()
 - getppid()
 = waitpid prend le PID du fils en premier paramètre.
+```
+
+## Pour viser 18+
+
+```exercice Compter les processus
+? Combien de processus au total (programme lancé compris) pour `fork(); if (fork() == 0) fork();` ?
+indice: Après le premier fork, il y a 2 processus ; chacun exécute la suite.
+reponse: 6
+= Chacun des 2 processus fait un fork : son fils fait encore un fork. Chaque processus « de départ » donne donc 3 processus : 2 × 3 = **6**.
+? Et pour `if (fork() && fork()) fork();` ?
+indice: `&&` n'évalue le 2e fork que si le premier a rendu une valeur non nulle (père).
+reponse: 4
+= Le père fait les trois fork ; le 1er fils sort tout de suite (0 && …) ; le 2e fils aussi. Total : père + 3 fils = **4**.
+? Combien de « A » s'affichent à l'écran avec `for (i = 0; i < 2; i++) { fork(); printf("A\n"); }` ?
+reponse: 6
+= Tour 1 : 2 processus, 2 A. Tour 2 : 4 processus, 4 A. Total **6**. Attention : sans le `\n` ou si la sortie est redirigée vers un fichier, le tampon de printf est copié par le second fork et on peut voir 8 A. C'est la question piège classique.
 ```

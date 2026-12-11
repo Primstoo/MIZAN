@@ -238,6 +238,16 @@ Pere : fils termine.
 
 > [!piege] Installe le gestionnaire **avant** le `fork()` (le fils en hérite) ou au tout début du fils. Si le signal arrive avant l'installation, le comportement par défaut de SIGUSR1 s'applique : le fils **meurt**.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Les tubes et les signaux n'étaient pas dans les sujets 2025, mais ils sont au cœur des TP2 et TP3. S'ils tombent, on te demandera de compléter un programme père/fils qui communique par `pipe()`.
+
+> [!retenir] Le squelette à savoir écrire : `pipe(fd)` **avant** `fork()` ; le processus qui écrit ferme `fd[0]`, celui qui lit ferme `fd[1]` ; après `read`, on ajoute `'\0'`.
+
+> [!astuce] Moyen mnémotechnique : 0 comme l'entrée standard (stdin) pour **lire**, 1 comme la sortie standard (stdout) pour **écrire**.
+
+> [!piege] Oublier de fermer l'extrémité d'écriture dans le lecteur : `read` ne voit jamais la fin du tube et reste bloqué.
+
 ## S'exercer
 
 ```exercice TP2 et TP3
@@ -275,7 +285,7 @@ pause() :: Suspend le processus jusqu'à l'arrivée d'un signal.
 ? Dans `int fd[2]; pipe(fd);`, on écrit dans :
 - fd[0]
 + fd[1]
-- les deux
+- fd[0] ou fd[1], au choix
 = fd[0] lecture, fd[1] écriture.
 
 ? Un tube anonyme permet la communication entre :
@@ -286,8 +296,8 @@ pause() :: Suspend le processus jusqu'à l'arrivée d'un signal.
 
 ? Après `read()` d'une chaîne dans un tube, il faut souvent :
 + ajouter le caractère '\0' à la fin
-- appeler open()
-- appeler wait()
+- appeler open() sur le tube
+- appeler wait() avant de lire
 = read ne termine pas la chaîne.
 
 ? Quelle primitive crée un tube nommé ?
@@ -298,9 +308,9 @@ pause() :: Suspend le processus jusqu'à l'arrivée d'un signal.
 = mkfifo (ou mknod).
 
 ? `open("monfifo", O_WRONLY)` sans aucun lecteur :
-- échoue tout de suite
+- échoue tout de suite avec une erreur
 + bloque jusqu'à l'ouverture en lecture
-- écrit dans le vide
+- écrit dans le vide sans erreur
 = Synchronisation automatique du FIFO.
 
 ? Quel signal ne peut être ni capté ni ignoré ?
@@ -333,4 +343,19 @@ pause() :: Suspend le processus jusqu'à l'arrivée d'un signal.
 + msgget, msgsnd, msgrcv, msgctl
 - pipe, read, write
 = Primitives citées par le cours.
+```
+
+## Pour viser 18+
+
+```exercice Descripteurs et signaux
+? Dans un programme qui vient de démarrer (0, 1 et 2 déjà ouverts), on appelle `pipe(fd)`. Que vaut fd[1] ?
+indice: Le système donne toujours le plus petit numéro libre.
+reponse: 4
+= fd[0] = 3 et fd[1] = **4**, car 0, 1 et 2 sont l'entrée, la sortie et l'erreur standard.
+? Quel numéro de descripteur faut-il donner à dup2 pour brancher fd[1] sur la sortie standard ?
+reponse: 1
+= `dup2(fd[1], 1)` : désormais, tout ce que la commande écrit sur sa sortie standard (**1**) part dans le tube.
+? Quel est le numéro du signal envoyé par Ctrl-C ?
+reponse: 2
+= **SIGINT, n° 2**. Il peut être capté, contrairement à SIGKILL (n° 9).
 ```

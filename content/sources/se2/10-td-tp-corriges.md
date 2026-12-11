@@ -188,13 +188,14 @@ TD1 ex. 3, nombre de « fork1 », « fork2 », « fork3 » :: 2, 4, 8.
 
 ? TD4 : un fichier de 532 Ko (blocs de 1 Ko, 12 directs, N = 256) utilise l'indirection double ?
 + Oui
-- Non
+- Non, les 12 blocs directs suffisent
+- Non, l'indirection simple suffit
 = 532 > 12 + 256 = 268.
 
 ? TP2 : pour simuler `who ; ps ; ls -l`, le père fait :
-- 3 fork puis 3 wait
+- 3 fork d'abord, puis 3 wait à la fin
 + fork, wait, fork, wait, fork, wait
-- un seul fork
+- un seul fork pour les trois commandes
 = Le `;` impose l'ordre : une commande à la fois.
 
 ? TP3 : quel appel évite les zombies sans wait() ?
