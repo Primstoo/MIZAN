@@ -296,6 +296,22 @@ indice: Ordre de choix : router-id, puis loopback la plus haute, puis interface 
 = Aucun routeur OSPF n'est derrière : envoyer des Hello y est inutile (et donne des informations à n'importe quel PC). L'interface ne forme pas de voisinage mais son réseau reste annoncé.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le chapitre 4 et les TP 3 et 4 donnent les formes probables : fragmentation chiffrée, écriture de routes statiques, choix entre deux routes, coût OSPF et masque générique.
+
+**Probable :** fragmenter un datagramme (taille, MF, décalage de chaque fragment) ; écrire la route statique ou par défaut d'un routeur ; trouver la route choisie (correspondance la plus longue, puis distance administrative) ; calculer un coût OSPF ; écrire la configuration RIPv2 ou OSPF.
+
+```etapes Quelle route le routeur choisit-il ?
+Correspondance la plus longue :: Parmi les routes qui contiennent la destination, la plus précise gagne (/24 bat /16, qui bat /0).
+Distance administrative :: À préfixe égal, la plus petite AD gagne : connecté 0, statique 1, EIGRP 90, OSPF 110, RIP 120.
+Métrique :: À AD égale (même protocole), la plus petite métrique gagne : sauts pour RIP, coût pour OSPF.
+```
+
+> [!astuce] Coût OSPF de tête : 10⁸ / bande passante en bit/s. 10 Mbit/s → 10 ; 1,544 Mbit/s (série) → 64 ; 100 Mbit/s et plus → 1. Additionne les coûts des interfaces de **sortie** le long du chemin.
+
+> [!piege] Le décalage de fragment se compte en **blocs de 8 octets**, pas en octets. 1480 octets de données dans le 1er fragment → le 2e a un décalage de 185.
+
 ## S'exercer
 
 ```exercice Synthèse du chapitre
@@ -364,10 +380,10 @@ indice: Préfixe le plus long.
 = Il faut d'abord trouver comment joindre le prochain saut pour connaître l'interface.
 
 ? {n62} Une route statique flottante se distingue par…
-- son masque 0.0.0.0
+- son masque 0.0.0.0, comme une route par défaut
 + une distance administrative plus grande que la route principale
-- l'interface Loopback
-- le mot-clé overload
+- l'interface de bouclage utilisée en sortie
+- le mot-clé overload ajouté en fin de commande
 = Elle n'apparaît que si la route principale (distance plus petite) disparaît.
 
 ? {n63} BGP est un protocole…
@@ -380,7 +396,7 @@ indice: Préfixe le plus long.
 ? {n63} RIP et OSPF proposent chacun une route vers le même réseau. Le routeur garde…
 - celle de RIP (120)
 + celle d'OSPF (110)
-- les deux à égalité
+- chacune une fois sur deux, en partageant la charge
 - la plus ancienne
 = La plus petite distance administrative gagne.
 
@@ -392,10 +408,10 @@ indice: Préfixe le plus long.
 = RIP compte les routeurs à traverser.
 
 ? {n64} À quoi sert no auto-summary sous RIPv2 ?
-- À activer RIPv2
-+ À annoncer les vrais sous-réseaux au lieu du réseau avec classe
-- À arrêter RIP
-- À rendre une interface passive
+- À activer la version 2 de RIP sur le routeur
++ À annoncer les vrais sous-réseaux
+- À arrêter RIP sur toutes les interfaces
+- À rendre passive l'interface du réseau local
 = Par défaut RIPv2 résume aux frontières de classe ; no auto-summary l'en empêche.
 
 ? {n65} OSPF calcule ses meilleurs chemins avec l'algorithme…
@@ -411,4 +427,56 @@ indice: Préfixe le plus long.
 + 0.0.0.3
 - 0.0.0.255
 = 255.255.255.255 − 255.255.255.252 = 0.0.0.3.
+
+? {n62} Quelle commande crée une route par défaut vers 10.1.1.1 ?
+- ip route 10.1.1.0 255.255.255.0 10.1.1.1
++ ip route 0.0.0.0 0.0.0.0 10.1.1.1
+- ip default 10.1.1.1
+- ip route 255.255.255.255 0.0.0.0 10.1.1.1
+= 0.0.0.0 0.0.0.0 correspond à toutes les destinations.
+
+? {n62} Une route statique a une distance administrative de…
+- 0
++ 1
+- 110
+- 120
+= Connecté 0, statique 1.
+
+? {n62} Une route statique récursive indique…
++ l'adresse du prochain saut
+- l'interface de sortie seule
+- la distance administrative seule
+- le masque générique
+= Le routeur cherche ensuite comment joindre ce prochain saut : deux recherches.
+
+? {n62} Une route récapitulative sert à…
+- remplacer la route par défaut
++ annoncer plusieurs réseaux contigus en une seule ligne
+- servir de secours à une route principale
+- relier deux interfaces d'un même routeur
+= Moins de lignes dans la table, par exemple 172.16.0.0/22 pour quatre /24.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {n62} Route statique flottante de secours vers 10.10.0.0/16 via 192.168.2.2, qui ne doit servir que si la route OSPF tombe. Quelle distance administrative minimale (entière) faut-il ?
+indice: Elle doit être plus grande que celle d'OSPF.
+= OSPF = 110 : il faut au moins <b>111</b>. Commande : ip route 10.10.0.0 255.255.0.0 192.168.2.2 111.
+reponse: 111
+? {n62} Résume 172.16.8.0/24, 172.16.9.0/24, 172.16.10.0/24 et 172.16.11.0/24 en une seule route. Quel préfixe ?
+indice: 8 = 00001000, 11 = 00001011 : combien de bits communs sur le 3e octet ?
+= 6 bits communs sur le 3e octet : 16 + 6 = <b>/22</b>, soit 172.16.8.0/22.
+reponse: 22 | /22 | 172.16.8.0/22
+? {n61} Un datagramme de 4000 octets (en-tête 20) traverse un lien de MTU 1500. Quel est le décalage du 3e fragment ?
+indice: 1480 octets de données par fragment, décalage en blocs de 8.
+= Fragments de données : 0, 1480, 2960. Décalage du 3e : 2960 / 8 = <b>370</b>.
+reponse: 370
+? {n65} Coût OSPF d'une interface Ethernet à 10 Mbit/s (référence 10⁸) ?
+= 10⁸ / 10⁷ = <b>10</b>.
+reponse: 10
+? {n62} Un paquet vers 172.16.1.5. Table : 172.16.0.0/16 via R2, 172.16.1.0/24 via R3, 0.0.0.0/0 via R4. Par quel routeur part-il ?
+indice: Correspondance la plus longue.
+= /24 est la plus précise : <b>R3</b>.
+reponse: R3
 ```

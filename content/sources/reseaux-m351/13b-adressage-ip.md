@@ -413,6 +413,25 @@ indice: Séparateur « : », chiffres 0-9 et a-f, au plus 4 chiffres par groupe,
 = Le broadcast dérangeait toutes les machines du réseau. IPv6 le remplace par le <b>multicast</b> (par exemple FF02::1 pour joindre tous les nœuds du lien), qui ne touche que les machines concernées.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le TD 4 entier porte sur ce chapitre, et c'est la partie la plus calculatoire du module : un exercice d'adressage complet est presque certain.
+
+**Probable :** à partir d'une adresse et d'un masque (ou d'un /n), trouver la classe, l'adresse réseau, la diffusion, la plage et le nombre d'hôtes ; découper un bloc en n sous-réseaux ; construire un plan VLSM ; écrire une adresse IPv6 en forme courte ou complète.
+
+```etapes La méthode « octet intéressant » (2 minutes par adresse)
+Repère l'octet intéressant :: C'est celui où le masque n'est ni 255 ni 0. /20 → 3e octet (masque 240).
+Calcule le pas :: Pas = 256 − valeur du masque dans cet octet. 256 − 240 = 16.
+Trouve le multiple :: L'adresse réseau est le plus grand multiple du pas inférieur ou égal à l'octet. 45 → 32.
+Déduis tout le reste :: Diffusion = réseau + pas − 1 dans cet octet, 255 après. Plage = réseau + 1 à diffusion − 1. Hôtes = 2^h − 2.
+```
+
+> [!retenir] Hôtes = **2^h − 2** (h = bits machine). Sous-réseaux : le plus petit x tel que **2^x ≥ n**. Pour VLSM, commence **toujours par le plus grand** sous-réseau.
+
+> [!astuce] Vérifie chaque résultat par deux tests : l'adresse réseau est un multiple du pas, et la diffusion + 1 donne le réseau suivant. Si un des deux échoue, tu as une erreur de conversion.
+
+> [!piege] Oublier le − 2 (adresse réseau et diffusion ne sont pas des hôtes), ou découper en VLSM du plus petit au plus grand, ce qui crée des chevauchements.
+
 ## Flashcards
 
 ```cartes
@@ -579,4 +598,181 @@ indice: Séparateur « : », chiffres 0-9 et a-f, au plus 4 chiffres par groupe,
 - le lien local
 - le NAT
 = Pas de broadcast en IPv6 : le multicast (ex. FF02::1) le remplace.
+
+? {n44} 172.20.5.9 appartient à quelle classe ?
+- A
++ B
+- C
+- D
+= Premier octet 172 : entre 128 et 191, classe B (/16).
+
+? {n44} Masque par défaut d'une adresse de classe C ?
+- 255.0.0.0
+- 255.255.0.0
++ 255.255.255.0
+- 255.255.255.255
+= Classe C : 192-223, /24.
+
+? {n44} Combien d'hôtes dans un réseau de classe C sans sous-réseau ?
+- 256
++ 254
+- 255
+- 65 534
+= 2⁸ − 2 = 254.
+
+? {n45} Masque décimal de /27 ?
+- 255.255.255.192
++ 255.255.255.224
+- 255.255.255.240
+- 255.255.255.248
+= 27 bits à 1 : 255.255.255.224 (pas de 32).
+
+? {n45} Adresse réseau de 192.168.10.77/27 ?
+- 192.168.10.0
++ 192.168.10.64
+- 192.168.10.72
+- 192.168.10.96
+= Pas 32 : le multiple de 32 inférieur à 77 est 64.
+
+? {n46} Combien de bits faut-il emprunter pour créer 10 sous-réseaux ?
+- 3
++ 4
+- 5
+- 10
+= 2³ = 8 < 10 ≤ 16 = 2⁴.
+
+? {n46} Un /16 découpé en /22 donne combien de sous-réseaux ?
+- 16
++ 64
+- 22
+- 1022
+= 22 − 16 = 6 bits empruntés : 2⁶ = 64.
+
+? {n46} Combien d'hôtes par sous-réseau en /28 ?
+- 16
++ 14
+- 30
+- 28
+= 4 bits machine : 2⁴ − 2 = 14.
+
+? {n46} Le 3e sous-réseau de 192.168.50.0/24 découpé en /28 est…
+- 192.168.50.48/28
++ 192.168.50.32/28
+- 192.168.50.3/28
+- 192.168.50.28/28
+= Pas 16 : 0, 16, 32. Le 3e commence à .32.
+
+? {n47} Le résumé de 192.168.4.0/24 à 192.168.7.0/24 est…
+- 192.168.0.0/16
++ 192.168.4.0/22
+- 192.168.4.0/23
+- 192.168.7.0/22
+= Quatre /24 consécutifs alignés sur 4 : /22.
+
+? {n47} La passerelle par défaut d'un PC est…
+- l'adresse du serveur DNS
++ l'adresse du routeur sur son réseau local
+- l'adresse de diffusion du réseau
+- l'adresse publique du FAI
+= C'est l'interface du routeur dans le même réseau que le PC.
+
+? {n48} Forme courte de 2001:0db8:0000:0000:0000:0000:0000:0001 ?
+- 2001:db8::0:1
++ 2001:db8::1
+- 2001:db8:1
+- 2001::db8::1
+= On retire les zéros de tête et on remplace la plus longue suite de groupes nuls par « :: », une seule fois.
+
+? {n48} Une adresse lien local IPv6 commence par…
+- 2001
++ fe80
+- ff02
+- ::1
+= fe80::/10 ; ff02 est un préfixe multicast ; ::1 est le bouclage.
+
+? {n57} Une adresse IPv4 de diffusion vise…
+- un seul hôte
++ tous les hôtes du réseau
+- un groupe d'hôtes abonnés
+- le routeur seul
+= Diffusion (broadcast) = tous ; multidiffusion = un groupe ; monodiffusion = un seul.
+
+? {n57} Attribuer automatiquement adresse, masque et passerelle, c'est le rôle…
+- du DNS
++ du DHCP
+- d'ICMP
+- d'ARP
+= DHCP, avec un bail.
+
+? {n58} Laquelle de ces adresses est privée ?
+- 172.32.1.1
++ 172.20.1.1
+- 192.169.1.1
+- 11.0.0.1
+= Plages privées : 10/8, 172.16/12 (172.16 à 172.31), 192.168/16.
+
+? {n58} 127.0.0.1 est…
+- une adresse privée de classe A
++ l'adresse de bouclage
+- une adresse de diffusion
+- une adresse lien local
+= Bouclage : la machine se parle à elle-même.
+
+? {n58} Un PC Windows sans DHCP prend 169.254.x.x. C'est…
+- une adresse publique
++ une adresse lien local (APIPA)
+- une adresse de bouclage
+- une adresse de classe D
+= 169.254.0.0/16 : lien local, valable seulement sur le segment.
+
+? {n60} Combien d'octets fait l'en-tête de base IPv6 ?
+- 20
++ 40
+- 60
+- 128
+= 40 octets fixes ; les options passent dans des en-têtes d'extension.
+
+? {n60} Le champ Hop Limit d'IPv6 joue le rôle…
+- de la somme de contrôle IPv4
++ du TTL d'IPv4
+- de l'identification IPv4
+- du protocole IPv4
+= Il diminue de 1 à chaque routeur.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {n45} Adresse réseau de 172.16.45.200/20 ?
+indice: Octet intéressant : le 3e, masque 240, pas 16.
+= 45 → multiple de 16 inférieur : 32. Réseau <b>172.16.32.0</b>.
+reponse: 172.16.32.0
+? {n45} Adresse de diffusion de 172.16.45.200/20 ?
+= 32 + 16 − 1 = 47, puis 255 : <b>172.16.47.255</b>. Plage d'hôtes : 172.16.32.1 à 172.16.47.254.
+reponse: 172.16.47.255
+? {n45} Combien d'hôtes dans 200.10.5.130/26 ?
+= 6 bits machine : 2⁶ − 2 = <b>62</b>. Réseau 200.10.5.128, diffusion 200.10.5.191.
+reponse: 62
+? {n44} Combien d'hôtes dans un réseau de classe B sans sous-réseau ?
+= 16 bits machine : 2¹⁶ − 2 = <b>65 534</b>.
+reponse: 65534
+? {n46} On découpe 172.16.0.0/16 en au moins 50 sous-réseaux de même taille. Quel préfixe obtient-on ?
+indice: 2^x ≥ 50.
+= 2⁶ = 64 ≥ 50 : 6 bits empruntés, <b>/22</b> (255.255.252.0), soit 1022 hôtes par sous-réseau.
+reponse: 22 | /22
+? {n46} Même découpage : quelle est l'adresse du 5e sous-réseau ?
+indice: Pas de 4 sur le 3e octet : 0, 4, 8, 12, 16.
+= 172.16.0.0, .4.0, .8.0, .12.0, puis <b>172.16.16.0</b>/22.
+reponse: 172.16.16.0
+? {n46} Combien d'hôtes par sous-réseau avec un masque 255.255.255.192 ?
+= /26 : 6 bits machine, 2⁶ − 2 = <b>62</b>.
+reponse: 62
+? {n58} Quelle est la dernière adresse de la plage privée de classe B (172.16.0.0/12) ?
+indice: /12 : pas de 16 sur le 2e octet.
+= 172.16 + 16 − 1 = 172.31 : <b>172.31.255.255</b>.
+reponse: 172.31.255.255
+? {n48} Adresse lien local EUI-64 pour la MAC 00:1A:2B:3C:4D:5E ?
+indice: Inverse le 7e bit du 1er octet (00 → 02), insère ff:fe au milieu, préfixe fe80::.
+= 02:1A:2B:<b>FF:FE</b>:3C:4D:5E → <b>fe80::21a:2bff:fe3c:4d5e</b>.
+reponse: fe80::21a:2bff:fe3c:4d5e
 ```

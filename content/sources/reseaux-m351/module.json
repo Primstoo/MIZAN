@@ -20,6 +20,37 @@
       "titre": "Outils d'origine intégrés aux chapitres"
     }
   ],
+  "examen": {
+    "source": "cours (chapitres 1 à 5), TD 1 à 5 et TP 1 à 4 du Pr A. Darif ; aucun sujet d'examen vu",
+    "duree": "2 h (supposé)",
+    "documents": "non autorisés (supposé)",
+    "repartition": {
+      "cours": 30,
+      "exercices": 70
+    },
+    "types": [
+      "questions de cours : OSI, TCP/IP, PDU, protocoles et ports",
+      "temps de transfert et maillage complet",
+      "parité, LRC, CRC, Hamming (7,4), bit de transparence",
+      "décodage d'en-têtes IPv4, TCP, UDP et d'une trame Ethernet",
+      "Seq / ACK et fenêtres TCP",
+      "adresse réseau, diffusion, sous-réseaux et plan VLSM",
+      "fragmentation IP et acheminement saut par saut",
+      "routes statiques (récursive, par défaut, récapitulative, flottante), RIPv2 et OSPF",
+      "NAT statique, dynamique et PAT : configuration et table"
+    ],
+    "pieges": [
+      "oublier le × 8 des octets aux bits",
+      "mélanger 1024 (tailles) et 10⁶ (débits)",
+      "CRC : oublier d'ajouter degré(G) zéros avant la division",
+      "ACK = prochain octet attendu, pas le dernier reçu",
+      "IHL et longueur TCP comptent en mots de 4 octets",
+      "décalage de fragment en blocs de 8 octets",
+      "masque réseau au lieu du masque générique dans OSPF",
+      "oublier la route retour ou no shutdown"
+    ],
+    "calibre": false
+  },
   "notions": [
     {
       "id": "n1",

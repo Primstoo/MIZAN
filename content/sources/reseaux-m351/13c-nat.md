@@ -252,6 +252,26 @@ Dans `show ip nat statistics`, **Hits** compte les paquets traduits avec une ent
 
 > [!prof] La conclusion du cours dit que « le NAT » permet à plusieurs machines de sortir avec une seule adresse publique : c'est vrai du **PAT** en particulier. En examen, précise le type.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le chapitre 5 se prête à trois formes de questions : le **vocabulaire des quatre adresses**, le **choix du type de NAT** pour une situation, et l'**écriture de la configuration Cisco**.
+
+**Probable :** remplir une table de traduction (locale interne, globale interne, locale externe, globale externe) ; dire quel NAT utiliser pour publier un serveur ou faire sortir 200 PC avec une seule adresse ; écrire les commandes d'un NAT dynamique ou d'un PAT ; interpréter `show ip nat translations`.
+
+> [!retenir] **Interne / externe** = de quel côté est la machine. **Locale / globale** = de quel côté on regarde l'adresse. Locale interne = l'adresse privée du PC ; globale interne = l'adresse publique qui le représente sur Internet.
+
+```etapes Configurer sans rien oublier (barème type : une ligne = un point)
+ACL :: access-list 1 permit 192.168.0.0 0.0.255.255 (masque générique).
+Traduction :: statique : ip nat inside source static <privée> <publique> ; dynamique : … list 1 pool <nom> ; PAT : … list 1 interface <interface> overload (ou pool … overload).
+Pool (dynamique) :: ip nat pool <nom> <début> <fin> netmask <masque>.
+Interfaces :: ip nat inside côté LAN, ip nat outside côté Internet.
+Vérifier :: show ip nat translations, show ip nat statistics.
+```
+
+> [!astuce] Choisir le type en 5 secondes : un **serveur** à publier → statique ; **quelques** PC et **plusieurs** adresses publiques → dynamique ; **beaucoup** de PC et **une** adresse → PAT (overload).
+
+> [!piege] Oublier `ip nat inside` / `ip nat outside` sur les interfaces : la configuration est juste sur le papier, mais rien n'est traduit. C'est l'oubli le plus fréquent en TP comme sur copie.
+
 ## S'exercer
 
 ```exercice Table NAT et types
@@ -332,7 +352,7 @@ R2 ne peut garder ni 1444 ni 1445 (déjà utilisés). Il prend un autre port lib
 ```qcm
 ? {n52} Quel est le rôle principal du NAT ?
 - chiffrer les paquets qui sortent vers Internet
-+ remplacer l'adresse IP privée par une adresse publique à la sortie, et inversement au retour
++ traduire l'adresse privée en adresse publique, et inversement
 - attribuer automatiquement des adresses aux PC du réseau local
 - choisir le meilleur chemin vers Internet
 = Attribuer les adresses, c'est DHCP ; choisir le chemin, c'est le routage. Le NAT traduit les adresses.
@@ -427,4 +447,128 @@ R2 ne peut garder ni 1444 ni 1445 (déjà utilisés). Il prend un autre port lib
 - un client est déjà connecté
 - c'est une entrée dynamique qui n'a pas encore expiré
 = Les colonnes Outside ne se remplissent qu'une fois une session ouverte.
+
+? {n52} L'adresse privée d'un PC du réseau local, vue depuis l'intérieur, s'appelle…
++ l'adresse locale interne
+- l'adresse globale interne
+- l'adresse locale externe
+- l'adresse globale externe
+= Inside local : l'adresse réelle du PC, côté LAN.
+
+? {n52} L'adresse publique qui représente un PC interne sur Internet s'appelle…
+- l'adresse locale interne
++ l'adresse globale interne
+- l'adresse globale externe
+- l'adresse locale externe
+= Inside global : l'adresse que le reste d'Internet voit pour ce PC.
+
+? {n53} Pour qu'un serveur Web interne soit joignable toujours à la même adresse publique, on utilise…
++ le NAT statique
+- le NAT dynamique
+- le PAT avec pool
+- le DHCP
+= Correspondance 1:1 fixe.
+
+? {n53} Le NAT dynamique associe…
+- une adresse privée à toujours la même adresse publique
++ chaque adresse privée à une adresse libre du pool
+- l'ensemble du réseau local à une seule adresse publique
+- une adresse publique à plusieurs serveurs
+= m:n, premier arrivé, premier servi, une adresse du pool par machine.
+
+? {n53} Le pool compte 5 adresses et un 6e PC veut sortir en NAT dynamique. Que se passe-t-il ?
+- R2 lui donne la même adresse qu'au 1er PC
++ Son paquet est rejeté jusqu'à ce qu'une entrée expire
+- R2 passe automatiquement en PAT
+- R2 lui attribue une adresse privée
+= Sans overload, 1 PC = 1 adresse : il faut attendre qu'une entrée se libère.
+
+? {n54} Quelle commande marque l'interface côté réseau local ?
+- ip nat outside
++ ip nat inside
+- ip nat pool
+- ip nat local
+= inside côté LAN, outside côté Internet.
+
+? {n54} Dans une configuration de NAT dynamique, l'ACL sert à…
+- bloquer le trafic entrant d'Internet
++ désigner les adresses sources à traduire
+- définir le pool d'adresses publiques
+- choisir l'interface de sortie
+= access-list 1 permit … liste les adresses internes autorisées à être traduites.
+
+? {n54} Le NAT statique a-t-il besoin d'une ACL ?
+- Oui, pour choisir le pool
++ Non, la correspondance est écrite à la main
+- Oui, sinon il bascule en PAT
+- Oui, pour marquer l'interface inside
+= ip nat inside source static <privée> <publique> suffit.
+
+? {n55} Quel mot-clé transforme un NAT dynamique en PAT ?
+- static
++ overload
+- extendable
+- permit
+= overload = surcharge : plusieurs machines sur une adresse, distinguées par le port.
+
+? {n55} Comment le PAT distingue-t-il deux PC qui sortent avec la même adresse publique ?
+- Par leur adresse MAC
++ Par le numéro de port source
+- Par le champ TTL
+- Par l'adresse de diffusion
+= Chaque entrée de la table est un couple (adresse, port).
+
+? {n55} PC1 sort avec le port source 1444, déjà pris sur l'adresse publique. Que fait R2 ?
+- Il rejette le paquet
++ Il choisit un autre port, par exemple 1445
+- Il prend une 2e adresse publique
+- Il garde 1444 pour les deux PC
+= Le couple (adresse publique, port) doit rester unique.
+
+? {n56} Quelle commande affiche les correspondances actives du NAT ?
++ show ip nat translations
+- show ip nat statistics
+- show ip route
+- show access-lists
+= translations = la table ; statistics = les compteurs (hits, misses, entrées).
+
+? {n56} Quelle commande vide les entrées dynamiques de la table NAT ?
+- show ip nat statistics
++ clear ip nat translation *
+- no ip nat inside
+- clear ip route *
+= clear ip nat translation * supprime les entrées dynamiques ; les entrées statiques restent.
+```
+
+## Pour viser 18+
+
+```exercice Pour viser 18+
+? {n52} PC1 (192.168.10.10) consulte un serveur Web public (209.165.201.1). R2 le traduit en 209.165.200.226. Quelle est l'adresse globale interne ?
+= <b>209.165.200.226</b> : l'adresse publique qui représente PC1.
+reponse: 209.165.200.226
+? {n52} Même situation, sans NAT côté serveur. Quelle est l'adresse locale externe du serveur ?
+indice: Sans traduction côté externe, locale externe = globale externe.
+= <b>209.165.201.1</b> : vue depuis l'intérieur, c'est la même adresse que sur Internet.
+reponse: 209.165.201.1
+? {n53} Le pool va de 209.165.200.226 à 209.165.200.240. Combien de PC peuvent sortir en même temps en NAT dynamique, sans overload ?
+indice: 1 PC = 1 adresse du pool.
+= 240 − 226 + 1 = <b>15</b> PC.
+reponse: 15
+? {n53} Quel type de NAT associe m adresses privées à une seule adresse publique ? (statique, dynamique ou PAT)
+= Le <b>PAT</b> (NAT avec surcharge, m:1).
+reponse: PAT | overload | NAT avec surcharge
+? {n54} Masque générique à mettre dans l'ACL pour autoriser tout le réseau 192.168.10.0/24 ?
+indice: 255.255.255.255 − 255.255.255.0.
+= <b>0.0.0.255</b> : access-list 1 permit 192.168.10.0 0.0.0.255.
+reponse: 0.0.0.255
+? {n55} Combien de lignes contient la table PAT de R2 si 3 PC ont chacun ouvert 2 connexions Web ?
+indice: Une ligne par couple (adresse privée, port).
+= 3 × 2 = <b>6</b> lignes, toutes avec la même adresse globale interne et des ports différents.
+reponse: 6
+? {n55} Écris la règle de PAT qui traduit l'ACL 1 vers l'adresse de l'interface Serial0/1/0.
+= <b>ip nat inside source list 1 interface Serial0/1/0 overload</b>
+reponse: ip nat inside source list 1 interface Serial0/1/0 overload | ip nat inside source list 1 interface s0/1/0 overload
+? {n56} Quelle commande affiche le nombre de traductions actives et les compteurs hits / misses ?
+= <b>show ip nat statistics</b>.
+reponse: show ip nat statistics | sh ip nat statistics
 ```
