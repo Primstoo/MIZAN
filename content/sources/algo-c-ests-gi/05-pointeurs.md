@@ -114,6 +114,21 @@ Fonction :: `void permuter(int *a, int *b)` reçoit les **adresses**.
 Appel :: `permuter(&n, &m);` : sans les `&`, la fonction travaillerait sur des copies.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Question type du TP 1 : donner la valeur de `*P + 2`, `*(P + 2)`, `&T[4] - P`… pour un tableau et un pointeur donnés.
+
+```etapes
+Dessiner :: le tableau case par case, avec ses indices
+Placer P :: repérer la case pointée
+Lire l'expression :: `*P + 2` est la valeur pointée plus 2 ; `*(P + 2)` est la valeur deux cases plus loin
+Différence :: `&T[i] - P` compte des cases, pas des octets
+```
+
+> [!astuce] Lis `*` comme « le contenu de ». `*(P + 2)` devient « le contenu de la case P + 2 ». Les parenthèses décident de ce qui se fait en premier.
+
+> [!attention] Ce qui coûte des points : confondre `*P + 2` et `*(P + 2)`, et utiliser un pointeur avant de lui donner une adresse.
+
 ## S'exercer
 
 ```exercice Exercices types

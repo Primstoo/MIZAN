@@ -97,6 +97,21 @@ somme des pairs <= 20 : 110
 
 > [!prof] Le fichier `for.c` du dossier d'exercices affiche les nombres pairs jusqu'à 20 deux fois : avec `for`, puis avec `while`. Même résultat, deux structures.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Le passage du pseudo-code au C coûte des points de syntaxe : formats de printf et scanf, division entière, point-virgule.
+
+```etapes
+Types :: int pour un compteur, float ou double pour une moyenne
+Lire :: `scanf("%d", &n);` avec le & devant la variable
+Écrire :: `printf("%d\n", n);` avec le format qui correspond au type
+Diviser :: convertir en réel avant la division pour une moyenne
+```
+
+> [!astuce] Retiens le trio de formats : `%d` pour int, `%f` pour float, `%c` pour char. Une ligne de printf avec le mauvais format affiche n'importe quoi, même si le calcul est juste.
+
+> [!attention] Ce qui coûte des points : oublier le & dans scanf, et calculer une moyenne avec `somme / n` entre deux int.
+
 ## S'exercer
 
 ```exercice Exercices types

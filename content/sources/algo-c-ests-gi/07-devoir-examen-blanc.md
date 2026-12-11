@@ -98,6 +98,21 @@ DEBUT
 FIN
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Refais le devoir corrigé sur papier, sans ordinateur, puis vérifie tes programmes en les compilant.
+
+```etapes
+Lire :: les quatre exercices, en repérant la boucle et la structure de données de chacun
+Écrire :: le pseudo-code ou le C, avec déclarations complètes
+Tracer :: chaque programme à la main sur un petit exemple
+Relire :: points-virgules, accolades, & dans scanf
+```
+
+> [!astuce] Pour Syracuse, compte les transformations, pas les nombres affichés : avec 12, on affiche 10 nombres pour 9 transformations.
+
+> [!attention] Ce qui coûte des points : du code juste mais illisible. Indente tes blocs : le correcteur lit à la main.
+
 ## S'exercer
 
 ```exercice Examen blanc
@@ -150,7 +165,7 @@ Nombres parfaits :: 6, 28, 496, 8128.
 ? Pour l'ex. 4, il faut…
 + deux boucles imbriquées
 - une seule boucle
-- aucune boucle
+- une instruction CAS
 = Chaque élément contre chaque élément.
 
 ? La moyenne d'un tableau 3 × 4 se calcule en divisant la somme par…

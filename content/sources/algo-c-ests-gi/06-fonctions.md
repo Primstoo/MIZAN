@@ -99,6 +99,21 @@ main : adresses de n et m -> echange : a et b pointent sur n et m -> *a, *b modi
 
 Un tableau est **toujours** passé par adresse : `void remplir(int T[], int n)` modifie le tableau de l'appelant.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Exercice 1 du devoir : écrire une fonction qui teste une propriété d'un entier (nombre parfait), puis l'appeler dans main.
+
+```etapes
+Prototype :: `int estParfait(int n);` avant main
+Corps :: calculer, puis `return 1;` ou `return 0;`
+Appel :: `if (estParfait(n))` dans main
+Modifier une variable de main :: passer son adresse (`int *p`)
+```
+
+> [!astuce] Pour un nombre parfait, n'additionne que les diviseurs de 1 à n / 2 : aucun diviseur strict ne dépasse la moitié. C'est plus rapide et c'est la rédaction attendue.
+
+> [!attention] Ce qui coûte des points : une fonction qui affiche au lieu de renvoyer, et une fonction echange qui travaille sur des copies.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -142,8 +157,8 @@ Nombre parfait :: égal à la somme de ses diviseurs stricts (6, 28, 496).
 
 ? Le prototype sert à…
 + déclarer la fonction avant son utilisation
-- l'exécuter deux fois
-- la rendre plus rapide
+- réserver la mémoire de ses variables
+- la rendre plus rapide à l'exécution
 = Le compilateur connaît sa signature.
 
 ? `void f(int a) { a = 0; }` appelé avec `f(n)` :
@@ -153,9 +168,9 @@ Nombre parfait :: égal à la somme de ses diviseurs stricts (6, 28, 496).
 = a est une copie.
 
 ? Pour qu'une fonction modifie un tableau de main, on…
-- doit renvoyer le tableau
+- doit renvoyer le tableau modifié avec return
 + passe simplement le tableau (c'est une adresse)
-- le déclare global
+- le déclare en variable globale
 = Un tableau est passé par adresse.
 
 ? Une variable locale…

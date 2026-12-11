@@ -102,6 +102,21 @@ BONJOUR SIHAM (13 caracteres)
 
 > [!prof] C'est l'exercice 4 de « Quelques exercices pour réviser » : saisir une chaîne en minuscules et l'afficher en majuscules.
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Exercice type du devoir : parcourir une matrice pour calculer une somme et une moyenne, ou chercher un élément dans un tableau.
+
+```etapes
+Déclarer :: `int T[N];` ou `int M[L][C];`
+Parcourir :: `for (i = 0; i < N; i++)`, deux boucles imbriquées pour une matrice
+Accumuler :: une variable de somme, de compteur ou de maximum, initialisée avant la boucle
+Conclure :: afficher le résultat après la boucle, pas dedans
+```
+
+> [!astuce] Initialise un maximum avec la première case `T[0]`, jamais avec 0 : un tableau de nombres négatifs donnerait un faux résultat.
+
+> [!attention] Ce qui coûte des points : `i <= n` (on sort du tableau), et une moyenne calculée en division entière.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -163,8 +178,8 @@ Moyenne réelle :: `(float)somme / n`.
 
 ? `M[1][2]` dans `int M[2][3]` est…
 + la case ligne 1, colonne 2 (dernière case)
-- hors du tableau
-- la première case
+- hors du tableau (lignes 1 et 2 seulement)
+- la case ligne 2, colonne 3
 = Lignes 0-1, colonnes 0-2.
 
 ? Moyenne de 171 sur 5 avec `171 / 5` (int) donne…
@@ -175,8 +190,8 @@ Moyenne réelle :: `(float)somme / n`.
 
 ? `toupper('a')` renvoie…
 + 'A'
-- 'a'
-- 65 + 'a'
+- 'a', sans changement
+- 97, le code ASCII de 'a'
 = Bibliothèque `ctype.h`.
 
 ? Une chaîne se termine par…
@@ -192,8 +207,8 @@ Moyenne réelle :: `(float)somme / n`.
 = Concaténation.
 
 ? Pour trouver le maximum d'un tableau, on initialise max à…
-- 0
+- 0, la plus petite valeur utile
 + la première case T[0]
-- 1000
+- 1000, une valeur très grande
 = 0 serait faux si tout est négatif.
 ```

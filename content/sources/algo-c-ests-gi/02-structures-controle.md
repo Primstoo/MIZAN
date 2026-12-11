@@ -112,6 +112,21 @@ int main(void) {
 tours internes : 12, I final : 5
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Question type : écrire une boucle (exercice de Syracuse), ou faire la trace d'un algorithme donné.
+
+```etapes
+Choisir la boucle :: POUR si le nombre de tours est connu, TANT QUE sinon
+Condition d'arrêt :: écrire ce qui doit être vrai pour continuer
+Progression :: vérifier qu'une variable de la condition change dans le corps
+Trace :: un tableau, une colonne par variable, une ligne par tour
+```
+
+> [!astuce] Teste ta boucle à la main sur le plus petit cas (n = 1, tableau d'une case) : la plupart des erreurs de borne apparaissent là.
+
+> [!attention] Ce qui coûte des points : une boucle TANT QUE qui ne s'arrête jamais, et une trace qui saute un tour.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -172,8 +187,8 @@ Boucle infinie :: la condition ne devient jamais fausse.
 
 ? `CAS` est adapté pour…
 + un menu (1 : ajouter, 2 : supprimer…)
-- une somme de 1 à N
-- une boucle infinie
+- une somme de 1 à N calculée pas à pas
+- une boucle qui s'arrête sur une condition
 = Choix multiple sur une valeur.
 
 ? `i ← 1 ; TANT QUE i ≤ 5 FAIRE i ← i + 2` fait…

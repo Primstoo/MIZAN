@@ -72,6 +72,21 @@ Copier :: `a ← b`.
 Restituer :: `b ← c`.
 ```
 
+## Ce qui tombe à l'examen
+
+> [!prof] Le devoir surveillé d'algorithmique 2023-2024 (EST Salé, GI) compte quatre exercices courts : une fonction qui teste une propriété d'un entier, un parcours de tableau à deux dimensions, une boucle TANT QUE avec compteur, un parcours avec test. Le TP 1 ajoute les expressions sur pointeurs. On écrit à la main, sans compilateur : chaque erreur de syntaxe ou de borne se paie. Ce chapitre fournit la structure de chaque réponse : déclarations, lecture, traitement, écriture.
+
+```etapes
+Déclarer :: chaque variable avec son type, avant DÉBUT
+Lire :: les données avec LIRE (ou scanf)
+Traiter :: les calculs, avec des affectations
+Écrire :: le résultat avec ÉCRIRE (ou printf)
+```
+
+> [!astuce] Commence ta copie par la liste des variables et de leur rôle (« n : l'entier lu, s : la somme »). Le correcteur suit ton algorithme plus vite, et toi aussi.
+
+> [!attention] Ce qui coûte des points : utiliser une variable non déclarée ou non initialisée, et confondre `←` et `=`.
+
 ## S'exercer
 
 ```exercice Exercices types
@@ -126,14 +141,14 @@ Ordre d'un algorithme simple :: lire, calculer, afficher.
 
 ? `LIRE(N)`…
 + range dans N la valeur tapée par l'utilisateur
-- affiche N
-- efface N
+- affiche à l'écran la valeur actuelle de N
+- remet N à zéro avant la suite
 = Instruction d'entrée.
 
 ? Pour échanger a et b, il faut au minimum…
-- 2 affectations
+- 2 affectations : a ← b puis b ← a
 + 3 affectations et une variable de plus
-- 1 affectation
+- 1 affectation double (a, b) ← (b, a)
 = `c ← a ; a ← b ; b ← c`.
 
 ? Le pseudo-langage est…
@@ -161,8 +176,8 @@ Ordre d'un algorithme simple :: lire, calculer, afficher.
 = Division réelle.
 
 ? Une constante…
-- change pendant l'exécution
+- peut changer quand l'utilisateur la saisit
 + garde la même valeur pendant tout l'algorithme
-- n'a pas de type
+- n'a pas de type, seulement une valeur
 = Exemple : TR = 0,02.
 ```
