@@ -6,8 +6,8 @@ import { jourMaroc } from "@/lib/parcours";
 import { botActif } from "@/lib/telegram";
 import Webhook from "./Webhook";
 import OffresAdmin from "./Offres";
-import { dateFr, QUOTA_TUTEUR } from "@/lib/offres";
-import { acces, enPeriodeGratuite, limitesActives } from "@/lib/reglages";
+import { dateFr, offreDe } from "@/lib/offres";
+import { acces, BORNES, enPeriodeGratuite, limitesActives, quotaDuPlan } from "@/lib/reglages";
 import { gererEtab } from "../fac/actions";
 import { creerSession, statutReservation, majLien, majDateModule, statutDocument, reglerAcces } from "../actions";
 
@@ -15,6 +15,7 @@ import { creerSession, statutReservation, majLien, majDateModule, statutDocument
 // combien coûte le tuteur. Ce sont les chiffres à montrer avant de lancer une offre payante.
 export const dynamic = "force-dynamic";
 
+const estAdminEmail = (e?: string | null) => !!e && (process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).includes(e.toLowerCase());
 const jourMoins = (n: number) => jourMaroc(new Date(Date.now() - n * 864e5));
 
 export const metadata = { title: "Suivi du pilote" };
@@ -25,7 +26,7 @@ export default async function Suivi(props: { searchParams: Promise<{ acces?: str
   if (!estAdmin(user)) notFound();
   const db = admin();
   const a = await acces();
-  const quotaGratuit = Math.max(1, Number(process.env.TUTOR_DAILY_QUOTA) || 10);
+  const quotaGratuit = a.quotas.gratuit;
   const [{ data: membres }, { data: prog }, { data: usage }, { data: invites }, { data: dates }, { data: sessions }, { data: resas }] = await Promise.all([
     db.from("members").select("user_id, email, invite_code, joined_at").order("joined_at", { ascending: false }),
     db.from("progress").select("user_id, module_slug, updated_at"),
@@ -85,6 +86,27 @@ export default async function Suivi(props: { searchParams: Promise<{ acces?: str
     x.q += u.count; parUser.set(u.user_id, x);
   }
   const fr = (d: string) => (d ? new Date(d).toLocaleDateString("fr-FR") : "—");
+  // ---------- Consommation du tuteur ----------
+  const CAPACITE_IA = Number(process.env.TUTOR_CAPACITE_ESTIMEE) || 650; // estimation du 12/12/2026, offres gratuites Gemini + Groq
+  const jourJ = jourMoins(0);
+  const auj = U.filter((u) => u.day === jourJ).reduce((t, u) => t + u.count, 0);
+  const utilisateursAuj = new Set(U.filter((u) => u.day === jourJ && u.count > 0).map((u) => u.user_id)).size;
+  const parJour = Array.from({ length: 14 }, (_, k) => {
+    const d = jourMoins(k);
+    const lignes = U.filter((u) => u.day === d && u.count > 0);
+    return [d, lignes.reduce((t, u) => t + u.count, 0), lignes.length] as [string, number, number];
+  });
+  const maxJour = Math.max(...parJour.map((x) => x[1]));
+  const idsConso = Array.from(new Set(U.map((u) => u.user_id)));
+  const conso = (await Promise.all(idsConso.map(async (id) => {
+    const lignes = U.filter((u) => u.user_id === id);
+    const somme = (n: number) => lignes.filter((u) => u.day >= jourMoins(n - 1)).reduce((t, u) => t + u.count, 0);
+    const actifs = lignes.filter((u) => u.count > 0).length;
+    const plan = limitesActives(a) ? (await offreDe(id)).plan : null;
+    const chefLigne = estAdminEmail(emailDe.get(id));
+    return { id, quota: chefLigne ? "illimité" as const : quotaDuPlan(a, plan), auj: somme(1), j7: somme(7), j30: somme(30), moy: actifs ? Math.round((somme(30) / actifs) * 10) / 10 : 0 };
+  }))).sort((x, y) => y.auj - x.auj || y.j7 - x.j7);
+  const auPlafond = conso.filter((c) => typeof c.quota === "number" && c.auj >= c.quota);
 
   return (
     <main className="page">
@@ -97,7 +119,7 @@ export default async function Suivi(props: { searchParams: Promise<{ acces?: str
           {enPeriodeGratuite(a)
             ? <>Période gratuite en cours jusqu&apos;au <strong>{dateFr(a.gratuit_jusqu!)}</strong> : tout est ouvert, tuteur limité à <strong>{quotaGratuit} questions par personne et par jour</strong>. Ensuite, les limites reviennent toutes seules.</>
             : limitesActives(a)
-              ? <>Limites actives : Gratuit {QUOTA_TUTEUR.free} questions/jour, Essentiel {QUOTA_TUTEUR.essentiel}, Premium {QUOTA_TUTEUR.premium} ; annales, examens blancs et infos complètes réservés aux offres payantes.</>
+              ? <>Limites actives : Gratuit {a.quotas.free} questions/jour, Essentiel {a.quotas.essentiel}, Premium {a.quotas.premium} ; annales, examens blancs et infos complètes réservés aux offres payantes.</>
               : <>Tout est ouvert, sans date de fin. Tuteur limité à <strong>{quotaGratuit} questions par personne et par jour</strong>.</>}
         </p>
         {retourAcces === "ok" && <p className="alert ok small">Réglage enregistré. Les élèves le voient immédiatement (quelques minutes pour les visiteurs sans compte).</p>}
@@ -113,7 +135,16 @@ export default async function Suivi(props: { searchParams: Promise<{ acces?: str
           <form action={reglerAcces}><input type="hidden" name="action" value="limites" /><button className="btn alt small" disabled={limitesActives(a)}>Remettre les limites maintenant</button></form>
           <form action={reglerAcces}><input type="hidden" name="action" value="ouvert" /><button className="btn alt small" disabled={!a.limites && !a.gratuit_jusqu}>Tout ouvert sans date de fin</button></form>
         </div>
-        <p className="muted small">Le quota du tuteur pendant la période gratuite se règle sur Vercel avec TUTOR_DAILY_QUOTA (défaut 10).</p>
+        {retourAcces === "quota" && <p className="alert bad small">Quota invalide : nombre entier entre les bornes indiquées.</p>}
+        <h3>Quotas du tuteur</h3>
+        <p className="muted small">Questions par personne et par jour (heure du Maroc). Le plafond global limite le total de toute l&apos;appli par jour (0 = aucun) : il protège le quota gratuit des IA, estimé à environ 650 questions par jour.</p>
+        <form action={reglerAcces} className="row" style={{ flexWrap: "wrap", gap: 8, alignItems: "flex-end" }}>
+          <input type="hidden" name="action" value="quotas" />
+          {([["gratuit", "Période gratuite / tout ouvert"], ["free", "Offre Gratuit"], ["essentiel", "Essentiel"], ["premium", "Premium"], ["global", "Plafond global / jour"]] as const).map(([k, libelle]) => (
+            <label key={k} className="small">{libelle}<input type="number" name={k} min={BORNES[k][0]} max={BORNES[k][1]} step={1} defaultValue={a.quotas[k]} style={{ width: 110 }} /></label>
+          ))}
+          <button className="btn small">Enregistrer les quotas</button>
+        </form>
       </section>
       <div className="kpis">
         <div className="card kpi"><strong>{M.length}</strong>membres</div>
@@ -124,6 +155,29 @@ export default async function Suivi(props: { searchParams: Promise<{ acces?: str
         <div className="card kpi"><strong>{attente.length}</strong>paiements à valider</div>
         <div className="card kpi"><strong>{(docs ?? []).filter((d) => d.statut === "recu").length}</strong>documents à vérifier</div>
       </div>
+
+      <section className="bloc" id="conso">
+        <h2>Consommation du tuteur</h2>
+        <div className="kpis">
+          <div className="card kpi"><strong>{auj}{a.quotas.global ? ` / ${a.quotas.global}` : ""}</strong>questions aujourd&apos;hui{a.quotas.global ? " (plafond)" : ""}</div>
+          <div className="card kpi"><strong>{Math.round((auj / CAPACITE_IA) * 100)} %</strong>de la capacité IA estimée (~{CAPACITE_IA}/jour)</div>
+          <div className="card kpi"><strong>{utilisateursAuj}</strong>élèves l&apos;ont utilisé aujourd&apos;hui</div>
+          <div className="card kpi"><strong>{auPlafond.length}</strong>au plafond de leur quota aujourd&apos;hui</div>
+        </div>
+        <h3>14 derniers jours</h3>
+        <div className="tabw"><table className="tab"><tbody>
+          {parJour.map(([d, total, nb]) => (
+            <tr key={d}><td className="small">{d}</td><td style={{ width: "60%" }}><div className="bar"><i style={{ width: `${Math.min(100, (total / Math.max(1, maxJour)) * 100)}%` }} /></div></td><td className="small">{total} questions · {nb} élève{nb > 1 ? "s" : ""}</td></tr>
+          ))}
+        </tbody></table></div>
+        <h3>Par élève</h3>
+        <div className="tabw"><table className="tab"><thead><tr><th>Élève</th><th>Quota / jour (hors bonus)</th><th>Aujourd&apos;hui</th><th>7 jours</th><th>30 jours</th><th>Moyenne / jour actif</th></tr></thead><tbody>
+          {conso.length === 0 && <tr><td className="muted small" colSpan={6}>Personne n&apos;a encore utilisé le tuteur.</td></tr>}
+          {conso.map((c) => (
+            <tr key={c.id}><td>{emailDe.get(c.id) ?? c.id.slice(0, 8)}</td><td>{c.quota}</td><td><strong>{c.auj}</strong>{typeof c.quota === "number" && c.auj >= c.quota ? <span className="chip bad"> plafond</span> : null}</td><td>{c.j7}</td><td>{c.j30}</td><td>{c.moy}</td></tr>
+          ))}
+        </tbody></table></div>
+      </section>
 
       <section className="bloc">
         <h2>Dates d&apos;examen</h2>

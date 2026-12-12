@@ -11,13 +11,7 @@ export const RANG: Record<Plan, number> = { free: 1, essentiel: 2, premium: 3 };
 
 export const offresActives = async () => limitesActives(await acces());
 
-// Questions au tuteur par jour, selon l'offre. Réglables sans toucher au code.
-const n = (v: string | undefined, d: number) => (Number.isFinite(Number(v)) && v ? Number(v) : d);
-export const QUOTA_TUTEUR: Record<Plan, number> = {
-  free: n(process.env.TUTOR_QUOTA_FREE, 5),
-  essentiel: n(process.env.TUTOR_QUOTA_ESSENTIEL, 20),
-  premium: n(process.env.TUTOR_QUOTA_PREMIUM, 100), // plafond anti-abus « caché »
-};
+// Questions au tuteur par jour, selon l'offre : réglées dans Suivi admin (src/lib/reglages.ts).
 
 export type Offre = {
   plan: Plan;            // offre effective (plan payé ou bonus, le plus élevé)

@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { estAdmin } from "@/lib/acces";
-import { dateFr, NOMS, offreDe, QUOTA_TUTEUR } from "@/lib/offres";
+import { dateFr, NOMS, offreDe } from "@/lib/offres";
 import { acces, enPeriodeGratuite, limitesActives } from "@/lib/reglages";
 import ActiverCode from "./ActiverCode";
 import { lienSupport } from "@/lib/contact";
@@ -16,8 +16,8 @@ export default async function Offres() {
   const o = await offreDe(user!.id);
   const chef = estAdmin(user);
   const offres: { id: "free" | "essentiel" | "premium"; nom: string; prix: string; points: string[] }[] = [
-    { id: "free", nom: "Gratuit", prix: "0 DH", points: [`${QUOTA_TUTEUR.free} questions au tuteur par jour`, "5 quiz par chapitre, squelette de base"] },
-    { id: "essentiel", nom: "Essentiel", prix: prix(process.env.PRIX_ESSENTIEL, "19 DH / mois · 49 DH / semestre"), points: [`${QUOTA_TUTEUR.essentiel} questions par jour, mode Approfondi`, "Quiz illimités, annales corrigées", "Squelette complet"] },
+    { id: "free", nom: "Gratuit", prix: "0 DH", points: [`${a.quotas.free} questions au tuteur par jour`, "5 quiz par chapitre, squelette de base"] },
+    { id: "essentiel", nom: "Essentiel", prix: prix(process.env.PRIX_ESSENTIEL, "19 DH / mois · 49 DH / semestre"), points: [`${a.quotas.essentiel} questions par jour, mode Approfondi`, "Quiz illimités, annales corrigées", "Squelette complet"] },
     { id: "premium", nom: "Premium", prix: prix(process.env.PRIX_PREMIUM, "39 DH / mois · 99 DH / semestre"), points: ["Tuteur sans limite pratique, photo de ton brouillon", "Examen blanc chronométré, live mensuel", "Squelette complet + pièces rares"] },
   ];
   return (

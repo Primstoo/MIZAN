@@ -3,7 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { admin as serviceClient, estAdmin, estMembre } from "@/lib/acces";
 import { jourMaroc } from "@/lib/parcours";
 import { bonusTuteur } from "@/lib/bonus";
-import { offresActives, offreDe, QUOTA_TUTEUR, RANG } from "@/lib/offres";
+import { offreDe, RANG } from "@/lib/offres";
+import { acces, limitesActives, quotaDuPlan } from "@/lib/reglages";
 import { ordreDesModeles } from "@/lib/tuteur-ordre";
 
 // Tuteur côté serveur (décision D8) : clés IA jamais dans le navigateur.
@@ -11,8 +12,6 @@ import { ordreDesModeles } from "@/lib/tuteur-ordre";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // secondes : plusieurs modèles peuvent être essayés à la suite
 
-// Quota quotidien par personne quand les offres ne s'appliquent pas (période gratuite) : le même pour tout le monde.
-const QUOTA_BASE = Math.max(1, Number(process.env.TUTOR_DAILY_QUOTA) || 10);
 // Les modèles gratuits sont souvent retirés (gemini-2.5-flash fermé le 16/10/2026,
 // llama-3.3-70b chez Groq le 16/08/2026). On essaie donc une liste, alias « latest » d'abord.
 const liste = (v: string | undefined, def: string[]) => (v ? v.split(",").map((x) => x.trim()).filter(Boolean) : def);
@@ -123,16 +122,24 @@ export async function POST(req: Request) {
   // Quota : la table n'est modifiable que par la clé service (RLS en lecture seule pour l'élève).
   const admin = serviceClient();
   const day = jourMaroc();
-  // Offres (OFFRES_ACTIVES=1) : quota et options selon Gratuit / Essentiel / Premium. Sinon : règle de la bêta.
-  let QUOTA = QUOTA_BASE + (await bonusTuteur(user.id));
-  const limites = await offresActives();
+  // Quotas réglés dans Suivi admin : quota unique en période gratuite, sinon celui de l'offre (+ bonus contributeur).
+  const reglage = await acces();
+  const limites = limitesActives(reglage);
+  let QUOTA = quotaDuPlan(reglage, null) + (await bonusTuteur(user.id));
   if (limites && !estAdmin(user)) {
     const { plan } = await offreDe(user.id);
     if (body.tier === "complex" && RANG[plan] < 2)
       return err("forbidden", "Le mode Approfondi est inclus dans les offres Essentiel et Premium (voir Moi > Mon offre).", 403);
     if (images.length && RANG[plan] < 3)
       return err("forbidden", "L'envoi de photos au tuteur est inclus dans l'offre Premium (voir Moi > Mon offre).", 403);
-    QUOTA = QUOTA_TUTEUR[plan];
+    QUOTA = quotaDuPlan(reglage, plan);
+  }
+  // Plafond global (toute l'appli, par jour) : protège le quota gratuit des IA les jours de rush.
+  if (reglage.quotas.global > 0 && !estAdmin(user)) {
+    const { data: lignes } = await admin.from("tutor_usage").select("count").eq("day", day);
+    const total = (lignes ?? []).reduce((t, l) => t + Number(l.count || 0), 0);
+    if (total >= reglage.quotas.global)
+      return err("rate_limited", "Le tuteur a atteint sa limite pour aujourd'hui, toute l'appli confondue. Reviens demain : tes questions ne sont pas décomptées.", 429);
   }
   // Réservation atomique d'une question : même avec 50 requêtes simultanées, le quota tient.
   const { data: compte, error: eq } = await admin.rpc("reserver_question", { p_user: user.id, p_day: day, p_quota: estAdmin(user) ? 100000 : QUOTA });

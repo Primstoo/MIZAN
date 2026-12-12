@@ -16,7 +16,7 @@ import BANQUE from "@/lib/banque.json";
 import { notePrevue } from "@/lib/maitrise";
 import { chargerMaitrise } from "@/lib/parcours";
 import { nouveauCodeOffre, offresActives, offreDe, rangEffectif, type Plan } from "@/lib/offres";
-import { lireAcces, type Acces } from "@/lib/reglages";
+import { BORNES, lireAcces, type Acces, type Quotas } from "@/lib/reglages";
 
 type QCM = { n: string; a: number };
 const estSlug = (s: unknown): s is string => typeof s === "string" && MODULES.some((m) => m.slug === s);
@@ -455,10 +455,20 @@ export async function reglerAcces(form: FormData): Promise<void> {
     const fin = new Date(Date.parse(date + "T23:59:59+01:00")).toISOString();
     if (Date.parse(fin) <= Date.now()) redirect("/app/admin?acces=passe#acces");
     // Après la période gratuite, les limites reviennent d'elles-mêmes.
-    apres = { gratuit_jusqu: fin, limites: true };
-  } else if (action === "limites") apres = { gratuit_jusqu: null, limites: true };
-  else if (action === "ouvert") apres = { gratuit_jusqu: null, limites: false };
-  else return;
+    apres = { ...avant, gratuit_jusqu: fin, limites: true };
+  } else if (action === "limites") apres = { ...avant, gratuit_jusqu: null, limites: true };
+  else if (action === "ouvert") apres = { ...avant, gratuit_jusqu: null, limites: false };
+  else if (action === "quotas") {
+    const q: Quotas = { ...avant.quotas };
+    for (const k of Object.keys(BORNES) as (keyof Quotas)[]) {
+      const brut = String(form.get(k) ?? "").trim();
+      if (!brut) continue;
+      const x = Number(brut);
+      if (!Number.isInteger(x) || x < BORNES[k][0] || x > BORNES[k][1]) redirect("/app/admin?acces=quota#acces");
+      q[k] = x;
+    }
+    apres = { ...avant, quotas: q };
+  } else return;
   const { error } = await db.from("reglages").upsert({ cle: "acces", valeur: apres, maj_le: new Date().toISOString(), maj_par: (await (await createClient()).auth.getUser()).data.user?.email ?? null });
   if (error) redirect("/app/admin?acces=table#acces");
   console.log("[acces]", JSON.stringify(avant), "→", JSON.stringify(apres));
