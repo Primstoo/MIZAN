@@ -53,6 +53,64 @@ L'O₂ produit des espèces toxiques (superoxyde, H₂O₂). La **superoxyde dis
 
 Les autotrophes fixent le CO₂ par **carboxylation** du ribulose-1,5-bisphosphate (cycle de Calvin), pas par décarboxylation.
 
+## Niveau examen · trouver le type respiratoire à partir des indices
+
+**1. Le tableau qui répond à la moitié des vrai/faux.**
+
+| Type | Croissance en gélose profonde | SOD | Catalase | Exemple |
+|---|---|---|---|---|
+| aérobie strict | seulement en surface | oui | oui | Pseudomonas, Mycobacterium |
+| anaérobie strict | seulement au fond | non | non | Clostridium |
+| aéro-anaérobie facultatif | dans tout le tube, plus dense en haut | oui | oui (le plus souvent) | E. coli, Staphylococcus |
+| anaérobie aérotolérant | dans tout le tube, uniformément | oui | non | Streptococcus, Lactobacillus |
+| microaérophile | une bande juste sous la surface | oui (peu) | faible | Campylobacter |
+
+> [!astuce] Test de la catalase en TP : une goutte d'eau oxygénée sur la colonie. Des bulles (O₂ libéré) = catalase positive. Staphylococcus est catalase +, Streptococcus est catalase − : c'est ainsi qu'on les distingue en premier.
+
+**2. Respiration anaérobie ou fermentation ?** La question est : y a-t-il une **chaîne respiratoire** ?
+
+| | Respiration aérobie | Respiration anaérobie | Fermentation |
+|---|---|---|---|
+| chaîne respiratoire | oui | oui | **non** |
+| accepteur final | O₂ | minéral autre que O₂ : NO₃⁻, SO₄²⁻, CO₂ | molécule organique (pyruvate ou dérivé) |
+| ATP | beaucoup (phosphorylation oxydative) | moins que l'aérobie | **2 ATP par glucose** (phosphorylation au niveau du substrat) |
+| exemple | Pseudomonas | E. coli sur nitrate, Desulfovibrio sur sulfate | Lactobacillus, levures, E. coli sans accepteur |
+
+> [!piege] « La respiration anaérobie est une fermentation » : faux. Une respiration anaérobie utilise une chaîne respiratoire ; une fermentation n'en a pas. E. coli sait faire les trois selon le milieu.
+
+**3. Les fermentations à nommer.**
+
+| Fermentation | Produits | Organismes |
+|---|---|---|
+| lactique homofermentaire | 2 lactates | Lactobacillus, Streptococcus (yaourt) |
+| alcoolique | 2 éthanols + 2 CO₂ | levures (Saccharomyces) |
+| acides mixtes | lactate, acétate, succinate, formiate, éthanol, CO₂, H₂ | E. coli (test du rouge de méthyle positif) |
+| butanediol | 2,3-butanediol, CO₂ | Enterobacter (test de Voges-Proskauer positif) |
+
+**4. Les chimiolithotrophes.** Ils tirent leur énergie de l'oxydation de minéraux : **Nitrosomonas** (NH₄⁺ → NO₂⁻), **Nitrobacter** (NO₂⁻ → NO₃⁻) : c'est la nitrification. Autotrophes, ils fixent le CO₂ par le cycle de Calvin, par **carboxylation du ribulose-1,5-bisphosphate** (Rubisco).
+
+```exercice Vrai ou faux · métabolisme
+? Vrai ou faux : Les anaérobies stricts possèdent la catalase.
+reponse: faux
+= **Faux.** Ils n'ont ni SOD ni catalase.
+
+? Vrai ou faux : Une fermentation utilise une chaîne respiratoire.
+reponse: faux
+= **Faux.** C'est la respiration anaérobie qui en utilise une.
+
+? Vrai ou faux : Le nitrate peut servir d'accepteur final en respiration anaérobie.
+reponse: vrai
+= **Vrai.** Exemple : E. coli, nitrate réductase.
+
+? Vrai ou faux : Une fermentation produit 2 ATP par glucose.
+reponse: vrai
+= **Vrai.** Par phosphorylation au niveau du substrat, dans la glycolyse.
+
+? Vrai ou faux : Streptococcus est catalase positive.
+reponse: faux
+= **Faux.** Catalase négative ; Staphylococcus est positive.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est le chapitre le plus interrogé de l'examen 2020 : catalase des anaérobies (affirmations 1 et 8), voie des pentoses (2), pyruvate à 3 carbones (3), fixation du CO₂ (15), bilan de la glycolyse (23), respiration anaérobie d'E. coli (32).
@@ -148,6 +206,69 @@ Fixation du CO₂ :: Carboxylation du ribulose-1,5-bisphosphate.
 + faux
 - vrai, l'O₂ produit des radicaux qui les tuent
 = Les aérobies ont la SOD et la catalase contre les dérivés toxiques de l'O₂. Ce sont les anaérobies stricts, sans ces enzymes, que l'oxygène élimine.
+
+? Une bactérie qui pousse seulement au fond d'une gélose profonde est
++ anaérobie stricte
+- aérobie stricte
+- microaérophile
+- aéro-anaérobie facultative
+= L'O₂ lui est toxique.
+
+? Des bulles au contact de l'eau oxygénée révèlent
+- la superoxyde dismutase
++ la catalase
+- la nitrate réductase
+- la β-lactamase
+= H₂O₂ → H₂O + O₂.
+
+? Un anaérobie aérotolérant possède
+- la catalase mais pas la SOD
+- la catalase et la SOD
++ la SOD mais pas la catalase
+- ni SOD ni catalase
+= Exemple : Streptococcus.
+
+? En respiration anaérobie, l'accepteur final peut être
+- l'O₂
+- le pyruvate
+- l'acétaldéhyde
++ le nitrate
+= Un minéral autre que l'O₂.
+
+? La fermentation alcoolique des levures produit
++ éthanol et CO₂
+- lactate seul
+- acétate et H₂
+- butanediol
+= Saccharomyces.
+
+? Le test de Voges-Proskauer positif signale
+- la fermentation lactique
++ la fermentation butanediolique
+- la respiration aérobie
+- la nitrification
+= Enterobacter.
+
+? Nitrosomonas oxyde
+- NO₂⁻ en NO₃⁻
+- le glucose en lactate
++ NH₄⁺ en NO₂⁻
+- H₂S en soufre
+= Première étape de la nitrification.
+
+? Les autotrophes fixent le CO₂ par
+- décarboxylation du pyruvate
+- la glycolyse
+- la β-oxydation
++ carboxylation du ribulose-1,5-bisphosphate
+= Cycle de Calvin.
+
+? Dans une fermentation, l'ATP vient de
++ la phosphorylation au niveau du substrat
+- la chaîne respiratoire
+- la photosynthèse
+- l'ATP synthase membranaire
+= Pas de chaîne respiratoire.
 ```
 
 ## Pour viser 18+

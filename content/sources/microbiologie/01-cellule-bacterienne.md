@@ -48,6 +48,69 @@ Polymère de chaînes de sucres aminés (N-acétylglucosamine et acide N-acétyl
 
 Capsule (protection contre la phagocytose), flagelles (mobilité : toutes les bactéries ne sont **pas** flagellées), pili (adhésion, conjugaison), spores (résistance), plasmides (gènes accessoires).
 
+## Niveau examen · la coloration de Gram expliquée par la paroi
+
+**1. Les quatre étapes et ce qui se passe dans chaque paroi.**
+
+```etapes Coloration de Gram
+1. Violet de gentiane :: toutes les bactéries sont violettes
+2. Lugol (iode) :: il forme avec le violet un complexe insoluble dans le cytoplasme
+3. Alcool (décoloration) :: il déshydrate le peptidoglycane épais des Gram + qui retient le complexe ; il dissout la membrane externe des Gram − et le complexe sort par leur peptidoglycane mince
+4. Fuchsine ou safranine :: recolore en rose les bactéries décolorées, donc les Gram −
+```
+
+> [!astuce] L'alcool est l'étape qui fait le tri. Si on décolore trop longtemps, une Gram + peut apparaître rose : un « faux Gram − ». C'est une question de TP classique.
+
+**2. Le tableau complet des deux parois.**
+
+| | Gram + | Gram − |
+|---|---|---|
+| peptidoglycane | épais (jusqu'à 90 % de la paroi), plusieurs couches | mince (environ 10 %), une ou deux couches |
+| membranes | **une seule** (plasmique) | **deux** (plasmique et externe) |
+| espace périplasmique | réduit | net, entre les deux membranes |
+| acides teichoïques | oui | non |
+| LPS (endotoxine, lipide A toxique) | non | oui, dans la membrane externe |
+| porines | non | oui (canaux de la membrane externe) |
+| sensibilité au lysozyme | forte | faible (la membrane externe protège) |
+| exemples | Staphylococcus, Streptococcus, Bacillus, Listeria | E. coli, Salmonella, Pseudomonas |
+
+> [!piege] « Les Gram + ont deux membranes » : faux. C'est l'erreur la plus fréquente dans les vrai/faux sur la paroi. Autre piège : le LPS est une **endotoxine** (libérée à la lyse de la bactérie), à ne pas confondre avec les exotoxines sécrétées.
+
+**3. Le peptidoglycane en détail.** Chaînes alternées de **N-acétylglucosamine (NAG)** et d'**acide N-acétylmuramique (NAM)**, reliées par des liaisons β(1→4). Sur chaque NAM, un court peptide (tétrapeptide) ; les peptides de chaînes voisines sont reliés par des ponts. Les **β-lactamines** (pénicillines) bloquent la formation de ces ponts ; le **lysozyme** (larmes, salive) coupe la liaison NAM-NAG.
+
+**4. Les structures facultatives et leur rôle à l'examen.**
+
+| Structure | Rôle | Piège |
+|---|---|---|
+| capsule | résiste à la phagocytose, facteur de virulence | n'existe pas chez toutes les bactéries |
+| flagelle | mobilité | toutes les bactéries ne sont pas flagellées |
+| pili communs | adhésion aux cellules | différents du pilus sexuel |
+| pilus sexuel | conjugaison | codé par le facteur F |
+| endospore | survie (chaleur, sécheresse, désinfectants) | Bacillus et Clostridium, des Gram + ; ce n'est pas un mode de reproduction |
+| plasmide | gènes accessoires (résistance, toxines) | non indispensable à la vie de la bactérie |
+
+```exercice Vrai ou faux · cellule bactérienne
+? Vrai ou faux : Les bactéries Gram positif possèdent deux membranes.
+reponse: faux
+= **Faux.** Une seule ; la membrane externe est propre aux Gram −.
+
+? Vrai ou faux : Le LPS est situé dans la membrane externe des Gram négatif.
+reponse: vrai
+= **Vrai.** Son lipide A est l'endotoxine.
+
+? Vrai ou faux : Le lysozyme coupe la liaison entre NAM et NAG du peptidoglycane.
+reponse: vrai
+= **Vrai.** Les Gram + y sont plus sensibles.
+
+? Vrai ou faux : L'endospore est un mode de reproduction des bactéries.
+reponse: faux
+= **Faux.** Une cellule donne une spore : c'est un mode de survie.
+
+? Vrai ou faux : Toutes les bactéries possèdent une capsule.
+reponse: faux
+= **Faux.** C'est une structure facultative.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Examen du 2/9/2020 (1 h 15, vrai/faux) : la paroi revient dans plusieurs affirmations, par exemple « le peptidoglycane ne contient pas d'azote » (faux), « les Gram + ont deux membranes » (faux), « le peptidoglycane rend insensible aux pénicillines » (faux).
@@ -144,6 +207,69 @@ Endotoxine :: LPS des Gram −, immunogène.
 - tout le génome essentiel
 - des protéines de paroi uniquement
 = Résistance aux antibiotiques, facteur F.
+
+? L'étape qui différencie Gram + et Gram − est
++ la décoloration à l'alcool
+- le violet de gentiane
+- le lugol
+- la fuchsine
+= Elle fait le tri selon la paroi.
+
+? Après coloration de Gram, une Gram − apparaît
+- violette
++ rose
+- incolore
+- verte
+= Recolorée par la fuchsine.
+
+? Les acides teichoïques sont présents chez
+- les Gram −
+- les mycoplasmes
++ les Gram +
+- les champignons
+= Dans la paroi épaisse des Gram + ; les mycoplasmes n'ont pas de paroi.
+
+? L'espace périplasmique est bien net chez
+- les Gram +
+- les mycoplasmes
+- les levures
++ les Gram −
+= Entre les deux membranes.
+
+? Le peptidoglycane est formé de
++ NAG et NAM reliés par des peptides
+- glucose et galactose
+- chitine et cellulose
+- lipides et phosphate
+= Sucres aminés et peptides.
+
+? Les porines sont des canaux de
+- la membrane plasmique des Gram +
++ la membrane externe
+- la capsule
+- la spore
+= Gram −.
+
+? Un genre qui forme des endospores est
+- Escherichia
+- Salmonella
++ Bacillus
+- Pseudomonas
+= Avec Clostridium.
+
+? Le lipide A du LPS est
+- une exotoxine sécrétée
+- un antibiotique
+- un acide teichoïque
++ une endotoxine
+= Libéré à la lyse.
+
+? Une Gram + trop décolorée peut apparaître
++ rose
+- violette foncée
+- jaune
+- verte
+= Faux Gram −.
 ```
 
 ## Pour viser 18+

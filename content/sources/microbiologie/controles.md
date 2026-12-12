@@ -11,3 +11,4 @@ date | question | notion | couverte | niveau entraîné | action
 2020 | aff. 5, 6, 19, 24 : pH, milieux, température | nutrition-croissance | oui | comprendre | encadrés et exercices de croissance (chap. 2)
 2020 | aff. 9, 11 : transduction, Hfr | genetique-bacterienne | oui | appliquer | exercices (chap. 4)
 2020 | aff. 28, 30 : ribosomes 70S, spores et désinfection | lutte-antimicrobienne | oui | comprendre | encadrés (chap. 5)
+2026 | examen blanc n°2 : 30 affirmations vrai/faux | tous | oui | appliquer | sujet complet corrigé (chap. 7)

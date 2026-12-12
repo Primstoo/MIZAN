@@ -820,7 +820,7 @@
     "semestre": "S4",
     "etablissement": "FST Béni Mellal",
     "fichier": "microbiologie.html",
-    "resume": "Microbiologie générale de la filière BCG : la cellule bactérienne, nutrition et croissance, métabolisme énergétique, génétique bactérienne, lutte contre les microorganismes, avec l'examen 2020 corrigé.",
+    "resume": "Microbiologie générale de la filière BCG : la cellule bactérienne, nutrition et croissance, métabolisme énergétique, génétique bactérienne, lutte contre les microorganismes, avec l'examen 2020 corrigé, des méthodes niveau examen et un examen blanc vrai/faux corrigé.",
     "cles": [
       "microbiologie_scores",
       "microbiologie_scores_etat",
@@ -828,7 +828,7 @@
     ],
     "cle": "microbiologie_scores",
     "format": "score10",
-    "chapitres": 6,
+    "chapitres": 7,
     "annexes": []
   },
   {

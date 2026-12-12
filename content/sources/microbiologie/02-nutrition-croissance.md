@@ -51,6 +51,71 @@ reponse: 8
 
 **Milieux de culture** : synthétiques (composition exacte connue) ou complexes (bouillon nutritif, extraits) ; ils doivent être stérilisés avant usage (sauf cas particuliers).
 
+## Niveau examen · calculer une croissance sans se tromper
+
+**1. Les trois formules.** En phase exponentielle, la population double à chaque génération :
+
+- N = N₀ × 2 puissance n, avec n le nombre de générations ;
+- n = (log N − log N₀) / log 2 ≈ (log N − log N₀) / 0,301 ;
+- temps de génération G = t / n ; taux de croissance µ = ln 2 / G.
+
+**Exemple 1.** N₀ = 10³ bactéries/mL, G = 20 min, après 4 h : n = 240/20 = 12 générations, N = 10³ × 2¹² = **4,1 × 10⁶ bactéries/mL**.
+
+**Exemple 2.** On passe de 10⁴ à 10⁸ bactéries/mL en 4 h. n = 4 / 0,301 ≈ 13,3 générations, G = 240 / 13,3 ≈ **18 min**.
+
+> [!astuce] Vérification express : 10 générations multiplient par environ 1000 (2¹⁰ = 1024). Un facteur 10⁴ demande donc un peu plus de 13 générations.
+
+**2. Lire la courbe de croissance comme le correcteur.**
+
+| Phase | Ce qui se passe | Piège |
+|---|---|---|
+| latence | adaptation, synthèse d'enzymes ; pas de division | elle disparaît si l'inoculum vient d'une culture en phase exponentielle dans le même milieu |
+| exponentielle | divisions à vitesse constante, G minimal | seule phase où l'on calcule G |
+| stationnaire | divisions = morts (épuisement, déchets toxiques) | la population ne meurt pas : elle ne croît plus |
+| déclin | les morts dépassent les divisions | |
+
+> [!piege] Une **diauxie** (deux phases exponentielles séparées par une latence) apparaît avec deux sucres, par exemple glucose puis lactose chez E. coli : la bactérie consomme d'abord le glucose, puis induit les enzymes du lactose.
+
+**3. Classer selon la température, l'oxygène, le sel.**
+
+| Critère | Groupes |
+|---|---|
+| température | psychrophiles (optimum vers 15 °C ou moins), **psychrotrophes** (mésophiles qui poussent au froid : Listeria), mésophiles (optimum 20 à 45 °C), thermophiles (au-delà de 45 °C) |
+| oxygène | aérobies stricts, anaérobies stricts, aéro-anaérobies facultatifs, microaérophiles, anaérobies aérotolérants |
+| sel | halophiles (ont besoin de sel), halotolérants (le supportent : Staphylococcus aureus) |
+
+> [!retenir] Listeria monocytogenes pousse au réfrigérateur (vers 4 °C) : c'est la preuve que « tous les pathogènes sont mésophiles » est faux, et la raison du danger des fromages au lait cru et des charcuteries.
+
+**4. Les milieux de culture.** Synthétique (composition chimique exacte), complexe (extraits, peptones), **sélectif** (empêche certaines bactéries de pousser : sels biliaires contre les Gram +), **différentiel** (révèle un caractère : fermentation du lactose avec un indicateur de pH). Un même milieu peut être les deux (gélose MacConkey).
+
+```exercice Croissance
+? N₀ = 10² bactéries/mL, temps de génération 30 min. Combien de générations en 5 h ?
+reponse: 10
+= n = 300 / 30 = 10 générations ; N = 10² × 2¹⁰ ≈ 1,0 × 10⁵ bactéries/mL.
+```
+
+```exercice Vrai ou faux · croissance
+? Vrai ou faux : Tous les pathogènes humains sont mésophiles.
+reponse: faux
+= **Faux.** Listeria pousse au froid (psychrotrophe).
+
+? Vrai ou faux : En phase stationnaire, le nombre de divisions égale le nombre de morts.
+reponse: vrai
+= **Vrai.** La population totale reste constante.
+
+? Vrai ou faux : Le temps de génération se mesure en phase exponentielle.
+reponse: vrai
+= **Vrai.** C'est la seule phase où il est constant.
+
+? Vrai ou faux : L'activité de l'eau augmente quand on ajoute du sel.
+reponse: faux
+= **Faux.** Elle diminue : l'eau est moins disponible.
+
+? Vrai ou faux : Un milieu sélectif empêche la croissance de certaines bactéries.
+reponse: vrai
+= **Vrai.** Exemple : sels biliaires contre les Gram +.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Examen 2020 : une affirmation sur le pH intérieur (fausse : il est régulé et reste différent du pH extérieur), la température des pathogènes (« tous mésophiles » : faux, Listeria pousse au froid) et les milieux de culture (stérilisés avant usage).
@@ -142,6 +207,69 @@ Aéro-anaérobie facultatif :: Vit avec ou sans O₂ (E. coli).
 - photohétérotrophes
 - chimiohétérotrophes
 = Oxydation de NH₄⁺.
+
+? N₀ = 10³, G = 20 min. Après 4 h, la population vaut environ
++ 4,1 × 10⁶
+- 1,2 × 10⁴
+- 10⁶
+- 2,4 × 10⁵
+= 12 générations : 2¹² = 4096.
+
+? Une population passe de 10⁴ à 10⁸ en 4 h. Le temps de génération est d'environ
+- 60 min
++ 18 min
+- 4 min
+- 40 min
+= 13,3 générations en 240 min.
+
+? Dix générations multiplient la population par environ
+- 10
+- 100
++ 1000
+- 20
+= 2¹⁰ = 1024.
+
+? La diauxie s'observe avec
+- une seule source de carbone
+- un antibiotique
+- une absence d'oxygène
++ deux sources de carbone successives
+= Glucose puis lactose.
+
+? Listeria monocytogenes est
++ psychrotrophe
+- thermophile
+- halophile stricte
+- anaérobie stricte
+= Elle pousse au réfrigérateur.
+
+? Un milieu qui révèle la fermentation du lactose par un indicateur est
+- synthétique
++ différentiel
+- sélectif
+- stérile
+= Il montre un caractère.
+
+? En phase de latence, les bactéries
+- se divisent au maximum
+- meurent en masse
++ s'adaptent sans se diviser
+- sporulent toutes
+= Synthèse d'enzymes.
+
+? Staphylococcus aureus, qui supporte le sel, est
+- halophile strict
+- psychrophile
+- anaérobie strict
++ halotolérant
+= Il pousse sur milieu salé.
+
+? Le taux de croissance µ se calcule par
++ ln 2 / G
+- G / ln 2
+- N / N₀
+- log N − log N₀
+= Inverse du temps de génération, à ln 2 près.
 ```
 
 ## Pour viser 18+

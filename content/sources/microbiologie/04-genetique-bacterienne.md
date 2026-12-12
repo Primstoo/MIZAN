@@ -51,6 +51,63 @@ Il faut savoir qu'une bactérie a un chromosome circulaire et souvent des plasmi
 
 Un phage, en s'assemblant, emporte par erreur un morceau d'ADN bactérien et l'injecte dans une autre bactérie. Généralisée (n'importe quel gène, phage lytique) ou spécialisée (gènes voisins du site d'intégration d'un prophage). Une bactérie qui porte un prophage est dite **lysogène**.
 
+## Niveau examen · identifier le mode de transfert à partir d'une expérience
+
+**1. Les deux expériences qui tranchent.**
+
+```etapes Quel mode de transfert ?
+On ajoute de la DNase au milieu :: si le transfert est bloqué, c'est une **transformation** (l'ADN libre est détruit) ; la conjugaison et la transduction sont protégées (ADN dans la bactérie ou dans la capside)
+On sépare les deux souches par un filtre (tube en U de Davis) :: si le transfert disparaît, il fallait un contact : **conjugaison**
+Le transfert passe le filtre et résiste à la DNase :: l'agent traverse le filtre et protège l'ADN : **transduction** (un phage)
+```
+
+> [!retenir] DNase = test de la transformation. Filtre = test de la conjugaison. Ce qui passe les deux = transduction. C'est une question de synthèse très rentable.
+
+**2. Conjugaison : les croisements à connaître.**
+
+| Croisement | Résultat |
+|---|---|
+| F⁺ × F⁻ | le receveur devient **F⁺** ; peu de gènes chromosomiques transférés |
+| Hfr × F⁻ | gènes chromosomiques transférés dans un ordre fixe ; le receveur reste le plus souvent **F⁻** (le facteur F passe en dernier, transfert rarement complet) |
+| F′ × F⁻ | le receveur reçoit F et le morceau de chromosome porté par F′ : il devient diploïde partiel |
+
+> [!astuce] La **conjugaison interrompue** (on sépare les bactéries au mixeur à des temps croissants) donne l'ordre des gènes sur le chromosome, en minutes : un gène qui entre à 10 min est plus près de l'origine de transfert qu'un gène qui entre à 25 min.
+
+**3. Cycle lytique et cycle lysogénique.**
+
+| | Cycle lytique | Cycle lysogénique |
+|---|---|---|
+| devenir du génome du phage | répliqué tout de suite | intégré au chromosome : **prophage** |
+| bactérie | lysée, libère des phages | survit, devient **lysogène** |
+| type de phage | virulent ou tempéré | tempéré seulement (ex. λ) |
+| transduction associée | généralisée | spécialisée |
+
+**4. Mutations : elles précèdent la sélection.** L'expérience des répliques (Lederberg) montre que les mutants résistants existent **avant** le contact avec l'antibiotique : l'antibiotique ne crée pas la mutation, il sélectionne les mutants. C'est la base de la compréhension des résistances.
+
+> [!piege] « L'antibiotique provoque l'apparition de bactéries résistantes » est faux au sens strict : il sélectionne des résistances apparues par mutation au hasard ou acquises par transfert (plasmides R).
+
+```exercice Vrai ou faux · génétique bactérienne
+? Vrai ou faux : La DNase bloque la transformation.
+reponse: vrai
+= **Vrai.** Elle détruit l'ADN libre.
+
+? Vrai ou faux : La transduction nécessite un contact entre deux bactéries.
+reponse: faux
+= **Faux.** Le phage sert d'intermédiaire.
+
+? Vrai ou faux : Après un croisement Hfr × F⁻, le receveur devient le plus souvent F⁺.
+reponse: faux
+= **Faux.** Le facteur F passe en dernier : il reste F⁻.
+
+? Vrai ou faux : Une bactérie qui porte un prophage est lysogène.
+reponse: vrai
+= **Vrai.** Le génome du phage est intégré.
+
+? Vrai ou faux : Les mutants résistants apparaissent avant le contact avec l'antibiotique.
+reponse: vrai
+= **Vrai.** Expérience des répliques de Lederberg.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Examen 2020 : la transduction par un bactériophage (affirmation 9) et la souche Hfr (affirmation 11). Les affirmations testent toujours le même couple : quel vecteur, et y a-t-il contact entre les bactéries ?
@@ -142,6 +199,69 @@ Hfr :: Facteur F intégré au chromosome.
 - un pilus
 - un phage
 = Capable d'absorber l'ADN.
+
+? Un transfert bloqué par la DNase est
++ une transformation
+- une conjugaison
+- une transduction
+- une mutation
+= L'ADN libre est détruit.
+
+? Un transfert qui disparaît quand un filtre sépare les souches est
+- une transformation
++ une conjugaison
+- une transduction
+- une lysogénie
+= Il faut un contact.
+
+? Dans un croisement F⁺ × F⁻, le receveur devient
+- Hfr
+- F⁻
++ F⁺
+- lysogène
+= Il reçoit le plasmide F.
+
+? La conjugaison interrompue permet
+- de détruire les phages
+- de mesurer le temps de génération
+- de colorer les bactéries
++ d'ordonner les gènes sur le chromosome
+= Temps d'entrée en minutes.
+
+? Un prophage est
++ le génome d'un phage intégré au chromosome
+- un phage libre dans le milieu
+- un plasmide de résistance
+- un pilus sexuel
+= Cycle lysogénique.
+
+? La transduction spécialisée est associée
+- au cycle lytique
++ au cycle lysogénique
+- à la transformation
+- à la sporulation
+= Gènes voisins du site d'intégration.
+
+? L'expérience des répliques montre que les mutations
+- sont provoquées par l'antibiotique
+- n'existent pas chez les bactéries
++ précèdent la sélection
+- sont toujours avantageuses
+= Lederberg.
+
+? Une souche F′ porte
+- aucun facteur F, comme une F⁻
+- un prophage intégré au chromosome
+- un simple pilus commun d'adhésion
++ un facteur F avec un morceau de chromosome
+= Elle crée des diploïdes partiels.
+
+? Les plasmides R portent
++ des gènes de résistance aux antibiotiques
+- les gènes du ribosome
+- les gènes du peptidoglycane
+- le génome d'un phage
+= Transmissibles par conjugaison.
 ```
 
 ## Pour viser 18+

@@ -3201,6 +3201,18 @@
    ],
    "a": 1,
    "e": "La stérilisation détruit tout, spores comprises ; la désinfection élimine les germes pathogènes, mais les spores lui résistent."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Le nombre de membranes d'une Gram + est",
+   "o": [
+    "une",
+    "deux",
+    "trois",
+    "zéro"
+   ],
+   "a": 0,
+   "e": "Pas de membrane externe."
   }
  ],
  "biochimie": [
