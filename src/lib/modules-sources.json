@@ -766,7 +766,7 @@
     "semestre": "S4",
     "etablissement": "FSABM",
     "fichier": "bdd-sql.html",
-    "resume": "Merise (MCD, MLD, normalisation), algèbre relationnelle et SQL sous MySQL : LDD, LMD, SELECT, jointures, sous-requêtes, index, vues et utilisateurs. Séances 1 à 11 + TD/TP corrigés + examen blanc.",
+    "resume": "Merise (MCD, MLD, normalisation), algèbre relationnelle et SQL sous MySQL : LDD, LMD, SELECT, jointures, sous-requêtes, index, vues et utilisateurs. Séances 1 à 11 + TD/TP corrigés + deux examens blancs.",
     "cles": [
       "bdd-sql_scores",
       "bdd-sql_scores_etat",
@@ -774,7 +774,7 @@
     ],
     "cle": "bdd-sql_scores",
     "format": "score10",
-    "chapitres": 11,
+    "chapitres": 12,
     "annexes": []
   },
   {

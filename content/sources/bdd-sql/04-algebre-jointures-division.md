@@ -185,6 +185,88 @@ C'est γ ID_Formation ; COMPTE(Matricule) → Nombre_Etudiants, MOYENNE(Age) →
 
 Le **tri τ** (tau) est une extension, pas un opérateur de l'algèbre classique (les relations sont des ensembles non ordonnés). Exemple : τ Age DESC (ETU), équivalent de `ORDER BY Age DESC`.
 
+## Niveau examen · jointure externe, anti-jointure et division
+
+On reprend les tables client et commande du chapitre précédent (4 clients, 6 commandes dont une sans client).
+
+```sql
+CREATE TABLE client (id INTEGER PRIMARY KEY, nom TEXT, ville TEXT);
+CREATE TABLE commande (id INTEGER PRIMARY KEY, id_client INT, produit TEXT, montant INT);
+INSERT INTO client VALUES (1,'Amal','Rabat'), (2,'Badr','Fès'), (3,'Chama',NULL), (4,'Driss','Rabat');
+INSERT INTO commande VALUES (1,1,'clavier',200), (2,1,'souris',50), (3,2,'clavier',180),
+  (4,2,'écran',900), (5,2,'souris',60), (6,NULL,'écran',850);
+SELECT c.nom, o.produit FROM client c JOIN commande o ON o.id_client = c.id;
+```
+
+```sortie
+nom | produit
+Amal | clavier
+Amal | souris
+Badr | clavier
+Badr | écran
+Badr | souris
+```
+
+La jointure interne donne **5 lignes** : Chama et Driss (sans commande) disparaissent, et la commande 6 (sans client) aussi.
+
+```sql
+SELECT c.nom, COUNT(o.id) AS nb, SUM(o.montant) AS total
+FROM client c LEFT JOIN commande o ON o.id_client = c.id
+GROUP BY c.id, c.nom ORDER BY c.id;
+```
+
+```sortie
+nom | nb | total
+Amal | 2 | 250
+Badr | 3 | 1140
+Chama | 0 | NULL
+Driss | 0 | NULL
+```
+
+Avec LEFT JOIN, **tous** les clients restent ; ceux sans commande ont des colonnes de commande à NULL. D'où `COUNT(o.id) = 0` mais `SUM = NULL`.
+
+> [!piege] Écrire `COUNT(*)` dans cette requête donne **1** pour Chama et Driss : la ligne complétée par des NULL est comptée. Pour compter les commandes, il faut `COUNT(o.id)`.
+
+**Anti-jointure : les clients sans commande.** Trois écritures correctes en SQL, une seule idée en algèbre : π id (client) - π id_client (commande).
+
+```sql
+SELECT c.nom FROM client c LEFT JOIN commande o ON o.id_client = c.id WHERE o.id IS NULL;
+SELECT nom FROM client c WHERE NOT EXISTS (SELECT 1 FROM commande o WHERE o.id_client = c.id);
+```
+
+```sortie
+nom
+Chama
+Driss
+nom
+Chama
+Driss
+```
+
+**Division : les clients qui ont commandé tous les produits.** π id_client, produit (commande) ÷ π produit (commande). En SQL, la forme la plus sûre à l'examen compte les produits distincts :
+
+```sql
+SELECT c.nom FROM client c JOIN commande o ON o.id_client = c.id
+GROUP BY c.id, c.nom
+HAVING COUNT(DISTINCT o.produit) = (SELECT COUNT(DISTINCT produit) FROM commande);
+```
+
+```sortie
+nom
+Badr
+```
+
+Badr a commandé clavier, écran et souris : il est le seul. Amal n'a pas d'écran.
+
+```etapes Reconnaître une division dans un énoncé
+Le mot-clé :: « **tous** les », « **chacun** des », « **l'ensemble** des ».
+Le dividende :: une relation à deux colonnes (qui, quoi) : ici (id_client, produit).
+Le diviseur :: la liste complète des « quoi » : ici tous les produits.
+Le résultat :: les « qui » associés à **chaque** « quoi ».
+```
+
+> [!astuce] Contrôle de la division : le résultat multiplié par le diviseur (R ÷ S) × S doit être **inclus** dans le dividende. Ici {Badr} × {clavier, écran, souris} : les trois couples existent bien.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] À l'examen 2025 : la définition de la jointure naturelle et le rôle des jointures externes. Les jointures SQL (chapitre 8) ont donné 2 questions de plus.
@@ -290,6 +372,69 @@ Division en SQL :: Double NOT EXISTS (il n'existe pas d'élément de S non assoc
 + est une extension : une relation n'a pas d'ordre
 - n'a pas d'équivalent en SQL
 = C'est le « bonus » de la séance 5.
+
+? Jointure interne client ⋈ commande sur les données du chapitre : combien de lignes ?
++ 5
+- 6
+- 4
+- 24
+= La commande 6 n'a pas de client et Chama, Driss n'ont pas de commande : il reste 5 couples.
+
+? Avec LEFT JOIN, COUNT(o.id) pour un client sans commande vaut :
+- 1
++ 0
+- NULL
+- erreur
+= COUNT(colonne) ignore les NULL. COUNT(*) aurait donné 1.
+
+? Avec LEFT JOIN, SUM(o.montant) pour un client sans commande vaut :
+- 0
+- 1
++ NULL
+- erreur
+= SUM sur aucune valeur non nulle renvoie NULL (utilise COALESCE pour obtenir 0).
+
+? Quels clients sortent de LEFT JOIN … WHERE o.id IS NULL ?
+- Amal et Badr
+- Aucun
+- Les quatre clients
++ Chama et Driss
+= C'est l'anti-jointure : les clients sans commande.
+
+? Quel mot d'un énoncé signale une division ?
++ « tous les »
+- « au moins un »
+- « aucun »
+- « le plus grand »
+= « au moins un » est une jointure (ou EXISTS) ; « aucun » une différence.
+
+? Qui a commandé tous les produits ?
+- Amal et Badr
++ Badr seulement
+- Amal seulement
+- Personne
+= Badr : clavier, écran et souris. Amal n'a pas d'écran.
+
+? L'anti-jointure « clients sans commande » s'écrit en algèbre :
+- π id (client) ∩ π id_client (commande)
+- client × commande
++ π id (client) - π id_client (commande)
+- client ÷ commande
+= La différence garde les identifiants absents des commandes.
+
+? Pourquoi COUNT(DISTINCT o.produit) et pas COUNT(o.produit) dans la division SQL ?
+- COUNT ne marche pas sans DISTINCT
+- Pour ignorer les NULL
+- Pour trier le résultat
++ Un produit peut être commandé 2 fois
+= Sans DISTINCT, deux souris compteraient pour deux produits.
+
+? La jointure externe complète (FULL OUTER JOIN) garde :
++ toutes les lignes des deux côtés
+- les lignes de gauche et leurs correspondances
+- les lignes communes aux deux tables
+- les lignes de droite et leurs correspondances
+= MySQL ne la connaît pas : on l'écrit LEFT JOIN UNION RIGHT JOIN.
 ```
 
 ## Pour viser 18+

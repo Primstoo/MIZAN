@@ -160,6 +160,82 @@ SQL | 14.67
 
 Sous-requête dans le FROM : elle forme une table temporaire, qui **doit avoir un alias** en MySQL.
 
+## Niveau examen · le piège NOT IN, et choisir entre jointure et sous-requête
+
+On reprend client et commande (une commande a un id_client NULL).
+
+```sql
+CREATE TABLE client (id INTEGER PRIMARY KEY, nom TEXT, ville TEXT);
+CREATE TABLE commande (id INTEGER PRIMARY KEY, id_client INT, produit TEXT, montant INT);
+INSERT INTO client VALUES (1,'Amal','Rabat'), (2,'Badr','Fès'), (3,'Chama',NULL), (4,'Driss','Rabat');
+INSERT INTO commande VALUES (1,1,'clavier',200), (2,1,'souris',50), (3,2,'clavier',180),
+  (4,2,'écran',900), (5,2,'souris',60), (6,NULL,'écran',850);
+SELECT COUNT(*) AS sans_commande_not_in FROM client WHERE id NOT IN (SELECT id_client FROM commande);
+SELECT COUNT(*) AS sans_commande_not_exists FROM client c
+  WHERE NOT EXISTS (SELECT 1 FROM commande o WHERE o.id_client = c.id);
+```
+
+```sortie
+sans_commande_not_in
+0
+sans_commande_not_exists
+2
+```
+
+**0 contre 2.** `id NOT IN (1, 1, 2, 2, 2, NULL)` revient à `id <> 1 AND id <> 2 AND id <> NULL`, et la dernière comparaison est **inconnue** : aucune ligne ne passe. NOT EXISTS ne compare pas avec NULL, il donne la bonne réponse (Chama et Driss).
+
+> [!retenir] Avec NOT IN, ajoute toujours `WHERE colonne IS NOT NULL` dans la sous-requête, ou écris NOT EXISTS. C'est le bug SQL le plus célèbre, et une question de QCM idéale.
+
+**Sous-requête scalaire et corrélée.**
+
+```sql
+SELECT produit, montant FROM commande
+WHERE montant > (SELECT AVG(montant) FROM commande) ORDER BY montant;
+SELECT nom, (SELECT COUNT(*) FROM commande o WHERE o.id_client = c.id) AS nb FROM client c ORDER BY id;
+```
+
+```sortie
+produit | montant
+écran | 850
+écran | 900
+nom | nb
+Amal | 2
+Badr | 3
+Chama | 0
+Driss | 0
+```
+
+- La moyenne des montants vaut 2240 / 6, soit environ 373.3 : seuls les deux écrans passent.
+- La seconde sous-requête est **corrélée** : elle est réévaluée pour chaque client (elle utilise c.id).
+
+| Besoin | Écriture conseillée | Attention |
+|---|---|---|
+| « au moins un » | JOIN ou EXISTS | JOIN peut dupliquer les lignes : ajouter DISTINCT |
+| « aucun » | NOT EXISTS ou LEFT JOIN … IS NULL | **pas** NOT IN si NULL possible |
+| comparer à une valeur calculée | sous-requête scalaire | elle doit renvoyer **une seule** ligne |
+| « tous » | double NOT EXISTS ou COUNT DISTINCT | voir la division (chapitre 4) |
+
+> [!piege] `WHERE id = (SELECT id_client FROM commande)` : la sous-requête renvoie plusieurs lignes, et MySQL s'arrête avec l'erreur « Subquery returns more than 1 row ». Il faut IN, ou `= ANY (…)`.
+
+**UNION ou UNION ALL.**
+
+```sql
+SELECT ville FROM client WHERE ville IS NOT NULL UNION SELECT 'Fès';
+SELECT COUNT(*) AS n FROM (SELECT ville FROM client WHERE ville IS NOT NULL UNION ALL SELECT 'Fès');
+```
+
+```sortie
+ville
+Fès
+Rabat
+n
+4
+```
+
+UNION supprime les doublons (2 villes), UNION ALL les garde (4 lignes). UNION ALL est plus rapide quand on sait qu'il n'y a pas de doublon.
+
+> [!astuce] `> ALL (sous-requête)` veut dire « plus grand que le maximum », `> ANY (sous-requête)` « plus grand que le minimum ». Retenir cette traduction règle toutes les questions sur ANY et ALL.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Deux questions sur les jointures SQL en 2025 (types de jointure, FULL OUTER JOIN absent de MySQL). Dans le TD4 et le TP3, on demande aussi des sous-requêtes : « au-dessus de la moyenne », « qui n'a aucune note », « qui a la meilleure note ».
@@ -263,6 +339,69 @@ Sous-requête corrélée :: Elle utilise une colonne de la requête externe et e
 + doit recevoir un alias
 - ne peut pas contenir de WHERE
 = Every derived table must have its own alias.
+
+? id NOT IN (SELECT id_client FROM commande) quand la sous-requête contient un NULL :
++ ne renvoie aucune ligne
+- ignore le NULL
+- renvoie toutes les lignes
+- provoque une erreur
+= id <> NULL est inconnu, donc la condition entière n'est jamais vraie.
+
+? Pour « les clients sans commande » quand id_client peut être NULL, on préfère :
+- NOT IN
++ NOT EXISTS
+- = ALL
+- IN
+= NOT EXISTS ne compare jamais avec NULL.
+
+? WHERE id = (SELECT id_client FROM commande) en MySQL, avec plusieurs lignes :
+- prend la première ligne
+- fait un IN automatiquement
++ une erreur d'exécution
+- renvoie 0 ligne
+= Une comparaison = exige une sous-requête scalaire.
+
+? Une sous-requête corrélée :
+- s'exécute une seule fois
+- est toujours dans le FROM
+- ne peut pas contenir de WHERE
++ utilise une colonne de la requête principale
+= Elle est réévaluée pour chaque ligne extérieure.
+
+? montant > ALL (SELECT montant FROM commande WHERE produit = 'souris') signifie :
++ plus grand que 60, le maximum des souris
+- plus grand que 50, le minimum
+- égal à une souris
+- plus grand que la moyenne
+= ALL : plus grand que toutes les valeurs, donc que le maximum.
+
+? montant > ANY (…) signifie :
+- plus grand que toutes les valeurs
++ plus grand que le minimum
+- égal au minimum
+- plus grand que la moyenne
+= ANY (ou SOME) : au moins une comparaison vraie.
+
+? UNION, comparé à UNION ALL :
+- garde les doublons
+- trie toujours par la première colonne
++ supprime les doublons
+- exige des tables de même nom
+= UNION ALL garde tout et évite le coût de la déduplication.
+
+? Une jointure pour « les clients qui ont au moins une commande » peut renvoyer :
+- une erreur
+- seulement les clients sans commande
+- les clients triés
++ un client plusieurs fois
+= Un client par commande ; DISTINCT ou EXISTS règle le problème.
+
+? Combien de commandes dépassent la moyenne des montants (environ 373) ?
++ 2
+- 3
+- 1
+- 4
+= Les deux écrans, 850 et 900.
 ```
 
 ## Pour viser 18+

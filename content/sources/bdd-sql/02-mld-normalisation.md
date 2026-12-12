@@ -109,6 +109,34 @@ SUIVRE
 
 > [!retenir] 2NF = « toute la clé », 3NF = « rien que la clé », BCNF = « seules les (super-)clés déterminent ».
 
+## Niveau examen · normaliser une table pas à pas
+
+**Énoncé type.** R(num_etu, code_mod, nom_etu, titre_mod, prof, bureau_prof, note), avec les DF :
+- num_etu → nom_etu
+- code_mod → titre_mod, prof
+- prof → bureau_prof
+- (num_etu, code_mod) → note
+
+```etapes Copie modèle
+Clé :: (num_etu, code_mod) détermine tous les attributs (directement ou par transitivité) et aucune de ses parties ne suffit : c'est la clé.
+1NF :: Tous les attributs sont atomiques : R est en 1NF.
+2NF ? :: num_etu → nom_etu et code_mod → titre_mod, prof dépendent d'une **partie** de la clé : R n'est **pas** en 2NF.
+Décomposer en 2NF :: ETUDIANT(**num_etu**, nom_etu) ; MODULE(**code_mod**, titre_mod, prof, bureau_prof) ; NOTE(**num_etu#**, **code_mod#**, note).
+3NF ? :: Dans MODULE, code_mod → prof → bureau_prof : dépendance **transitive** entre non-clés. MODULE n'est pas en 3NF.
+Décomposer en 3NF :: MODULE(**code_mod**, titre_mod, prof#) et PROF(**prof**, bureau_prof).
+```
+
+Résultat final, 4 tables : ETUDIANT, MODULE, PROF, NOTE. Chaque DF de départ est conservée dans une table, et on retrouve R par jointure : la décomposition est **sans perte**.
+
+> [!retenir] Ce que coûte chaque anomalie, en une phrase (question de cours fréquente) :
+> - **insertion** : impossible d'enregistrer un module sans étudiant inscrit (la clé serait incomplète) ;
+> - **mise à jour** : changer le bureau d'un prof oblige à modifier toutes ses lignes, au risque d'incohérence ;
+> - **suppression** : supprimer le dernier inscrit d'un module efface le titre du module.
+
+> [!piege] Décomposer « au hasard » en mettant prof → bureau_prof dans ETUDIANT ou dans NOTE. Chaque nouvelle table se construit **autour d'un déterminant** : sa gauche devient la clé, sa droite les attributs.
+
+**BCNF, la question pour 18+.** Une table est en BCNF si **tout déterminant est une clé candidate**. Exemple : COURS(salle, heure, prof) avec (salle, heure) → prof et prof → salle (chaque prof a sa salle). La clé (salle, heure) donne la 3NF (salle est un attribut de clé, la 3NF le tolère), mais prof n'est pas une clé : pas en BCNF.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] À l'examen 2025, une question portait sur la définition de la 2NF, et la conversion MCD → MLD revient dans les TD. Les deux points à maîtriser : les **quatre règles de passage** et la **différence 2NF / 3NF**.
@@ -215,6 +243,62 @@ ON DELETE CASCADE :: Supprimer la ligne parente supprime les lignes enfants qui 
 - une clé étrangère composée de plusieurs attributs
 - la plus petite clé qui identifie une ligne
 = La clé candidate est minimale ; la super-clé peut contenir du superflu.
+
+? R(num_etu, code_mod, nom_etu, note) avec num_etu → nom_etu. R n'est pas en 2NF car :
++ nom_etu dépend d'une partie de la clé
+- note dépend de toute la clé
+- R contient une liste de valeurs
+- nom_etu dépend d'un non-clé
+= Dépendance partielle : c'est la définition de la violation de 2NF.
+
+? Dans MODULE(code_mod, titre_mod, prof, bureau_prof), la DF prof → bureau_prof viole :
+- la 1NF
++ la 3NF
+- la 2NF
+- la BCNF seulement
+= Dépendance transitive code_mod → prof → bureau_prof entre attributs non-clés.
+
+? Une table dont la clé primaire a un seul attribut et qui est en 1NF est :
+- automatiquement en 3NF
+- jamais en 2NF
++ automatiquement en 2NF
+- automatiquement en BCNF
+= Pas de partie stricte de la clé, donc pas de dépendance partielle possible. La 3NF reste à vérifier.
+
+? Anomalie de suppression typique d'une table non normalisée :
+- ne pas pouvoir supprimer une ligne
+- supprimer deux lignes au lieu d'une
+- violer une clé étrangère
++ perdre un module en supprimant son dernier inscrit
+= L'information sur le module n'existe que dans les lignes d'inscription.
+
+? Comment construire la table issue d'une DF X → Y lors d'une décomposition ?
++ X devient la clé, Y les autres attributs
+- Y devient la clé, X les attributs
+- X et Y forment une clé composée
+- On ajoute Y comme clé étrangère
+= Chaque déterminant donne une table dont il est la clé.
+
+? Une décomposition est sans perte si :
+- elle a autant de tables que de DF
++ on retrouve la table d'origine par jointure
+- chaque table a une seule colonne
+- elle ne crée pas de clé étrangère
+= Joindre les tables doit redonner exactement les lignes de départ, ni plus ni moins.
+
+? BCNF exige que :
+- la clé soit composée
+- il n'y ait qu'une seule DF
++ tout déterminant soit une clé candidate
+- chaque colonne soit une clé
+= C'est plus strict que la 3NF, qui tolère qu'un attribut de clé dépende d'un non-clé.
+
+? 1NF interdit :
+- une clé composée
+- une clé étrangère
+- une colonne NULL
++ plusieurs valeurs par case
+= Exemple : téléphones = « 0611…, 0622… » dans une seule colonne.
 ```
 
 ## Pour viser 18+

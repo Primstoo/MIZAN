@@ -150,6 +150,48 @@ TRUNCATE TABLE Etudiant;   -- vide la table
 
 > [!retenir] En MySQL, une contrainte UNIQUE est un **index** : on la supprime avec `ALTER TABLE t DROP INDEX nom_contrainte;` (question de l'examen 2025).
 
+## Niveau examen · les détails MySQL qui font 10 questions sur 30
+
+L'examen 2025 posait environ un tiers de ses questions sur MySQL et le LDD. Ce sont des **détails à connaître par cœur** : voici ceux qui tombent, vérifiés dans la documentation officielle de MySQL 8.
+
+| Sujet | À savoir |
+|---|---|
+| Serveur | port par défaut **3306** ; moteur par défaut **InnoDB** (transactions et clés étrangères ; MyISAM n'a ni l'un ni l'autre) |
+| Entiers | TINYINT 1 octet (-128 à 127, ou 0 à 255 en UNSIGNED) ; SMALLINT 2 ; MEDIUMINT 3 ; INT 4 ; BIGINT 8 |
+| Texte | CHAR(n) longueur **fixe** (complétée par des espaces) ; VARCHAR(n) longueur **variable** ; TEXT pour les longs textes |
+| Choix | ENUM('a','b') : **une seule** valeur de la liste ; SET('a','b') : **zéro, une ou plusieurs** valeurs |
+| Dates | DATE (AAAA-MM-JJ) ; DATETIME de l'an 1000 à 9999 ; TIMESTAMP de **1970 à 2038**, converti en UTC au stockage |
+| Décimaux | DECIMAL(p, s) exact ; FLOAT et DOUBLE approchés |
+
+**Les trois façons de vider une table.**
+
+| Commande | Famille | Ce qu'elle fait | WHERE ? | Compteur AUTO_INCREMENT |
+|---|---|---|---|---|
+| DELETE FROM t | LMD | supprime des lignes | oui | conservé |
+| TRUNCATE TABLE t | LDD | vide toute la table (recrée) | non | **remis à 1** |
+| DROP TABLE t | LDD | supprime la table et sa structure | non | la table n'existe plus |
+
+**Les actions référentielles d'une clé étrangère.**
+
+```sql nontest
+CREATE TABLE commande (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_client INT,
+  CONSTRAINT fk_cmd_client FOREIGN KEY (id_client) REFERENCES client(id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
+```
+
+| Clause | Quand on supprime le client |
+|---|---|
+| RESTRICT ou NO ACTION (défaut) | suppression **refusée** s'il a des commandes |
+| CASCADE | ses commandes sont **supprimées** aussi |
+| SET NULL | ses commandes gardent id_client = NULL (la colonne doit accepter NULL) |
+
+> [!piege] Pour supprimer une clé étrangère : `ALTER TABLE commande DROP FOREIGN KEY fk_cmd_client` (avec le **nom de la contrainte**, d'où l'intérêt de la nommer). Pour un UNIQUE : `DROP INDEX`. Pour une clé primaire : `DROP PRIMARY KEY`. Trois syntaxes différentes, trois questions de QCM possibles.
+
+> [!astuce] Moyen mnémotechnique : **T**RUNCATE **T**out et remet le compteur à zéro ; **D**ELETE **D**étaille (avec WHERE). DROP, c'est la **disparition** de la table.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est **le plus gros bloc de l'examen 2025 : environ 10 questions sur 30** sur MySQL et le LDD. Beaucoup sont des détails faciles si tu les as lus une fois : port 3306, moteur InnoDB, CHAR contre VARCHAR, ENUM et SET, ALTER TABLE … MODIFY, suppression d'une contrainte UNIQUE avec DROP INDEX.
@@ -271,6 +313,69 @@ GRANT et REVOKE appartiennent à :: DCL / LCD (contrôle des données).
 + 99.99
 - 4.2
 = 4 chiffres en tout, dont 2 après la virgule.
+
+? Port par défaut du serveur MySQL :
++ 3306
+- 5432
+- 1521
+- 8080
+= 5432 est PostgreSQL, 1521 Oracle.
+
+? Moteur MySQL par défaut, qui gère transactions et clés étrangères :
+- MyISAM
++ InnoDB
+- MEMORY
+- CSV
+= MyISAM ne gère ni transactions ni clés étrangères.
+
+? Une colonne qui accepte zéro, une ou plusieurs valeurs d'une liste fixée :
+- ENUM
+- VARCHAR
++ SET
+- BOOLEAN
+= ENUM n'accepte qu'une seule valeur de la liste.
+
+? Plage d'un TINYINT signé :
+- 0 à 255
+- -32768 à 32767
+- -127 à 127
++ -128 à 127
+= 1 octet en complément à 2 ; 0 à 255 en UNSIGNED.
+
+? Plage de dates d'un TIMESTAMP MySQL :
++ 1970 à 2038
+- 1000 à 9999
+- 0 à 9999
+- 1900 à 2100
+= 1000 à 9999 est la plage de DATETIME.
+
+? Quelle commande remet le compteur AUTO_INCREMENT à sa valeur de départ ?
+- DELETE FROM t
++ TRUNCATE TABLE t
+- DELETE FROM t WHERE 1
+- UPDATE t SET id = 1
+= DELETE conserve le compteur ; TRUNCATE recrée la table.
+
+? TRUNCATE appartient à quelle famille de commandes ?
+- LMD
+- LCD
++ LDD
+- LID
+= Il agit sur la structure (recrée la table) ; c'est pourquoi il n'accepte pas de WHERE.
+
+? Avec ON DELETE SET NULL, supprimer un client :
+- supprime ses commandes
+- est refusé s'il a des commandes
+- supprime toute la table commande
++ met id_client à NULL dans ses commandes
+= La colonne id_client doit accepter NULL.
+
+? Supprimer la clé étrangère fk_cmd_client :
++ ALTER TABLE commande DROP FOREIGN KEY fk_cmd_client
+- ALTER TABLE commande DROP INDEX fk_cmd_client
+- DROP CONSTRAINT fk_cmd_client
+- ALTER TABLE commande DELETE FOREIGN KEY
+= DROP INDEX sert au UNIQUE ; DROP CONSTRAINT seul n'existe pas sans ALTER TABLE.
 ```
 
 ## Pour viser 18+

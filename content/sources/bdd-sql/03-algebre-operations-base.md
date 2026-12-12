@@ -84,8 +84,8 @@ C'est π nom (σ code_formation='Python' (ÉTUDIANT)) : on lit de **l'intérieur
 ## Idée 4 · Renommage ρ
 
 - Relation : ρ APPRENANT (ÉTUDIANT).
-- Attributs : ρ APPRENANT(id_apprenant, nom, prénom, id_formation) (ÉTUDIANT).
-- Pour renommer **un seul** attribut, on recopie **toute** la liste : ρ ÉTUDIANT(num_etu, nom_etudiant, prénom, code_formation) (ÉTUDIANT).
+- Attributs : ρ APPRENANT (id_apprenant, nom, prénom, id_formation) (ÉTUDIANT).
+- Pour renommer **un seul** attribut, on recopie **toute** la liste : ρ ÉTUDIANT (num_etu, nom_etudiant, prénom, code_formation) (ÉTUDIANT).
 
 En SQL, c'est l'alias `AS` (chapitre 7).
 
@@ -156,6 +156,63 @@ Appliquer l'opérateur le plus intérieur :: σ garde 101 Ali et 103 Saad.
 Appliquer l'opérateur suivant :: π nom garde la colonne nom : Ali, Saad.
 Éliminer les doublons :: Aucun ici. Résultat : 2 tuples.
 ```
+
+## Niveau examen · de la phrase à l'opérateur, et la différence ensemble / table SQL
+
+La question type de 2025 : « quel opérateur correspond à cette requête ? ». Il faut reconnaître σ, π, ρ, ∪, ∩, −, × en 5 secondes, et connaître la différence entre l'algèbre (des **ensembles**) et SQL (des **multi-ensembles**).
+
+On travaille sur deux tables :
+
+```sql
+CREATE TABLE client (id INTEGER PRIMARY KEY, nom TEXT, ville TEXT);
+CREATE TABLE commande (id INTEGER PRIMARY KEY, id_client INT, produit TEXT, montant INT);
+INSERT INTO client VALUES (1,'Amal','Rabat'), (2,'Badr','Fès'), (3,'Chama',NULL), (4,'Driss','Rabat');
+INSERT INTO commande VALUES (1,1,'clavier',200), (2,1,'souris',50), (3,2,'clavier',180),
+  (4,2,'écran',900), (5,2,'souris',60), (6,NULL,'écran',850);
+SELECT ville FROM client;
+SELECT DISTINCT ville FROM client;
+```
+
+```sortie
+ville
+Rabat
+Fès
+NULL
+Rabat
+ville
+Rabat
+Fès
+NULL
+```
+
+π ville (client) donne **{Rabat, Fès, NULL}** (3 lignes) : en algèbre, une relation est un ensemble, les doublons disparaissent. En SQL, `SELECT ville` garde les doublons ; il faut `DISTINCT` pour retrouver la projection de l'algèbre.
+
+| Phrase | Algèbre | SQL |
+|---|---|---|
+| les clients de Rabat | σ ville = 'Rabat' (client) | `SELECT * FROM client WHERE ville = 'Rabat'` |
+| les noms des clients | π nom (client) | `SELECT DISTINCT nom FROM client` |
+| les commandes de plus de 100 dirhams, seulement le produit | π produit (σ montant > 100 (commande)) | `SELECT DISTINCT produit FROM commande WHERE montant > 100` |
+| renommer nom en client_nom | ρ nom → client_nom (client) | `SELECT nom AS client_nom FROM client` |
+| toutes les paires client-commande | client × commande | `SELECT * FROM client, commande` |
+
+```sql
+SELECT COUNT(*) AS nb_paires FROM client, commande;
+SELECT DISTINCT produit FROM commande WHERE montant > 100;
+```
+
+```sortie
+nb_paires
+24
+produit
+clavier
+écran
+```
+
+> [!retenir] Cardinalités à connaître pour les QCM : |R × S| = |R| × |S| (ici 4 × 6 = 24) ; |σ(R)| ≤ |R| ; |π(R)| ≤ |R| ; |R ∪ S| ≤ |R| + |S| ; |R - S| ≤ |R|.
+
+> [!piege] ∪, ∩ et − exigent deux relations **union-compatibles** : même nombre d'attributs et mêmes domaines, dans le même ordre. π nom (client) ∪ π produit (commande) est syntaxiquement possible (deux textes) mais n'a aucun sens : le QCM peut demander lequel est « valide ».
+
+> [!astuce] Ordre d'écriture : l'algèbre se lit **de l'intérieur vers l'extérieur**. Dans π produit (σ montant > 100 (commande)), on filtre d'abord, puis on projette. Si tu projettes d'abord sur produit, tu perds montant et la sélection devient impossible.
 
 ## Ce qui tombe à l'examen
 
@@ -262,6 +319,69 @@ Schéma vs extension :: Schéma = structure (nom + attributs) ; extension = lign
 + leur résultat est une relation qu'on peut réutiliser
 - ils ne renvoient jamais de lignes en double
 = C'est ce qui permet les expressions imbriquées.
+
+? Combien de lignes donne π ville (client) sur les données du chapitre ?
++ 3
+- 4
+- 2
+- 1
+= Rabat, Fès et NULL : les doublons disparaissent en algèbre.
+
+? Combien de lignes renvoie SELECT ville FROM client (sans DISTINCT) ?
+- 3
++ 4
+- 2
+- 5
+= SQL garde les doublons : Rabat apparaît deux fois.
+
+? |client × commande| vaut :
+- 10
+- 6
++ 24
+- 4
+= 4 clients fois 6 commandes.
+
+? La projection de l'algèbre correspond en SQL à :
+- SELECT colonnes, toujours
+- WHERE colonne
+- GROUP BY sans agrégat, toujours
++ SELECT DISTINCT colonnes
+= L'algèbre manipule des ensembles ; sans DISTINCT, SQL garde les doublons.
+
+? Quel opérateur correspond à une clause WHERE ?
++ σ (sélection)
+- π (projection)
+- ρ (renommage)
+- × (produit)
+= σ filtre des lignes ; π choisit des colonnes.
+
+? Deux relations sont union-compatibles si :
+- même nombre de lignes
++ mêmes attributs et domaines
+- même clé primaire
+- même nom de table
+= Condition de ∪, ∩ et −.
+
+? π produit (σ montant > 100 (commande)) s'exécute dans quel ordre ?
+- projection, puis sélection
+- dans un ordre libre
++ sélection, puis projection
+- ça dépend du SGBD
+= On lit de l'intérieur vers l'extérieur.
+
+? |R - S| est toujours :
+- = |R| - |S|
+- ≥ |R|
+- ≤ |S|
++ ≤ |R|
+= La différence garde des lignes de R. |R| - |S| n'est juste que si S ⊆ R.
+
+? Le renommage ρ correspond en SQL à :
++ AS
+- RENAME TABLE, toujours
+- ALTER COLUMN
+- DISTINCT
+= SELECT nom AS client_nom, ou FROM client AS c.
 ```
 
 ## Pour viser 18+

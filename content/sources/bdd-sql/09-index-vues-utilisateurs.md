@@ -135,6 +135,60 @@ Vérifier :: SHOW GRANTS FOR 'utilisateur'@'hôte';
 
 > [!prof] Bonne pratique de sécurité : principe du **moindre privilège**, ne jamais travailler en root dans une application, des mots de passe forts.
 
+## Niveau examen · vues, index composés et privilèges, à la virgule près
+
+**1. Une vue n'est pas une copie.** C'est une requête enregistrée : elle relit les tables à chaque appel.
+
+```sql
+CREATE TABLE article (ref TEXT PRIMARY KEY, prix INT);
+INSERT INTO article VALUES ('A1', 120), ('A2', 40), ('A3', 300);
+CREATE VIEW article_cher AS SELECT ref, prix FROM article WHERE prix > 100;
+SELECT COUNT(*) AS avant FROM article_cher;
+UPDATE article SET prix = 150 WHERE ref = 'A2';
+SELECT COUNT(*) AS apres FROM article_cher;
+```
+
+```sortie
+avant
+2
+apres
+3
+```
+
+Après la modification de la table, la vue voit 3 articles sans avoir été touchée.
+
+**WITH CHECK OPTION (MySQL).** Une vue simple (une table, sans agrégat, sans DISTINCT, sans GROUP BY) est **modifiable**. Avec `WITH CHECK OPTION`, MySQL refuse un INSERT ou un UPDATE à travers la vue qui produirait une ligne **invisible** dans la vue (par exemple un prix de 50 dans article_cher).
+
+**2. L'index composé et la règle du préfixe gauche.** `CREATE INDEX idx_nom_ville ON client(nom, ville)` sert aux requêtes qui filtrent sur **nom**, ou sur **nom et ville**, mais **pas** sur ville seule : comme un annuaire trié par nom puis prénom, qui n'aide pas à chercher un prénom.
+
+| Requête | idx(nom, ville) utilisable ? |
+|---|---|
+| WHERE nom = 'Amal' | oui |
+| WHERE nom = 'Amal' AND ville = 'Rabat' | oui |
+| WHERE ville = 'Rabat' | **non** |
+| WHERE nom LIKE 'Am%' | oui (préfixe fixe) |
+| WHERE nom LIKE '%al' | **non** (joker au début) |
+
+> [!retenir] Un index accélère la **lecture** (WHERE, JOIN, ORDER BY) et ralentit l'**écriture** (chaque INSERT, UPDATE, DELETE met l'index à jour). Une clé primaire et une contrainte UNIQUE créent un index automatiquement.
+
+**3. Utilisateurs et privilèges : les syntaxes exactes.**
+
+```sql nontest
+CREATE USER 'ali'@'localhost' IDENTIFIED BY 'motdepasse';
+GRANT SELECT, INSERT ON boutique.* TO 'ali'@'localhost';
+GRANT ALL PRIVILEGES ON boutique.client TO 'ali'@'localhost' WITH GRANT OPTION;
+REVOKE INSERT ON boutique.* FROM 'ali'@'localhost';
+SHOW GRANTS FOR 'ali'@'localhost';
+DROP USER 'ali'@'localhost';
+```
+
+| Détail | Piège |
+|---|---|
+| GRANT … **TO**, REVOKE … **FROM** | inverser TO et FROM |
+| `boutique.*` = toutes les tables de la base | `*.*` = tout le serveur |
+| `'ali'@'localhost'` et `'ali'@'%'` sont **deux comptes** différents | croire que '%' inclut localhost dans tous les cas |
+| WITH GRANT OPTION | permet à ali de **donner** ses droits à d'autres |
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Environ **4 questions sur 30** en 2025 sur les index, les vues et les utilisateurs : ce que ralentit un index, la syntaxe de GRANT, le sens de `'ali'@'%'`, ce que stocke une vue.
@@ -240,6 +294,69 @@ Retirer un droit :: REVOKE privilège ON base.table FROM 'utilisateur'@'hôte';
 + afficher le plan d'exécution de la requête
 - expliquer une erreur de syntaxe en français
 = On compare le plan avant et après la création d'un index.
+
+? Après un UPDATE sur la table de base, une vue :
++ montre les nouvelles données
+- garde les anciennes données
+- doit être recréée
+- est supprimée
+= Une vue est une requête stockée, pas une copie.
+
+? WITH CHECK OPTION sur une vue :
+- rend la vue en lecture seule
++ refuse les lignes hors de la vue
+- vérifie la syntaxe de la vue
+- crée un index sur la vue
+= La ligne modifiée doit toujours satisfaire le WHERE de la vue.
+
+? Une vue n'est en général pas modifiable si elle contient :
+- un WHERE
+- un alias de colonne
++ un GROUP BY
+- une seule table
+= Les agrégats, DISTINCT, GROUP BY et UNION la rendent non modifiable.
+
+? idx(nom, ville) est inutilisable pour :
+- WHERE nom = 'Amal'
+- WHERE nom = 'Amal' AND ville = 'Rabat'
+- WHERE nom LIKE 'Am%'
++ WHERE ville = 'Rabat'
+= Règle du préfixe gauche : la première colonne de l'index doit être filtrée.
+
+? Un index ralentit :
++ les INSERT, UPDATE et DELETE
+- les SELECT avec WHERE
+- les jointures
+- les ORDER BY
+= Chaque écriture doit aussi mettre l'index à jour.
+
+? Retirer le droit INSERT à ali :
+- REVOKE INSERT ON boutique.* TO 'ali'@'localhost'
++ REVOKE INSERT ON boutique.* FROM 'ali'@'localhost'
+- GRANT NOT INSERT ON boutique.* TO 'ali'
+- DELETE GRANT INSERT FROM ali
+= GRANT … TO, REVOKE … FROM.
+
+? WITH GRANT OPTION permet à l'utilisateur :
+- de devenir administrateur
+- de créer des bases
++ de transmettre ses privilèges à d'autres
+- de se connecter sans mot de passe
+= Il peut faire des GRANT des droits qu'il a reçus.
+
+? boutique.* désigne :
+- toutes les bases du serveur
+- la table nommée * de boutique
+- toutes les colonnes d'une table
++ toutes les tables de la base boutique
+= *.* désigne tout le serveur.
+
+? Quelles contraintes créent automatiquement un index ?
++ PRIMARY KEY et UNIQUE
+- NOT NULL et DEFAULT
+- CHECK seulement
+- NOT NULL seulement
+= C'est d'ailleurs pourquoi on supprime un UNIQUE avec DROP INDEX. InnoDB crée aussi un index pour une clé étrangère quand il n'en existe pas déjà un.
 ```
 
 ## Pour viser 18+

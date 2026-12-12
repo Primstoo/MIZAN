@@ -104,6 +104,47 @@ Lecture du schéma : un étudiant est inscrit dans **une et une seule** formatio
 > 1. « Association Enseigner entre Enseignant **et Enseignant** … (1,1) côté Matière » alors que la règle dit qu'une matière peut être enseignée par **un ou plusieurs** enseignants. Correction : Enseigner relie Enseignant et Matière, avec **1,N des deux côtés**.
 > 2. Les règles disent « chaque cours appartient à une seule formation », mais le MCD final met (1,N – 1,N) entre Formation et Cours. Dans ce module on suit le **MCD final** (un cours peut être dans plusieurs formations), comme le MLD de la séance 3.
 
+## Niveau examen · lire une DF sur des données et une cardinalité sur un énoncé
+
+À l'examen (QCM), les questions de ce chapitre sont courtes mais piégeuses : on te montre quelques lignes ou une règle de gestion, et tu dois dire si une DF ou une cardinalité est juste.
+
+**1. Une DF se réfute avec deux lignes.** Voici une extension de la table INSCRIPTION :
+
+| num_etu | nom | code_mod | titre_mod | note |
+|---|---|---|---|---|
+| E1 | Ali | M1 | SQL | 14 |
+| E1 | Ali | M2 | Réseaux | 11 |
+| E2 | Sara | M1 | SQL | 16 |
+| E3 | Ali | M2 | Réseaux | 9 |
+
+| DF proposée | Verdict | Pourquoi |
+|---|---|---|
+| num_etu → nom | compatible | chaque E donne un seul nom |
+| nom → num_etu | **fausse** | Ali donne E1 **et** E3 |
+| code_mod → titre_mod | compatible | M1 → SQL, M2 → Réseaux |
+| num_etu → note | **fausse** | E1 donne 14 **et** 11 |
+| (num_etu, code_mod) → note | compatible | chaque couple apparaît une fois |
+
+> [!retenir] Des données peuvent **réfuter** une DF (deux lignes, même gauche, droites différentes), jamais la **prouver** : une DF est une règle de gestion, vraie pour toutes les données futures. Dans un QCM, « compatible avec les données » n'est pas « DF certaine », sauf si l'énoncé le dit.
+
+**2. Les propriétés des DF qui tombent en QCM** (axiomes d'Armstrong) :
+- **réflexivité** : si B ⊆ A, alors A → B (DF triviale) ;
+- **augmentation** : si A → B, alors A, C → B, C ;
+- **transitivité** : si A → B et B → C, alors A → C ;
+- dérivées : **union** (A → B et A → C donnent A → B, C) et **décomposition** (l'inverse).
+
+> [!piege] Il n'existe pas de « symétrie » : A → B ne donne jamais B → A. Et A, B → C ne donne **pas** A → C : c'est justement ce qu'on appelle une DF **élémentaire** quand aucune partie de la gauche ne suffit.
+
+**3. Cardinalités : le tableau des cas classiques.**
+
+| Règle de gestion | Côté A | Côté B | Conséquence au MLD |
+|---|---|---|---|
+| un client passe 0 à N commandes ; une commande est passée par un seul client | Client 0,N | Commande 1,1 | id_client# dans Commande |
+| un étudiant suit 1 à N modules ; un module est suivi par 0 à N étudiants | Étudiant 1,N | Module 0,N | table SUIVRE (num_etu#, code_mod#) |
+| un employé dirige au plus un service ; un service a un seul directeur | Employé 0,1 | Service 1,1 | id_directeur# dans Service |
+
+> [!astuce] Pour l'association porteuse d'une donnée (la **note** de SUIVRE), demande-toi : « cette donnée dépend-elle d'un seul des deux ? » Si elle dépend du couple (étudiant, module), elle va **dans l'association**, jamais dans une des entités.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] En 2025, environ **3 questions sur 30** portaient sur les dépendances fonctionnelles et le MCD : reconnaître une DF, lire une cardinalité, repérer ce qui rend un MCD invalide.
@@ -210,6 +251,62 @@ Condition de validité d'un MCD :: Toute entité doit être reliée à au moins 
 + le couple (id_cours, id_etudiant)
 - l'identifiant du cours seul
 = Concaténation des identifiants des entités reliées.
+
+? Sur les données ci-dessus, quelle DF est réfutée ?
++ nom → num_etu
+- num_etu → nom
+- code_mod → titre_mod
+- (num_etu, code_mod) → note
+= Ali correspond à E1 et à E3 : une même valeur à gauche donne deux valeurs à droite.
+
+? Des données d'exemple permettent de :
+- prouver une DF, pas la réfuter
++ réfuter une DF, pas la prouver
+- prouver et réfuter une DF
+- ni prouver ni réfuter une DF
+= Une DF est une règle sur toutes les données possibles ; deux lignes suffisent à la contredire.
+
+? Si A → B et B → C, alors A → C. C'est :
+- l'augmentation
+- la réflexivité
++ la transitivité
+- la symétrie
+= Troisième axiome d'Armstrong. La symétrie n'existe pas pour les DF.
+
+? Une DF A, B → C est élémentaire si :
+- A → C et B → C
+- C → A, B
+- A, B est la clé primaire
++ ni A → C ni B → C
+= Aucune partie stricte de la gauche ne suffit à déterminer C.
+
+? « Une commande est passée par un seul client ». Côté Commande, la cardinalité est :
++ 1,1
+- 0,N
+- 1,N
+- 0,1
+= Une commande, au minimum 1 client, au maximum 1 client.
+
+? Où va la note d'un étudiant dans un module ?
+- Dans l'entité Étudiant
++ Dans l'association SUIVRE
+- Dans l'entité Module
+- Dans une nouvelle entité Note
+= Elle dépend du couple (étudiant, module) : c'est une donnée portée par l'association.
+
+? A → B permet-il d'écrire B → A ?
+- Oui, toujours
+- Oui si B est une clé
++ Non, jamais en général
+- Oui si A est unique
+= num_etu → nom, mais deux étudiants peuvent avoir le même nom.
+
+? Une association 0,1 — 1,1 entre Employé (dirige) et Service se traduit au MLD par :
+- une table DIRIGER à deux clés
+- une clé étrangère dans Employé
+- rien, on la supprime
++ une clé étrangère dans Service
+= La clé étrangère va chez l'entité au 1,1 : chaque service référence son directeur.
 ```
 
 ## Pour viser 18+

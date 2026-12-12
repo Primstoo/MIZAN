@@ -11,3 +11,4 @@ date | question | notion | couverte | niveau entraîné | action
 2025 | 4 QCM index, vues, utilisateurs | index-vues-utilisateurs | oui | appliquer | exercices sur une vue et GRANT (chap. 9)
 2025 | ≈ 3 QCM DF et MCD, 1 QCM 2NF | bdd-merise-mcd, mld-normalisation | oui | appliquer | cardinalités et décomposition en 3NF (chap. 1 et 2)
 2025 | ≈ 3 QCM LMD (REPLACE, colonne omise), 2 QCM jointures SQL, LIKE | sql-lmd, sql-select, sql-jointures | oui | appliquer | exercices sur la base du TP2 (chap. 6 à 8)
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 9) et examen blanc n°2 (30 questions, format de l'annale 2025) | toutes | oui | analyser | 109 QCM ajoutés (121 → 230), toutes les requêtes et sorties exécutées sous SQLite ; pièges NULL, NOT IN, REPLACE, LIMIT, préfixe d'index ; barème de l'examen blanc supposé (1 point par question)

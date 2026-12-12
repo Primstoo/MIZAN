@@ -166,6 +166,79 @@ ORDER BY puis LIMIT :: On trie, puis on coupe.
 
 > [!retenir] Toute colonne du SELECT qui n'est pas dans une fonction d'agrégation doit figurer dans le GROUP BY (MySQL l'impose avec le mode ONLY_FULL_GROUP_BY, actif par défaut depuis 5.7).
 
+## Niveau examen · prédire le résultat d'un SELECT
+
+En QCM, on te donne une petite table et une requête, et tu choisis le bon résultat. La méthode : suivre **l'ordre d'exécution** (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT) et surveiller les **NULL**.
+
+```sql
+CREATE TABLE resultat (nom TEXT, module TEXT, note REAL);
+INSERT INTO resultat VALUES ('Amal','SQL',15), ('Badr','SQL',9), ('Chama','SQL',NULL),
+  ('Amal','Réseaux',12), ('Badr','Réseaux',10), ('Dina','Réseaux',8);
+SELECT COUNT(*) AS lignes, COUNT(note) AS notes, AVG(note) AS moyenne FROM resultat;
+```
+
+```sortie
+lignes | notes | moyenne
+6 | 5 | 10.8
+```
+
+54 / 5 = 10.8 : AVG divise par **5** (les notes non nulles), pas par 6.
+
+```sql
+SELECT COUNT(*) AS egal_null FROM resultat WHERE note = NULL;
+SELECT COUNT(*) AS is_null FROM resultat WHERE note IS NULL;
+SELECT COUNT(*) AS pas_10 FROM resultat WHERE note <> 10;
+```
+
+```sortie
+egal_null
+0
+is_null
+1
+pas_10
+4
+```
+
+`note = NULL` n'est **jamais vrai** (le résultat de la comparaison est inconnu). Et `note <> 10` exclut aussi la ligne NULL : 4 lignes, pas 5.
+
+```sql
+SELECT nom, note FROM resultat WHERE note BETWEEN 9 AND 12 ORDER BY note;
+SELECT DISTINCT nom FROM resultat WHERE nom LIKE '_a%' ORDER BY nom;
+```
+
+```sortie
+nom | note
+Badr | 9.0
+Badr | 10.0
+Amal | 12.0
+nom
+Badr
+```
+
+BETWEEN est **inclusif** aux deux bornes (9 et 12 sont gardés). `'_a%'` veut dire : un caractère quelconque, puis « a », puis n'importe quoi : seul Badr passe : ni Amal (son « a » est en première position), ni Chama (« h » en deuxième), ni Dina (« i »).
+
+```sql
+SELECT module, COUNT(note) AS nb, MAX(note) AS meilleure FROM resultat
+GROUP BY module HAVING AVG(note) >= 10 ORDER BY module;
+SELECT nom, note FROM resultat ORDER BY note LIMIT 1, 2;
+```
+
+```sortie
+module | nb | meilleure
+Réseaux | 3 | 12.0
+SQL | 2 | 15.0
+nom | note
+Dina | 8.0
+Badr | 9.0
+```
+
+- HAVING filtre les **groupes** : Réseaux a une moyenne de 10 (gardé, car >= inclut 10), SQL de 12 (gardé).
+- `ORDER BY note` met les NULL **en premier** en ordre croissant (MySQL comme SQLite). `LIMIT 1, 2` (syntaxe MySQL) saute **1** ligne et en prend **2** : on saute Chama (NULL), on garde Dina (8) et Badr (9).
+
+> [!piege] `LIMIT 1, 2` se lit « décalage 1, nombre 2 », alors que `LIMIT 2 OFFSET 1` écrit le nombre en premier. Les deux donnent le même résultat.
+
+> [!astuce] Pour un QCM de prédiction, recopie la table au brouillon et **raye** les lignes à chaque étape (WHERE, puis HAVING). Tu évites l'erreur la plus fréquente : appliquer ORDER BY ou LIMIT avant le filtre.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen 2025 a posé une question sur LIKE avec `_` et `%`, et sur les alias sans AS. Dans les TP, les demandes types sont : filtrer, trier, les N meilleurs, une moyenne par groupe avec HAVING.
@@ -266,6 +339,69 @@ DISTINCT :: Supprime les lignes en double du résultat (équivalent de la projec
 - ville = 'Agadir' AND ville = 'Rabat'
 - ville BETWEEN 'Agadir' AND 'Rabat'
 = IN est un raccourci pour une suite de OR.
+
+? AVG(note) sur 15, 9, NULL, 12, 10, 8 vaut :
++ 10.8
+- 9
+- 10
+- NULL
+= La somme 54 est divisée par 5 notes non nulles.
+
+? SELECT COUNT(*) FROM resultat WHERE note = NULL renvoie :
+- 1
++ 0
+- NULL
+- 6
+= Une comparaison avec NULL n'est jamais vraie ; il faut IS NULL.
+
+? WHERE note <> 10 sur 15, 9, NULL, 12, 10, 8 garde combien de lignes ?
+- 5
+- 6
++ 4
+- 3
+= La ligne NULL n'est ni égale ni différente de 10 : elle est exclue.
+
+? BETWEEN 9 AND 12 garde les notes :
+- 10 seulement
+- 10 et 12
+- 9 et 10
++ 9, 10 et 12
+= Les deux bornes sont incluses.
+
+? LIKE '_a%' accepte :
++ 'Badr'
+- 'Amal'
+- 'Chama'
+- 'Dina'
+= Il faut exactement un caractère avant le « a ».
+
+? ORDER BY note (croissant) en MySQL place les NULL :
+- en dernier
++ en premier
+- au milieu
+- nulle part, ils sont exclus
+= MySQL considère NULL plus petit que toute valeur pour le tri.
+
+? LIMIT 1, 2 en MySQL :
+- renvoie les lignes 1 et 2
+- saute 2 lignes et en renvoie 1
++ saute 1 ligne et en renvoie 2
+- renvoie 1 ligne sur 2
+= Décalage d'abord, nombre ensuite. Équivalent à LIMIT 2 OFFSET 1.
+
+? Pourquoi écrit-on HAVING AVG(note) >= 10 et pas WHERE AVG(note) >= 10 ?
+- WHERE n'accepte pas les nombres
+- HAVING est plus rapide
+- WHERE et HAVING sont acceptés
++ WHERE s'exécute avant le regroupement
+= Au moment du WHERE, les groupes n'existent pas encore.
+
+? COUNT(DISTINCT nom) sur la table resultat vaut :
++ 4
+- 6
+- 5
+- 3
+= Amal, Badr, Chama, Dina.
 ```
 
 ## Pour viser 18+

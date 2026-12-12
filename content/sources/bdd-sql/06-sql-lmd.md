@@ -137,6 +137,74 @@ Vérifier :: Relancer le SELECT pour contrôler la nouvelle valeur.
 
 > [!retenir] Avec une clé étrangère, on ne peut pas supprimer une ligne **parente** encore référencée (ex. une filière qui a des étudiants), sauf si la clé a été déclarée `ON DELETE CASCADE` ou `SET NULL`. C'est la question 17 du TD3 : « supprimez le livre si c'est possible ».
 
+## Niveau examen · IGNORE, REPLACE, ON DUPLICATE KEY : ce qui arrive vraiment à la ligne
+
+Les trois variantes d'INSERT face à un doublon de clé reviennent dans les QCM. La différence qui piège : **REPLACE supprime puis réinsère** la ligne, donc les colonnes non fournies **repartent à leur valeur par défaut**.
+
+Les exemples sont exécutés sous SQLite, dont la syntaxe diffère un peu de MySQL :
+
+| MySQL (examen) | SQLite (exemples ci-dessous) | En cas de doublon de clé |
+|---|---|---|
+| INSERT IGNORE INTO … | INSERT OR IGNORE INTO … | la nouvelle ligne est ignorée, sans erreur |
+| REPLACE INTO … | INSERT OR REPLACE INTO … | l'ancienne ligne est **supprimée**, la nouvelle insérée |
+| INSERT … ON DUPLICATE KEY UPDATE c = … | INSERT … ON CONFLICT(clé) DO UPDATE SET c = … | l'ancienne ligne est **modifiée** |
+
+```sql
+CREATE TABLE piece (ref TEXT PRIMARY KEY, nom TEXT, prix INT, stock INT DEFAULT 0);
+INSERT INTO piece VALUES ('P1','Clavier',200,10), ('P2','Souris',50,3);
+INSERT OR IGNORE INTO piece VALUES ('P1','Clavier pro',250,7);
+SELECT * FROM piece WHERE ref = 'P1';
+```
+
+```sortie
+ref | nom | prix | stock
+P1 | Clavier | 200 | 10
+```
+
+INSERT IGNORE : la ligne P1 n'a pas bougé.
+
+```sql
+INSERT OR REPLACE INTO piece (ref, prix) VALUES ('P1', 230);
+SELECT * FROM piece WHERE ref = 'P1';
+```
+
+```sortie
+ref | nom | prix | stock
+P1 | NULL | 230 | 0
+```
+
+REPLACE avec seulement ref et prix : le nom est devenu **NULL** et le stock **0** (valeur par défaut). C'est presque toujours une erreur.
+
+```sql
+INSERT INTO piece (ref, prix) VALUES ('P2', 55)
+  ON CONFLICT(ref) DO UPDATE SET prix = excluded.prix;
+SELECT * FROM piece WHERE ref = 'P2';
+```
+
+```sortie
+ref | nom | prix | stock
+P2 | Souris | 55 | 3
+```
+
+ON DUPLICATE KEY UPDATE (ici ON CONFLICT) : seul le prix change, le nom et le stock sont gardés. En MySQL, on écrit `ON DUPLICATE KEY UPDATE prix = VALUES(prix)` (ou un alias de ligne depuis MySQL 8.0.19).
+
+> [!retenir] Le nombre de « lignes affectées » renvoyé par MySQL est une question de QCM : avec ON DUPLICATE KEY UPDATE, **1** si la ligne a été insérée, **2** si une ligne existante a été modifiée, **0** si elle existait déjà avec les mêmes valeurs. Avec REPLACE, **2** quand une ligne a été remplacée (une suppression plus une insertion).
+
+**UPDATE et DELETE sans WHERE.** `UPDATE piece SET prix = prix * 1.1` augmente **tous** les prix ; `DELETE FROM piece` vide la table. Réflexe d'examen et de métier : écris le WHERE **avant** le reste, et teste-le d'abord avec un SELECT.
+
+```sql
+UPDATE piece SET stock = stock + 5 WHERE stock < 5;
+SELECT ref, stock FROM piece ORDER BY ref;
+```
+
+```sortie
+ref | stock
+P1 | 5
+P2 | 8
+```
+
+> [!piege] `UPDATE piece SET prix = 60 AND stock = 2 WHERE ref = 'P2'` ne fait **pas** deux affectations : MySQL lit `prix = (60 AND stock = 2)`, une expression logique qui vaut 0 ou 1. Les affectations se séparent par des **virgules** : `SET prix = 60, stock = 2`.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Environ **3 questions sur 30** en 2025 sur le LMD, dont REPLACE INTO et le comportement d'une colonne omise dans un INSERT. Les trois façons de gérer un doublon de clé sont un classique.
@@ -241,6 +309,69 @@ INSERT … SELECT :: Insère le résultat d'une requête, sans VALUES.
 - VALUES (…); VALUES (…)
 - INSERT MULTI
 = Syntaxe standard.
+
+? INSERT IGNORE sur une clé déjà présente :
++ ignore la nouvelle ligne sans erreur
+- remplace l'ancienne ligne
+- modifie l'ancienne ligne
+- provoque une erreur
+= C'est le but de IGNORE : transformer l'erreur de doublon en avertissement.
+
+? REPLACE INTO piece (ref, prix) VALUES ('P1', 230) sur une ligne P1 existante : que devient son nom ?
+- Il est conservé
++ NULL (ou sa valeur par défaut)
+- Il devient 'P1'
+- La requête échoue
+= REPLACE supprime la ligne puis insère une ligne neuve avec seulement ref et prix.
+
+? Quelle instruction modifie la ligne existante en gardant les autres colonnes ?
+- REPLACE INTO
+- INSERT IGNORE
++ INSERT … ON DUPLICATE KEY UPDATE
+- INSERT INTO … VALUES
+= Elle fait un UPDATE de la ligne en conflit.
+
+? Lignes affectées par ON DUPLICATE KEY UPDATE quand une ligne existante est modifiée :
+- 1
+- 0
+- 3
++ 2
+= Convention MySQL : 1 pour une insertion, 2 pour une modification, 0 si rien ne change.
+
+? Lignes affectées par un REPLACE qui remplace une ligne existante :
++ 2
+- 1
+- 0
+- -1
+= Une suppression plus une insertion.
+
+? UPDATE piece SET prix = 60, stock = 2 WHERE ref = 'P2' :
+- modifie toutes les lignes
++ modifie deux colonnes de la ligne P2
+- est une erreur de syntaxe
+- ne modifie que le prix
+= Les affectations se séparent par des virgules.
+
+? UPDATE piece SET prix = 60 AND stock = 2 WHERE ref = 'P2' en MySQL :
+- met prix à 60 et stock à 2
+- est refusé
++ met prix à 0 ou 1
+- met stock à 2 seulement
+= AND est un opérateur logique : prix reçoit la valeur de (60 AND stock = 2).
+
+? DELETE FROM piece sans WHERE :
+- supprime la table
+- ne fait rien
+- demande une confirmation
++ supprime toutes les lignes
+= La structure reste ; seules les lignes partent. DROP supprimerait la table.
+
+? Le bon réflexe avant un UPDATE ou un DELETE sur des données réelles :
++ tester la condition avec un SELECT
+- faire un TRUNCATE
+- désactiver les clés étrangères
+- supprimer le WHERE
+= Le SELECT montre exactement les lignes qui seront touchées.
 ```
 
 ## Pour viser 18+

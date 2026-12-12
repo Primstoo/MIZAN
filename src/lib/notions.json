@@ -2259,6 +2259,12 @@
     "t": "Fiche de révision et examen blanc",
     "imp": 3,
     "g": "cours"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 (30 questions, 1 h 30)",
+    "imp": 4,
+    "g": "cours"
    }
   ]
  },
