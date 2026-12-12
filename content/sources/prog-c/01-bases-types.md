@@ -160,6 +160,89 @@ Avec un pointeur `char *p;` rien n'est réservé : il faut `p = (char*) malloc(x
 
 > [!retenir] Type + nom + `;` pour déclarer. Initialise toujours. Indices de 0 à n−1. Une chaîne finit par `'\0'`.
 
+## Niveau examen · tailles, constantes et débordements, vérifiés avec gcc
+
+**1. Les tailles réelles sur un PC actuel (gcc 64 bits).** Le cours parle parfois d'un int sur 2 octets (ancien Turbo C) : à l'examen, précise « sur un compilateur actuel, int fait 4 octets ».
+
+```c
+#include <stdio.h>
+int main(void) {
+    printf("char %zu, short %zu, int %zu, long %zu\n",
+           sizeof(char), sizeof(short), sizeof(int), sizeof(long));
+    printf("float %zu, double %zu\n", sizeof(float), sizeof(double));
+    return 0;
+}
+```
+
+```sortie
+char 1, short 2, int 4, long 8
+float 4, double 8
+```
+
+**2. Lire une constante : la base est dans l'écriture.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    printf("%d %d %d %d\n", 012, 0x1F, 'A', 'a' - 'A');
+    printf("%c %c\n", 'A' + 2, 'z' - 1);
+    printf("%d %.2f %.2f\n", 7 / 2, 7 / 2.0, 5e-2);
+    return 0;
+}
+```
+
+```sortie
+10 31 65 32
+C y
+3 3.50 0.05
+```
+
+| Écriture | Type | Valeur |
+|---|---|---|
+| `012` | int en **octal** (zéro devant) | 10 |
+| `0x1F` | int en hexadécimal | 31 |
+| `'A'` | caractère, codé par un entier | 65 |
+| `7 / 2` | int / int, division **entière** | 3 |
+| `7 / 2.0` | un des deux est double | 3.5 |
+| `5e-2` | double en notation scientifique | 0.05 |
+| `3.0f` | float (suffixe f) | 3.0 |
+
+> [!piege] `012` n'est pas douze : un zéro devant un nombre le fait lire en **octal**. Une question de TD demande souvent la valeur de `012 + 1` : c'est 11.
+
+**3. Débordement : les entiers non signés font le tour.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    unsigned char c = 255;
+    c = c + 1;
+    printf("%d\n", c);
+    unsigned int u = 0;
+    u = u - 1;
+    printf("%u\n", u);
+    char lettre = 'A';
+    lettre += 32;
+    printf("%c\n", lettre);
+    return 0;
+}
+```
+
+```sortie
+0
+4294967295
+a
+```
+
+Un `unsigned char` va de 0 à 255 : 255 + 1 revient à 0. Un `unsigned int` sur 4 octets vaut au plus 4294967295. Ajouter 32 à une majuscule donne la minuscule (l'écart 'a' − 'A' vaut 32 en ASCII).
+
+> [!attention] Pour un entier **signé** (int), le débordement est un comportement **indéfini** en C : le programme peut afficher n'importe quoi. Ne compte jamais dessus dans une réponse d'examen.
+
+```exercice Constante octale
+? Que vaut 015 + 0x10 en décimal ?
+reponse: 29
+= 015 est en octal : 1 × 8 + 5 = 13. 0x10 est en hexadécimal : 16. Total 29.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Pas d'annale officielle reçue : on s'appuie sur l'examen blanc du Pr Safi et sur le TD 1 (exercice III, types et valeurs des constantes). Ce chapitre rapporte surtout dans les questions courtes : type d'une constante, format de printf, valeur d'une variable non initialisée.
@@ -278,6 +361,69 @@ Règle d'un identificateur ? :: Lettre ou _ au début, puis lettres, chiffres, _
 + 5
 - 6
 = Sans taille, le compilateur compte les valeurs : 5.
+
+? Sur gcc 64 bits, sizeof(int) vaut :
++ 4
+- 2
+- 8
+- 1
+= 2 octets, c'était l'ancien Turbo C cité par le cours.
+
+? La constante 012 vaut en décimal :
+- 12
++ 10
+- 18
+- 2
+= Un zéro initial indique l'octal : 1 × 8 + 2.
+
+? 0x1F vaut :
+- 15
+- 16
++ 31
+- 115
+= 1 × 16 + 15.
+
+? printf("%c", 'A' + 2) affiche :
+- 67
+- A2
+- B
++ C
+= 'A' vaut 65 ; 67 est le code de C, et %c l'affiche comme caractère.
+
+? 7 / 2 en C vaut :
++ 3
+- 3.5
+- 4
+- 3.0
+= Deux int : la division est entière.
+
+? unsigned char c = 255 ; c = c + 1 ; c vaut :
+- 256
++ 0
+- 255
+- -1
+= Le résultat est ramené modulo 256.
+
+? Le type de la constante 3.0 est :
+- float
+- int
++ double
+- long
+= Il faut le suffixe f pour un float : 3.0f.
+
+? 'a' - 'A' vaut :
+- 1
+- 26
+- -32
++ 32
+= 97 − 65 en ASCII.
+
+? Le débordement d'un int signé (INT_MAX + 1) est :
++ un comportement indéfini
+- toujours égal à 0
+- toujours égal à INT_MIN
+- une erreur de compilation
+= Seuls les entiers non signés ont un tour garanti.
 ```
 
 ## Pour viser 18+

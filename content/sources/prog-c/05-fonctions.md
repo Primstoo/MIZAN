@@ -181,6 +181,95 @@ int main(void)
 
 > [!retenir] Prototype avant `main`, `return` arrête la fonction, passage par valeur (copie), `static` = mémoire permanente mais portée locale, récursivité = cas d'arrêt obligatoire.
 
+## Niveau examen · tracer les appels de fonctions
+
+**1. Passage par valeur : la fonction travaille sur une copie.**
+
+```c
+#include <stdio.h>
+void echange(int a, int b) { int t = a; a = b; b = t; }
+void echange_ptr(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+int main(void) {
+    int x = 1, y = 2;
+    echange(x, y);      printf("par valeur   : x=%d y=%d\n", x, y);
+    echange_ptr(&x, &y); printf("par adresse  : x=%d y=%d\n", x, y);
+    return 0;
+}
+```
+
+```sortie
+par valeur   : x=1 y=2
+par adresse  : x=2 y=1
+```
+
+**2. Globale, locale, statique : la trace qui tombe.**
+
+```c
+#include <stdio.h>
+int g = 10;
+void f(void) {
+    static int s = 0;   /* initialisée une seule fois, garde sa valeur */
+    int l = 0;          /* recréée à chaque appel */
+    s++; l++; g++;
+    printf("s=%d l=%d g=%d\n", s, l, g);
+}
+int main(void) {
+    f(); f(); f();
+    int g = 100;        /* masque la globale dans main */
+    printf("g dans main = %d\n", g);
+    return 0;
+}
+```
+
+```sortie
+s=1 l=1 g=11
+s=2 l=1 g=12
+s=3 l=1 g=13
+g dans main = 100
+```
+
+| Classe | Durée de vie | Visible dans | Initialisation par défaut |
+|---|---|---|---|
+| globale | tout le programme | tout le fichier (après sa déclaration) | 0 |
+| locale (auto) | un appel | son bloc | **aucune** (valeur indéterminée) |
+| locale `static` | tout le programme | son bloc | 0, **une seule fois** |
+
+> [!piege] Une variable locale non initialisée contient n'importe quoi. `int somme; for (…) somme += t[i];` donne un résultat faux : écris `int somme = 0;`.
+
+**3. Récursivité : compter les appels.**
+
+```c
+#include <stdio.h>
+int appels = 0;
+int fact(int n) { appels++; return n <= 1 ? 1 : n * fact(n - 1); }
+int fib(int n)  { appels++; return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+int main(void) {
+    int r = fact(5);
+    printf("fact(5) = %d en %d appels\n", r, appels);
+    appels = 0;
+    r = fib(5);
+    printf("fib(5) = %d en %d appels\n", r, appels);
+    return 0;
+}
+```
+
+```sortie
+fact(5) = 120 en 5 appels
+fib(5) = 5 en 15 appels
+```
+
+> [!astuce] Une fonction récursive correcte a toujours **un cas de base** (`n <= 1`) et **un appel qui s'en rapproche** (`n - 1`). Sans cas de base, la pile déborde. Le Fibonacci récursif recalcule les mêmes valeurs : 15 appels pour fib(5), 21 891 pour fib(20) (la formule est 2 × fib(n + 1) − 1).
+
+> [!attention] On range d'abord le résultat dans `r`, puis on affiche. Écrire `printf("%d %d", fact(5), appels)` est un piège : la norme ne fixe pas l'ordre d'évaluation des arguments, et gcc lit ici `appels` **avant** d'appeler `fact`, ce qui affiche 0 appels.
+
+**4. Prototype.** Une fonction appelée avant sa définition doit être **déclarée** avant : `int carre(int x);` en haut du fichier. Sans prototype, les compilateurs actuels refusent ou avertissent.
+
+```exercice Variable statique
+? Une fonction contient static int s = 5; s += 2; return s;. Que renvoie son troisième appel ?
+reponse: 11
+= s est initialisée à 5 une seule fois : appels successifs 7, 9, 11.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] À l'examen blanc, les exercices II et IV demandent d'écrire une fonction sur un tableau (somme par pointeur, nombre d'occurrences) **et** l'appel depuis `main`. Le TP 2 ajoute `max2` et les statistiques. C'est la partie la plus payante de la copie.
@@ -289,6 +378,69 @@ Condition indispensable d'une récursion ? :: Un cas d'arrêt
 + Converti en int
 - Laissé en float
 = Le prototype impose les conversions (ici dégradante).
+
+? Après echange(x, y) par valeur, avec x = 1 et y = 2 :
++ x vaut 1 et y vaut 2
+- x vaut 2 et y vaut 1
+- x et y valent 2
+- le programme ne compile pas
+= La fonction a échangé des copies.
+
+? Pour qu'une fonction modifie x dans main, on lui passe :
+- x et elle reçoit un int
++ &x et elle reçoit un int *
+- *x et elle reçoit un int
+- x et elle fait return
+= Elle écrit à l'adresse de x avec *p.
+
+? static int s = 0 ; s++ dans une fonction appelée 3 fois : au troisième appel s vaut
+- 1
+- 0
++ 3
+- 2
+= L'initialisation n'a lieu qu'une fois.
+
+? Une variable locale non initialisée vaut :
+- 0, comme une globale
+- -1 par convention
+- NULL dans tous les cas
++ une valeur indéterminée
+= Seules les globales et les statiques valent 0 par défaut.
+
+? Une variable locale g déclarée dans main, alors qu'une globale g existe :
++ masque la globale dans main
+- provoque une erreur
+- modifie la globale
+- est ignorée
+= La déclaration la plus proche l'emporte.
+
+? fib(5) récursif fait combien d'appels ?
+- 5
++ 15
+- 8
+- 10
+= Vérifié par le programme : chaque appel en relance deux.
+
+? Une fonction récursive sans cas de base :
+- renvoie 0
+- ne compile pas
++ déborde la pile
+- s'arrête après 100 appels
+= Les appels s'empilent sans fin.
+
+? Le prototype int carre(int x); sert à :
+- définir le corps de la fonction
+- rendre la fonction statique
+- rendre la fonction globale
++ déclarer la fonction avant son appel
+= La définition peut venir plus loin dans le fichier.
+
+? Une fonction déclarée void :
++ ne renvoie aucune valeur
+- renvoie 0
+- ne prend pas d'argument
+- ne peut pas contenir return
+= return; sans valeur y est permis.
 ```
 
 ## Pour viser 18+

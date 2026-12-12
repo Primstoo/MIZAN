@@ -170,6 +170,82 @@ int main(void)
 
 > [!retenir] Nombre de tours connu → `for`. Condition testée avant → `while`. Saisie à contrôler (au moins une fois) → `do … while`.
 
+## Niveau examen · prédire l'affichage des boucles et du switch
+
+**1. switch sans break : on continue dans les cas suivants.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    for (int x = 1; x <= 3; x++) {
+        printf("x=%d :", x);
+        switch (x) {
+            case 1: printf(" un");
+            case 2: printf(" deux"); break;
+            default: printf(" autre");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+```sortie
+x=1 : un deux
+x=2 : deux
+x=3 : autre
+```
+
+Pour x = 1, il n'y a pas de `break` après « un » : l'exécution **tombe** dans le cas 2.
+
+**2. Compter les tours d'une boucle.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int i, n = 0;
+    for (i = 0; i < 10; i += 3) printf("%d ", i);
+    printf("| après la boucle i=%d\n", i);
+    for (i = 1; i <= 4; i++)
+        for (int j = 1; j <= i; j++) n++;
+    printf("tours imbriqués : %d\n", n);
+    i = 10;
+    do { printf("do-while : %d\n", i); } while (i < 5);
+    return 0;
+}
+```
+
+```sortie
+0 3 6 9 | après la boucle i=12
+tours imbriqués : 10
+do-while : 10
+```
+
+- La première boucle s'arrête quand i vaut 12 : la variable garde sa **dernière valeur**, celle qui a rendu la condition fausse.
+- La boucle imbriquée fait 1 + 2 + 3 + 4 = 10 tours : en général n(n + 1)/2.
+- `do … while` s'exécute **au moins une fois**, même si la condition est fausse dès le départ.
+
+> [!piege] `if (x = 0)` affecte 0 à x et teste 0 : c'est toujours **faux**. `if (x = 5)` est toujours **vrai**. gcc -Wall le signale ; écris `if (x == 0)`, ou `if (0 == x)` qui ne compile pas si tu oublies un `=`.
+
+> [!piege] Un `;` juste après `for (...)` ou `while (...)` donne une boucle **vide** : `for (i = 0; i < 3; i++); printf("%d", i);` affiche une seule fois 3.
+
+**3. continue dans un while : la boucle infinie classique.** Dans un `for`, `continue` saute à l'incrémentation. Dans un `while`, si l'incrémentation est en fin de corps, `continue` la saute aussi : la boucle ne finit jamais.
+
+```c nontest
+int i = 0;
+while (i < 10) {
+    if (i % 2 == 0) continue;   /* i reste à 0 pour toujours */
+    printf("%d ", i);
+    i++;
+}
+```
+
+```exercice Tours de boucle
+? Combien de fois s'affiche « * » : for (i = 1; i < 20; i *= 2) printf("*"); ?
+reponse: 5
+= i prend 1, 2, 4, 8, 16, puis 32 qui arrête la boucle : 5 affichages.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Sans annale officielle, les boucles tombent sous deux formes dans le TD 2 et l'examen blanc : calculer une somme ou une suite (méthode de Héron, somme des n premiers termes) et parcourir un tableau ou une chaîne. Une boucle juste sur papier vaut la majorité des points de l'exercice.
@@ -279,6 +355,69 @@ Que peut suivre `case` ? :: Une constante entière ou caractère
 + La condition de continuation
 - L'incrémentation
 = e2 est testée avant chaque tour ; c'est une condition de répétition, pas d'arrêt.
+
+? switch(1) avec case 1: printf("un"); case 2: printf("deux"); break; affiche :
++ undeux
+- un
+- deux
+- rien
+= Sans break, l'exécution continue dans le case suivant.
+
+? for (i = 0; i < 10; i += 3) ; après la boucle, i vaut :
+- 9
++ 12
+- 10
+- 3
+= Valeurs 0, 3, 6, 9, puis 12 qui rend la condition fausse.
+
+? Deux boucles for (i = 1..4) et for (j = 1..i) font combien de tours au total ?
+- 16
+- 8
++ 10
+- 4
+= 1 + 2 + 3 + 4.
+
+? Un do { … } while (0); exécute son corps :
+- zéro fois
+- à l'infini
+- deux fois
++ une fois
+= La condition est testée après le corps.
+
+? if (x = 0) printf("nul"); :
++ n'affiche jamais rien
+- affiche nul si x vaut 0
+- affiche toujours nul
+- ne compile pas
+= L'affectation vaut 0, donc la condition est fausse.
+
+? for (i = 0; i < 3; i++); printf("%d", i); affiche :
+- 012
++ 3
+- 0
+- 333
+= Le ; termine la boucle : seul le printf final s'exécute.
+
+? Dans une boucle for, continue :
+- arrête la boucle
+- recommence sans incrémenter
++ passe directement à l'incrémentation
+- sort de la fonction
+= C'est break qui arrête la boucle.
+
+? default dans un switch :
+- est obligatoire dans tout switch
+- doit être placé en premier
+- s'exécute à chaque passage
++ s'exécute si aucun case ne correspond
+= Il est facultatif et peut être placé n'importe où.
+
+? for (i = 1; i < 20; i *= 2) fait combien de tours ?
++ 5
+- 4
+- 19
+- 10
+= 1, 2, 4, 8, 16.
 ```
 
 ## Pour viser 18+

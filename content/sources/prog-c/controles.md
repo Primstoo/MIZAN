@@ -12,3 +12,4 @@ examen blanc | Ex III : voyelles et consonnes sans strlen | tableaux | oui | app
 examen blanc | Ex IV : occurrences d'une valeur | fonctions, tableaux | oui | appliquer | exercices sur les tableaux et l'appel dans main
 TD 1 | Ex III et IV : constantes et 14 expressions | bases-types, operateurs | oui | appliquer | exercices 18+ (chap. Types et Opérateurs)
 TD 2 | Ex IV et VI : somme et méthode de Héron | controle | oui | appliquer | exercices de boucles (chap. Tests et boucles)
+2026-12-12 · approfondissement | Examen blanc n°2 : moyenne par pointeurs, palindrome et inversion sans strlen, suppression par décalage, trace *p++ | fonctions, tableaux, pointeurs | oui | analyser | 20 QCM, corrigé exécuté, barème supposé, pièges i qui avance et division entière

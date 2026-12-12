@@ -175,6 +175,95 @@ somme = 150
 
 > [!retenir] `&x` = adresse, `*p` = valeur pointée. Pour qu'une fonction modifie une variable : passe `&var` et écris `*p = …`. `A[i]` ≡ `*(A + i)`. malloc → vérifier NULL → free.
 
+## Niveau examen · la trace de *p++ et ses cousins
+
+C'est la question de trace la plus probable : un tableau, un pointeur, et une suite d'instructions à suivre case par case.
+
+```c
+#include <stdio.h>
+int main(void) {
+    int A[] = {10, 20, 30, 40, 50};
+    int *p = A;
+    int x;
+    x = *p++;   printf("1) x=%d *p=%d\n", x, *p);
+    x = (*p)++; printf("2) x=%d *p=%d A[1]=%d\n", x, *p, A[1]);
+    x = *++p;   printf("3) x=%d indice=%ld\n", x, (long)(p - A));
+    x = ++*p;   printf("4) x=%d A[2]=%d\n", x, A[2]);
+    x = *(p + 2); printf("5) x=%d\n", x);
+    printf("6) p[-1]=%d\n", p[-1]);
+    for (int i = 0; i < 5; i++) printf("%d ", A[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+1) x=10 *p=20
+2) x=20 *p=21 A[1]=21
+3) x=30 indice=2
+4) x=31 A[2]=31
+5) x=50
+6) p[-1]=21
+10 21 31 40 50 
+```
+
+| Expression | Se lit | Effet |
+|---|---|---|
+| `*p++` | `*(p++)` | donne la case pointée, **puis** avance le pointeur |
+| `(*p)++` | | donne la case, **puis** augmente la **valeur** |
+| `*++p` | `*(++p)` | avance le pointeur, **puis** donne la case |
+| `++*p` | `++(*p)` | augmente la valeur, **puis** la donne |
+| `*(p + 2)` ou `p[2]` | | deux cases plus loin, sans bouger p |
+
+> [!retenir] Règle de lecture : `++` et `*` ont la **même priorité** et s'associent **de droite à gauche**. Donc dans `*p++`, le `++` porte sur `p`. Avec des parenthèses `(*p)++`, il porte sur la valeur.
+
+**2. Formalisme tableau et formalisme pointeur.**
+
+| Tableau | Pointeur (avec p = A) |
+|---|---|
+| `A[i]` | `*(A + i)` ou `*(p + i)` ou `p[i]` |
+| `&A[i]` | `A + i` ou `p + i` |
+| `A` (non modifiable) | `p` (modifiable : `p++` permis) |
+
+> [!piege] `A++` ne compile pas : un nom de tableau n'est pas une variable pointeur. Et `p + 1` avance d'**une case** (4 octets pour un int), pas d'un octet.
+
+**3. Allocation dynamique : le schéma complet.**
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int n = 4;
+    int *t = malloc(n * sizeof(int));
+    if (t == NULL) { printf("mémoire insuffisante\n"); return 1; }
+    for (int i = 0; i < n; i++) t[i] = i * i;
+    for (int i = 0; i < n; i++) printf("%d ", t[i]);
+    printf("\n");
+    free(t);
+    t = NULL;
+    return 0;
+}
+```
+
+```sortie
+0 1 4 9 
+```
+
+```etapes Allouer sans erreur
+Réserver :: `t = malloc(n * sizeof(int))` (et pas `malloc(n)`, qui réserve n octets)
+Vérifier :: `if (t == NULL)` : l'allocation peut échouer
+Utiliser :: comme un tableau, `t[i]`
+Libérer :: `free(t)` une seule fois, puis `t = NULL`
+```
+
+> [!attention] Un pointeur déclaré sans valeur (`int *p; *p = 5;`) pointe n'importe où : écrire à travers lui fait planter le programme ou corrompt la mémoire. Initialise toujours un pointeur (adresse d'une variable, `malloc`, ou `NULL`).
+
+```exercice Trace de pointeur
+? int A[] = {3, 6, 9, 12}; int *p = A + 1; int x = *p++; x = x + *p; Que vaut x ?
+reponse: 15
+= *p++ donne 6 (A[1]), puis p avance sur A[2] qui vaut 9. Donc x = 6 + 9 = 15. On coupe en deux instructions exprès : écrire *p++ + *p dans une seule expression modifie et relit p sans ordre garanti, c'est un comportement indéfini.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] À l'examen blanc, les pointeurs tombent trois fois : la question de cours « pointeur et adresse », la somme d'un tableau par pointeur (exercice II), et une trace du type `*p++ = 9; *p += 5;`. Le TP 4 est entièrement sur les pointeurs.
@@ -284,6 +373,69 @@ Format printf d'une adresse ? :: `%p`
 + La zone est rendue, p ne doit plus être déréférencé
 - Le contenu est conservé pour plus tard
 = p devient un pointeur « pendant » : ne plus l'utiliser.
+
+? int A[] = {10, 20, 30}; int *p = A; x = *p++; x vaut
++ 10
+- 20
+- 11
+- l'adresse de A
+= On lit la case pointée, puis p avance.
+
+? Après x = *p++ (p = A au départ), p pointe sur :
+- A[0]
++ A[1]
+- A[2]
+- x
+= Le ++ porte sur le pointeur.
+
+? (*p)++ avec p sur A[1] = 20 :
+- fait avancer p
+- fait passer A[2] à 21
++ fait passer A[1] à 21
+- ne compile pas
+= Les parenthèses font porter ++ sur la valeur.
+
+? *++p avec p sur A[1] :
+- donne A[1]
+- donne A[1] + 1
+- donne l'adresse de A[2]
++ donne A[2]
+= Le pointeur avance d'abord.
+
+? *(p + 2) est équivalent à :
++ p[2]
+- *p + 2
+- &p[2]
+- p + 2
+= *p + 2 ajoute 2 à la valeur pointée.
+
+? A++ où A est un tableau :
+- avance au deuxième élément
++ ne compile pas
+- augmente A[0]
+- augmente tous les éléments
+= Le nom d'un tableau n'est pas une variable modifiable.
+
+? Réserver n entiers :
+- malloc(n)
+- malloc(sizeof(n))
++ malloc(n * sizeof(int))
+- malloc(int, n)
+= malloc compte en octets.
+
+? Après free(t), il est conseillé de :
+- refaire free(t)
+- lire t[0] pour vérifier
+- rien faire
++ mettre t à NULL
+= Un second free ou une lecture après libération est une erreur.
+
+? int *p; *p = 5; (sans initialiser p) :
++ écrit à une adresse inconnue
+- met 5 dans p
+- met p à NULL
+- est refusé par le compilateur
+= p n'a pas de valeur : c'est un comportement indéfini.
 ```
 
 ## Pour viser 18+

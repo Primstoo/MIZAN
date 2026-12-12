@@ -147,6 +147,78 @@ OK
 
 > [!retenir] printf : valeurs. scanf : adresses (`&`). `double` → `%lf` en lecture. getchar → `int`.
 
+## Niveau examen · printf au caractère près, et les pièges de scanf
+
+**1. Largeur, précision, alignement.** Les barres `|` montrent les espaces.
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 42; double x = 3.14159;
+    printf("|%5d|%-5d|%05d|\n", n, n, n);
+    printf("|%.2f|%8.3f|%-8.1f|\n", x, x, x);
+    printf("|%e|%x|%o|%c|%%|\n", x, 255, 8, 65);
+    printf("|%.3s|%6s|\n", "Bonjour", "abc");
+    int k = printf("Salut\n");
+    printf("printf a écrit %d caractères\n", k);
+    return 0;
+}
+```
+
+```sortie
+|   42|42   |00042|
+|3.14|   3.142|3.1     |
+|3.141590e+00|ff|10|A|%|
+|Bon|   abc|
+Salut
+printf a écrit 6 caractères
+```
+
+| Format | Sens |
+|---|---|
+| `%5d` | au moins 5 caractères, aligné **à droite** |
+| `%-5d` | aligné **à gauche** |
+| `%05d` | complété par des **zéros** |
+| `%8.3f` | 8 caractères en tout (point compris), 3 décimales, arrondi |
+| `%.3s` | au plus 3 caractères de la chaîne |
+| `%%` | le caractère % lui-même |
+
+> [!astuce] `printf` renvoie le nombre de caractères écrits (le `\n` compte). Une question de cours peut le demander.
+
+**2. scanf : l'adresse, le retour et le retour à la ligne.**
+
+```c nontest
+int age; char nom[20]; char rep;
+scanf("%d", &age);        /* & : scanf écrit à l'adresse de age          */
+scanf("%19s", nom);       /* pas de & : nom est déjà une adresse          */
+scanf(" %c", &rep);       /* l'espace avant %c saute le '\n' laissé avant */
+if (scanf("%d", &age) != 1) printf("saisie invalide\n");
+```
+
+| Piège | Ce qui arrive | Correction |
+|---|---|---|
+| `scanf("%d", age)` | scanf écrit à l'adresse « valeur de age » : plantage probable | `&age` |
+| `scanf("%s", &nom)` | fonctionne souvent, mais le type est faux | `scanf("%s", nom)` |
+| `scanf("%c", &rep)` après un `%d` | lit le `\n` resté dans le tampon | `" %c"` (avec espace) |
+| `%s` | s'arrête au premier espace | `fgets(nom, 20, stdin)` pour une ligne entière |
+| `scanf("%f", &d)` avec `double d` | mauvais format | `%lf` pour lire un double |
+
+> [!retenir] `scanf` renvoie le **nombre de valeurs lues avec succès**. `scanf("%d %d", &a, &b)` renvoie 2 si tout va bien, 0 si l'utilisateur tape une lettre.
+
+**3. getchar et EOF.** `getchar()` renvoie un **int**, pas un char : il doit pouvoir représenter tous les caractères **et** la valeur spéciale `EOF` (-1).
+
+```c nontest
+int c, n = 0;
+while ((c = getchar()) != EOF && c != '\n') n++;
+printf("%d caractères\n", n);
+```
+
+```exercice Largeur
+? Combien de caractères affiche printf("%8.3f", 3.14159) ?
+reponse: 8
+= La largeur minimale est 8 : « 3.142 » fait 5 caractères, complétés par 3 espaces à gauche, soit 8.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] À l'examen blanc, l'exercice D demande ce qu'affiche un `printf` avec largeur, précision et alignement, et la question de cours demande pourquoi `&` dans `scanf`. Ce sont des points rapides si tu connais trois règles.
@@ -255,6 +327,69 @@ Que vaut EOF en général ? :: −1
 + 15678
 - 1567
 = Le cours se trompe (615678) ; le bon produit est 15678.
+
+? printf("|%-5d|", 42) affiche :
++ |42   |
+- |   42|
+- |00042|
+- |42|
+= Le signe moins aligne à gauche.
+
+? printf("%05d", 42) affiche :
+- `42000`
++ `00042`
+- trois espaces puis `42`
+- `42` sans rien autour
+= Le 0 complète par des zéros à gauche.
+
+? printf("%.2f", 3.14159) affiche :
+- 3.1
+- 3.141
++ 3.14
+- 3.15
+= Deux décimales, arrondies.
+
+? printf("%x", 255) affiche :
+- 255
+- 377
+- 0xff
++ ff
+= %x : hexadécimal sans préfixe ; %o donnerait 377.
+
+? printf("%.3s", "Bonjour") affiche :
++ Bon
+- Bonjour
+- jour
+- Bon...
+= La précision limite le nombre de caractères d'une chaîne.
+
+? Lire un double avec scanf :
+- scanf("%f", &d)
++ scanf("%lf", &d)
+- scanf("%d", &d)
+- scanf("%lf", d)
+= %lf pour un double dans scanf (dans printf, %f suffit).
+
+? Pourquoi écrire scanf(" %c", &rep) avec un espace ?
+- pour lire deux caractères
+- pour ignorer la casse
++ pour sauter le retour à la ligne resté
+- c'est une faute de frappe
+= Sinon %c lit le '\n' laissé par la saisie précédente.
+
+? scanf("%d %d", &a, &b) quand l'utilisateur tape « x » renvoie :
+- 2
+- 1
+- -1 dans tous les cas
++ 0
+= Aucune valeur n'a pu être lue. EOF (-1) est réservé à la fin de l'entrée.
+
+? getchar() renvoie un int parce que :
++ il doit pouvoir renvoyer EOF
+- un char ne tient pas en mémoire
+- les caractères sont des réels
+- c'est une erreur historique
+= EOF (-1) doit se distinguer de tous les caractères.
 ```
 
 ## Pour viser 18+

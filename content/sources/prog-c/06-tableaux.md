@@ -131,6 +131,112 @@ trace=4, T occupe 1200 octets
 
 > [!retenir] Indices de 0 à N−1. Taille = N × sizeof(type). Une boucle par dimension. Initialisation partielle → le reste vaut 0. Trop de valeurs → erreur.
 
+## Niveau examen · tableaux : mémoire, initialisation et fonctions
+
+**1. Initialisation partielle et taille.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int t[6] = {4, 8};
+    int u[] = {1, 2, 3, 4, 5};
+    int n = sizeof(u) / sizeof(u[0]);
+    for (int i = 0; i < 6; i++) printf("%d ", t[i]);
+    printf("| u a %d cases, %zu octets\n", n, sizeof(u));
+    return 0;
+}
+```
+
+```sortie
+4 8 0 0 0 0 | u a 5 cases, 20 octets
+```
+
+Les cases non citées valent **0** ; `int u[] = {…}` réserve exactement le nombre de valeurs données.
+
+**2. Un tableau passé à une fonction devient un pointeur.**
+
+```c
+#include <stdio.h>
+void taille(int t[]) { printf("dans la fonction : %zu octets\n", sizeof(t)); }
+void double_tout(int t[], int n) { for (int i = 0; i < n; i++) t[i] *= 2; }
+int main(void) {
+    int a[5] = {1, 2, 3, 4, 5};
+    printf("dans main : %zu octets\n", sizeof(a));
+    taille(a);
+    double_tout(a, 5);
+    for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+dans main : 20 octets
+dans la fonction : 8 octets
+2 4 6 8 10 
+```
+
+> [!retenir] Dans la fonction, `sizeof(t)` donne la taille d'un **pointeur** (8 octets), pas du tableau : il faut **toujours** passer la taille `n` en paramètre. Et la fonction modifie le **vrai** tableau, puisqu'elle reçoit son adresse.
+
+**3. Minimum, maximum, inversion : les versions sans erreur.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int t[] = {-5, -2, -9, -1};
+    int n = 4, max = t[0], imax = 0;      /* jamais max = 0 */
+    for (int i = 1; i < n; i++)
+        if (t[i] > max) { max = t[i]; imax = i; }
+    printf("max=%d en position %d\n", max, imax);
+    for (int i = 0; i < n / 2; i++) {      /* n/2 échanges, pas n */
+        int tmp = t[i]; t[i] = t[n - 1 - i]; t[n - 1 - i] = tmp;
+    }
+    for (int i = 0; i < n; i++) printf("%d ", t[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+max=-1 en position 3
+-1 -9 -2 -5 
+```
+
+> [!piege] Initialiser `max = 0` donne 0 sur un tableau de négatifs. Et inverser avec `i < n` au lieu de `i < n / 2` échange tout **deux fois** : le tableau revient à l'état de départ.
+
+**4. Deux dimensions : rangées ligne par ligne.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int m[3][4];
+    int *base = &m[0][0];
+    printf("m[1][2] est la case n°%ld\n", (long)(&m[1][2] - base));
+    printf("m[2][0] est la case n°%ld\n", (long)(&m[2][0] - base));
+    int s = 0, k = 1;
+    for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) m[i][j] = k++;
+    for (int j = 0; j < 4; j++) s += m[1][j];
+    printf("somme de la ligne 1 : %d\n", s);
+    return 0;
+}
+```
+
+```sortie
+m[1][2] est la case n°6
+m[2][0] est la case n°8
+somme de la ligne 1 : 26
+```
+
+Pour un tableau `m[L][C]`, la case `m[i][j]` est à la position **i × C + j** à partir du début. Ici 1 × 4 + 2 = 6.
+
+> [!piege] `t[5]` dans un tableau `int t[5]` est **hors limites** (les indices vont de 0 à 4). C ne vérifie rien : la boucle `for (i = 0; i <= n; i++)` lit ou écrase une case qui ne lui appartient pas.
+
+```exercice Position mémoire
+? Dans int m[4][5], à quelle position (en nombre de cases depuis m[0][0]) se trouve m[2][3] ?
+reponse: 13
+= Les lignes ont 5 cases : 2 × 5 + 3 = 13.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les tableaux sont dans tous les exercices de programmation de l'examen blanc (somme, occurrences) et du TP 3 (inverser, matrices). Le Pr Safi attend un tableau passé avec sa taille : `int t[], int n`.
@@ -238,6 +344,69 @@ Lire T[I] au clavier ? :: `scanf("%d", &T[I]);`
 + Lit hors du tableau (comportement indéfini)
 - Renvoie 0
 = Le C ne vérifie pas les bornes.
+
+? int t[6] = {4, 8}; t[3] vaut :
++ 0
+- 8
+- une valeur indéterminée
+- 4
+= Les cases non citées d'une initialisation partielle valent 0.
+
+? int u[] = {1, 2, 3, 4, 5}; sizeof(u) / sizeof(u[0]) vaut :
+- 20
++ 5
+- 4
+- 1
+= 20 octets / 4 octets.
+
+? Dans void f(int t[]), sizeof(t) donne :
+- la taille du tableau
+- le nombre de cases
++ la taille d'un pointeur
+- 0
+= Le tableau est passé par son adresse.
+
+? Une fonction qui modifie t[i] reçu en paramètre :
+- modifie une copie
+- provoque une erreur
+- ne modifie rien sans return
++ modifie le tableau de l'appelant
+= Elle travaille à l'adresse du vrai tableau.
+
+? Pour le maximum d'un tableau quelconque, max doit être initialisé à :
++ t[0]
+- 0
+- -1
+- 1
+= 0 serait faux pour un tableau de négatifs.
+
+? Inverser un tableau de n cases en place demande :
+- n échanges
++ n / 2 échanges
+- n - 1 échanges
+- 2n échanges
+= Avec n échanges, on revient au tableau de départ.
+
+? Dans int m[3][4], m[1][2] est à la position :
+- 5
+- 7
++ 6
+- 12
+= 1 × 4 + 2.
+
+? for (i = 0; i <= n; i++) t[i] = 0; avec int t[n] :
+- est correct
+- oublie la première case
+- ne compile pas
++ écrit une case hors du tableau
+= Les indices valides vont de 0 à n - 1.
+
+? Le nom d'un tableau, utilisé dans une expression, vaut :
++ l'adresse de sa première case
+- la valeur de sa première case
+- sa taille
+- son dernier élément
+= C'est pourquoi on écrit scanf("%s", nom) sans &.
 ```
 
 ## Pour viser 18+

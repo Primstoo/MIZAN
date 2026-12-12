@@ -148,6 +148,101 @@ Conversions implicites : `char` et `short` deviennent `int` ; si un opérande es
 
 > [!retenir] Méthode pour évaluer : 1) remplace les variables par leur valeur ; 2) applique la priorité ; 3) note la valeur rendue ; 4) note les variables modifiées (`=`, `+=`, `++`).
 
+## Niveau examen · évaluer une expression sans se tromper
+
+**1. Division et reste avec des négatifs.** Depuis C99, la division entière **tronque vers zéro**, et le reste a le **signe du dividende**.
+
+```c
+#include <stdio.h>
+int main(void) {
+    printf("%d %d %d %d\n", 7 / 2, 7 % 2, -7 / 2, -7 % 2);
+    printf("%d %d\n", 7 / -2, 7 % -2);
+    return 0;
+}
+```
+
+```sortie
+3 1 -3 -1
+-3 1
+```
+
+**2. ++ avant ou après : trace ligne par ligne.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a = 5, b, c;
+    b = a++ * 2;      /* b = 5 * 2, puis a = 6 */
+    c = ++a * 2;      /* a = 7, puis c = 7 * 2 */
+    printf("a=%d b=%d c=%d\n", a, b, c);
+    int x = 3, y = 4;
+    x += y *= 2;      /* y = 8, puis x = 3 + 8 */
+    printf("x=%d y=%d\n", x, y);
+    return 0;
+}
+```
+
+```sortie
+a=7 b=10 c=14
+x=11 y=8
+```
+
+> [!piege] `i = i++ + ++i` ou `printf("%d %d", i++, i++)` modifient **deux fois** la même variable sans point de séquence : comportement **indéfini**. Si une question d'examen te le montre, la bonne réponse est « résultat imprévisible ».
+
+**3. Logique : 0 ou 1, et l'évaluation court-circuitée.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a = 5, b = 0, n = 0;
+    printf("%d %d %d\n", a > 3, a == 4, !a);
+    if (b != 0 && a / b > 1) printf("jamais\n");   /* a / b n'est pas calculé */
+    if (a > 3 || ++n) printf("n=%d\n", n);          /* ++n n'est pas exécuté */
+    printf("%d\n", a > 3 ? a : b);
+    return 0;
+}
+```
+
+```sortie
+1 0 0
+n=0
+5
+```
+
+**4. Bits, décalages et cast.**
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a = 5, b = 2;
+    printf("%d %d %d %d %d\n", 6 & 3, 6 | 3, 6 ^ 3, 1 << 4, 13 >> 1);
+    printf("%.2f %.2f\n", (float)a / b, (float)(a / b));
+    return 0;
+}
+```
+
+```sortie
+2 7 5 16 6
+2.50 2.00
+```
+
+| Opération | Binaire | Résultat |
+|---|---|---|
+| `6 & 3` | 110 & 011 | 010 = 2 |
+| `6 ^ 3` | 110 ^ 011 | 101 = 5 |
+| `1 << 4` | 1 décalé de 4 | 16 (× 2⁴) |
+| `13 >> 1` | 1101 → 110 | 6 (÷ 2, entier) |
+
+Le OU bit à bit, `6 | 3`, donne 110 OU 011 = 111, soit 7.
+
+> [!retenir] `(float)a / b` convertit **avant** la division (2.50) ; `(float)(a / b)` convertit **après** une division déjà entière (2.00). Pour une moyenne de deux int, écris `(a + b) / 2.0`.
+
+```exercice Trace
+? int a = 4 ; int b = a++ + 3 ; int c = --a * b ; Que vaut c ?
+reponse: 28
+= b = 4 + 3 = 7, puis a = 5. --a ramène a à 4, donc c = 4 × 7 = 28.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice d'évaluation est le plus sûr de l'examen blanc (exercice A, avec A = 4, B = 7, X = 3) et reprend le TD 1 (exercice IV, 14 expressions). Pour chaque expression : la valeur rendue **et** les variables modifiées.
@@ -264,6 +359,69 @@ Seul opérateur ternaire du C ? :: `condition ? valeur_si_vrai : valeur_si_faux`
 + Met 0 dans a et le test est toujours faux
 - Une erreur de compilation, = est interdit
 = `=` affecte ; la valeur de l'affectation (0) est fausse.
+
+? -7 / 2 en C99 vaut :
++ -3
+- -4
+- -3.5
+- 3
+= La division entière tronque vers zéro.
+
+? -7 % 2 vaut :
+- 1
++ -1
+- 0
+- -2
+= Le reste a le signe du dividende : -7 = 2 × (-3) - 1.
+
+? int a = 5 ; b = a++ * 2 ; b vaut :
+- 12
+- 11
++ 10
+- 6
+= a++ fournit 5, puis a passe à 6.
+
+? x = 3, y = 4 ; x += y *= 2 ; x vaut :
+- 14
+- 7
+- 10
++ 11
+= y *= 2 d'abord (8), puis x = 3 + 8.
+
+? if (b != 0 && a / b > 1) avec b = 0 :
++ ne calcule pas a / b
+- provoque une division par zéro
+- est une erreur de compilation
+- vaut toujours vrai
+= && s'arrête dès que la gauche est fausse.
+
+? 6 ^ 3 vaut :
+- 216
++ 5
+- 9
+- 7
+= ^ est le OU exclusif bit à bit, pas une puissance.
+
+? 1 << 4 vaut :
+- 4
+- 5
++ 16
+- 8
+= Décaler de 4 à gauche multiplie par 2⁴.
+
+? Avec a = 5 et b = 2, (float)(a / b) vaut :
+- 2.5
+- 3.0
+- 2.25
++ 2.0
+= La division entière a lieu avant la conversion.
+
+? printf("%d %d", i++, i++) :
++ a un comportement indéfini
+- affiche toujours i et i+1
+- affiche toujours i+1 et i
+- ne compile pas
+= Deux modifications de i sans point de séquence entre elles.
 ```
 
 ## Pour viser 18+

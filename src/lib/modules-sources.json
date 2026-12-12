@@ -676,7 +676,7 @@
     "semestre": "S3",
     "etablissement": "FSABM",
     "fichier": "prog-c.html",
-    "resume": "Le langage C du Pr Safi : types, opérateurs, tests et boucles, printf/scanf, fonctions, tableaux et pointeurs, avec TD 1-2, TP 2 à 5 et l'examen blanc corrigés.",
+    "resume": "Le langage C du Pr Safi : types, opérateurs, tests et boucles, printf/scanf, fonctions, tableaux et pointeurs, avec TD 1-2, TP 2 à 5 et l'examen blanc corrigés, plus un deuxième examen blanc au même format.",
     "cles": [
       "prog-c_scores",
       "prog-c_scores_etat",
@@ -684,7 +684,7 @@
     ],
     "cle": "prog-c_scores",
     "format": "score10",
-    "chapitres": 9,
+    "chapitres": 10,
     "annexes": []
   },
   {
