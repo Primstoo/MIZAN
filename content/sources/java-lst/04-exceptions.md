@@ -223,6 +223,128 @@ inscrit, âge 20
 Refusé : âge négatif : -3
 ```
 
+## Niveau examen · suivre une exception à la trace
+
+**1. Le chemin d'exécution avec `finally`.** Dès qu'une exception est levée, le reste du `try` est **sauté** ; on entre dans le `catch` qui correspond ; le `finally` s'exécute **dans tous les cas** ; puis le programme continue après le bloc.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        try {
+            System.out.print("1");
+            int z = 1 / 0;
+            System.out.print("2");
+        } catch (ArithmeticException e) {
+            System.out.print("3");
+        } finally {
+            System.out.print("4");
+        }
+        System.out.println("5");
+    }
+}
+```
+
+```sortie
+1345
+```
+
+**2. `finally` s'exécute même après un `return`.**
+
+```java
+public class Main {
+    static int f() {
+        try {
+            return 1;
+        } finally {
+            System.out.print("F");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(f());
+    }
+}
+```
+
+```sortie
+F1
+```
+
+**3. Propagation : l'exception remonte les appels jusqu'au premier `catch` adapté.** Les instructions qui suivent l'appel fautif, dans chaque méthode traversée, ne s'exécutent pas.
+
+```java
+public class Main {
+    static void c() { System.out.print("c "); int[] t = new int[2]; t[2] = 1; System.out.print("c2 "); }
+    static void b() { System.out.print("b "); c(); System.out.print("b2 "); }
+    public static void main(String[] args) {
+        try { b(); } catch (ArrayIndexOutOfBoundsException e) { System.out.print("main "); }
+        System.out.println("fin");
+    }
+}
+```
+
+```sortie
+b c main fin
+```
+
+**4. Un cas d'examen réel : lire des notes au clavier sans planter.** `Integer.parseInt` lève `NumberFormatException` sur une saisie non numérique (ou vide). On met le `try` **dans** la boucle pour continuer après une erreur.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        String[] saisies = {"12", "12a", "", "7"};
+        int somme = 0, erreurs = 0;
+        for (String s : saisies) {
+            try {
+                somme += Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                erreurs++;
+            }
+        }
+        System.out.println(somme + " " + erreurs);
+    }
+}
+```
+
+```sortie
+19 2
+```
+
+**5. Exception personnalisée.** On hérite d'`Exception` (exception **contrôlée** : il faut la déclarer avec `throws` ou la capturer) ou de `RuntimeException` (non contrôlée).
+
+```java
+public class Main {
+    static void retirer(double solde, double montant) throws SoldeInsuffisant {
+        if (montant > solde) throw new SoldeInsuffisant("Il manque " + (montant - solde) + " DH");
+        System.out.println("Retrait de " + montant + " DH");
+    }
+    public static void main(String[] args) {
+        try {
+            retirer(500, 200);
+            retirer(500, 800);
+            System.out.println("fin du try");
+        } catch (SoldeInsuffisant e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+    }
+}
+class SoldeInsuffisant extends Exception {
+    SoldeInsuffisant(String msg) { super(msg); }
+}
+```
+
+```sortie
+Retrait de 200.0 DH
+Erreur : Il manque 300.0 DH
+```
+
+> [!piege] L'ordre des `catch` : du **plus précis** au **plus général**. Écrire `catch (Exception e)` avant `catch (NumberFormatException e)` ne compile pas : le second bloc serait inaccessible.
+
+| | Contrôlée (checked) | Non contrôlée (unchecked) |
+|---|---|---|
+| Hérite de | `Exception` (hors RuntimeException) | `RuntimeException` |
+| Exemples | `IOException`, `FileNotFoundException`, exception métier | `ArithmeticException`, `NullPointerException`, `ArrayIndexOutOfBoundsException`, `NumberFormatException` |
+| Obligation | `throws` ou `try/catch`, sinon erreur de compilation | Aucune |
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles n'ont pas d'exercice dédié aux exceptions, mais `throws IOException` apparaît dès qu'on lit au clavier ou qu'on écrit un fichier (relevé dans un fichier en 2022-2023). Un `main` sans `throws` ni `try` ne compile pas : c'est un point perdu bêtement.
@@ -329,4 +451,60 @@ Exceptions qui obligent à try/catch ou throws ? :: Les exceptions contrôlées 
 + Parce que la vraie classe est `OutOfMemoryError`, une erreur grave
 - Parce qu'elle n'existe qu'en C++
 = La mémoire épuisée est une `Error` : on ne la traite pas, le programme s'arrête.
+
+? `try {{ print(1); 1/0; print(2); }} catch (ArithmeticException) {{ print(3); }} finally {{ print(4); }} println(5);` Sortie ?
++ `1345`
+- `12345`
+- `1245`
+- `135`
+= L'instruction après 1/0 est sautée ; catch, finally, puis la suite.
+
+? `static int f() {{ try {{ return 1; }} finally {{ print("F"); }} }}` Qu'affiche `println(f())` ?
+- `1`
++ `F1`
+- `1F`
+- `F`
+= finally s'exécute avant que la valeur ne soit rendue à l'appelant.
+
+? main appelle b(), qui appelle c() ; c() déborde d'un tableau ; seul main capture. Sortie ?
+- `b c c2 b2 main fin`
+- `b c main`
++ `b c main fin`
+- `b c b2 main fin`
+= Les instructions après l'appel fautif, dans c() et dans b(), sont sautées.
+
+? On additionne `parseInt` de "12", "12a", "" et "7" en ignorant les erreurs. Qu'affiche `somme + " " + erreurs` ?
+- `19 1`
+- `12 2`
+- `Le programme s'arrête`
++ `19 2`
+= "12a" et la chaîne vide lèvent NumberFormatException.
+
+? `retirer(500, 200)` puis `retirer(500, 800)` dans un même try ; la 2e lève SoldeInsuffisant. Sortie ?
++ `Retrait de 200.0 DH / Erreur : Il manque 300.0 DH`
+- `Retrait de 200.0 DH / Erreur : Il manque 300.0 DH / fin du try`
+- `Erreur : Il manque 300.0 DH`
+- `Retrait de 200.0 DH / fin du try`
+= Après l'exception, « fin du try » n'est pas affiché.
+
+? On écrit `catch (Exception e)` puis `catch (NumberFormatException e)`. Que se passe-t-il ?
+- Le second catch prend le relais si le premier échoue
++ Erreur de compilation : le second catch est inaccessible
+- Chaque catch s'exécute, dans l'ordre
+- Le programme plante à l'exécution
+= Les catch vont du plus précis au plus général.
+
+? Une méthode lève une exception qui hérite d'`Exception` (pas de RuntimeException). Que faut-il ?
+- Rien, Java la gère tout seul
+- La faire hériter de Thread
++ La déclarer avec throws ou la capturer
+- Ajouter un finally obligatoire
+= C'est une exception contrôlée.
+
+? Laquelle de ces exceptions est contrôlée (checked) ?
+- `NullPointerException`
+- `ArithmeticException`
+- `NumberFormatException`
++ `FileNotFoundException`
+= FileNotFoundException hérite d'IOException ; les trois autres héritent de RuntimeException.
 ```

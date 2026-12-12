@@ -226,6 +226,80 @@ public class CopieTxt {
 
 > [!astuce] Pour lire des **nombres** dans un fichier texte (exemple 7 : faire la somme des entiers d'un fichier), le cours utilise `StreamTokenizer`. Une solution plus simple et plus courante aujourd'hui : `Scanner sc = new Scanner(new File("nombres.txt")); while (sc.hasNextInt()) somme += sc.nextInt();`.
 
+## Niveau examen · écrire puis relire un fichier sans perdre de données
+
+La dernière question du contrôle 2022-2023 demande d'**écrire un relevé dans un fichier**. Trois détails coûtent des points : écraser au lieu d'ajouter, oublier de fermer, mal découper la ligne relue.
+
+**1. Écrire, ajouter, relire et calculer.** `new FileWriter(f)` **écrase** le fichier ; `new FileWriter(f, true)` **ajoute** à la fin. `readLine()` renvoie `null` à la fin du fichier. `split(";")` découpe une ligne en champs.
+
+```java
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        File f = File.createTempFile("releve", ".txt");
+        try (PrintWriter pw = new PrintWriter(new FileWriter(f))) {
+            pw.println("Alami;15.5");
+            pw.println("Tazi;9.75");
+        }
+        try (PrintWriter pw = new PrintWriter(new FileWriter(f, true))) {
+            pw.println("Naciri;12");
+        }
+        int n = 0;
+        double somme = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                String[] champs = ligne.split(";");
+                somme += Double.parseDouble(champs[1]);
+                n++;
+            }
+        }
+        System.out.println(n + " lignes, moyenne " + somme / n);
+        f.delete();
+    }
+}
+```
+
+```sortie
+3 lignes, moyenne 12.416666666666666
+```
+
+**2. Le piège de l'écrasement.** Ouvrir le fichier sans `true` à chaque tour de boucle ne garde que la dernière écriture.
+
+```java
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        File f = File.createTempFile("t", ".txt");
+        for (int i = 1; i <= 3; i++) {
+            try (PrintWriter pw = new PrintWriter(new FileWriter(f))) { pw.println("ligne " + i); }
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+            String l;
+            while ((l = br.readLine()) != null) System.out.println(l);
+        }
+        f.delete();
+    }
+}
+```
+
+```sortie
+
+```
+
+> [!retenir] Le `try (...)` avec ressources ferme le fichier tout seul, même en cas d'exception. Sans lui, il faut appeler `close()` dans un `finally` : un `PrintWriter` non fermé peut laisser le fichier **vide**, car les données restent dans le tampon.
+
+> [!piege] `while (br.readLine() != null) System.out.println(br.readLine());` lit **deux** lignes par tour et en saute une sur deux. On range la ligne lue dans une variable, comme ci-dessus.
+
+| Besoin | Classe à citer |
+|---|---|
+| Écrire du texte ligne par ligne | `PrintWriter` sur `FileWriter` |
+| Ajouter à la fin | `new FileWriter(nom, true)` |
+| Lire ligne par ligne | `BufferedReader` sur `FileReader`, `readLine()` |
+| Exception à gérer | `IOException` (contrôlée) : `throws` ou `try/catch` |
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Contrôle 2022-2023, dernière question : écrire le relevé d'un étudiant dans un **fichier texte**. Les fichiers peuvent aussi remplacer les threads comme second exercice.
@@ -338,4 +412,46 @@ La classe File ouvre-t-elle le fichier ? :: Non : elle le décrit (nom, existenc
 + `ligne.split(" ")`
 - `ligne.charAt(" ")`
 = `split` renvoie un tableau de chaînes : `{"Alami", "Sara", "2002"}`.
+
+? On écrit 2 lignes (FileWriter normal), puis on en ajoute 1 avec `new FileWriter(f, true)`, notes 15.5, 9.75 et 12. Sortie du calcul ?
++ `3 lignes, moyenne 12.416666666666666`
+- `1 lignes, moyenne 12.0`
+- `2 lignes, moyenne 12.625`
+- `3 lignes, moyenne 12.0`
+= Le mode ajout garde les deux premières lignes : (15.5 + 9.75 + 12) / 3.
+
+? Dans une boucle de 3 tours, on ouvre `new FileWriter(f)` et on écrit « ligne i ». Que contient le fichier à la fin ?
+- `ligne 1 / ligne 2 / ligne 3`
++ ``
+- `ligne 1`
+- `Rien, il est vide`
+= Chaque ouverture sans true écrase le contenu précédent.
+
+? Que renvoie `readLine()` quand la fin du fichier est atteinte ?
+- `""` (chaîne vide)
+- `-1`
++ `null`
+- Elle lève EOFException
+= C'est le test de la boucle : `(ligne = br.readLine()) != null`.
+
+? Un PrintWriter n'est jamais fermé. Quel risque ?
+- Le fichier est supprimé
+- Le programme ne compile pas
+- Les lignes sont doublées
++ Le fichier reste vide ou incomplet
+= Les données restent dans le tampon tant qu'on ne ferme pas (ou ne vide pas) le flux.
+
+? `while (br.readLine() != null) System.out.println(br.readLine());` Quel est le défaut ?
++ Une ligne sur deux est sautée
+- La dernière ligne est lue deux fois
+- La boucle ne s'arrête jamais
+- Le fichier est écrasé
+= Chaque tour appelle readLine() deux fois.
+
+? Que donne `"Alami;15.5".split(";")[1]` ?
+- `Alami`
++ `15.5`
+- `15`
+- `Alami;15.5`
+= split découpe autour du séparateur ; l'indice 1 est le second champ.
 ```

@@ -358,6 +358,150 @@ Nom : Alami Prénom : Sara CIN : IA1234
 
 > [!retenir] Les attributs `nom`, `prenom`, `cin` sont **privés** dans `Personne` : `Candidat` ne peut pas les modifier directement. Elle passe par `super(n, p, c)` pour les initialiser et par `super.toString()` pour les afficher. L'énoncé liste à nouveau « nom, prénom, cin » dans la classe fille : il ne faut **pas** les redéclarer, ils sont hérités.
 
+## Niveau examen · ce que fait vraiment Java quand il y a héritage
+
+Les contrôles du Pr El Ayachi commencent **toujours** par une classe fille de `Personne`. Les points se gagnent sur trois mécanismes que beaucoup récitent sans les comprendre : l'ordre des constructeurs, la liaison dynamique, et la différence entre surcharge et redéfinition. Toutes les sorties ci-dessous viennent de l'exécution.
+
+**1. L'ordre des constructeurs : de la racine vers la feuille.** Le constructeur de la fille appelle d'abord celui de la mère (explicitement avec `super(...)`, ou implicitement `super()` si on n'écrit rien).
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        new C();
+        System.out.println();
+    }
+}
+class A { A() { System.out.print("A"); } }
+class B extends A { B() { System.out.print("B"); } }
+class C extends B { C() { super(); System.out.print("C"); } }
+```
+
+```sortie
+ABC
+```
+
+> [!piege] Si `Personne` n'a **qu'un** constructeur à trois paramètres, `Candidat(...) { }` sans `super(n, p, c)` **ne compile pas** : Java cherche `Personne()` qui n'existe pas. C'est l'erreur la plus fréquente de la question 1.
+
+**2. Liaison dynamique : les méthodes d'instance suivent l'objet, le reste suit la variable.** Une méthode redéfinie est choisie selon la classe **réelle** de l'objet. Les méthodes `static` et les **attributs** sont choisis selon le type **déclaré** de la variable.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        A a = new B();
+        a.m();
+        a.s();
+        System.out.println(a.x + " " + ((B) a).x);
+    }
+}
+class A {
+    int x = 1;
+    void m() { System.out.print("A.m "); }
+    static void s() { System.out.print("A.s "); }
+}
+class B extends A {
+    int x = 2;
+    void m() { System.out.print("B.m "); }
+    static void s() { System.out.print("B.s "); }
+}
+```
+
+```sortie
+B.m A.s 1 2
+```
+
+**3. Surcharge : choisie à la compilation, d'après le type déclaré.** Deux méthodes de même nom avec des paramètres différents ne sont pas une redéfinition.
+
+```java
+public class Main {
+    static void f(Object o) { System.out.print("Object "); }
+    static void f(String s) { System.out.print("String "); }
+    public static void main(String[] args) {
+        Object o = "texte";
+        f(o);
+        f("texte");
+        f((String) o);
+        System.out.println();
+    }
+}
+```
+
+```sortie
+Object String String 
+```
+
+**4. Attribut `static` et `equals`.** Un compteur `static` est partagé par tous les objets. Sans redéfinition, `equals` hérité d'`Object` compare les **références**, comme `==`.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Personne p1 = new Personne("Alami");
+        Personne p2 = new Personne("Alami");
+        new Personne("Tazi");
+        System.out.println(Personne.nb + " " + p1.equals(p2) + " " + (p1 == p2));
+    }
+}
+class Personne {
+    static int nb = 0;
+    String nom;
+    Personne(String n) { nom = n; nb++; }
+}
+```
+
+```sortie
+3 false false
+```
+
+Pour comparer deux personnes par leur CIN, on redéfinit `equals` :
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Personne p1 = new Personne("Alami", "IA1");
+        Personne p2 = new Personne("Alami", "IA1");
+        System.out.println(p1.equals(p2));
+    }
+}
+class Personne {
+    private String nom, cin;
+    Personne(String n, String c) { nom = n; cin = c; }
+    public boolean equals(Object o) {
+        if (!(o instanceof Personne)) return false;
+        Personne p = (Personne) o;
+        return cin.equals(p.cin);
+    }
+}
+```
+
+```sortie
+true
+```
+
+**5. Pour viser 18+ : la méthode redéfinie appelée depuis le constructeur de la mère.** Pendant le constructeur de `Mere`, l'objet est déjà une `Fille`, donc c'est `Fille.afficher()` qui s'exécute, mais les attributs de la fille ne sont pas encore initialisés (v vaut 0).
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Fille f = new Fille();
+    }
+}
+class Mere {
+    Mere() { afficher(); }
+    void afficher() { System.out.println("Mère"); }
+}
+class Fille extends Mere {
+    int v = 5;
+    Fille() { super(); afficher(); }
+    void afficher() { System.out.println("Fille v=" + v); }
+}
+```
+
+```sortie
+Fille v=0
+Fille v=5
+```
+
+> [!retenir] Phrase type pour la copie : « La méthode appelée est déterminée à l'exécution selon la classe réelle de l'objet (liaison dynamique) ; la surcharge, elle, est résolue à la compilation selon le type déclaré des arguments. »
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est **la première question de chaque contrôle** (environ 3 points) : une classe qui hérite de `Personne` (`Candidat`, `CitoyenVac`, `Etudiant`), avec `super(...)`, une méthode `lire()` et `toString()`.
@@ -486,6 +630,69 @@ Peut-on écrire new Forme[4] si Forme est abstraite ? :: Oui : c'est un tableau 
 + Non, ils sont hérités et initialisés par `super(n, p, c)`
 - Oui, mais en `public` pour que Candidat les voie
 = Les redéclarer créerait des attributs **masquants** inutiles. On les initialise par `super`.
+
+? `new C()` avec C extends B extends A, chaque constructeur affichant sa lettre. Sortie ?
++ `ABC`
+- `CBA`
+- `C`
+- `AC`
+= Chaque constructeur appelle d'abord celui de sa mère.
+
+? `A a = new B(); a.m();` (m redéfinie dans B). Qu'affiche l'appel ?
+- `A.m`
++ `B.m`
+- `A.m B.m`
+- `Erreur de compilation`
+= Liaison dynamique : la classe réelle de l'objet décide.
+
+? Même situation, mais `s()` est `static` dans A et dans B. `a.s()` affiche :
+- `B.s`
+- `A.s B.s`
++ `A.s`
+- `Erreur à l'exécution`
+= Une méthode static n'est pas redéfinie : le type déclaré A décide.
+
+? `A a = new B();` avec `int x = 1` dans A et `int x = 2` dans B. Que vaut `a.x + " " + ((B) a).x` ?
+- `2 2`
+- `1 1`
+- `2 1`
++ `1 2`
+= Les attributs ne sont pas polymorphes : le type déclaré décide.
+
+? `f(Object)` et `f(String)` existent. `Object o = "texte"; f(o);` affiche :
++ `Object`
+- `String`
+- `Erreur de compilation`
+- `Object String`
+= La surcharge se résout à la compilation, sur le type déclaré Object.
+
+? Trois `new Personne(...)` avec un compteur `static int nb` incrémenté dans le constructeur. Que vaut `Personne.nb` ?
+- `1`
++ `3`
+- `0`
+- `Erreur de compilation`
+= Un attribut static est partagé par tous les objets.
+
+? Deux `Personne` avec les mêmes nom et CIN, `equals` non redéfini. `p1.equals(p2)` vaut :
+- `true`
+- `Erreur de compilation`
++ `false`
+- `null`
+= equals hérité d'Object compare les références.
+
+? `Personne` n'a qu'un constructeur `Personne(String n, String p, String c)`. On écrit `Candidat(String n, String p, String c) { nom = n; }` dans la fille. Que se passe-t-il ?
+- Le candidat est créé sans prénom
+- Erreur à l'exécution seulement
+- Java appelle Personne(n, p, c) tout seul
++ Erreur de compilation : pas de constructeur Personne()
+= Sans super(...) explicite, Java insère super(), qui n'existe pas. (Vérifié avec javac.)
+
+? Le constructeur de Mere appelle `afficher()`, redéfinie dans Fille qui affiche `v` (initialisé à 5). Qu'affiche `new Fille()` (lignes séparées par /) ?
++ `Fille v=0 / Fille v=5`
+- `Mère / Fille v=5`
+- `Fille v=5 / Fille v=5`
+- `Mère / Mère`
+= La liaison dynamique joue déjà dans le constructeur de la mère, avant l'initialisation de v (qui vaut encore 0).
 ```
 
 ## Pour viser 18+

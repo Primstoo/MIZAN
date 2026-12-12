@@ -259,6 +259,132 @@ public class Surcharge {
 
 > [!piege] Le **type de retour seul** ne suffit pas à surcharger : `int f(int x)` et `double f(int x)` dans la même classe, c'est une erreur de compilation. Ne confonds pas non plus **surcharge** (même classe, paramètres différents) et **redéfinition** (sous-classe, même signature : chapitre 3).
 
+## Niveau examen · prévoir l'affichage comme le correcteur
+
+Le Pr El Ayachi corrige au caractère près : un programme qui « marche à peu près » ne rapporte pas les points d'une sortie exacte. Les pièges ci-dessous sont ceux qui transforment une bonne idée en sortie fausse. Chaque sortie a été obtenue en **compilant et en exécutant** le code (Java 17).
+
+**1. Pré- et post-incrémentation dans une même expression.** `i++` utilise l'ancienne valeur puis incrémente ; `++i` incrémente puis utilise.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int i = 5;
+        int j = i++ + ++i;
+        System.out.println(i + " " + j);
+    }
+}
+```
+
+```sortie
+7 12
+```
+
+Lecture : `i++` vaut 5 (i passe à 6), puis `++i` fait passer i à 7 et vaut 7 : j = 5 + 7 = 12.
+
+**2. La concaténation se lit de gauche à droite.** Tant qu'on n'a vu que des nombres, `+` additionne ; dès qu'une chaîne apparaît, tout ce qui suit est concaténé.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(1 + 2 + "3" + 4 + 5);
+    }
+}
+```
+
+```sortie
+3345
+```
+
+**3. Division entière, cast et reste.** Le calcul `7 / 2` se fait **en entiers** avant d'être rangé dans le double. Le cast tronque vers zéro, et le reste garde le signe du dividende.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        double d = 7 / 2;
+        System.out.println(d + " " + 7 / 2.0 + " " + (int) -3.7 + " " + 7 % 3 + " " + -7 % 3);
+    }
+}
+```
+
+```sortie
+3.0 3.5 -3 1 -1
+```
+
+**4. Le switch sans break « tombe » dans les cas suivants.**
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1: System.out.print("A");
+            case 2: System.out.print("B");
+            case 3: System.out.print("C"); break;
+            default: System.out.print("D");
+        }
+        System.out.println();
+    }
+}
+```
+
+```sortie
+BC
+```
+
+**5. `==` compare les références, `equals` compare le contenu.** Deux littéraux identiques (ou une concaténation de constantes) partagent le même objet ; `new String` en crée un nouveau.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        String a = "java";
+        String b = new String("java");
+        String c = "ja" + "va";
+        System.out.println((a == b) + " " + a.equals(b) + " " + (a == c));
+    }
+}
+```
+
+```sortie
+false true true
+```
+
+> [!piege] Au contrôle, comparer un CIN ou un login avec `==` donne parfois le bon résultat en test (littéraux partagés) et un faux résultat avec des chaînes lues au clavier. Écris **toujours** `equals`.
+
+**6. Le court-circuit de `&&`.** Si la première condition est fausse, la seconde n'est pas évaluée : pas de division par zéro.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int k = 0;
+        if (k != 0 && 10 / k > 1) System.out.println("grand");
+        else System.out.println("ok");
+    }
+}
+```
+
+```sortie
+ok
+```
+
+**7. Un tableau est une référence.** `u = t` ne copie pas le tableau : les deux noms désignent le même.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int[] t = {4, 7, 1};
+        int[] u = t;
+        u[0] = 9;
+        System.out.println(t[0] + " " + t.length);
+    }
+}
+```
+
+```sortie
+9 3
+```
+
+> [!retenir] Méthode pour une question « Qu'affiche ce programme ? » : recopie un tableau des variables (une colonne par variable), avance **instruction par instruction**, et n'écris la sortie qu'à la fin, ligne par ligne, avec les espaces.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles utilisent toujours les mêmes briques de ce chapitre : la méthode `clavier()` avec `Scanner` et `nextLine()`, la conversion par `Integer.parseInt` ou `Double.parseDouble`, les tableaux d'objets et les comparaisons de chaînes (recherche par login en 2022-2023).
@@ -369,6 +495,76 @@ Que contient new Etudiant[10] juste après sa création ? :: 10 références nul
 - `"inform"`
 - `"infor"`
 = De l'indice 0 inclus à 4 **exclu** : 4 caractères.
+
+? Que vaut `i + " " + j` après `int i = 5; int j = i++ + ++i;` ?
++ `7 12`
+- `6 11`
+- `7 11`
+- `7 13`
+= `i++` vaut 5 (i → 6), `++i` vaut 7 : j = 12, i = 7.
+
+? Qu'affiche `System.out.println(1 + 2 + "3" + 4 + 5);` ?
+- `15`
++ `3345`
+- `12345`
+- `339`
+= 1 + 2 = 3, puis concaténation : "3" + "3" + "4" + "5".
+
+? `double d = 7 / 2;` Que vaut d ?
+- `3.5`
+- `4.0`
++ `3.0`
+- `3`
+= La division est entière (3), puis convertie en double.
+
+? Que vaut `(int) -3.7` ?
+- `-4`
+- `-3.7`
+- `4`
++ `-3`
+= Le cast tronque vers zéro, il n'arrondit pas vers le bas.
+
+? Que vaut `-7 % 3` en Java ?
++ `-1`
+- `2`
+- `1`
+- `-2`
+= Le reste garde le signe du dividende.
+
+? Avec `x = 2`, le switch (case 1 : A ; case 2 : B ; case 3 : C, break ; default : D) affiche :
+- `B`
++ `BC`
+- `BCD`
+- `C`
+= Sans break après le case 2, l'exécution continue dans le case 3 jusqu'au break.
+
+? `a = "java"`, `b = new String("java")`, `c = "ja" + "va"`. Qu'affiche `(a == b) + " " + a.equals(b) + " " + (a == c)` ?
+- `true true true`
+- `false true false`
++ `false true true`
+- `false false true`
+= new String crée un autre objet ; la concaténation de constantes est calculée à la compilation et partage le littéral.
+
+? `int k = 0; if (k != 0 && 10 / k > 1) …` Que se passe-t-il ?
+- Le programme affiche « ArithmeticException »
+- Le programme affiche « grand »
+- Le programme affiche « Erreur de compilation »
++ Le programme affiche « ok »
+= La première condition est fausse : 10 / k n'est jamais évalué.
+
+? `int[] t = {{4, 7, 1}}; int[] u = t; u[0] = 9;` Que vaut `t[0] + " " + t.length` ?
++ `9 3`
+- `4 3`
+- `9 2`
+- `4 2`
+= u et t désignent le même tableau.
+
+? `char c = 'A'; c += 2; int n = c + 1;` Qu'affiche `c + " " + n + " " + (char) n` ?
+- `C 67 C`
++ `C 68 D`
+- `B 68 D`
+- `C 68 68`
+= 'A' vaut 65 ; c devient 'C' (67) ; n = 68, soit 'D'.
 ```
 
 ## Pour viser 18+

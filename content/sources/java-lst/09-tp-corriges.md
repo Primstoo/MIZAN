@@ -330,6 +330,87 @@ Prix total des volailles à abattre : 153.0 DH
 
 **TP 3, exercice 2 (fichier de personnes)** : voir le chapitre 5, idée 3. **TP 4** (formes et éditeur) : chapitre 6. **TP 5** (JDBC) : chapitre 7.
 
+## Niveau examen · le calcul de date du contrôle 2020-2021
+
+Le contrôle 2020-2021 (vaccination) demandait la **date de la 2e dose** à partir de la date de la 1re et d'un délai qui dépend du vaccin. C'est la question que la plupart des étudiants sautent. Voici une classe `DateVac` complète, sans bibliothèque (ce que le prof attend en LST), testée et comparée avec `java.time.LocalDate`.
+
+> [!attention] Le sujet original n'est pas dans les supports reçus par ToumaiLearn : le délai (21 ou 28 jours) et les noms exacts des méthodes sont donc **reconstitués**. La méthode, elle, s'applique à toute question « date + n jours ».
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        DateVac d1 = new DateVac(15, 2, 2021);
+        System.out.println(d1 + " + 21 jours = " + d1.plusJours(21));
+        DateVac d2 = new DateVac(20, 12, 2020);
+        System.out.println(d2 + " + 28 jours = " + d2.plusJours(28));
+        DateVac d3 = new DateVac(10, 2, 2024);
+        System.out.println(d3 + " + 21 jours = " + d3.plusJours(21));
+        System.out.println(d1.avant(d2) + " " + d2.avant(d1));
+    }
+}
+
+class DateVac {
+    private int j, m, a;
+    DateVac(int j, int m, int a) { this.j = j; this.m = m; this.a = a; }
+
+    static boolean bissextile(int a) {
+        return (a % 4 == 0 && a % 100 != 0) || a % 400 == 0;
+    }
+
+    static int joursDuMois(int m, int a) {
+        switch (m) {
+            case 2: return bissextile(a) ? 29 : 28;
+            case 4: case 6: case 9: case 11: return 30;
+            default: return 31;
+        }
+    }
+
+    DateVac plusJours(int n) {
+        int jj = j, mm = m, aa = a;
+        for (int k = 0; k < n; k++) {
+            jj++;
+            if (jj > joursDuMois(mm, aa)) {
+                jj = 1;
+                mm++;
+                if (mm > 12) { mm = 1; aa++; }
+            }
+        }
+        return new DateVac(jj, mm, aa);
+    }
+
+    boolean avant(DateVac d) {
+        if (a != d.a) return a < d.a;
+        if (m != d.m) return m < d.m;
+        return j < d.j;
+    }
+
+    public String toString() {
+        return (j < 10 ? "0" : "") + j + "/" + (m < 10 ? "0" : "") + m + "/" + a;
+    }
+}
+```
+
+```sortie
+15/02/2021 + 21 jours = 08/03/2021
+20/12/2020 + 28 jours = 17/01/2021
+10/02/2024 + 21 jours = 02/03/2024
+false true
+```
+
+Contrôle croisé avec la bibliothèque standard (`LocalDate.plusDays`) : `2021-03-08 2021-01-17 2024-03-02`. Les trois résultats sont identiques.
+
+```etapes Écrire plusJours(n) sans se tromper
+Copier la date :: On travaille sur des copies jj, mm, aa pour ne pas modifier l'objet d'origine.
+Avancer jour par jour :: n tours de boucle, jj++ à chaque tour.
+Gérer la fin du mois :: Si jj dépasse le nombre de jours du mois, jj = 1 et mm++.
+Gérer la fin de l'année :: Si mm dépasse 12, mm = 1 et aa++.
+Février :: 29 jours si l'année est bissextile : divisible par 4 et pas par 100, ou divisible par 400.
+```
+
+> [!piege] Écrire `if (a % 4 == 0)` seul pour l'année bissextile. 1900 n'était pas bissextile, 2000 l'était. Et oublier le passage à l'année suivante : le 20/12 + 28 jours tombe en **janvier de l'année d'après**.
+
+> [!astuce] Comparer deux dates (pour « les citoyens vaccinés avant une date ») : compare d'abord les années, puis les mois, puis les jours, comme la méthode `avant` ci-dessus. Ne compare jamais les chaînes « 15/02/2021 » : l'ordre alphabétique est faux.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le TP 2 (Etudiant et Etablissement) est **la répétition générale des contrôles** : la classe de gestion avec `max`, `nb`, un tableau, `ajouter` qui renvoie un `boolean`, l'affichage, les filtres et le tri par sélection reviennent chaque année.
@@ -440,4 +521,32 @@ Prix du jour commun à tous les poulets : quel modificateur ? :: static (un attr
 - 3
 + −1
 = 10 n'est pas dans le tableau. Par convention la méthode renvoie −1.
+
+? Avec la classe DateVac, que donne `new DateVac(20, 12, 2020).plusJours(28)` ?
++ `17/01/2021`
+- `17/12/2020`
+- `48/12/2020`
+- `17/01/2020`
+= On passe la fin de décembre, donc à l'année suivante.
+
+? Et `new DateVac(10, 2, 2024).plusJours(21)` (2024 est bissextile) ?
+- `03/03/2024`
++ `02/03/2024`
+- `31/02/2024`
+- `01/03/2024`
+= Février 2024 a 29 jours : 10 + 21 = 31, soit 31 − 29 = 2 mars.
+
+? Que renvoie `bissextile(1900)` avec la règle complète ?
+- `true true` (pour 1900, puis 2000)
+- `true false` (pour 1900, puis 2000)
++ `false true` (pour 1900, puis 2000)
+- `false false` (pour 1900, puis 2000)
+= 1900 est divisible par 100 sans l'être par 400 ; 2000 est divisible par 400.
+
+? Pourquoi ne pas comparer les dates sous forme de chaînes « jj/mm/aaaa » ?
+- Les chaînes ne se comparent pas en Java
+- compareTo n'existe pas pour String
+- Les chaînes sont trop longues
++ L'ordre alphabétique ne suit pas l'ordre chronologique
+= « 02/03/2021 » vient avant « 15/02/2021 » en alphabétique, alors que c'est après.
 ```

@@ -10,5 +10,6 @@ date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
 2019-2020 | Candidat extends Personne, Concours (ajout, affichage, barème, suppression hors profil, ordre de mérite) | heritage-interfaces, tp-corriges, revision-examen | oui | appliquer | correction officielle reprise et corrigée (chap. 10)
 2019-2020 | Course de 8 athlètes en threads, podium | threads | oui | comprendre | programme complet (chap. 8, idée 6)
-2020-2021 | CitoyenVac extends Personne, GestionVac, comptage par type de vaccin, date de 2e dose | heritage-interfaces, tp-corriges, revision-examen | partiel | appliquer | calcul de date non traité en détail
+2020-2021 | CitoyenVac extends Personne, GestionVac, comptage par type de vaccin, date de 2e dose | heritage-interfaces, tp-corriges, revision-examen | oui | appliquer | classe de date + n jours vérifiée contre LocalDate (chap. 9, niveau examen) ; délai exact du sujet original non reçu, reconstitué
 2022-2023 | Etudiant, Compte, GestionFST avec List, chiffrement par décalage, relevé dans un fichier | revision-examen, fichiers | oui | appliquer | chiffrement exécuté (chap. 10, idée 4)
+2026-12-12 (examen blanc n°2) | Adherent extends Personne, Club (types d'abonnement, expirés à une date, suppression, tri par prix, relevé fichier), tourniquets en threads | heritage-interfaces, fichiers, threads, revision-examen | oui | appliquer | corrigé complet compilé et exécuté sous Java 21 (chap. 11)

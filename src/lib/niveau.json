@@ -4671,6 +4671,18 @@
    "e": "L'énoncé le précise chaque année : true si l'ajout s'est bien passé, false sinon."
   },
   {
+   "n": "examen-blanc-2",
+   "q": "Dans expires, pourquoi parcourir le tableau deux fois ?",
+   "o": [
+    "Pour compter, puis remplir un tableau de la bonne taille",
+    "Pour trier puis afficher",
+    "Parce qu'une seule boucle ne compile pas",
+    "Pour vérifier deux fois chaque date"
+   ],
+   "a": 0,
+   "e": "La taille du tableau résultat doit être connue avant de le créer."
+  },
+  {
    "n": "bases-java",
    "q": "Quel type est un entier sur 64 bits ?",
    "o": [
@@ -4702,17 +4714,6 @@
    ],
    "a": 1,
    "e": "java.io. Le paquetage javax.io de la diapo n'existe pas."
-  },
-  {
-   "n": "jdbc",
-   "q": "Quelle méthode établit la connexion à la base ?",
-   "o": [
-    "Connection.open(url, login, mdp)",
-    "DriverManager.getConnection(url, login, mdp)",
-    "new Connection(url, login, mdp)"
-   ],
-   "a": 1,
-   "e": "C'est une méthode de classe de DriverManager, qui renvoie un objet Connection."
   }
  ]
 }

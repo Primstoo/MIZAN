@@ -285,6 +285,107 @@ public class Course {
 
 > [!retenir] Le `Math.random()` dans `sleep` simule des vitesses différentes : à chaque exécution, le podium change. C'est normal, et c'est ce que l'énoncé attend.
 
+## Niveau examen · les trois erreurs qui cassent le parallélisme
+
+L'exercice de threads (course d'athlètes en 2019-2020, multiplication de matrices dans les TP) vaut environ **4 points**. Le correcteur vérifie trois choses : on appelle bien `start()`, on attend **après** avoir tout lancé, et les données partagées sont protégées.
+
+**1. `run()` n'est pas `start()`.** Appeler `run()` exécute le code **dans le thread courant**, comme une méthode ordinaire : aucun parallélisme. Seul `start()` crée un nouveau fil d'exécution.
+
+```java
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable r = () -> System.out.println("je tourne dans " + Thread.currentThread().getName());
+        Thread t = new Thread(r, "Coureur");
+        t.run();
+        t.start();
+        t.join();
+        System.out.println("fin de " + Thread.currentThread().getName());
+    }
+}
+```
+
+```sortie
+je tourne dans main
+je tourne dans Coureur
+fin de main
+```
+
+**2. Lancer tout, puis attendre tout.** `join()` bloque jusqu'à la fin du thread. Le placer dans la même boucle que `start()` fait attendre chaque thread avant de lancer le suivant : le programme redevient séquentiel. C'est l'erreur relevée dans la correction des matrices.
+
+Bonne version (deux boucles) :
+
+```java
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] t = new Thread[3];
+        long debut = System.currentTimeMillis();
+        for (int i = 0; i < 3; i++) {
+            t[i] = new Thread(() -> { try { Thread.sleep(300); } catch (InterruptedException e) { } });
+            t[i].start();
+        }
+        for (int i = 0; i < 3; i++) t[i].join();
+        long duree = System.currentTimeMillis() - debut;
+        System.out.println(duree < 600 ? "en parallèle (environ 300 ms)" : "en séquence (environ 900 ms)");
+    }
+}
+```
+
+```sortie
+en parallèle (environ 300 ms)
+```
+
+Mauvaise version (`join` juste après `start`) :
+
+```java
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] t = new Thread[3];
+        long debut = System.currentTimeMillis();
+        for (int i = 0; i < 3; i++) {
+            t[i] = new Thread(() -> { try { Thread.sleep(300); } catch (InterruptedException e) { } });
+            t[i].start();
+            t[i].join();
+        }
+        long duree = System.currentTimeMillis() - debut;
+        System.out.println(duree < 600 ? "en parallèle (environ 300 ms)" : "en séquence (environ 900 ms)");
+    }
+}
+```
+
+```sortie
+en séquence (environ 900 ms)
+```
+
+**3. Protéger la donnée partagée avec `synchronized`.** `compteur++` se fait en trois temps (lire, ajouter, écrire). Deux threads peuvent lire la même valeur et perdre un incrément. Avec une méthode `synchronized`, un seul thread à la fois l'exécute : le résultat est exact.
+
+```java
+public class Main {
+    static int compteur = 0;
+    static synchronized void incrementer() { compteur++; }
+    public static void main(String[] args) throws InterruptedException {
+        Runnable r = () -> { for (int i = 0; i < 100000; i++) incrementer(); };
+        Thread t1 = new Thread(r), t2 = new Thread(r);
+        t1.start(); t2.start();
+        t1.join(); t2.join();
+        System.out.println(compteur);
+    }
+}
+```
+
+```sortie
+200000
+```
+
+> [!astuce] Sans `synchronized`, ce même programme affiche le plus souvent **moins** de 200000, et une valeur différente à chaque exécution : c'est une **condition de course**. Dans la course d'athlètes, la méthode qui enregistre l'arrivée dans le tableau du classement doit être `synchronized` pour la même raison.
+
+| Méthode | Rôle | Piège |
+|---|---|---|
+| `start()` | Lance un nouveau thread qui exécute `run()` | L'appeler deux fois sur le même thread lève `IllegalThreadStateException` |
+| `run()` | Le code du thread | L'appeler directement ne crée pas de thread |
+| `join()` | Attend la fin du thread | Juste après `start()`, tue le parallélisme |
+| `sleep(ms)` | Met le thread courant en pause | Lève `InterruptedException` (contrôlée) : try/catch obligatoire |
+| `synchronized` | Un seul thread à la fois dans la méthode ou le bloc | L'oublier sur la donnée partagée |
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Contrôle 2019-2020 : second exercice sur 4 points, une **course d'athlètes** en threads (chaque athlète est un thread, le main affiche le classement). La correction du prof sur la multiplication de matrices par threads est aussi à connaître.
@@ -395,4 +496,53 @@ Thread démon ? :: Thread de fond, déclaré par setDaemon(true) avant start(), 
 - Il endort tous les threads du programme
 - Il endort le thread pendant 500 secondes
 = C'est une méthode de classe qui agit sur le thread qui l'exécute, en millisecondes.
+
+? `t.run()` puis `t.start(); t.join();` avec un thread nommé « Coureur » qui affiche le nom du thread courant. Sortie ?
++ `je tourne dans main / je tourne dans Coureur / fin de main`
+- `je tourne dans Coureur / je tourne dans Coureur / fin de main`
+- `je tourne dans main / je tourne dans main / fin de main`
+- `je tourne dans Coureur / fin de main`
+= run() s'exécute dans main ; seul start() crée le thread Coureur.
+
+? Deux threads appellent 100000 fois une méthode `synchronized` qui fait `compteur++`. Valeur finale ?
+- `100000`
++ `200000`
+- `Une valeur au hasard sous 200000`
+- `0`
+= synchronized empêche les incréments perdus.
+
+? Trois threads dorment 300 ms ; on lance les 3 dans une boucle, puis on fait les 3 `join()` dans une autre. Durée ?
+- en séquence (environ 900 ms)
+- environ 100 ms
++ en parallèle (environ 300 ms)
+- le programme ne s'arrête pas
+= Les trois sommeils se déroulent en même temps.
+
+? Même programme, mais `t[i].join()` est placé juste après `t[i].start()` dans la même boucle. Durée ?
+- en parallèle (environ 300 ms)
+- environ 100 ms
+- le programme ne s'arrête pas
++ en séquence (environ 900 ms)
+= Chaque thread est attendu avant de lancer le suivant.
+
+? Pourquoi `Thread.sleep(500)` doit-il être dans un try/catch ?
++ Il lève InterruptedException, une exception contrôlée
+- Il lève ArithmeticException
+- Il peut arrêter le programme principal
+- C'est une règle de style sans effet
+= Une exception contrôlée doit être capturée ou déclarée.
+
+? Dans la course d'athlètes, quelle méthode doit être `synchronized` ?
+- La méthode main
++ Celle qui enregistre l'arrivée dans le classement partagé
+- Le constructeur de chaque athlète
+- La méthode qui affiche le numéro de l'étape
+= C'est la seule qui modifie une donnée partagée entre les threads.
+
+? On appelle `start()` deux fois sur le même objet Thread. Résultat ?
+- Le thread s'exécute deux fois
+- Le second appel est ignoré
++ Une IllegalThreadStateException
+- Le thread redémarre depuis le début
+= Un thread ne peut être lancé qu'une fois.
 ```

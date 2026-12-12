@@ -12,7 +12,10 @@
     "source": "contrôles LST Info 2019-2020 (avec correction), 2020-2021 et 2022-2023",
     "duree": "1 h 30 à 2 h",
     "documents": "non autorisés",
-    "repartition": { "classes et gestion d'un tableau": 75, "threads ou fichiers": 25 },
+    "repartition": {
+      "classes et gestion d'un tableau": 75,
+      "threads ou fichiers": 25
+    },
     "types": [
       "classe fille de Personne avec super(...), lire() et toString()",
       "classe de gestion : max, nb, tableau, boolean ajouter(...), afficher(tab, d)",
@@ -21,7 +24,8 @@
       "tri par ordre de mérite (tri par sélection)",
       "simulation avec des threads (course, multiplication de matrices)",
       "écriture et lecture d'un fichier texte",
-      "chiffrement par décalage d'une chaîne"
+      "chiffrement par décalage d'une chaîne",
+      "calcul de date (date + n jours, comparaison stricte), comme en 2020-2021"
     ],
     "pieges": [
       "oublier super(...) en première ligne du constructeur de la sous-classe",
@@ -42,6 +46,7 @@
     "07-jdbc.md",
     "08-threads.md",
     "09-tp-corriges.md",
-    "10-revision.md"
+    "10-revision.md",
+    "11-examen-blanc-2.md"
   ]
 }
