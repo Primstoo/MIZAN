@@ -10,3 +10,4 @@ cours | 3.1 : charge d'un condensateur | circuit-rc | oui | appliquer | exercice
 cours | établissement et rupture d'un RL | circuit-rl | oui | appliquer | exercices sur τ, l'énergie et la surtension
 cours | oscillations libres d'un LC | circuit-lc | oui | appliquer | exercices sur ω0, f0 et le courant maximal
 cours | RLC série et trois régimes | circuit-rlc | oui | appliquer | exercices sur Rc, Q et la pseudo-période
+examen blanc | examen blanc n°2 (I à IV, 1 h 30) | examen-blanc-2 | oui | appliquer | sujet complet corrigé, valeurs vérifiées par simulation, barème supposé

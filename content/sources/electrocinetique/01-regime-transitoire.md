@@ -71,6 +71,38 @@ Idée : pour étudier un transitoire, on change la tension d'une valeur constant
 
 > [!attention] **Ajout hors cours.** Le cours donne deux grandeurs pour décrire un transitoire : la constante de temps $\tau$ (systèmes du premier ordre, évolution en $e^{-t/\tau}$) et le facteur de qualité $Q$ (systèmes oscillants). On les retrouve aux chapitres suivants du module.
 
+## Niveau examen · valeurs en $0^+$, en $+\infty$, et la constante de temps d'un circuit à deux résistances
+
+L'exercice classique ne donne pas un RC « tout fait » : la résistance est un petit réseau. La méthode tient en trois photos du circuit.
+
+**Le circuit.** $E = 12\ \text{V}$, $R_1 = 4\ \text{k}\Omega$ en série, puis $R_2 = 2\ \text{k}\Omega$ **en parallèle** avec $C = 10\ \mu\text{F}$, initialement déchargé. On ferme l'interrupteur à $t = 0$.
+
+```etapes Les trois photos
+Photo en 0⁻ :: avant la fermeture, rien ne circule : $u_C(0^-) = 0$
+Photo en 0⁺ :: $u_C$ est continue, donc $u_C(0^+) = 0$ : le condensateur se comporte comme un **fil**. $R_2$ est court-circuitée : $i_2 = 0$, $i_1 = i_C = E/R_1 = 3\ \text{mA}$
+Photo en +∞ :: régime permanent continu : le condensateur est un **interrupteur ouvert**, $i_C = 0$. Pont diviseur : $u_C(\infty) = E\,\dfrac{R_2}{R_1+R_2} = 4\ \text{V}$, $i_1 = i_2 = 2\ \text{mA}$
+Constante de temps :: on éteint la source ($E$ remplacée par un fil) et on regarde la résistance vue par $C$ : $R_1$ et $R_2$ **en parallèle**, $R_{eq} = \dfrac{R_1 R_2}{R_1+R_2} = \dfrac43\ \text{k}\Omega$, donc $\tau = R_{eq}C \approx 13{,}3\ \text{ms}$
+```
+
+D'où $u_C(t) = 4\,(1 - e^{-t/\tau})$ en volts. Une simulation numérique du circuit (méthode de Runge-Kutta) donne bien $u_C(\tau) = 2{,}53\ \text{V}$, soit 63 % de 4 V.
+
+| Grandeur | en $0^+$ | en $+\infty$ | continue ? |
+|---|---|---|---|
+| $u_C$ | 0 | 4 V | **oui** |
+| $i_C$ | 3 mA | 0 | non |
+| $i_1$ (dans $R_1$) | 3 mA | 2 mA | non |
+| $i_2$ (dans $R_2$) | 0 | 2 mA | non |
+
+> [!piege] Prendre $\tau = R_1 C$ ou $(R_1 + R_2)C$. La bonne résistance est celle **vue par le condensateur, source éteinte** : ici les deux résistances sont en parallèle. Vérifie toujours la cohérence : $u_C(\infty)$ et $\tau$ ne dépendent pas de la même combinaison de $R_1$ et $R_2$.
+
+> [!retenir] Pour la bobine, même méthode avec les rôles inversés : en $0^+$ elle impose son courant ($i_L$ continu, souvent 0 : elle se comporte comme un **interrupteur ouvert**), en $+\infty$ elle est un **fil**.
+
+```exercice Constante de temps
+? $E = 10\ \text{V}$, $R_1 = 6\ \text{k}\Omega$ en série, puis $R_2 = 3\ \text{k}\Omega$ en parallèle avec $C = 5\ \mu\text{F}$. Calcule $\tau$ en ms.
+reponse: 10 ~0.1
+= $R_{eq} = \dfrac{6 \times 3}{6+3} = 2\ \text{k}\Omega$, donc $\tau = 2000 \times 5\times10^{-6} = 10\ \text{ms}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Ce chapitre ne fait presque jamais un exercice à lui seul, mais il ouvre chaque problème : la première question demande les valeurs en $t = 0^+$ et en $t \to \infty$, et elle se rate souvent.
@@ -184,6 +216,69 @@ Comment produit-on un échelon ? :: Avec un interrupteur (fermeture $0 \to E$, o
 - $I_0/2$
 - $L\,I_0$
 = $i_L$ est continu : $i_L(0^+) = i_L(0^-) = I_0$.
+
+? Juste après la fermeture, un condensateur initialement déchargé se comporte comme :
++ un fil
+- un interrupteur ouvert
+- une résistance infinie
+- une source de courant
+= $u_C(0^+) = u_C(0^-) = 0$.
+
+? En régime permanent continu, un condensateur se comporte comme :
+- un fil
++ un interrupteur ouvert
+- une résistance nulle
+- une source de tension E
+= $i_C = C\,du/dt = 0$.
+
+? En régime permanent continu, une bobine idéale se comporte comme :
+- un interrupteur ouvert
+- un condensateur
++ un fil
+- une résistance R
+= $u_L = L\,di/dt = 0$.
+
+? $R_1 = 4\ \text{k}\Omega$ en série, $R_2 = 2\ \text{k}\Omega$ en parallèle sur $C$ : la résistance qui fixe $\tau$ vaut
+- $6\ \text{k}\Omega$
+- $4\ \text{k}\Omega$
+- $2\ \text{k}\Omega$
++ $\tfrac43\ \text{k}\Omega$
+= Source éteinte, R1 et R2 sont en parallèle vues de C.
+
+? Dans ce même circuit ($E = 12\ \text{V}$), $u_C(\infty)$ vaut
++ $4\ \text{V}$
+- $12\ \text{V}$
+- $8\ \text{V}$
+- $6\ \text{V}$
+= Pont diviseur : 12 × 2/6.
+
+? En $0^+$, le courant dans $R_2$ (en parallèle sur le condensateur déchargé) vaut
+- $E/R_2$
++ 0
+- $E/(R_1+R_2)$
+- $E/R_1$
+= R2 est court-circuitée par le condensateur.
+
+? Laquelle de ces grandeurs est toujours continue ?
+- le courant dans un condensateur
+- la tension aux bornes d'une bobine
++ le courant dans une bobine
+- le courant dans une résistance
+= Continuité de l'énergie magnétique.
+
+? Une bobine parcourue par aucun courant avant $t = 0$ se comporte en $0^+$ comme :
+- un fil
+- une source de tension
+- une résistance nulle
++ un interrupteur ouvert
+= $i_L(0^+) = 0$ : rien ne passe dans sa branche.
+
+? Le régime transitoire est considéré terminé au bout de
++ $5\tau$
+- $\tau$
+- $2\tau$
+- $10\tau$
+= Il reste moins de 1 % de l'écart.
 ```
 
 ## Pour viser 18+

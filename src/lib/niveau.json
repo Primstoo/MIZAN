@@ -1000,6 +1000,18 @@
    ],
    "a": 1,
    "e": "La valeur de la fonction et celle de sa dérivée en $t = 0$."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Dans l'exercice I, juste après la fermeture, le courant dans la branche de la bobine vaut",
+   "o": [
+    "0",
+    "$E/(R_1 + R_2)$",
+    "$E/R_1$",
+    "$E/R_2$"
+   ],
+   "a": 0,
+   "e": "$i_L$ est continu et valait 0."
   }
  ],
  "machine-learning": [

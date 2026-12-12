@@ -82,6 +82,37 @@ Idée : on multiplie la loi des mailles par $i\,dt$ : $e\,i\,dt = R\,i^2\,dt + d
 
 > [!retenir] RC : $u_C$ continue, $\tau = RC$, interrupteur ouvert en régime permanent. RL : $i_L$ continu, $\tau = L/R$, fil en régime permanent.
 
+## Niveau examen · l'ouverture d'un circuit inductif et la surtension
+
+**Le montage.** $E = 12\ \text{V}$, bobine idéale $L = 0{,}5\ \text{H}$ en série avec $R = 10\ \Omega$. Une résistance $R' = 1\ \text{k}\Omega$ est branchée **en parallèle sur la bobine**.
+
+**1. Établissement (interrupteur fermé depuis longtemps).** En régime permanent, la bobine est un fil : elle court-circuite $R'$, et $I_0 = E/R = 1{,}2\ \text{A}$. Pendant l'établissement, la bobine voit le générateur de Thévenin $(E, R\parallel R')$ : $\tau_1 = \dfrac{L}{R\parallel R'} = 50{,}5\ \text{ms}$, soit presque $L/R = 50\ \text{ms}$ car $R' \gg R$.
+
+> [!attention] Dis-le dans ta copie : « $R' \gg R$, donc $R\parallel R' \approx R$ ». C'est cette justification qui rapporte le point, pas l'approximation seule.
+
+**2. Ouverture à $t = 0$.** L'interrupteur, en série avec $E$ et $R$, coupe cette branche. Le courant de la bobine est continu : il vaut encore $1{,}2\ \text{A}$ en $0^+$, et il n'a plus qu'un chemin, la boucle **bobine + $R'$**.
+
+```etapes Ouverture, boucle bobine + R'
+Continuité :: $i_L(0^+) = I_0 = 1{,}2\ \text{A}$
+Tension en 0⁺ :: tout ce courant traverse $R'$ : $|u| = R' I_0 = 1000 \times 1{,}2 = 1200\ \text{V}$
+Constante de temps :: $\tau_2 = L/R' = 0{,}5\ \text{ms}$, cent fois plus petite que $\tau_1$
+Décroissance :: $i(t) = I_0\,e^{-t/\tau_2}$ ; l'énergie $\tfrac12 L I_0^2 = 0{,}36\ \text{J}$ part en chaleur dans $R'$
+```
+
+Les deux constantes de temps ont été vérifiées par une résolution numérique.
+
+> [!retenir] Une source de **12 V** peut produire une tension de **1200 V** à l'ouverture. C'est la bobine qui la crée pour maintenir son courant. Plus $R'$ est grande, plus la surtension est forte ; sans $R'$ (circuit simplement ouvert), elle devient une **étincelle** aux bornes de l'interrupteur.
+
+**3. La diode de roue libre.** Une diode en parallèle sur la bobine, montée en inverse, ne conduit pas en fonctionnement normal. À l'ouverture, elle offre un chemin au courant : la tension reste limitée à environ 0,7 V. C'est le montage obligatoire pour piloter un relais ou un moteur avec un transistor.
+
+> [!piege] Utiliser la **même** constante de temps pour l'établissement et la rupture. Elle dépend de la résistance **de la boucle parcourue**, qui change quand on ouvre l'interrupteur.
+
+```exercice Surtension
+? Une bobine parcourue par $I_0 = 0{,}5\ \text{A}$ est brusquement reliée seule à une résistance $R' = 2\ \text{k}\Omega$. Quelle tension (en V) apparaît aux bornes de $R'$ en $0^+$ ?
+reponse: 1000
+= $i_L$ est continu : $u = R' I_0 = 2000 \times 0{,}5 = 1000\ \text{V}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit RL tombe en miroir du RC : établissement du courant, puis rupture, souvent avec la surtension à l'ouverture et la diode de roue libre en question de réflexion.
@@ -210,6 +241,69 @@ Bilan d'énergie RL à l'établissement ? :: La bobine stocke $\tfrac12 L (E/R)^
 - $0{,}99\,E/R$
 - $E/R$
 = $1 - e^{-1} \approx 0{,}63$.
+
+? À l'ouverture d'un circuit inductif, la grandeur qui ne peut pas sauter :
++ le courant dans la bobine
+- la tension aux bornes de la bobine
+- la tension aux bornes de la résistance
+- la puissance fournie par la source
+= Continuité de l'énergie magnétique.
+
+? $I_0 = 1{,}2\ \text{A}$ traverse soudain $R' = 1\ \text{k}\Omega$ : tension aux bornes de $R'$
+- $12\ \text{V}$
++ $1200\ \text{V}$
+- $1{,}2\ \text{V}$
+- $120\ \text{V}$
+= U = R' I0, bien plus grand que E.
+
+? La constante de temps à l'ouverture dépend de
+- la résistance de la boucle avant ouverture
+- la tension E
++ la résistance de la boucle parcourue après ouverture
+- le courant I0
+= La boucle change, τ change.
+
+? Plus $R'$ est grande, la surtension à l'ouverture est
+- plus faible
+- inchangée
+- nulle
++ plus forte
+= u = R' I0.
+
+? Une diode de roue libre sert à
++ limiter la surtension à l'ouverture
+- accélérer l'établissement du courant
+- augmenter le courant final
+- stocker l'énergie de la bobine
+= Elle offre un chemin au courant de la bobine.
+
+? $L = 0{,}5\ \text{H}$, $R = 10\ \Omega$ : constante de temps d'établissement
+- $5\ \text{s}$
++ $50\ \text{ms}$
+- $20\ \text{ms}$
+- $5\ \text{ms}$
+= L/R.
+
+? L'énergie d'une bobine de $0{,}5\ \text{H}$ parcourue par $1{,}2\ \text{A}$ :
+- $0{,}72\ \text{J}$
+- $0{,}6\ \text{J}$
++ $0{,}36\ \text{J}$
+- $0{,}3\ \text{J}$
+= $\tfrac12 \times 0{,}5 \times 1{,}44$.
+
+? Lors de l'établissement du courant dans un RL, l'énergie fournie par la source
+- est égale à celle stockée dans la bobine
+- est le double de celle stockée, toujours
+- est nulle en régime permanent
++ est plus grande que celle stockée dans la bobine
+= La résistance continue à dissiper en régime permanent.
+
+? Une bobine idéale en régime permanent continu a à ses bornes
++ une tension nulle
+- la tension E
+- une tension infinie
+- une tension R I
+= di/dt = 0.
 ```
 
 ## Pour viser 18+

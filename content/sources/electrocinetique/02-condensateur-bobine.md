@@ -74,6 +74,46 @@ Déduis les tensions :: $U_{C_2} = Q_2/C_2 \approx 3{,}54\ \text{V}$ et $U_{C_3}
 
 > [!retenir] Condensateurs : parallèle = somme, série = inverse des inverses. En série, même charge $Q$. En parallèle, même tension.
 
+## Niveau examen · associations et partage de charge
+
+**1. Condensateurs en série : la plus grande capacité prend la plus petite tension.** $C_1 = 2\ \mu\text{F}$ et $C_2 = 3\ \mu\text{F}$ en série sous $10\ \text{V}$ :
+
+| Étape | Calcul | Résultat |
+|---|---|---|
+| capacité équivalente | $\dfrac{1}{C} = \dfrac1{C_1} + \dfrac1{C_2}$ | $C = 1{,}2\ \mu\text{F}$ |
+| charge (la même pour les deux) | $Q = C\,U$ | $12\ \mu\text{C}$ |
+| tensions | $U_k = Q/C_k$ | $U_1 = 6\ \text{V}$, $U_2 = 4\ \text{V}$ |
+
+> [!piege] Les condensateurs **s'additionnent en parallèle** et se combinent « comme des résistances en parallèle » quand ils sont **en série**. C'est l'inverse des résistances. Les bobines, elles, se comportent comme des résistances : $L = L_1 + L_2$ en série.
+
+**2. Le partage de charge : l'énergie qui disparaît.** $C_1 = 2\ \mu\text{F}$ chargé sous $10\ \text{V}$ est relié à $C_2 = 3\ \mu\text{F}$ déchargé.
+
+```etapes Méthode : conserver la charge, pas l'énergie
+Charge totale :: $Q = C_1 U_0 = 20\ \mu\text{C}$, conservée (circuit isolé)
+Tension finale :: les deux en parallèle : $U_f = \dfrac{Q}{C_1 + C_2} = 4\ \text{V}$
+Énergie avant :: $\tfrac12 C_1 U_0^2 = 100\ \mu\text{J}$
+Énergie après :: $\tfrac12 (C_1+C_2)\,U_f^2 = 40\ \mu\text{J}$
+Bilan :: $60\ \mu\text{J}$ dissipés par effet Joule dans les fils, **quelle que soit leur résistance**
+```
+
+Une simulation avec une résistance de liaison de $1\ \Omega$ puis de $100\ \Omega$ donne la même tension finale de 4 V : la résistance ne change que la **durée** du transfert, pas le bilan.
+
+> [!astuce] Formule rapide de la perte : $\Delta W = \dfrac12\,\dfrac{C_1 C_2}{C_1 + C_2}\,U_0^2$, soit ici $\tfrac12 \times 1{,}2\ \mu\text{F} \times 100 = 60\ \mu\text{J}$. On reconnaît la capacité « série » : un bon moyen de vérifier.
+
+**3. Les relations à ne jamais inverser.**
+
+| Composant | Relation (convention récepteur) | Énergie | Continu |
+|---|---|---|---|
+| condensateur | $i = C\,\dfrac{du}{dt}$ | $\tfrac12 C u^2$ | $u$ |
+| bobine idéale | $u = L\,\dfrac{di}{dt}$ | $\tfrac12 L i^2$ | $i$ |
+| bobine réelle | $u = L\,\dfrac{di}{dt} + r\,i$ | $\tfrac12 L i^2$ | $i$ |
+
+```exercice Partage de charge
+? $C_1 = 4\ \mu\text{F}$ chargé sous $12\ \text{V}$ est relié à $C_2 = 2\ \mu\text{F}$ déchargé. Quelle est la tension finale en V ?
+reponse: 8
+= $Q = 48\ \mu\text{C}$ conservée, $U_f = 48/6 = 8\ \text{V}$. Énergie : $288\ \mu\text{J}$ avant, $192\ \mu\text{J}$ après.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Les relations $i = C\,du/dt$ et $u = L\,di/dt$ servent à écrire toutes les équations différentielles du chapitre. Les associations tombent en question rapide de début de problème (« calculer la capacité équivalente »).
@@ -199,6 +239,69 @@ Quand un condensateur est-il récepteur ? :: Quand son énergie augmente ($p = u
 - est toujours nulle
 - ne dépend que de $R$
 = $e = -L\,di/dt$ : le signe moins traduit l'opposition à la variation.
+
+? Deux condensateurs $2\ \mu\text{F}$ et $3\ \mu\text{F}$ en série équivalent à
++ $1{,}2\ \mu\text{F}$
+- $5\ \mu\text{F}$
+- $6\ \mu\text{F}$
+- $2{,}5\ \mu\text{F}$
+= Inverse de la somme des inverses.
+
+? En série sous $10\ \text{V}$, le condensateur de $3\ \mu\text{F}$ a à ses bornes
+- $6\ \text{V}$
++ $4\ \text{V}$
+- $5\ \text{V}$
+- $10\ \text{V}$
+= Même charge, donc la plus grande capacité a la plus petite tension.
+
+? Deux condensateurs en série portent
+- la même tension
+- la même énergie
++ la même charge
+- des charges opposées en valeur
+= Le même courant les traverse.
+
+? Deux bobines idéales $L_1$ et $L_2$ en série équivalent à
+- $\dfrac{L_1 L_2}{L_1+L_2}$
+- $\sqrt{L_1 L_2}$
+- $|L_1 - L_2|$
++ $L_1 + L_2$
+= Comme des résistances en série.
+
+? Lors d'un partage de charge entre deux condensateurs, ce qui se conserve :
++ la charge totale
+- l'énergie totale
+- la tension de chaque condensateur
+- le courant
+= L'énergie diminue : effet Joule.
+
+? $2\ \mu\text{F}$ sous $10\ \text{V}$ relié à $3\ \mu\text{F}$ déchargé : tension finale
+- $5\ \text{V}$
++ $4\ \text{V}$
+- $10\ \text{V}$
+- $6\ \text{V}$
+= $20\ \mu\text{C}$ répartis sur $5\ \mu\text{F}$.
+
+? L'énergie perdue lors de ce partage dépend de la résistance des fils ?
+- oui, elle est proportionnelle à R
+- oui, elle est nulle si R est faible
++ non
+- oui, elle est inversement proportionnelle à R
+= R ne change que la durée du transfert.
+
+? La relation d'une bobine réelle de résistance $r$ :
+- $u = L\,\dfrac{di}{dt}$
+- $i = L\,\dfrac{du}{dt}$
+- $u = r\,\dfrac{di}{dt}$
++ $u = L\,\dfrac{di}{dt} + r\,i$
+= On ajoute la chute de tension de sa résistance.
+
+? L'énergie stockée dans un condensateur de $10\ \mu\text{F}$ sous $20\ \text{V}$ :
++ $2\ \text{mJ}$
+- $4\ \text{mJ}$
+- $0{,}2\ \text{mJ}$
+- $200\ \text{mJ}$
+= $\tfrac12 \times 10^{-5} \times 400$.
 ```
 
 ## Pour viser 18+

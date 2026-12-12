@@ -98,6 +98,53 @@ La solution est $u(t) = u_1(t) + E$ : $E$ est la solution particulière (régime
 
 > [!retenir] **Bilan d'énergie.** Multiplier $L\dfrac{di}{dt} + R\,i + u = E$ par $i\,dt = C\,du$ et intégrer de $0$ à $\infty$ : $E \cdot CE = \tfrac12 C E^2 + W_J$, donc $W_J = \tfrac12 C E^2$. La bobine n'intervient pas dans le bilan global ($i(0) = i(\infty) = 0$). Comme pour RC, l'énergie $C E^2$ fournie se partage à égalité entre le condensateur et la résistance, quelles que soient $R$ et $L$.
 
+## Niveau examen · réponse d'un RLC à un échelon, dépassement et décrément
+
+**Le circuit.** RLC série, $L = 0{,}1\ \text{H}$, $C = 10\ \mu\text{F}$, $R = 40\ \Omega$, soumis à $E = 10\ \text{V}$ à $t = 0$, condensateur déchargé et courant nul.
+
+| Paramètre | Formule | Valeur |
+|---|---|---|
+| $\omega_0$ | $1/\sqrt{LC}$ | $1000\ \text{rad/s}$ |
+| $\lambda$ | $R/2L$ | $200\ \text{s}^{-1}$ |
+| $Q$ | $L\omega_0/R$ | $2{,}5$ |
+| $R_c$ | $2\sqrt{L/C}$ | $200\ \Omega$ |
+| régime | $R < R_c$, $Q > \tfrac12$ | **pseudo-périodique** |
+| $\Omega$ | $\sqrt{\omega_0^2 - \lambda^2}$ | 979,8 rad/s |
+| pseudo-période | $T = 2\pi/\Omega$ | 6,41 ms |
+
+**1. La solution complète, en trois temps.**
+
+```etapes Résoudre u'' + 2λu' + ω₀²u = ω₀²E
+Régime permanent :: $u_p = E$ (condensateur ouvert)
+Régime libre :: $e^{-\lambda t}\,(A\cos\Omega t + B\sin\Omega t)$
+Conditions initiales :: $u(0) = 0$ donne $A = -E$ ; $u'(0) = i(0)/C = 0$ donne $-\lambda A + \Omega B = 0$, soit $B = -\dfrac{\lambda}{\Omega}E$
+Résultat :: $u(t) = E\left[1 - e^{-\lambda t}\left(\cos\Omega t + \dfrac{\lambda}{\Omega}\sin\Omega t\right)\right]$
+```
+
+**2. Le premier maximum : le dépassement.** Il est atteint quand $i = C u' = 0$ pour la première fois après 0, soit à $t = \pi/\Omega$ :
+
+$$u_{max} = E\left(1 + e^{-\lambda\pi/\Omega}\right) \approx 15{,}27\ \text{V}.$$
+
+Le condensateur monte **au-dessus** de la tension de la source (53 % de dépassement ici), puis oscille autour de 10 V. Valeur et instant confirmés par une résolution numérique.
+
+**3. Le décrément logarithmique.** Le rapport de deux maxima successifs de l'écart à $E$ vaut $e^{\lambda T}$ ; on appelle $\delta = \lambda T \approx 1{,}28$ le décrément logarithmique. Sur une courbe expérimentale, on le mesure par $\delta = \dfrac1n\ln\dfrac{x(t)}{x(t + nT)}$ et on en déduit $\lambda$.
+
+> [!astuce] Ordre de grandeur rapide : le nombre d'oscillations **visibles** est à peu près égal à $Q$. Avec $Q = 2{,}5$, on voit deux à trois bosses avant que tout se stabilise.
+
+> [!piege] Confondre la pseudo-période $T = 2\pi/\Omega$ et la période propre $T_0 = 2\pi/\omega_0$. Comme $\Omega < \omega_0$, la pseudo-période est **plus longue**. Elles sont presque égales quand $Q$ est grand.
+
+| $R$ | $Q$ | régime |
+|---|---|---|
+| $40\ \Omega$ | 2,5 | pseudo-périodique |
+| $200\ \Omega$ | 0,5 | critique (retour le plus rapide sans oscillation) |
+| $500\ \Omega$ | 0,2 | apériodique |
+
+```exercice Dépassement
+? RLC série soumis à un échelon $E = 10\ \text{V}$ avec $\lambda\pi/\Omega = \ln 2$. Que vaut $u_{max}$ en V ?
+reponse: 15
+= $u_{max} = E\,(1 + e^{-\ln 2}) = 10 \times 1{,}5 = 15\ \text{V}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le RLC série est la question longue d'un problème : établir l'équation, l'écrire sous forme canonique, identifier $\omega_0$ et $Q$, déterminer le régime, puis exploiter une courbe pseudo-périodique.
@@ -253,6 +300,69 @@ Bilan d'énergie RLC à l'échelon ? :: $C E^2$ fournie : moitié stockée dans 
 - $0$
 - $\tfrac12 L E^2$
 = $E \cdot CE = \tfrac12 C E^2 + W_J$ donc $W_J = \tfrac12 C E^2$.
+
+? $L = 0{,}1\ \text{H}$, $C = 10\ \mu\text{F}$ : la résistance critique vaut
++ $200\ \Omega$
+- $100\ \Omega$
+- $20\ \Omega$
+- $400\ \Omega$
+= $2\sqrt{L/C} = 2\sqrt{10^4}$.
+
+? $R = 40\ \Omega$ dans ce circuit : le régime est
+- critique
++ pseudo-périodique
+- apériodique
+- périodique sans amortissement
+= R < Rc.
+
+? Le facteur de qualité de ce circuit ($R = 40\ \Omega$) vaut
+- 0,4
+- 25
++ 2,5
+- 5
+= $L\omega_0/R = 100/40$.
+
+? La pseudo-pulsation $\Omega$ est
+- plus grande que $\omega_0$
+- égale à $\omega_0$
+- égale à $\lambda$
++ plus petite que $\omega_0$
+= $\Omega^2 = \omega_0^2 - \lambda^2$.
+
+? Le premier maximum de $u_C$ après un échelon est atteint à
++ $t = \pi/\Omega$
+- $t = 2\pi/\Omega$
+- $t = 1/\lambda$
+- $t = \pi/\omega_0$
+= Premier zéro du courant après 0.
+
+? Réponse à un échelon en régime pseudo-périodique : $u_C$
+- reste toujours sous E
++ dépasse E puis oscille autour de E
+- oscille autour de 0
+- atteint E sans jamais le dépasser
+= C'est le dépassement.
+
+? Le décrément logarithmique vaut
+- $\lambda/T$
+- $\Omega T$
++ $\lambda T$
+- $\omega_0 T$
+= Logarithme du rapport de deux maxima successifs.
+
+? Le régime qui revient le plus vite à l'équilibre sans osciller :
+- apériodique
+- pseudo-périodique
+- périodique
++ critique
+= $R = R_c$, $Q = 1/2$.
+
+? Le nombre d'oscillations visibles est de l'ordre de
++ $Q$
+- $1/Q$
+- $Q^2$
+- $2\pi Q$
+= Règle pratique pour vérifier un résultat.
 ```
 
 ## Pour viser 18+

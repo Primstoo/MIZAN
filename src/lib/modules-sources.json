@@ -639,7 +639,7 @@
     "semestre": "S3",
     "etablissement": "ENSA Al Hoceima",
     "fichier": "electrocinetique.html",
-    "resume": "Chapitre 3 de Physique 3 : régime transitoire, condensateur et bobine, circuits RC, RL, LC et RLC série, avec les exercices du cours et un examen blanc.",
+    "resume": "Chapitre 3 de Physique 3 : régime transitoire, condensateur et bobine, circuits RC, RL, LC et RLC série, avec les exercices du cours et deux examens blancs corrigés.",
     "cles": [
       "electrocinetique_scores",
       "electrocinetique_scores_etat",
@@ -647,7 +647,7 @@
     ],
     "cle": "electrocinetique_scores",
     "format": "score10",
-    "chapitres": 7,
+    "chapitres": 8,
     "annexes": []
   },
   {

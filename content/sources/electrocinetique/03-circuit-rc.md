@@ -96,6 +96,46 @@ Idée : on multiplie la loi des mailles par $i\,dt = dq$ : $E\,i\,dt = R\,i^2\,d
 
 > [!retenir] À la charge, la moitié de l'énergie fournie est stockée et l'autre moitié dissipée par effet Joule, **quelle que soit la valeur de $R$**. À la décharge, toute l'énergie stockée $\tfrac12 C E^2$ est dissipée dans $R$.
 
+## Niveau examen · temps de passage, condensateur préchargé et lecture de courbe
+
+**1. Au bout de combien de temps la tension atteint-elle une valeur donnée ?** $E = 10\ \text{V}$, $R = 10\ \text{k}\Omega$, $C = 1\ \mu\text{F}$, donc $\tau = 10\ \text{ms}$. On cherche $t$ tel que $u = 8\ \text{V}$.
+
+```etapes Isoler t
+Écrire :: $8 = 10\,(1 - e^{-t/\tau})$
+Isoler l'exponentielle :: $e^{-t/\tau} = \dfrac{10 - 8}{10} = 0{,}2$
+Prendre le logarithme :: $t = \tau\,\ln\dfrac{E}{E - u} = 10 \times \ln 5$
+Résultat :: $t \approx 16{,}09\ \text{ms}$
+```
+
+Formule générale : $t = \tau\,\ln\dfrac{E - u(0)}{E - u(t)}$. Cas particulier à connaître : la **mi-charge** est atteinte à $t_{1/2} = \tau\ln 2 \approx 0{,}69\,\tau$ (ici 6,93 ms).
+
+**2. Le condensateur était déjà chargé.** Même circuit, mais $u(0) = 2\ \text{V}$.
+
+La solution reste « régime libre + régime permanent » : $u(t) = E + B\,e^{-t/\tau}$. La condition $u(0) = 2$ donne $B = 2 - 10 = -8$, donc
+
+$$u(t) = 10 - 8\,e^{-t/\tau}.$$
+
+Le temps pour atteindre 8 V devient $\tau\ln\dfrac{10 - 2}{10 - 8} = \tau \ln 4 \approx 13{,}86\ \text{ms}$ : plus court, puisqu'on part de plus haut.
+
+> [!piege] Fixer la constante **avant** d'avoir ajouté le régime permanent. Avec $u = B\,e^{-t/\tau}$ seul, $u(0) = 2$ donnerait $B = 2$, et $u$ tendrait vers 0 au lieu de $E$. Toujours : solution complète **d'abord**, condition initiale **ensuite**.
+
+Ces deux temps ont été vérifiés par une résolution numérique de $\tau\,u' + u = E$.
+
+**3. Lire $\tau$ sur une courbe : deux méthodes.**
+
+| Méthode | Comment | Avantage |
+|---|---|---|
+| 63 % | repérer $u = 0{,}63\,(u_\infty - u_0) + u_0$ | rapide, précise si la courbe est nette |
+| tangente à l'origine | tracer la tangente en $t = 0$, lire où elle coupe l'asymptote $u = E$ | demandée explicitement dans beaucoup de sujets |
+
+Le courant suit une exponentielle **décroissante** dans les deux cas : $i(t) = \dfrac{E - u(0)}{R}\,e^{-t/\tau}$, il **saute** à $t = 0$ (1 mA ici pour un condensateur vide).
+
+```exercice Temps de passage
+? $\tau = 20\ \text{ms}$, condensateur vide, $E = 12\ \text{V}$. Au bout de combien de ms la tension vaut-elle $6\ \text{V}$ ?
+reponse: 13.86 ~0.1
+= $t = \tau\ln\dfrac{12}{6} = 20\ln 2 \approx 13{,}9\ \text{ms}$ (la mi-charge).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit RC est le plus probable des exercices : équation différentielle, résolution avec la condition initiale, constante de temps lue sur une courbe, puis bilan d'énergie. Tout cela tient dans l'exercice 3.1 du cours.
@@ -227,6 +267,69 @@ Homogénéité de $RC$ ? :: $\Omega \cdot \text{F} = \text{s}$ : $RC$ est bien u
 - une source de tension
 - un conducteur ohmique
 = $i = C\,du/dt = 0$.
+
+? Le temps pour que $u$ passe de 0 à $u_1$ dans une charge RC :
++ $\tau\,\ln\dfrac{E}{E-u_1}$
+- $\tau\,\ln\dfrac{E-u_1}{E}$
+- $\tau\,\dfrac{u_1}{E}$
+- $\tau\,e^{u_1/E}$
+= On isole l'exponentielle puis on prend le logarithme.
+
+? La mi-charge est atteinte à
+- $\tau/2$
++ $\tau\ln 2$
+- $\tau$
+- $2\tau$
+= $e^{-t/\tau} = 1/2$, soit $t = \tau\ln 2 \approx 0{,}69\,\tau$.
+
+? Condensateur préchargé à $u_0$, charge sous $E$ : la solution est
+- $u_0\,e^{-t/\tau}$
+- $E\,(1 - e^{-t/\tau}) $
++ $E + (u_0 - E)\,e^{-t/\tau}$
+- $E\,(1 - e^{-t/\tau}) - u_0$
+= Régime permanent E, constante fixée par u(0).
+
+? $\tau = 10\ \text{ms}$, $E = 10\ \text{V}$, condensateur vide : temps pour atteindre 8 V
+- $8\ \text{ms}$
+- environ $22\ \text{ms}$
+- $10\ \text{ms}$
++ environ $16\ \text{ms}$
+= $10\ln 5 \approx 16{,}1$.
+
+? La tangente à l'origine de $u(t)$ coupe l'asymptote $u = E$ en
++ $t = \tau$
+- $t = 5\tau$
+- $t = \tau\ln 2$
+- $t = 0{,}63\,\tau$
+= Méthode graphique classique.
+
+? À $t = 0^+$ d'une charge, le courant vaut
+- 0
++ $\dfrac{E - u(0)}{R}$
+- $\dfrac{E}{2R}$
+- $\dfrac{u(0)}{R}$
+= Toute la différence de tension est aux bornes de R.
+
+? Doubler $R$ dans un circuit RC :
+- divise $\tau$ par 2
+- ne change pas $\tau$
++ double $\tau$
+- multiplie $\tau$ par 4
+= $\tau = RC$.
+
+? L'erreur classique en résolvant $\tau u' + u = E$ :
+- oublier le signe moins de l'exponentielle
+- prendre τ = R/C
+- écrire u(0) = E
++ fixer la constante avant d'ajouter E
+= La condition initiale s'applique à la solution complète.
+
+? À $t = 3\tau$, une charge a fait environ
++ 95 % du chemin
+- 63 % du chemin
+- 99 % du chemin
+- 86 % du chemin
+= $1 - e^{-3} \approx 0{,}95$ ; 86 % correspond à $2\tau$.
 ```
 
 ## Pour viser 18+

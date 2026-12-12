@@ -82,6 +82,38 @@ L'énergie passe du condensateur à la bobine en un quart de période, puis revi
 
 > [!retenir] LC : $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $T_0 = 2\pi\sqrt{LC}$, $u_C = E\cos\omega_0 t$, $i$ en quadrature, énergie totale constante.
 
+## Niveau examen · pulsation, période et courant maximal d'un LC
+
+**Le circuit.** $L = 10\ \text{mH}$, $C = 1\ \mu\text{F}$. Le condensateur est chargé sous $U_0 = 5\ \text{V}$ puis, à $t = 0$, relié à la bobine.
+
+| Grandeur | Formule | Valeur |
+|---|---|---|
+| pulsation propre | $\omega_0 = \dfrac{1}{\sqrt{LC}}$ | $10^4\ \text{rad/s}$ |
+| fréquence propre | $f_0 = \dfrac{\omega_0}{2\pi}$ | 1592 Hz |
+| période propre | $T_0 = 2\pi\sqrt{LC}$ | 0,628 ms |
+| courant maximal | $I_m = U_0\sqrt{C/L}$ | $50\ \text{mA}$ |
+
+**Les conditions initiales fixent les deux constantes.** L'équation $\ddot q + \omega_0^2 q = 0$ a pour solution $q = A\cos\omega_0 t + B\sin\omega_0 t$. Avec $q(0) = C U_0$ et $i(0) = \dot q(0) = 0$ (continuité du courant dans la bobine) : $A = C U_0$, $B = 0$.
+
+$$u_C(t) = U_0\cos(\omega_0 t), \qquad i(t) = -C U_0\,\omega_0\,\sin(\omega_0 t).$$
+
+> [!astuce] Le courant maximal se trouve **sans dériver** : quand toute l'énergie est passée dans la bobine, $\tfrac12 L I_m^2 = \tfrac12 C U_0^2$, donc $I_m = U_0\sqrt{C/L}$. Vérification numérique : à $t = T_0/4$, $u_C = 0$ et $|i| = 50\ \text{mA}$ ; à $t = T_0/2$, $u_C = -5\ \text{V}$.
+
+```etapes Une période d'échange d'énergie
+t = 0 :: toute l'énergie dans le condensateur, $i = 0$
+t = T₀/4 :: $u_C = 0$, toute l'énergie dans la bobine, $|i| = I_m$
+t = T₀/2 :: condensateur rechargé **à l'envers**, $u_C = -U_0$
+t = T₀ :: retour à l'état initial
+```
+
+> [!piege] Confondre $\omega_0$ (en rad/s) et $f_0$ (en Hz) : un facteur $2\pi \approx 6{,}28$. Et l'énergie oscille **deux fois** par période : $W_C$ a une période $T_0/2$.
+
+```exercice Période propre
+? $L = 40\ \text{mH}$ et $C = 10\ \mu\text{F}$. Calcule $\omega_0$ en rad/s.
+reponse: 1581 ~2
+= $LC = 4\times10^{-7}$, $\sqrt{LC} \approx 6{,}32\times10^{-4}$, donc $\omega_0 \approx 1581\ \text{rad/s}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Physique 3 n'a été fournie et le format du contrôle n'est pas connu. Ce qui suit s'appuie sur les exercices du cours (3.1 à 3.9) et sur ce qui tombe d'habitude dans un problème d'électrocinétique en école d'ingénieurs : vérifie le barème auprès de ton professeur. Le circuit LC sert surtout d'introduction au second ordre : on attend l'équation $\ddot u + \omega_0^2 u = 0$, sa solution avec les deux conditions initiales, et l'échange d'énergie entre condensateur et bobine.
@@ -206,6 +238,69 @@ Solutions de l'équation homogène du 2ᵉ ordre selon $\Delta$ ? :: $\Delta > 0
 - augmenter
 - devenir apériodiques à coup sûr
 = La résistance dissipe de l'énergie : l'amplitude décroît.
+
+? La pulsation propre d'un circuit LC :
++ $\dfrac{1}{\sqrt{LC}}$
+- $\sqrt{LC}$
+- $\dfrac{1}{LC}$
+- $2\pi\sqrt{LC}$
+= $2\pi\sqrt{LC}$ est la période.
+
+? $L = 10\ \text{mH}$, $C = 1\ \mu\text{F}$ : $\omega_0$ vaut
+- $10^{-4}\ \text{rad/s}$
++ $10^4\ \text{rad/s}$
+- $10^8\ \text{rad/s}$
+- $100\ \text{rad/s}$
+= $LC = 10^{-8}$.
+
+? Le courant maximal dans un LC lancé avec $u_C(0) = U_0$, $i(0) = 0$ :
+- $U_0\sqrt{L/C}$
+- $U_0/L$
++ $U_0\sqrt{C/L}$
+- $U_0\,LC$
+= Conservation de l'énergie.
+
+? À $t = T_0/4$, la tension aux bornes du condensateur vaut
+- $U_0$
+- $-U_0$
+- $U_0/2$
++ 0
+= Toute l'énergie est dans la bobine.
+
+? À $t = T_0/2$, la tension aux bornes du condensateur vaut
++ $-U_0$
+- $U_0$
+- 0
+- $U_0/\sqrt2$
+= Rechargé à l'envers.
+
+? Pour fixer les deux constantes d'un second ordre, il faut
+- une condition initiale
++ deux conditions initiales
+- la valeur finale
+- la période propre
+= Valeur et dérivée en 0.
+
+? Dans un LC idéal, l'énergie totale
+- décroît exponentiellement
+- double à chaque période
++ reste constante
+- s'annule à T0/4
+= Aucune résistance ne dissipe.
+
+? L'énergie stockée dans le condensateur oscille avec une période
+- $T_0$
+- $2T_0$
+- $T_0/4$
++ $T_0/2$
+= $\cos^2$ a une période moitié.
+
+? Multiplier $C$ par 4 dans un LC :
++ double la période
+- divise la période par 2
+- multiplie la période par 4
+- ne change pas la période
+= $T_0 = 2\pi\sqrt{LC}$.
 ```
 
 ## Pour viser 18+
