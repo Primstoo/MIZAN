@@ -784,7 +784,7 @@
     "semestre": "S4",
     "etablissement": "FST Béni Mellal",
     "fichier": "biochimie.html",
-    "resume": "Biochimie de la filière BCG : glucides et lipides, enzymologie, bioénergétique et métabolisme glucidique, métabolisme des lipides, métabolisme des acides aminés, avec l'examen de septembre 2020 corrigé.",
+    "resume": "Biochimie de la filière BCG : glucides et lipides, enzymologie, bioénergétique et métabolisme glucidique, métabolisme des lipides, métabolisme des acides aminés, avec l'examen de septembre 2020 corrigé, des méthodes niveau examen et un examen blanc oui/non corrigé.",
     "cles": [
       "biochimie_scores",
       "biochimie_scores_etat",
@@ -792,7 +792,7 @@
     ],
     "cle": "biochimie_scores",
     "format": "score10",
-    "chapitres": 6,
+    "chapitres": 7,
     "annexes": []
   },
   {

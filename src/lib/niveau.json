@@ -3269,6 +3269,18 @@
    ],
    "a": 0,
    "e": "Famille du pyruvate."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Une enzyme agit sur",
+   "o": [
+    "l'énergie d'activation",
+    "le ΔG de la réaction",
+    "la constante d'équilibre",
+    "le sens spontané de la réaction"
+   ],
+   "a": 0,
+   "e": "Elle ne change que la vitesse."
   }
  ],
  "tectonique": [

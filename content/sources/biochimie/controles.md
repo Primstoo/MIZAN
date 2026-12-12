@@ -12,3 +12,4 @@ date | question | notion | couverte | niveau entraîné | action
 2020 | Q13 : jeûne, oxaloacétate et corps cétoniques | metabolisme-lipidique | oui | comprendre | étapes de la logique (chap. 4)
 2020 | Q14 : régulation par le cholestérol libre | metabolisme-lipidique | oui | comprendre | corrigé (chap. 6)
 2020 | Q15 : photosynthèse et environnement | metabolisme-glucidique | oui | comprendre | corrigé (chap. 6)
+2026 | examen blanc n°2 : 20 affirmations oui/non | tous | oui | appliquer | sujet complet corrigé (chap. 7)
