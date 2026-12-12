@@ -187,6 +187,43 @@ Lis les deux dernières lignes : une Étudiante **est une** Personne (`true`), m
 
 > [!attention] Ce programme est un **ajout de ToumaiLearn** pour montrer les deux mécanismes en vrai. Le cours n'a donné que la syntaxe `extends` et les définitions. Les mots `super`, `protected` et `@Override` sont expliqués au chapitre « L'héritage en Java ».
 
+## Niveau examen · quelle méthode surchargée est appelée ?
+
+Quand plusieurs méthodes portent le même nom, Java choisit **à la compilation**, d'après les types des arguments, la version la plus précise. L'ordre de recherche : correspondance exacte, puis élargissement (int → long → double), puis emballage (int → Integer), puis nombre variable d'arguments.
+
+```java
+public class Main {
+    static void f(long x) { System.out.print("long "); }
+    static void f(double x) { System.out.print("double "); }
+    static void f(Integer x) { System.out.print("Integer "); }
+    static void f(int... x) { System.out.print("varargs "); }
+    static void g(Object o) { System.out.print("Object "); }
+    static void g(String s) { System.out.print("String "); }
+    public static void main(String[] args) {
+        f(5); f(5L); f(5.0f); f(Integer.valueOf(5)); f();
+        System.out.println();
+        g("a"); g(3); Object o = "a"; g(o);
+        System.out.println();
+    }
+}
+```
+
+```sortie
+long long double Integer varargs 
+String Object Object 
+```
+
+| Appel | Version choisie | Pourquoi |
+|---|---|---|
+| `f(5)` | long | aucune `f(int)` : l'élargissement int → long passe **avant** l'emballage en Integer |
+| `f(5.0f)` | double | float → double par élargissement |
+| `f()` | varargs | seule version possible sans argument |
+| `g(o)` avec `Object o = "a"` | Object | la surcharge se décide sur le type **déclaré** de la variable, pas sur l'objet réel |
+
+> [!retenir] **Surcharge** : choisie à la compilation, d'après le type déclaré des arguments. **Redéfinition** : choisie à l'exécution, d'après le type réel de l'objet. C'est la différence que le prof attend en une phrase.
+
+> [!piege] Changer **seulement** le type de retour ne fait pas une surcharge : `int f()` et `double f()` dans la même classe ne compilent pas.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** « Quelle relation entre ces deux classes ? » (association, agrégation, composition, héritage) avec un exemple à justifier, et la question **surcharge ou redéfinition ?** sur un petit code.
@@ -334,6 +371,55 @@ Que teste instanceof ? :: Si un objet a été créé à partir d'une classe (ou 
 - La redéfinition de méthodes
 + L'accélération de la compilation
 = Les trois intérêts : réutilisation, spécialisation ou enrichissement, redéfinition.
+
+? Avec f(long), f(double), f(Integer) et f(int...), quelle version appelle `f(5)` ?
++ `f(long)`
+- `f(Integer)`
+- `f(int...)`
+- `f(double)`
+= Pas de f(int) : l'élargissement int → long est essayé avant l'emballage en Integer et avant les varargs.
+
+? Mêmes méthodes : quelle version appelle `f(2.5f)` ?
+- `f(long)`
++ `f(double)`
+- `f(Integer)`
+- `f(int...)`
+= float s'élargit en double, jamais en long.
+
+? `g(Object)` et `g(String)` ; `Object o = "a"; g(o);` appelle :
++ `g(Object)`
+- `g(String)`
+- Une erreur à l'exécution
+- Erreur de compilation : appel ambigu
+= La surcharge se décide à la compilation sur le type déclaré de o, Object.
+
+? Deux méthodes `int calcul()` et `double calcul()` dans la même classe :
++ Ne compilent pas : seul le type de retour diffère
+- Forment une surcharge valide
+- Forment une redéfinition
+- Compilent, Java choisit selon l'affectation
+= La signature d'une méthode est son nom et ses paramètres ; le type de retour n'en fait pas partie.
+
+? Quand le choix entre deux méthodes surchargées est-il fait ?
++ À la compilation
+- À l'exécution, selon l'objet réel
+- Au chargement de la classe
+- Au hasard
+= C'est la redéfinition qui est résolue à l'exécution (liaison dynamique).
+
+? Une Voiture possède un Moteur créé dans son constructeur, détruit avec elle. Relation UML :
++ Composition (losange plein)
+- Agrégation (losange vide)
+- Héritage (flèche à triangle)
+- Simple dépendance
+= La partie ne survit pas au tout et n'appartient qu'à lui.
+
+? Une Équipe référence des Joueurs qui existent avant elle et peuvent changer d'équipe :
+- Composition
++ Agrégation
+- Héritage
+- Dépendance simple
+= Les joueurs survivent à la disparition de l'équipe : agrégation.
 ```
 
 ## Pour viser 18+

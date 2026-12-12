@@ -182,6 +182,105 @@ A == B :: Même référence : `true`.
 
 > [!retenir] En Java, pour les tableaux et les objets, `=` copie la **référence** et `==` compare les **références**, pas le contenu.
 
+## Niveau examen · tableaux : valeurs par défaut, alias et bornes
+
+### Ce que contient un tableau juste après new
+
+```java
+int[] a = new int[3];
+double[] d = new double[2];
+boolean[] b = new boolean[2];
+String[] s = new String[2];
+char[] c = new char[2];
+System.out.println(a[0] + " " + d[1] + " " + b[0] + " " + s[1] + " " + (int) c[0]);
+int[][] m = new int[3][4];
+System.out.println(m.length + " " + m[0].length);
+int[][] t = {{1, 2, 3}, {4}, {5, 6}};
+System.out.println(t.length + " " + t[1].length + " " + t[2][1]);
+```
+
+```sortie
+0 0.0 false null 0
+3 4
+3 1 6
+```
+
+| Type des cases | Valeur par défaut |
+|---|---|
+| `int`, `long`, `short`, `byte` | 0 |
+| `double`, `float` | 0.0 |
+| `boolean` | false |
+| `char` | le caractère de code 0 |
+| tout objet (`String`, `Point`…) | `null` |
+
+Un tableau à deux dimensions est un **tableau de tableaux** : `m.length` est le nombre de lignes, `m[0].length` celui des colonnes de la ligne 0, et les lignes peuvent avoir des longueurs différentes.
+
+### Alias, copie et comparaison
+
+```java
+import java.util.Arrays;
+int[] A = {1, 2, 3};
+int[] B = A;
+int[] C = A.clone();
+B[0] = 9;
+System.out.println(A[0] + " " + C[0]);
+System.out.println((A == B) + " " + (A == C) + " " + A.equals(C) + " " + Arrays.equals(A, new int[]{9, 2, 3}));
+System.out.println(Arrays.toString(A));
+```
+
+```sortie
+9 1
+true false false true
+[9, 2, 3]
+```
+
+- `B = A` copie la **référence** : modifier B modifie A.
+- `clone()` (ou `Arrays.copyOf`, ou une boucle) crée un nouveau tableau.
+- `==` et `equals` comparent les références pour un tableau. Pour comparer le contenu : `Arrays.equals`.
+- `System.out.println(A)` affiche une adresse du type `[I@1b6d3586` ; pour voir le contenu : `Arrays.toString(A)`.
+
+### Le tableau passé à une méthode
+
+```java
+public class Main {
+    static void doubler(int[] t) { for (int i = 0; i < t.length; i++) t[i] *= 2; }
+    static void remplacer(int[] t) { t = new int[]{0, 0}; }
+    public static void main(String[] args) {
+        int[] v = {1, 2};
+        doubler(v);
+        remplacer(v);
+        System.out.println(v[0] + " " + v[1]);
+    }
+}
+```
+
+```sortie
+2 4
+```
+
+Java passe toujours **une copie de la valeur** : ici, une copie de la référence. La méthode peut modifier les cases du tableau d'origine, mais réaffecter son paramètre `t` ne change pas la variable `v` de l'appelant.
+
+### Les bornes
+
+```java
+int[] t = new int[4];
+try {
+    t[4] = 1;
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("indice hors limites");
+}
+int somme = 0;
+for (int i = 0; i <= t.length - 1; i++) somme += i;
+System.out.println(somme);
+```
+
+```sortie
+indice hors limites
+6
+```
+
+> [!piege] La dernière case est `t[t.length - 1]`. La condition `i <= t.length` provoque une `ArrayIndexOutOfBoundsException` au dernier tour : elle se détecte à **l'exécution**, pas à la compilation.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** déclarer et remplir un tableau, calculer une somme, un maximum ou une moyenne, et une question piège sur `B = A`. Au TD 3, la classe `UtilTab` regroupe exactement ces méthodes.
@@ -303,6 +402,83 @@ Que compare == entre deux tableaux ? :: Les références, pas le contenu.
 + 14
 - 7
 = L'indice 1 désigne la deuxième case.
+
+? Qu'affiche `String[] s = new String[3]; System.out.println(s[0]);` ?
+- `""` (chaîne vide)
++ `null`
+- Une NullPointerException
+- Une erreur de compilation
+= Les cases d'un tableau d'objets valent null. Afficher null ne lève pas d'exception ; c'est l'appel d'une méthode sur null qui en lève une.
+
+? Que vaut `b[1]` après `boolean[] b = new boolean[2];` ?
+- `true`
+- `null`
++ `false`
+- `0`
+= Les cases boolean valent false par défaut.
+
+? `int[][] t = {{1, 2, 3}, {4}, {5, 6}};` Que vaut `t[1].length` ?
+- 3
++ 1
+- 2
+- Une erreur : les lignes doivent avoir la même taille
+= La ligne 1 est {4}, de longueur 1. Les lignes d'un tableau 2D peuvent avoir des longueurs différentes.
+
+? `int[][] m = new int[3][5];` Que vaut `m.length` ?
++ 3
+- 5
+- 15
+- 8
+= m.length est le nombre de lignes, 3. Le nombre de colonnes est m[0].length = 5.
+
+? `int[] A = {1, 2}; int[] B = A; B[1] = 7;` Que vaut A[1] ?
++ 7
+- 2
+- 0
+- Une erreur de compilation
+= A et B désignent le même tableau.
+
+? `int[] A = {1, 2}; int[] C = A.clone(); C[0] = 5;` Que vaut A[0] ?
++ 1
+- 5
+- 0
+- null
+= clone() crée un nouveau tableau : A n'est pas modifié.
+
+? Qu'affiche `int[] a = {1, 2}; int[] b = {1, 2}; System.out.println(a.equals(b));` ?
++ `false`
+- `true`
+- Une erreur de compilation
+- `1`
+= Pour un tableau, equals compare les références comme ==. Il faut Arrays.equals(a, b), qui donne true.
+
+? Une méthode reçoit `int[] t` et fait `t = new int[5];`. Le tableau de l'appelant :
+- Est remplacé par un tableau de 5 zéros
++ N'est pas modifié
+- Est vidé
+- Provoque une erreur de compilation
+= La méthode reçoit une copie de la référence ; réaffecter cette copie ne touche pas la variable de l'appelant.
+
+? Une méthode reçoit `int[] t` et fait `t[0] = 99;`. Le tableau de l'appelant :
+- N'est pas modifié, Java passe par valeur
+- Est copié avant la modification
+- Lève une exception
++ Voit sa case 0 passer à 99
+= La copie de la référence désigne le même tableau : modifier une case est visible chez l'appelant.
+
+? Quand l'erreur de `int[] t = new int[3]; t[3] = 1;` est-elle détectée ?
++ À l'exécution, par une exception
+- À la compilation
+- Jamais : le tableau s'agrandit d'une case
+- Jamais : l'instruction est ignorée en silence
+= Le compilateur ne vérifie pas les indices ; la JVM le fait à l'exécution.
+
+? Qu'affiche `System.out.println(new int[]{3, 1, 2}.length);` ?
+- 2
+- `length()`
++ 3
+- Une erreur : length est une méthode
+= length est un attribut des tableaux, sans parenthèses. Pour une String, c'est la méthode length().
 ```
 
 ## Pour viser 18+

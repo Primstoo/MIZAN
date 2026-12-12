@@ -986,7 +986,7 @@
     "semestre": "S5",
     "etablissement": "FSABM",
     "fichier": "java-poo.html",
-    "resume": "Le cours du Pr Mouncif : paradigmes, POO, bases de Java, classes, héritage, classes abstraites, interfaces, enum et ArrayList. Avec les TD 1, 2 et 3 corrigés et exécutés.",
+    "resume": "Le cours du Pr Mouncif : paradigmes, POO, bases de Java, classes, héritage, classes abstraites, interfaces, enum et ArrayList. Avec les TD 1, 2 et 3 corrigés, un niveau examen dans chaque chapitre, un chapitre de programmes pièges et un second examen blanc corrigé avec barème.",
     "cles": [
       "java_poo_scores",
       "java_poo_scores_etat",
@@ -994,7 +994,7 @@
     ],
     "cle": "java_poo_scores",
     "format": "score10",
-    "chapitres": 14,
+    "chapitres": 16,
     "annexes": []
   },
   {

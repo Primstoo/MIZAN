@@ -196,6 +196,121 @@ Le solde négatif est refusé : l'objet reste dans un état correct. Avec un att
 
 > [!prof] Dans le TD 3, la classe `Complexe` n'a **pas de constructeur** : on crée l'objet avec `new Complexe()` (constructeur par défaut), puis on le remplit avec les setters. La classe `Rationnel`, elle, a un constructeur à deux paramètres. Les deux styles sont à connaître.
 
+## Niveau examen · ordre d'initialisation, this(...) et constructeur perdu
+
+### Dans quel ordre tout s'exécute
+
+```java
+public class Main {
+    static class Compte {
+        private double solde = 100;
+        private String titulaire;
+        Compte() {
+            this("anonyme");
+            System.out.println("Compte() : " + solde);
+        }
+        Compte(String t) {
+            System.out.println("Compte(String) avant : " + titulaire + " " + solde);
+            titulaire = t;
+            solde = solde + 50;
+        }
+    }
+    public static void main(String[] args) {
+        Compte c = new Compte();
+    }
+}
+```
+
+```sortie
+Compte(String) avant : null 100.0
+Compte() : 150.0
+```
+
+```etapes Ce que fait new Compte()
+Mémoire :: les attributs reçoivent leur valeur par défaut (0.0, null).
+this("anonyme") :: appelle l'autre constructeur ; les initialisations d'attributs (`solde = 100`) sont faites au début de celui-ci.
+Corps de Compte(String) :: affiche null 100.0, puis solde passe à 150.
+Retour dans Compte() :: affiche 150.0.
+```
+
+> [!retenir] `this(...)` doit être la **première** instruction du constructeur, comme `super(...)`. On ne peut pas avoir les deux dans le même constructeur.
+
+### Le constructeur par défaut disparaît
+
+```java
+public class Main {
+    static class A { int v; }
+    static class B { int v; B(int v) { this.v = v; } }
+    public static void main(String[] args) {
+        A a = new A();
+        B b = new B(3);
+        System.out.println(a.v + " " + b.v);
+        // B b2 = new B();  // erreur de compilation : constructeur B() introuvable
+    }
+}
+```
+
+```sortie
+0 3
+```
+
+Java fournit un constructeur sans paramètre **seulement** si la classe n'en déclare aucun. Dès que tu écris `B(int v)`, `new B()` ne compile plus : il faut l'écrire toi-même.
+
+### this qui manque : l'attribut masqué
+
+```java
+public class Main {
+    static class Personne {
+        private String nom = "?";
+        Personne(String nom) { nom = nom; }
+        String getNom() { return nom; }
+    }
+    static class Personne2 {
+        private String nom = "?";
+        Personne2(String nom) { this.nom = nom; }
+        String getNom() { return nom; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Personne("Ali").getNom() + " " + new Personne2("Ali").getNom());
+    }
+}
+```
+
+```sortie
+? Ali
+```
+
+Sans `this`, `nom = nom` affecte le paramètre à lui-même : l'attribut garde sa valeur. Le compilateur ne signale rien.
+
+### Un constructeur n'a pas de type de retour
+
+```java
+public class Main {
+    static class C {
+        int x = 1;
+        void C() { x = 2; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new C().x);
+    }
+}
+```
+
+```sortie
+1
+```
+
+`void C()` est une **méthode** qui porte le nom de la classe, pas un constructeur : elle n'est pas appelée par `new`. C'est un piège classique de QCM.
+
+### Setter qui contrôle : l'intérêt de l'encapsulation
+
+```etapes Écrire un setter « niveau examen »
+Signature :: public void setAge(int age).
+Contrôle :: si age < 0, on refuse (message ou exception IllegalArgumentException).
+Affectation :: this.age = age.
+Constructeur :: appelle le setter, pour que le contrôle s'applique aussi à la création.
+```
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** écrire les constructeurs d'une classe (dont un qui en appelle un autre avec `this(...)`), et une question de cours « À quoi sert `this` ? » ou « Qu'est-ce que le constructeur par défaut ? ».
@@ -314,6 +429,69 @@ Quand le constructeur s'exécute-t-il ? :: Au moment du new, une seule fois par 
 + Au moment du `new`
 - À la fin du programme
 = Une fois par objet créé.
+
+? Classe `Compte` : `solde = 100` en attribut, `Compte()` appelle `this("anonyme")`, qui ajoute 50 à solde. Que vaut solde à la fin de `new Compte()` ?
+- 100.0
+- 50.0
+- 250.0
++ 150.0
+= L'initialisation `solde = 100` est faite une fois, puis Compte(String) ajoute 50.
+
+? Où doit se trouver `this(...)` dans un constructeur ?
+- N'importe où dans le constructeur
+- En dernière instruction
+- Dans une méthode, jamais dans un constructeur
++ En première instruction
+= Comme super(...), this(...) doit être la première instruction. Les deux ne peuvent pas cohabiter dans le même constructeur.
+
+? La classe B déclare seulement `B(int v)`. `new B()` :
+- Crée un objet avec v = 0
+- Crée un objet avec v = null
+- Lève une exception à l'exécution
++ Ne compile pas
+= Le constructeur par défaut n'est fourni que si la classe n'en déclare aucun.
+
+? `Personne(String nom) { nom = nom; }` avec un attribut `nom` initialisé à "?". Après `new Personne("Ali")`, l'attribut vaut :
+- `"Ali"`
++ `"?"`
+- `null`
+- Une erreur de compilation
+= Le paramètre masque l'attribut : `nom = nom` affecte le paramètre à lui-même. Il faut `this.nom = nom`.
+
+? `void C() { x = 2; }` dans la classe C, avec `int x = 1;`. Que vaut `new C().x` ?
+- 2
++ 1
+- 0
+- Une erreur de compilation
+= Avec un type de retour, ce n'est pas un constructeur mais une méthode : new ne l'appelle pas.
+
+? Quelle affirmation sur un constructeur est vraie ?
+- Il retourne l'objet créé avec `return this`
+- Il doit être déclaré `static`
++ Il porte le nom de la classe et n'a aucun type de retour
+- Il est hérité par les classes filles
+= Un constructeur n'est pas hérité : la fille appelle celui de la mère avec super(...).
+
+? Pourquoi appeler le setter dans le constructeur ?
+- Parce que les attributs privés sont inaccessibles dans le constructeur
+- Parce que le compilateur l'exige
+- Pour rendre l'attribut public
++ Pour que le contrôle de validité s'applique aussi à la création
+= Dans sa propre classe, le constructeur peut écrire l'attribut directement ; passer par le setter évite de dupliquer le contrôle.
+
+? Combien de constructeurs peut avoir une classe ?
+- Un seul
+- Deux au maximum
+- Autant qu'on veut, même avec les mêmes paramètres
++ Autant qu'on veut, s'ils ont des listes de paramètres différentes
+= C'est la surcharge des constructeurs : la signature (types et ordre des paramètres) doit différer.
+
+? Que renvoie `this` dans une méthode d'instance ?
+- La classe de l'objet
+- Une copie de l'objet
++ La référence sur l'objet qui exécute la méthode
+- null tant que le constructeur n'est pas fini
+= this est une référence ; elle n'existe pas dans une méthode static.
 ```
 
 ## Pour viser 18+

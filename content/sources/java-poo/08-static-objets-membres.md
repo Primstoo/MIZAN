@@ -212,6 +212,95 @@ Le Cercle ne touche jamais directement aux coordonnées : il **envoie un message
 
 > [!attention] Dans les notes, le constructeur est écrit `Cercle(double r, double x, double y)` et l'attribut `private float Rayon`. Affecter un `double` à un `float` **ne compile pas** en Java (« possible lossy conversion from double to float »). Ici, `rayon` est déclaré `double` pour que le programme compile. Les noms ont aussi été mis en minuscules (`rayon`, `centre`), selon l'usage en Java.
 
+## Niveau examen · static, compteurs d'instances et passage par valeur
+
+### Un attribut static est partagé par tous les objets
+
+```java
+public class Main {
+    static class Etudiant {
+        static int nb = 0;
+        int numero;
+        Etudiant() { nb++; numero = nb; }
+    }
+    public static void main(String[] args) {
+        Etudiant a = new Etudiant();
+        Etudiant b = new Etudiant();
+        Etudiant c = new Etudiant();
+        System.out.println(a.numero + " " + b.numero + " " + c.numero + " " + Etudiant.nb + " " + a.nb);
+    }
+}
+```
+
+```sortie
+1 2 3 3 3
+```
+
+`nb` existe en **un seul exemplaire** : on l'écrit de préférence `Etudiant.nb`. `a.nb` compile mais lit la même variable. `numero`, lui, est propre à chaque objet.
+
+### Ce qu'une méthode static ne peut pas faire
+
+| Depuis une méthode `static` | Possible ? |
+|---|---|
+| lire un attribut `static` | oui |
+| appeler une autre méthode `static` | oui |
+| lire un attribut d'instance (`numero`) directement | **non** : de quel objet ? |
+| utiliser `this` | **non** |
+| créer un objet puis appeler ses méthodes | oui |
+
+C'est pour cela que `main` (statique) doit créer des objets avant d'appeler leurs méthodes.
+
+### Passage d'un int et d'un objet à une méthode
+
+```java
+public class Main {
+    static class Boite { int v; Boite(int v) { this.v = v; } }
+    static void modifier(int n, Boite b) { n = 100; b.v = 100; }
+    static void remplacer(Boite b) { b = new Boite(7); b.v = 8; }
+    public static void main(String[] args) {
+        int n = 1;
+        Boite b = new Boite(1);
+        modifier(n, b);
+        System.out.println(n + " " + b.v);
+        remplacer(b);
+        System.out.println(b.v);
+    }
+}
+```
+
+```sortie
+1 100
+100
+```
+
+> [!retenir] Java passe **toujours par valeur**. Pour un type primitif, la méthode reçoit une copie du nombre. Pour un objet, elle reçoit une copie de la **référence** : elle peut modifier l'objet, mais pas faire désigner un autre objet à la variable de l'appelant.
+
+### Objet membre : copie ou partage ?
+
+```java
+public class Main {
+    static class Adresse { String ville; Adresse(String v) { ville = v; } }
+    static class Personne {
+        private Adresse adr;
+        Personne(Adresse a) { adr = a; }
+        String ville() { return adr.ville; }
+    }
+    public static void main(String[] args) {
+        Adresse a = new Adresse("Béni Mellal");
+        Personne p = new Personne(a);
+        Personne q = new Personne(a);
+        a.ville = "Rabat";
+        System.out.println(p.ville() + " " + q.ville());
+    }
+}
+```
+
+```sortie
+Rabat Rabat
+```
+
+Les deux personnes partagent **le même** objet Adresse (agrégation). Pour une composition stricte, le constructeur crée sa propre copie : `adr = new Adresse(a.ville);`.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** un compteur d'objets avec un attribut `static` (« combien d'instances ont été créées ? »), la question « peut-on utiliser `this` dans une méthode statique ? », et une classe qui contient un objet membre (un `Cercle` qui a un `Point` comme centre).
@@ -343,6 +432,76 @@ private protège-t-il l'objet ou la classe ? :: La classe : une méthode de Poin
 + Parce qu'il faut soustraire X avec X et Y avec Y
 - Parce que `pt` est privé
 = La bonne formule : (pt.x − this.x)² + (pt.y − this.y)².
+
+? Trois objets Etudiant sont créés ; le constructeur fait `nb++` sur `static int nb`. Que vaut `Etudiant.nb` ?
+- 1
+- 0
+- Une valeur différente pour chaque objet
++ 3
+= Un attribut static est partagé : chaque new l'augmente.
+
+? Dans une méthode static, `System.out.println(this.numero);` :
++ Ne compile pas
+- Affiche le numéro du dernier objet créé
+- Affiche 0
+- Lève une NullPointerException
+= Une méthode static n'est liée à aucun objet : this n'existe pas.
+
+? Comment appeler de préférence une méthode static `calculer()` de la classe Outil ?
+- `new Outil.calculer()`
++ `Outil.calculer()`
+- `this.calculer()` depuis main
+- `Outil().calculer()`
+= Par le nom de la classe : aucun objet n'est nécessaire.
+
+? `static void f(int n) { n = 100; }` ; `int x = 1; f(x);` Que vaut x ?
+- 100
+- 0
++ 1
+- Une erreur de compilation
+= La méthode reçoit une copie de la valeur de x.
+
+? `static void f(Boite b) { b.v = 100; }` ; `Boite x = new Boite(1); f(x);` Que vaut x.v ?
+- 1
+- 0
+- Une erreur : b est une copie
++ 100
+= b est une copie de la référence, qui désigne le même objet que x.
+
+? `static void g(Boite b) { b = new Boite(7); }` ; `Boite x = new Boite(1); g(x);` Que vaut x.v ?
+- 7
+- 0
++ 1
+- null
+= Réaffecter la copie de la référence ne change pas la variable x de l'appelant.
+
+? Deux personnes reçoivent la même Adresse dans leur constructeur (`adr = a;`). On change `a.ville`. Les deux personnes :
++ Voient toutes les deux la nouvelle ville
+- Gardent l'ancienne ville
+- Seule la première voit la nouvelle ville
+- Provoquent une erreur de compilation
+= Elles partagent le même objet Adresse : c'est une agrégation.
+
+? Comment garantir qu'une Personne possède sa propre Adresse (composition) ?
+- Déclarer l'attribut `adr` en `static`
+- Déclarer l'attribut `adr` en `public`
+- Écrire `adr = a;` dans le constructeur
++ Copier : `adr = new Adresse(a.ville);`
+= La copie défensive rend l'objet membre indépendant de l'objet passé en paramètre.
+
+? Une constante de classe s'écrit en général :
++ `public static final double TVA = 0.2;`
+- `public final static void TVA = 0.2;`
+- `static double final TVA = 0.2;`
+- `const double TVA = 0.2;`
+= static : une seule copie ; final : non modifiable. `const` est un mot réservé mais inutilisé en Java.
+
+? Pourquoi main est-elle déclarée static ?
++ La JVM l'appelle sans créer d'objet de la classe
+- Pour qu'elle soit plus rapide
+- Pour qu'elle puisse utiliser this
+- Pour qu'elle soit héritée
+= Au démarrage, aucun objet n'existe : la méthode d'entrée doit être static.
 ```
 
 ## Pour viser 18+

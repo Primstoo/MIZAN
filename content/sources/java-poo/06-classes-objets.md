@@ -152,6 +152,94 @@ p3 | !objet n°2 | 11.0 | 2.0 | false
 
 > [!piege] Une référence désigne un objet, mais **une référence n'est pas un objet**. Plusieurs références peuvent désigner le même objet (alias), et une référence peut ne désigner aucun objet (`null`).
 
+## Niveau examen · références, null, == et equals
+
+### Chaînes : == ou equals ?
+
+```java
+String a = "java";
+String b = "java";
+String c = new String("java");
+String d = c.intern();
+System.out.println((a == b) + " " + (a == c) + " " + a.equals(c) + " " + (a == d));
+String e = "ja";
+String f = e + "va";
+System.out.println((a == f) + " " + a.equals(f));
+```
+
+```sortie
+true false true true
+false true
+```
+
+Les littéraux identiques partagent le même objet (le **pool** de chaînes), d'où `a == b` vrai. Une chaîne construite par `new` ou à l'exécution (`e + "va"`) est un **autre** objet. Seul `equals` compare le contenu de façon fiable.
+
+> [!retenir] Pour des objets (String compris), compare **toujours** avec `equals`. `==` ne répond qu'à la question « est-ce le même objet en mémoire ? ».
+
+### equals sans redéfinition
+
+```java
+public class Main {
+    static class Point {
+        private int x, y;
+        Point(int x, int y) { this.x = x; this.y = y; }
+    }
+    static class PointEq {
+        private int x, y;
+        PointEq(int x, int y) { this.x = x; this.y = y; }
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof PointEq)) return false;
+            PointEq p = (PointEq) o;
+            return x == p.x && y == p.y;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Point(1, 2).equals(new Point(1, 2)));
+        System.out.println(new PointEq(1, 2).equals(new PointEq(1, 2)));
+    }
+}
+```
+
+```sortie
+false
+true
+```
+
+Sans redéfinition, `equals` hérité d'`Object` se comporte comme `==`. Pour comparer deux objets par leurs attributs, il faut redéfinir `equals(Object o)` (paramètre de type **Object**, pas Point).
+
+### null et l'appel de méthode
+
+```java
+String s = null;
+System.out.println(s + "!");
+try {
+    System.out.println(s.length());
+} catch (NullPointerException e) {
+    System.out.println("NullPointerException");
+}
+System.out.println("abc".equals(s));
+```
+
+```sortie
+null!
+NullPointerException
+false
+```
+
+Concaténer `null` donne la chaîne « null ». Appeler une méthode **sur** null lève `NullPointerException`. Écrire `"abc".equals(s)` (la constante à gauche) évite l'exception.
+
+### Un attribut sans modificateur n'est pas « public »
+
+| Modificateur | Classe | Paquetage | Sous-classe ailleurs | Partout |
+|---|---|---|---|---|
+| `private` | oui | non | non | non |
+| (aucun) | oui | oui | non | non |
+| `protected` | oui | oui | oui | non |
+| `public` | oui | oui | oui | oui |
+
+> [!attention] Les notes de cours présentent l'attribut sans mot-clé comme public : il n'est visible **que dans le paquetage**. À l'examen, écris la règle exacte.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** écrire une classe complète à partir d'un énoncé (TD 3 : `Complexe`, `Rationnel`, `Participant`). C'est souvent l'exercice le plus lourd du barème.
@@ -275,6 +363,76 @@ Comment un objet est-il identifié et manipulé ? :: Par sa référence.
 - 3 références, 3 objets
 + 3 références, 2 objets
 = Trois variables, mais seulement deux `new`.
+
+? `String a = "oui"; String b = "oui";` Que vaut `a == b` ?
+- `false`
+- Une erreur de compilation
++ `true`
+- Cela dépend du système
+= Deux littéraux identiques désignent le même objet du pool de chaînes.
+
+? `String a = "oui"; String c = new String("oui");` Que vaut `a == c` ?
+- `true`
+- Une NullPointerException
+- Une erreur de compilation
++ `false`
+= new crée toujours un nouvel objet ; == compare les adresses.
+
+? Même exemple : que vaut `a.equals(c)` ?
+- `false`
++ `true`
+- Une erreur de compilation
+- `null`
+= String redéfinit equals pour comparer les caractères.
+
+? Une classe Point ne redéfinit pas equals. `new Point(1, 2).equals(new Point(1, 2))` vaut :
+- `true`
+- Une erreur de compilation
++ `false`
+- Une exception
+= L'equals d'Object compare les références, comme ==.
+
+? Quelle signature redéfinit correctement equals dans Point ?
+- `public boolean equals(Point p)`
+- `public static boolean equals(Object o)`
++ `public boolean equals(Object o)`
+- `private boolean equals(Object o)`
+= Avec un paramètre Point, on **surcharge** equals au lieu de le redéfinir : les collections continueraient d'appeler la version d'Object.
+
+? Qu'affiche `String s = null; System.out.println(s + 1);` ?
+- Une NullPointerException
+- `1`
++ `null1`
+- Une erreur de compilation
+= La concaténation convertit null en la chaîne « null ».
+
+? `String s = null; s.length();` provoque :
+- Une erreur de compilation
+- Le résultat 0
++ Une NullPointerException à l'exécution
+- Le résultat −1
+= La référence ne désigne aucun objet : on ne peut pas appeler de méthode dessus.
+
+? `Point p1 = new Point(1, 2); Point p2 = p1; p2.setX(5);` Que vaut `p1.getX()` ?
+- 1
++ 5
+- 0
+- Une erreur : p2 n'a pas été créé par new
+= p2 est un alias de p1 : un seul objet existe.
+
+? Combien d'objets Point crée `Point p = new Point(); Point q = p; Point r = new Point();` ?
+- 3
++ 2
+- 1
+- 0
+= Chaque new crée un objet ; `q = p` ne copie que la référence.
+
+? Un attribut déclaré sans modificateur (`int age;`) est accessible :
+- Depuis toutes les classes, comme public
+- Seulement depuis sa classe, comme private
+- Depuis les sous-classes de tous les paquetages
++ Depuis les classes du même paquetage
+= C'est la visibilité « paquetage » (package-private).
 ```
 
 ## Pour viser 18+

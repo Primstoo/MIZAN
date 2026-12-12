@@ -284,6 +284,48 @@ L'objet arrive-t-il avant la classe ? :: Non : on définit d'abord la classe (le
 + Rectangle
 - Cercle
 = Carré est sous Rectangle, lui-même sous Forme.
+
+? Deux objets `new Point(1, 2)` créés séparément ont le même état. Ont-ils la même identité ?
+- Oui : même état veut dire même objet
+- Oui, si la classe n'a pas de méthode
++ Non : ce sont deux objets distincts en mémoire
+- Cela dépend du nom des variables
+= Objet = état + comportement + identité. L'identité est l'emplacement de l'objet, pas ses valeurs.
+
+? Quel élément d'une classe décrit le comportement de ses objets ?
++ Les méthodes
+- Les attributs
+- Le nom de la classe
+- Les paramètres du constructeur
+= Attributs = état, méthodes = comportement.
+
+? Pourquoi rendre l'attribut `solde` privé et passer par `deposer(montant)` ?
+- Pour que le programme compile et s'exécute plus vite
+- Pour que solde soit partagé par tous les comptes de la banque
+- Parce que Java interdit les attributs publics dans une classe
++ Pour contrôler chaque modification, par exemple refuser un montant négatif
+= L'encapsulation protège la cohérence de l'état : la méthode vérifie avant de modifier.
+
+? Un Cercle et un Rectangle répondent tous deux à `surface()`, chacun avec son calcul. C'est :
+- L'encapsulation
+- L'instanciation
+- L'agrégation
++ Le polymorphisme
+= Un même message, des réponses différentes selon la classe de l'objet.
+
+? « Un Étudiant est une Personne. » Cette phrase justifie :
+- Une composition Personne → Étudiant
+- Un attribut Personne dans Étudiant
++ Un héritage Étudiant → Personne
+- Une interface Étudiant
+= Le test « est un » signale l'héritage ; « a un » signale une association ou une composition.
+
+? « Une Voiture a un Moteur. » Cette phrase justifie :
+- Un héritage Voiture → Moteur
+- Un héritage Moteur → Voiture
+- Une méthode statique Moteur
++ Un attribut de type Moteur dans Voiture
+= « A un » : relation de contenance, jamais d'héritage.
 ```
 
 ## Pour viser 18+

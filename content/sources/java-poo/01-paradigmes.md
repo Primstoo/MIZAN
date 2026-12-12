@@ -237,6 +237,48 @@ Les 2 objectifs qui ont mené à la POO :: La réutilisation et la modularité.
 + La réutilisation et la modularité
 - La portabilité et l'efficience
 = La POO est le paradigme qui les réalise le mieux.
+
+? Un programme C manipule un tableau global modifié par 15 fonctions différentes. Le risque principal est :
+- Que le programme soit plus lent
+- Que le compilateur refuse le tableau
++ Qu'une fonction casse les données utilisées par une autre
+- Que le tableau soit copié à chaque appel
+= Données et traitements séparés : rien ne protège la donnée partagée. C'est le problème que l'encapsulation règle.
+
+? Quel paradigme décrit le résultat voulu plutôt que les étapes pour l'obtenir ?
+- Impératif (C)
+- Procédural (Pascal)
++ Déclaratif (SQL, HTML)
+- Orienté objet (Java)
+= En SQL tu écris ce que tu veux (SELECT … WHERE …), pas comment le chercher.
+
+? Java appartient à quelle famille ?
+- Déclaratif pur
++ Impératif et orienté objet
+- Fonctionnel pur
+- Logique, comme Prolog
+= Les méthodes Java restent des suites d'instructions : l'objet est une façon d'organiser du code impératif.
+
+? Une application de banque doit pouvoir ajouter un nouveau type de compte sans réécrire l'existant. Quelle qualité est visée ?
+- La portabilité
+- L'efficience
+- La robustesse
++ L'extensibilité
+= Extensibilité : facilité d'ajouter des fonctionnalités. La POO l'apporte par l'héritage et le polymorphisme.
+
+? Une classe Date écrite pour un projet est reprise telle quelle dans un autre. Quelle qualité est mise en avant ?
+- La compatibilité
+- La correction
+- La vérifiabilité
++ La réutilisabilité
+= Réutiliser un composant existant au lieu de le réécrire.
+
+? À l'examen, on te demande pourquoi la POO est née. La réponse la plus complète :
+- Rendre les programmes plus rapides que ceux écrits en C
++ Maîtriser la complexité des grands logiciels en regroupant données et traitements
+- Remplacer tous les algorithmes par des classes et des objets
+- Supprimer le besoin de tester et de maintenir les logiciels
+= Le prof attend le lien complexité → modularité → objets qui regroupent état et comportement.
 ```
 
 ## Pour viser 18+

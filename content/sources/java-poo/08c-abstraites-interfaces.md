@@ -205,6 +205,89 @@ System.out.println(Banque.TAUX * 1000);
 
 > [!retenir] Les classes partagent **du code et un état** ? Classe abstraite. Elles partagent seulement **une capacité**, même si elles n'ont rien d'autre en commun (un avion et un canard volent) ? Interface.
 
+## Niveau examen · ce qui compile, ce qui ne compile pas
+
+### Classe abstraite : constructeur oui, new non
+
+```java
+public class Main {
+    static abstract class Forme {
+        protected String nom;
+        Forme(String nom) { this.nom = nom; System.out.print("Forme "); }
+        abstract double aire();
+        public String toString() { return nom + " : " + aire(); }
+    }
+    static class Carre extends Forme {
+        private double c;
+        Carre(double c) { super("carré"); this.c = c; }
+        double aire() { return c * c; }
+    }
+    public static void main(String[] args) {
+        Forme f = new Carre(3);
+        System.out.println(f);
+        // Forme g = new Forme("x");  // erreur : Forme est abstraite
+    }
+}
+```
+
+```sortie
+Forme carré : 9.0
+```
+
+Une classe abstraite **a** des constructeurs (appelés par `super(...)` des filles), mais on ne peut pas l'instancier. `toString()` appelle `aire()`, qui est résolue sur l'objet réel : c'est le patron « méthode modèle ».
+
+| Question piège | Réponse |
+|---|---|
+| une classe abstraite peut-elle n'avoir aucune méthode abstraite ? | **oui** (elle ne sera simplement pas instanciable) |
+| une classe avec une méthode abstraite doit-elle être abstraite ? | **oui** |
+| une fille concrète doit-elle redéfinir toutes les méthodes abstraites ? | **oui**, sinon elle doit être abstraite elle aussi |
+| une méthode abstraite peut-elle être `private`, `static` ou `final` ? | **non** : elle doit pouvoir être redéfinie |
+
+### Interface : constantes, méthodes abstraites, et depuis Java 8 default
+
+```java
+public class Main {
+    interface Volant {
+        int ALTITUDE_MAX = 10000;
+        String voler();
+        default String decrire() { return "je vole jusqu'à " + ALTITUDE_MAX + " m"; }
+    }
+    interface Nageur { String nager(); }
+    static class Canard implements Volant, Nageur {
+        public String voler() { return "vol"; }
+        public String nager() { return "nage"; }
+    }
+    public static void main(String[] args) {
+        Canard c = new Canard();
+        Volant v = c;
+        System.out.println(v.voler() + " " + c.nager() + " " + v.decrire() + " " + Volant.ALTITUDE_MAX);
+        System.out.println((v instanceof Nageur) + " " + (c instanceof Volant));
+    }
+}
+```
+
+```sortie
+vol nage je vole jusqu'à 10000 m 10000
+true true
+```
+
+- Un attribut d'interface est **implicitement `public static final`** : c'est une constante.
+- Une méthode d'interface sans corps est **implicitement `public abstract`** : la classe qui l'implémente doit la déclarer **`public`** (sinon : réduction de visibilité, erreur de compilation).
+- Depuis Java 8, une méthode `default` a un corps ; la classe peut la garder ou la redéfinir.
+- Une classe implémente **plusieurs** interfaces ; une interface **étend** (`extends`) une ou plusieurs interfaces.
+
+> [!attention] Si le cours du prof dit « une interface ne contient que des méthodes abstraites », c'est la règle d'avant Java 8. Sur la copie, donne la règle du cours, puis ajoute en une phrase que Java 8 autorise les méthodes `default` et `static`.
+
+### Abstraite ou interface : la grille
+
+| | Classe abstraite | Interface |
+|---|---|---|
+| mot-clé chez la fille | `extends` (une seule) | `implements` (plusieurs) |
+| attributs d'instance | oui | non (constantes seulement) |
+| constructeur | oui | non |
+| méthodes concrètes | oui | `default` et `static` depuis Java 8 |
+| usage | une base commune « est un » | une capacité « sait faire » |
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** « Différence entre classe abstraite et interface ? » (question de cours), et un petit exercice : une classe abstraite `Forme` avec `abstract double aire();` et deux classes filles.
@@ -337,6 +420,83 @@ Abstraite ou interface ? :: Code et état communs (« est un ») : abstraite. Si
 - ne compile pas
 - crée 3 objets Animal
 = Le tableau contient des références, pas des objets.
+
+? `abstract class Forme { ... }` ; `new Forme()` :
+- Crée une forme vide
+- Lève une exception à l'exécution
++ Ne compile pas
+- Compile si Forme a un constructeur
+= Une classe abstraite ne s'instancie jamais, même si elle a un constructeur.
+
+? Une classe abstraite peut-elle avoir un constructeur ?
+- Non, jamais
+- Oui, mais seulement s'il est private
+- Oui, et on l'appelle avec new
++ Oui, appelé par super(...) dans les filles
+= Le constructeur initialise la partie commune de l'objet fille.
+
+? Une classe concrète hérite d'une classe abstraite à 2 méthodes abstraites et n'en redéfinit qu'une :
+- Elle compile, la méthode manquante renvoie null
++ Erreur de compilation : elle doit être abstraite ou tout redéfinir
+- Elle compile, la méthode manquante est ignorée
+- Erreur seulement à l'appel de la méthode
+= Toute méthode abstraite héritée doit recevoir un corps dans une classe concrète.
+
+? Quelle déclaration est interdite ?
+- `abstract void f();`
++ `abstract static void f();`
+- `protected abstract void f();`
+- `public abstract int g(int x);`
+= Une méthode static ne se redéfinit pas : elle ne peut pas être abstraite. Idem pour private et final.
+
+? Un attribut déclaré `int MAX = 10;` dans une interface est :
+- Un attribut d'instance modifiable
+- `private`
++ `public static final`
+- Interdit : une interface n'a pas d'attribut
+= Les attributs d'interface sont des constantes implicites.
+
+? L'interface déclare `String voler();`. La classe écrit `String voler() { return "vol"; }` (sans public). Résultat :
+- Compile normalement
+- La méthode devient privée
++ Erreur de compilation : visibilité réduite
+- Erreur seulement à l'exécution
+= La méthode d'interface est implicitement public ; la redéfinir sans public réduit la visibilité.
+
+? Combien d'interfaces une classe peut-elle implémenter ?
+- Une seule
+- Deux au maximum
++ Autant qu'on veut
+- Une seule si elle hérite déjà d'une classe
+= `class Canard extends Oiseau implements Volant, Nageur` est valide.
+
+? Quel mot-clé relie une interface à une autre interface ?
++ `extends`
+- `implements`
+- `inherits`
+- `super`
+= Une interface étend une ou plusieurs interfaces : `interface Amphibie extends Volant, Nageur`.
+
+? Depuis Java 8, une méthode d'interface peut avoir un corps si elle est :
+- `abstract`
+- `final`
++ `default` ou `static`
+- `protected`
+= Les méthodes default donnent une implémentation par défaut que la classe peut redéfinir.
+
+? `Volant v = new Canard();` Canard implémente Volant et Nageur. `v.nager()` :
+- Appelle la méthode de Canard
++ Ne compile pas sans cast
+- Renvoie null
+- Lève une ClassCastException
+= Le type de la référence (Volant) ne déclare pas nager().
+
+? Laquelle traduit le mieux une relation « sait faire » partagée par des classes sans lien ?
+- Une classe abstraite
+- Une classe final
+- Un attribut static
++ Une interface
+= Un avion et un canard « savent voler » sans avoir de mère commune : interface Volant.
 ```
 
 ## Pour viser 18+

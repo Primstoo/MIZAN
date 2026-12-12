@@ -5,9 +5,9 @@
   "etablissement": "FSABM",
   "fichier": "java-poo.html",
   "cle": "java_poo_scores",
-  "resume": "Le cours du Pr Mouncif : paradigmes, POO, bases de Java, classes, héritage, classes abstraites, interfaces, enum et ArrayList. Avec les TD 1, 2 et 3 corrigés et exécutés.",
+  "resume": "Le cours du Pr Mouncif : paradigmes, POO, bases de Java, classes, héritage, classes abstraites, interfaces, enum et ArrayList. Avec les TD 1, 2 et 3 corrigés, un niveau examen dans chaque chapitre, un chapitre de programmes pièges et un second examen blanc corrigé avec barème.",
   "conventions": "Module de programmation orientée objet en Java du Pr H. Mouncif (Département Maths-Info), S5, filière MI/MIACSD, FSABM (ex-FPBM). Rédigé à partir du polycopié du prof (POO JAVA 25-26 : paradigmes, introduction à la POO, classe et objet, relations entre classes, héritage et polymorphisme, bases de Java, POO avec Java jusqu'à 7.19), de notes de séances et des TD 1 (questions de cours), TD 2 (bases de Java) et TD 3 (classes et objets, exercices 1 à 4). Vocabulaire du cours : classe, objet, instance, attribut, méthode, message, encapsulation, héritage, polymorphisme, surcharge (overloading), redéfinition (overriding), association, agrégation, composition, généralisation/spécialisation, classe abstraite, interface, paquetage, enum, ArrayList. Le cours n'a pas encore traité : les exceptions, les autres collections que ArrayList. Exemples du cours : Point, PointCouleur, Personne/Etudiant/Employe, Animal/Chien/Chat, Livre/LivreNumerique, Compte, Cercle, Complexe, Rationnel. Tous les programmes affichés ont été compilés et exécutés (Java 21). Chaque chapitre suit trois temps : prérequis, façon d'aborder, puis idées illustrées.",
-  "intro": "Ce module suit l'ordre des séances : d'abord **les idées** de la programmation orientée objet (sans code), puis **Java** lui-même.\n\n**Chaque chapitre a trois temps**\n\n1. **Avant de commencer** : ce qu'il faut déjà savoir, avec une question pour vérifier.\n2. **Comment l'aborder** : l'état d'esprit qui rend le chapitre simple, et le piège classique.\n3. **Les idées, illustrées** : un schéma, une phrase, un exemple.\n\nTermine par le QCM : **8/10 = chapitre maîtrisé**.\n\nTous les programmes de ce module ont été **compilés et exécutés** : les sorties affichées sont les vraies. Le module suit le polycopié du Pr Mouncif, des notes de séances et les TD 1 à 3. Les erreurs repérées dans les supports sont signalées dans des encadrés « Attention ». En cas de différence avec ce que dit ton prof en séance, c'est ton prof qui a raison.\n\nLe conseil qui change tout : **tape les programmes toi-même**. Lire du Java ne suffit pas, il faut le faire compiler.",
+  "intro": "Ce module suit l'ordre des séances : d'abord **les idées** de la programmation orientée objet (sans code), puis **Java** lui-même.\n\n**Chaque chapitre a trois temps**\n\n1. **Avant de commencer** : ce qu'il faut déjà savoir, avec une question pour vérifier.\n2. **Comment l'aborder** : l'état d'esprit qui rend le chapitre simple, et le piège classique.\n3. **Les idées, illustrées** : un schéma, une phrase, un exemple.\n\nTermine par le QCM : **8/10 = chapitre maîtrisé**.\n\nTous les programmes de ce module ont été **compilés et exécutés** : les sorties affichées sont les vraies. Le module suit le polycopié du Pr Mouncif, des notes de séances et les TD 1 à 3. Les erreurs repérées dans les supports sont signalées dans des encadrés « Attention ». En cas de différence avec ce que dit ton prof en séance, c'est ton prof qui a raison.\n\nChaque chapitre de Java se termine par une partie **Niveau examen** : des « qu'affiche ce programme » et des pièges, tous exécutés. Le chapitre 11 rassemble les programmes pièges et le chapitre 12 est un second examen blanc complet, corrigé avec barème.\n\nLe conseil qui change tout : **tape les programmes toi-même**. Lire du Java ne suffit pas, il faut le faire compiler.",
   "examen": {
     "source": "cours, TD 1 à 3 et leurs corrigés du Pr Mouncif ; aucun sujet d'examen vu",
     "duree": "1 h 30 (supposé)",
@@ -23,7 +23,8 @@
       "petit programme avec Scanner, conditions et boucles (facture, impôt, suites)",
       "classe complète : attributs privés, constructeurs, this, toString, méthodes métier",
       "héritage : extends, super, redéfinition, polymorphisme",
-      "tableau d'objets, ArrayList, static"
+      "tableau d'objets, ArrayList, static",
+      "problème complet : classe abstraite, deux classes filles, compteur static et classe de gestion avec ArrayList"
     ],
     "pieges": [
       "7 / 2 vaut 3 entre deux int",
@@ -50,6 +51,8 @@
     "08d-paquetages-collections.md",
     "09-td-corriges.md",
     "09b-td3-suite.md",
-    "10-revision.md"
+    "10-revision.md",
+    "11-programmes-pieges.md",
+    "12-examen-blanc-2.md"
   ]
 }

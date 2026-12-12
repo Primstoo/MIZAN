@@ -1601,6 +1601,18 @@
     "t": "Révision express et examen blanc",
     "imp": 3,
     "g": "cours"
+   },
+   {
+    "id": "programmes-pieges",
+    "t": "Qu'affiche ce programme ? · les programmes pièges",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · sujet complet, corrigé et barème",
+    "imp": 5,
+    "g": "cours"
    }
   ]
  },

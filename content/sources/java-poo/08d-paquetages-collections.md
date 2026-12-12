@@ -269,6 +269,114 @@ Conclure après la boucle :: si trouve est encore false, aucun compte ne corresp
 
 > [!prof] Dans le corrigé du cours, le numéro est lu avec `Scanner sc = new Scanner(System.in); String num = sc.nextLine();`. Ici on l'a fixé à « C004 » pour pouvoir montrer la vraie sortie. Avec « C009 », le programme affiche « Compte introuvable ! ».
 
+## Niveau examen · tableaux d'objets, enum et ArrayList sans erreur
+
+### Tableau d'objets : les cases valent null
+
+```java
+public class Main {
+    static class Compte { double solde; Compte(double s) { solde = s; } }
+    public static void main(String[] args) {
+        Compte[] t = new Compte[3];
+        t[0] = new Compte(50);
+        int nb = 1;
+        double total = 0;
+        for (int i = 0; i < nb; i++) total += t[i].solde;
+        System.out.println(total + " " + t[1]);
+        try {
+            for (int i = 0; i < t.length; i++) total += t[i].solde;
+        } catch (NullPointerException e) {
+            System.out.println("NullPointerException à i = 1");
+        }
+    }
+}
+```
+
+```sortie
+50.0 null
+NullPointerException à i = 1
+```
+
+`new Compte[3]` crée **un tableau de trois références nulles**, aucun compte. Parcourir jusqu'à `t.length` au lieu du nombre de cases remplies provoque une `NullPointerException`.
+
+### ArrayList : remove(int) ou remove(Object) ?
+
+```java
+import java.util.ArrayList;
+ArrayList<Integer> l = new ArrayList<>();
+l.add(10); l.add(20); l.add(30); l.add(1, 15);
+System.out.println(l + " " + l.size());
+l.remove(1);
+System.out.println(l);
+l.remove(Integer.valueOf(30));
+System.out.println(l + " " + l.contains(20) + " " + l.indexOf(99));
+ArrayList<String> s = new ArrayList<>();
+s.add("b"); s.add("a"); s.set(0, "c");
+System.out.println(s + " " + s.get(1));
+```
+
+```sortie
+[10, 15, 20, 30] 4
+[10, 20, 30]
+[10, 20] true -1
+[c, a] a
+```
+
+| Méthode | Effet |
+|---|---|
+| `add(x)` / `add(i, x)` | ajoute à la fin / insère à l'indice i (décale la suite) |
+| `get(i)` / `set(i, x)` | lit / remplace la case i |
+| `remove(int i)` | retire **la case d'indice i** |
+| `remove(Object o)` | retire **la première occurrence** de o |
+| `size()` | nombre d'éléments (pas `length`) |
+| `indexOf(o)` | position, ou −1 |
+
+> [!piege] Sur une `ArrayList<Integer>`, `l.remove(1)` retire l'élément **d'indice 1**, pas la valeur 1. Pour la valeur : `l.remove(Integer.valueOf(1))`. Et une `ArrayList` ne prend pas de type primitif : `ArrayList<int>` ne compile pas.
+
+### Modifier une liste pendant qu'on la parcourt
+
+```java
+import java.util.ArrayList;
+import java.util.Iterator;
+ArrayList<Integer> l = new ArrayList<>();
+for (int i = 1; i <= 5; i++) l.add(i);
+try {
+    for (Integer x : l) if (x % 2 == 0) l.remove(x);
+} catch (java.util.ConcurrentModificationException e) {
+    System.out.println("ConcurrentModificationException");
+}
+ArrayList<Integer> m = new ArrayList<>();
+for (int i = 1; i <= 5; i++) m.add(i);
+Iterator<Integer> it = m.iterator();
+while (it.hasNext()) if (it.next() % 2 == 0) it.remove();
+System.out.println(m);
+```
+
+```sortie
+ConcurrentModificationException
+[1, 3, 5]
+```
+
+Pour supprimer en parcourant : un `Iterator` et `it.remove()`, ou `m.removeIf(x -> x % 2 == 0)`.
+
+### enum
+
+```java
+public class Main {
+    enum Jour { LUNDI, MARDI, MERCREDI }
+    public static void main(String[] args) {
+        Jour j = Jour.MARDI;
+        System.out.println(j + " " + j.ordinal() + " " + Jour.values().length + " " + Jour.valueOf("LUNDI").compareTo(j) + " " + (j == Jour.MARDI));
+    }
+}
+```
+
+```sortie
+MARDI 1 3 -1 true
+```
+
+`ordinal()` commence à 0 ; deux constantes d'enum se comparent avec `==` sans risque, car chacune n'existe qu'en un exemplaire.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** créer un tableau d'objets (l'exercice des comptes), parcourir une `ArrayList`, et une question courte sur `enum` ou sur un paramètre `int... t`.
@@ -397,6 +505,76 @@ Comparer deux String :: s1.equals(s2), pas ==.
 + "B"
 - null
 = Les éléments se décalent après une suppression.
+
+? `Compte[] t = new Compte[3];` Combien d'objets Compte existent ?
+- 3
+- 1
+- Cela dépend du constructeur
++ 0
+= Le tableau contient trois références nulles. Chaque compte se crée avec new Compte(...).
+
+? `t[1].solde` alors que t[1] n'a jamais été rempli :
+- Vaut 0.0
+- Ne compile pas
+- Vaut null
++ Lève une NullPointerException
+= t[1] vaut null : accéder à un attribut à travers null lève l'exception.
+
+? Liste [10, 20, 30]. Qu'affiche-t-elle après `l.add(1, 15);` ?
+- `[10, 20, 30, 1, 15]`
++ `[10, 15, 20, 30]`
+- `[15, 10, 20, 30]`
+- `[10, 15, 30]`
+= add(i, x) insère à l'indice i et décale la suite vers la droite.
+
+? `ArrayList<Integer>` contenant [5, 9, 7]. Après `l.remove(1);`, la liste vaut :
+- `[9, 7]`
+- `[5, 9, 7]`
++ `[5, 7]`
+- `[5, 9]`
+= remove(int) retire la case d'indice 1 (la valeur 9). Pour retirer la valeur 1, il faut remove(Integer.valueOf(1)).
+
+? Comment obtenir le nombre d'éléments d'une ArrayList `l` ?
+- `l.length`
+- `l.length()`
+- `l.count()`
++ `l.size()`
+= length est pour les tableaux, length() pour les String, size() pour les collections.
+
+? `ArrayList<int> l = new ArrayList<>();` :
+- Compile normalement
+- Compile avec un avertissement
++ Ne compile pas : il faut `ArrayList<Integer>`
+- Lève une exception à l'exécution
+= Les génériques n'acceptent que des types objets ; l'autoboxing convertit ensuite int et Integer.
+
+? Que renvoie `l.indexOf(99)` si 99 n'est pas dans la liste ?
+- 0
+- null
++ -1
+- Une exception
+= indexOf renvoie −1 quand l'élément est absent.
+
+? Supprimer des éléments dans une boucle `for (Integer x : l)` :
+- Fonctionne toujours
+- Ne compile pas
++ Lève en général une exception
+- Supprime tous les éléments de la liste
+= Il faut passer par un Iterator et it.remove(), ou par removeIf.
+
+? `enum Jour { LUNDI, MARDI, MERCREDI }` Que vaut `Jour.MERCREDI.ordinal()` ?
+- 3
++ 2
+- 1
+- `"MERCREDI"`
+= ordinal() commence à 0.
+
+? Pour qu'une classe d'un autre paquetage utilise `fr.fsabm.banque.Compte`, il faut :
++ Que Compte soit public et l'importer (`import fr.fsabm.banque.Compte;`)
+- Seulement l'importer, même si Compte n'est pas public
+- La recopier dans le paquetage
+- Déclarer Compte static
+= Une classe sans public n'est visible que dans son paquetage, import ou pas.
 ```
 
 ## Pour viser 18+

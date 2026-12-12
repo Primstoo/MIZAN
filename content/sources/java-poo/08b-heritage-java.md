@@ -248,6 +248,98 @@ Nombre total de livres : 3
 
 > [!attention] Deux erreurs dans le corrigé de la diapo. Le commentaire dit « **Surcharge** de la méthode afficherDetails() » : c'est une **redéfinition** (même signature, dans la sous-classe). Et `Import java.util.ArrayList;` avec un I majuscule ne compile pas : le mot-clé est `import`.
 
+## Niveau examen · ordre des constructeurs et méthode réellement appelée
+
+### L'ordre d'exécution des constructeurs
+
+```java
+public class Main {
+    static class A { A() { System.out.print("A "); } A(int x) { System.out.print("A" + x + " "); } }
+    static class B extends A { B() { System.out.print("B "); } B(int x) { super(x); System.out.print("B" + x + " "); } }
+    static class C extends B { C() { super(2); System.out.print("C "); } }
+    public static void main(String[] args) {
+        new C(); System.out.println();
+        new B(); System.out.println();
+    }
+}
+```
+
+```sortie
+A2 B2 C 
+A B 
+```
+
+```etapes Dérouler new C()
+C() :: sa première instruction est super(2) : on monte dans B(int).
+B(int) :: sa première instruction est super(x) : on monte dans A(int), qui affiche A2.
+Redescente :: B(int) affiche B2, puis C() affiche C.
+new B() :: B() n'appelle personne explicitement : Java insère super(), donc A() s'affiche avant B.
+```
+
+> [!piege] Si la mère n'a **pas** de constructeur sans paramètre, une fille dont le constructeur n'appelle pas `super(...)` explicitement **ne compile pas** : le `super()` inséré automatiquement ne trouve rien.
+
+### Le type de la référence décide ce qui compile, le type de l'objet décide ce qui s'exécute
+
+```java
+public class Main {
+    static class Animal {
+        String nom = "animal";
+        String cri() { return "..."; }
+        static String type() { return "Animal"; }
+    }
+    static class Chien extends Animal {
+        String nom = "chien";
+        @Override String cri() { return "Ouaf"; }
+        static String type() { return "Chien"; }
+        String rapporter() { return "balle"; }
+    }
+    public static void main(String[] args) {
+        Animal a = new Chien();
+        System.out.println(a.cri() + " " + a.nom + " " + a.type());
+        System.out.println(((Chien) a).rapporter() + " " + ((Chien) a).nom);
+        System.out.println((a instanceof Chien) + " " + (a instanceof Animal));
+    }
+}
+```
+
+```sortie
+Ouaf animal Animal
+balle chien
+true true
+```
+
+| Élément | Ce qui décide |
+|---|---|
+| méthode d'instance **redéfinie** | le type de l'**objet** (liaison dynamique) : Ouaf |
+| attribut | le type de la **référence** : animal |
+| méthode **static** | le type de la référence : Animal |
+| ce qui compile (`a.rapporter()` ?) | le type de la référence : non, il faut un cast |
+
+```java
+Object o = "texte";
+try {
+    Integer i = (Integer) o;
+} catch (ClassCastException e) {
+    System.out.println("ClassCastException");
+}
+```
+
+```sortie
+ClassCastException
+```
+
+Un cast vers un type qui n'est pas celui de l'objet compile mais lève `ClassCastException` à l'exécution. Teste avec `instanceof` avant.
+
+### Redéfinir : les règles exactes
+
+| Règle | Exemple |
+|---|---|
+| même nom, mêmes paramètres | `String cri()` |
+| type de retour identique (ou sous-type) | |
+| visibilité égale ou plus large | protected → public : oui ; public → private : non |
+| pas sur une méthode `final` ou `private` | |
+| `super.cri()` appelle la version de la mère | |
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** une hiérarchie à écrire (l'exercice de la bibliothèque : `Document`, `Livre`, `Revue`), avec `extends`, `super(...)` et une méthode redéfinie, puis une question « qu'affiche ce code ? » sur le polymorphisme.
@@ -380,6 +472,83 @@ Généralisation / spécialisation :: Vers le haut : abstraction (généraliser)
 + une redéfinition
 - une méthode statique
 = Même signature dans la sous-classe : redéfinition.
+
+? Avec les classes A, B, C ci-dessus, qu'affiche `new C();` ?
+- C B2 A2
++ A2 B2 C
+- A B C
+- A A2 B2 C
+= Le constructeur de la mère s'exécute toujours en premier : A2, puis B2, puis C.
+
+? Mêmes classes : qu'affiche `new B();` ?
+- B
+- B A
+- A B2
++ A B
+= B() n'appelle pas super explicitement : Java insère super(), donc A() s'affiche d'abord.
+
+? La mère n'a qu'un constructeur `A(int x)`. La fille écrit `B() { }`. Résultat :
+- B est créé normalement, avec x = 0
++ Erreur de compilation : A() n'existe pas
+- Le constructeur de A est ignoré
+- Erreur seulement à l'exécution
+= Il faut écrire `B() { super(0); }` ou ajouter A() dans la mère.
+
+? `Animal a = new Chien();` Chien redéfinit cri(). `a.cri()` exécute :
+- La version d'Animal
++ La version de Chien
+- Celle de la classe Object
+- Rien, car le code ne compile pas
+= Liaison dynamique : c'est le type réel de l'objet qui décide.
+
+? Animal et Chien déclarent chacun un attribut `nom` ("animal" et "chien"). `Animal a = new Chien(); a.nom` vaut :
++ `"animal"`
+- `"chien"`
+- `null`
+- Une erreur de compilation
+= Les attributs ne sont pas redéfinis mais masqués : c'est le type de la référence qui décide.
+
+? `Animal a = new Chien();` Seul Chien a la méthode `rapporter()`. `a.rapporter()` :
+- Appelle la méthode de Chien
+- Lève une ClassCastException
+- Renvoie null
++ Ne compile pas sans cast
+= Le compilateur ne regarde que le type de la référence (Animal). Il faut `((Chien) a).rapporter()`.
+
+? `Object o = "texte"; Integer i = (Integer) o;` :
++ Compile, puis lève une exception
+- Ne compile pas du tout
+- i vaut 0 après conversion
+- i vaut null après le cast
+= Le cast est accepté par le compilateur (Integer est un Object) mais l'objet réel est une String.
+
+? Une méthode `public` de la mère est redéfinie en `protected` dans la fille :
+- C'est autorisé sans restriction
++ Erreur de compilation
+- La méthode devient privée
+- Erreur seulement à l'exécution
+= Une redéfinition garde une visibilité égale ou plus large.
+
+? Comment appeler, depuis la fille, la version de la mère d'une méthode redéfinie `afficher()` ?
+- `this.afficher()`
+- `Mere.afficher()`
+- `super().afficher()`
++ `super.afficher()`
+= `super()` (avec parenthèses seules) appelle le constructeur ; `super.methode()` appelle la méthode de la mère.
+
+? Quelle méthode ne peut pas être redéfinie ?
+- Une méthode `public`
++ Une méthode `final`
+- Une méthode `protected`
+- Une méthode qui renvoie void
+= final interdit la redéfinition ; une méthode private n'est pas visible et ne se redéfinit pas non plus.
+
+? Combien de classes mères directes peut avoir une classe Java ?
+- Deux
++ Une seule
+- Autant qu'on veut
+- Trois au maximum
+= Pas d'héritage multiple de classes. Une classe peut en revanche implémenter plusieurs interfaces. Sans extends, la mère est Object.
 ```
 
 ## Pour viser 18+

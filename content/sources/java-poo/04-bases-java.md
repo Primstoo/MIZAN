@@ -286,6 +286,141 @@ Factorielle de n =120
 
 > [!piege] Avec un `int`, la factorielle **déborde** à partir de 13 : le programme affiche `1932053504` pour 13!, alors que la vraie valeur est `6227020800`. Aucun message d'erreur. Avec un `long`, le résultat est juste (vérifié par exécution).
 
+## Niveau examen · « Qu'affiche ce programme ? » sans se tromper
+
+Au Pr Mouncif, la question « qu'affiche ce programme » rapporte des points faciles… à condition de connaître les règles exactes de Java. Chaque sortie ci-dessous a été obtenue en exécutant le code (Java 21, identique sur ce point à Java 8 et 17).
+
+### Les divisions, les restes et les conversions
+
+```java
+System.out.println(7 / 2 + " " + 7 % 2 + " " + 7.0 / 2 + " " + (double) (7 / 2));
+System.out.println(-7 / 2 + " " + -7 % 3 + " " + 7 % -3);
+System.out.println((int) 3.99 + " " + (int) -3.99 + " " + Math.round(2.5) + " " + Math.round(-2.5));
+System.out.println(1 / 2 * 4.0 + " " + 4.0 * 1 / 2);
+```
+
+```sortie
+3 1 3.5 3.0
+-3 -1 1
+3 -3 3 -2
+0.0 2.0
+```
+
+| Règle | Exemple |
+|---|---|
+| int / int = division **entière**, tronquée vers 0 | −7 / 2 = −3 (pas −4) |
+| le reste a le signe du **dividende** | −7 % 3 = −1 ; 7 % −3 = 1 |
+| `(double) (7 / 2)` convertit **après** la division | 3.0 |
+| `(int)` tronque vers 0 | (int) −3.99 = −3 |
+| `Math.round(x)` = arrondi de x + 0,5 vers le bas | round(−2.5) = −2 |
+| l'évaluation va de gauche à droite | 1 / 2 * 4.0 = 0 * 4.0 = 0.0 |
+
+> [!piege] `1 / 2 * 4.0` vaut **0.0** : la division entière `1 / 2 = 0` est faite **avant** que le double n'apparaisse. `4.0 * 1 / 2` vaut 2.0, car `4.0 * 1` est déjà un double.
+
+### Le double jeu du + avec les chaînes
+
+```java
+System.out.println(1 + 2 + "3" + 4 + 5);
+System.out.println("" + 'a' + 'b' + " " + ('a' + 'b') + " " + (char) ('a' + 1));
+int x = 5;
+System.out.println("x = " + x + 1 + " / " + (x + 1));
+```
+
+```sortie
+3345
+ab 195 b
+x = 51 / 6
+```
+
+Tant qu'aucune chaîne n'est apparue, `+` additionne ; dès qu'une chaîne apparaît (de gauche à droite), il concatène. `'a' + 'b'` additionne les codes (97 + 98 = 195).
+
+### Incrémentations : ++i, i++ et le piège i = i++
+
+```java
+int i = 5;
+int a = i++ + ++i;
+System.out.println(a + " " + i);
+int j = 3;
+j = j++;
+System.out.println(j);
+int k = 2;
+k += k++ * 2;
+System.out.println(k);
+```
+
+```sortie
+12 7
+3
+6
+```
+
+```etapes Dérouler i++ + ++i avec i = 5
+i++ :: vaut 5 (ancienne valeur), puis i passe à 6.
+++i :: i passe à 7, et vaut 7.
+Somme :: a = 5 + 7 = 12, et i vaut 7.
+```
+
+> [!attention] `j = j++;` laisse j **inchangé** : on calcule l'ancienne valeur (3), on incrémente j à 4, puis l'affectation remet 3. C'est un classique des QCM.
+
+De même, `k += k++ * 2` avec k = 2 donne **6** : la valeur de k est lue (2) avant l'incrément, puis 2 + 2 × 2 = 6 écrase l'incrément.
+
+### Affectation composée, overflow et types
+
+```java
+byte b = 10;
+b += 300;
+System.out.println(b);
+int max = Integer.MAX_VALUE;
+System.out.println(max + 1);
+long l = 1000000 * 1000000;
+long l2 = 1000000L * 1000000;
+System.out.println(l + " " + l2);
+System.out.println(0.1 + 0.2 == 0.3);
+System.out.println(5.0 / 0 + " " + 0.0 / 0);
+```
+
+```sortie
+54
+-2147483648
+-727379968 1000000000000
+false
+Infinity NaN
+```
+
+- `b += 300` compile (cast implicite) et déborde : 310 modulo 256 donne 54. En revanche `b = b + 300;` **ne compile pas** (int vers byte sans cast).
+- `Integer.MAX_VALUE + 1` donne `Integer.MIN_VALUE`, sans erreur.
+- `1000000 * 1000000` est calculé en int **puis** converti en long : le dépassement a déjà eu lieu.
+- La division d'un double par 0 donne `Infinity` ; celle d'un int par 0 lève `ArithmeticException`.
+
+### Court-circuit et switch
+
+```java
+int n = 0;
+if (n != 0 && 10 / n > 1) System.out.println("A"); else System.out.println("B");
+int c = 0;
+boolean r = (c++ > 0) & (c++ > 0);
+System.out.println(r + " " + c);
+int jour = 2;
+switch (jour) {
+    case 1: System.out.print("lun ");
+    case 2: System.out.print("mar ");
+    case 3: System.out.print("mer ");
+        break;
+    default: System.out.print("autre ");
+}
+System.out.println();
+```
+
+```sortie
+B
+false 2
+mar mer 
+```
+
+`&&` n'évalue pas la droite si la gauche est fausse (pas de division par 0). `&` évalue **les deux** côtés : c vaut 2. Sans `break`, le `switch` continue dans les cas suivants jusqu'au premier `break`.
+
+> [!retenir] Pour une question de sortie : écris sur ton brouillon la valeur de **chaque variable après chaque ligne**, et le type (int ou double) de chaque sous-expression. C'est le seul moyen fiable.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** une question « Qu'affiche ce programme ? » sur quelques lignes (division entière, `%`, `++`, concaténation avec `+`, `switch` sans `break`), et un petit programme à écrire avec une boucle et un `Scanner`.
@@ -425,6 +560,104 @@ Booléens en Java :: true et false, en minuscules.
 + boolean b = true;
 - bool b = true;
 = Les booléens s'écrivent en minuscules, et le type s'appelle `boolean`.
+
+? Qu'affiche `System.out.println(7 / 2 * 2.0);` ?
+- `7.0`
++ `6.0`
+- `6`
+- `7`
+= 7 / 2 = 3 (division entière), puis 3 × 2.0 = 6.0.
+
+? Qu'affiche `System.out.println(-7 / 2);` ?
+- `-4`
+- `-3.5`
++ `-3`
+- `4`
+= La division entière tronque vers 0 : −3,5 devient −3.
+
+? Qu'affiche `System.out.println(-7 % 3);` ?
+- `2`
+- `1`
+- `-2`
++ `-1`
+= Le reste prend le signe du dividende : −7 = 3 × (−2) − 1, donc −1.
+
+? Qu'affiche `System.out.println(1 + 2 + "3" + 4 + 5);` ?
+- `12345`
++ `3345`
+- `15`
+- `339`
+= 1 + 2 = 3 (addition), puis "3" + "3" = "33", puis concaténations : "3345".
+
+? Qu'affiche `System.out.println('a' + 1);` ?
++ `98`
+- `b`
+- `a1`
+- `'a'1`
+= Un char dans une addition est converti en int : 97 + 1 = 98. Pour obtenir b, il faut `(char) ('a' + 1)`.
+
+? Après `int i = 5; int a = i++ + ++i;`, que vaut a ?
++ 12
+- 10
+- 11
+- 13
+= i++ vaut 5 (i devient 6), ++i fait passer i à 7 et vaut 7 : 5 + 7 = 12.
+
+? Qu'affiche `int j = 3; j = j++; System.out.println(j);` ?
+- `4`
+- `5`
++ `3`
+- Une erreur de compilation
+= L'ancienne valeur 3 est mise de côté, j passe à 4, puis l'affectation remet 3.
+
+? `byte b = 10; b = b + 1;` :
++ Ne compile pas : b + 1 est un int
+- Compile et b vaut 11
+- Compile et b vaut 1
+- Lève une exception à l'exécution
+= byte + int donne un int, qu'on ne peut pas affecter à un byte sans cast. `b += 1;` compile, car l'affectation composée contient un cast implicite.
+
+? Qu'affiche `System.out.println(Integer.MAX_VALUE + 1 == Integer.MIN_VALUE);` ?
+- `false`
+- Une `ArithmeticException`
++ `true`
+- Une erreur de compilation
+= Le dépassement d'un int ne lève pas d'erreur : il « boucle » sur la valeur minimale.
+
+? Qu'affiche `System.out.println(5 / 0.0);` ?
+- Une `ArithmeticException`
+- `0.0`
+- `NaN`
++ `Infinity`
+= En double, la division par 0 donne Infinity. Seule la division entière par 0 lève ArithmeticException.
+
+? Qu'affiche `System.out.println(Math.round(-2.5));` ?
+- `-3`
++ `-2`
+- `-2.5`
+- `-2.0`
+= Math.round(x) arrondit x + 0,5 vers le bas : −2,5 + 0,5 = −2. Le résultat est un long, affiché sans décimale.
+
+? `int c = 0; boolean r = (c++ > 0) & (c++ > 0);` : que vaut c ensuite ?
+- 1
+- 0
++ 2
+- 3
+= `&` évalue les deux côtés, même si le premier est faux. Avec `&&`, c vaudrait 1.
+
+? Combien de fois s'affiche « X » ? `for (int i = 10; i > 0; i -= 3) System.out.print("X");`
+- `XXX`
++ XXXX
+- `XXXXX`
+- `XXXXXXXXXX`
+= i prend les valeurs 10, 7, 4, 1, puis −2 arrête la boucle : 4 fois.
+
+? `int k = 0; do { k++; } while (k < 0);` : que vaut k ?
+- 0
+- Boucle infinie
+- −1
++ 1
+= Le corps d'un do… while s'exécute au moins une fois, avant le test.
 ```
 
 ## Pour viser 18+
