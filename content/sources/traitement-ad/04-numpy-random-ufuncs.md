@@ -355,6 +355,72 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 
 > [!attention] **Corrélation n'est pas causalité** : deux variables peuvent évoluer ensemble sans que l'une cause l'autre.
 
+## Niveau examen · les formules exactes derrière chaque fonction statistique
+
+Un QCM de statistiques avec NumPy teste presque toujours **la même chose** : sais-tu ce que la fonction calcule exactement ? Moyenne, médiane, variance, écart-type, quantile : voici les définitions précises, avec le calcul à la main sur la série 2, 4, 4, 4, 5, 5, 7, 9 (8 valeurs, moyenne 5).
+
+| Fonction | Ce qu'elle calcule | Sur 2, 4, 4, 4, 5, 5, 7, 9 |
+|---|---|---|
+| `np.mean(x)` | somme / n | 40 / 8 = 5 |
+| `np.median(x)` | valeur du milieu après tri ; moyenne des deux du milieu si n est pair | (4 + 5) / 2 = 4,5 |
+| `np.var(x)` | moyenne des carrés des écarts à la moyenne, divisée par **n** | 32 / 8 = 4 |
+| `np.var(x, ddof=1)` | même somme divisée par **n − 1** (variance d'échantillon) | 32 / 7 ≈ 4,571 |
+| `np.std(x)` | racine de `np.var(x)` | 2 |
+| `np.ptp(x)` | étendue : max − min | 9 − 2 = 7 |
+| `np.percentile(x, 25)` | premier quartile, par **interpolation linéaire** entre deux valeurs | 4 |
+
+```python
+x = np.array([2, 4, 4, 4, 5, 5, 7, 9])
+print(x.mean(), np.median(x), x.var(), round(x.var(ddof=1), 3), x.std(), np.ptp(x))
+print(np.percentile(x, [25, 50, 75]).tolist())
+print(np.percentile([1, 2, 3, 4], 50))
+```
+
+```sortie
+5.0 4.5 4.0 4.571 2.0 7
+[4.0, 4.5, 5.5]
+2.5
+```
+
+> [!retenir] **NumPy divise par n, Pandas divise par n − 1.** `np.std(x)` et `pd.Series(x).std()` ne donnent pas le même nombre. Le paramètre qui change cela s'appelle `ddof` (« delta degrees of freedom ») : le diviseur vaut n − ddof.
+
+> [!astuce] Pour calculer un quantile comme NumPy, la position (en partant de 0) vaut q × (n − 1). Pour le 25e centile de 8 valeurs : 0,25 × 7 = 1,75, donc entre la 2e et la 3e valeur triées (4 et 4), soit 4. Pour la médiane de 1, 2, 3, 4 : 0,5 × 3 = 1,5, entre 2 et 3, soit 2,5.
+
+### Les valeurs manquantes : `nan` contamine tout
+
+```python
+v = np.array([1, np.nan, 3])
+print(np.mean(v), np.nanmean(v), np.nansum(v))
+print(np.sqrt(-1.0))
+print(np.round([0.5, 1.5, 2.5]).tolist())
+```
+
+```sortie
+nan 2.0 4.0
+nan
+[0.0, 2.0, 2.0]
+```
+
+Une seule valeur `nan` rend la moyenne `nan`. Les fonctions `nanmean`, `nansum`, `nanstd`, `nanmax` ignorent les `nan`. Et `np.sqrt(-1.0)` ne lève pas d'erreur : il renvoie `nan` avec un simple avertissement, ce qui peut cacher un bug.
+
+### `reduce` et `accumulate` : ce qui se cache derrière `sum` et `cumsum`
+
+```python
+print(np.add.reduce([1, 2, 3]), np.add.accumulate([1, 2, 3]).tolist())
+print(np.multiply.accumulate([1, 2, 3, 4]).tolist())
+print(np.argsort([30, 10, 20]).tolist())
+```
+
+```sortie
+6 [1, 3, 6]
+[1, 2, 6, 24]
+[1, 2, 0]
+```
+
+Toute fonction universelle à deux entrées possède `reduce` (réduit le tableau à une valeur) et `accumulate` (garde chaque étape). `np.add.accumulate` est `np.cumsum`, `np.multiply.accumulate` est `np.cumprod`.
+
+> [!piege] `np.argsort` renvoie les **positions** qui trieraient le tableau, pas le rang de chaque élément. Pour [30, 10, 20], la plus petite valeur est en position 1, puis 2, puis 0 : `[1, 2, 0]`.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** les bornes de `randint` et `rand`, `choice` avec ou sans remise, `shuffle` contre `permutation`, et quelques calculs de statistiques (`mean`, `median`, `std`, `var`, `cumsum`) sur un petit tableau.
@@ -458,6 +524,97 @@ print(np.cov(np.array([[1, 6, 13, 41, 5], [5, 0, -3, 2, 11]]))[0, 1])
 - `[1 2 3]`
 - `[6 5 3]`
 = Somme cumulée : chaque case additionne tout ce qui précède.
+
+? `rng = np.random.default_rng(42)`. Que renvoie `rng.integers(1, 7, 5).tolist()` ?
+- `[6, 1, 2, 4, 4]`
++ `[1, 5, 4, 3, 3]`
+- `[0, 4, 3, 2, 2]`
+- `[7, 5, 4, 3, 3]`
+= Avec la même graine, le résultat est toujours le même : c'est l'intérêt de la graine. Ici, les valeurs sont entre 1 et 6 (7 exclu).
+
+? `np.random.seed(0); a = np.random.rand(); np.random.seed(0); b = np.random.rand()`. Que vaut `a == b` ?
+- `False`
++ `True`
+- Impossible à prévoir
+- `TypeError`
+= Remettre la même graine relance exactement la même suite pseudo-aléatoire.
+
+? Que vaut `np.std([2, 4, 6], ddof=1)` ?
++ 2.0
+- 1.632993161855452
+- 4.0
+- 2.6666666666666665
+= Somme des carrés des écarts : 4 + 0 + 4 = 8. Divisée par n − 1 = 2 : variance 4, écart-type 2. Sans `ddof`, on diviserait par 3.
+
+? Que vaut `np.var([1, 2, 3, 4])` ?
+- 1.6666666666666667
++ 1.25
+- 2.5
+- 1.118033988749895
+= Moyenne 2,5 ; carrés des écarts : 2,25 + 0,25 + 0,25 + 2,25 = 5 ; divisé par n = 4 : 1,25.
+
+? Que vaut `np.percentile([1, 2, 3, 4], 50)` ?
+- 2.0
+- 3.0
++ 2.5
+- 2
+= Le 50e centile est la médiane : avec 4 valeurs, la moyenne des deux du milieu, (2 + 3) / 2.
+
+? Que vaut `np.round([0.5, 1.5, 2.5]).tolist()` ?
+- `[1.0, 2.0, 3.0]`
+- `[0.0, 1.0, 2.0]`
+- `[1, 2, 3]`
++ `[0.0, 2.0, 2.0]`
+= NumPy arrondit les cas « pile au milieu » vers l'entier **pair** : 0, 2, 2.
+
+? Que vaut `np.mean([1, np.nan, 3])` ?
+- `2.0`
+- `1.3333333333333333`
++ `nan`
+- `ValueError`
+= Une seule valeur manquante rend le résultat `nan`. `np.nanmean` donnerait 2.0.
+
+? Que vaut `np.add.accumulate([1, 2, 3]).tolist()` ?
++ `[1, 3, 6]`
+- `6`
+- `[1, 2, 3]`
+- `[2, 4, 6]`
+= `accumulate` garde chaque somme partielle : 1, 1 + 2, 1 + 2 + 3. C'est `np.cumsum`.
+
+? Que vaut `np.argsort([30, 10, 20]).tolist()` ?
+- `[10, 20, 30]`
++ `[1, 2, 0]`
+- `[2, 0, 1]`
+- `[0, 1, 2]`
+= Positions dans l'ordre croissant des valeurs : 10 est en 1, 20 en 2, 30 en 0.
+
+? Que vaut `np.ptp([4, 9, 1])` ?
++ 8
+- 5
+- 9
+- 1
+= `ptp` (« peak to peak ») est l'étendue : 9 − 1 = 8.
+
+? `a = np.arange(3); b = np.random.permutation(a)`. Que devient `a` ?
+- `a` est mélangé comme `b`
+- `a` vaut `None`
+- `a` est vidé
++ `a` reste `[0, 1, 2]`
+= `permutation` renvoie une **copie** mélangée. C'est `shuffle` qui mélange sur place et renvoie `None`.
+
+? Pour `np.random.normal(3, 2, 10000)`, dans quel intervalle tombent environ 95 % des valeurs ?
+- Entre 1 et 5
+- Entre −3 et 9
+- Entre 0 et 6
++ Entre −1 et 7
+= Pour une loi normale, environ 95 % des valeurs sont à moins de 2 écarts-types de la moyenne : 3 ± 2 × 2. Entre 1 et 5 (± 1 σ), il y en a environ 68 %.
+
+? `rng = np.random.default_rng(1)`. Combien de valeurs différentes contient `rng.choice(5, size=5, replace=False)` ?
++ 5
+- Entre 1 et 5 selon le tirage
+- 4
+- 1
+= Sans remise, on tire 5 valeurs différentes parmi 0 à 4 : c'est une permutation complète.
 ```
 
 ## Pour viser 18+

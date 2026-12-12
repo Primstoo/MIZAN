@@ -350,6 +350,88 @@ print(ventes.groupby("Ville").filter(lambda x: x["Ventes_DH"].sum() > 40000)["Ve
 
 > [!astuce] `groupby(["Departement", "Ville"])` regroupe sur **plusieurs clés** (index hiérarchique). On peut parcourir les groupes : `for cle, groupe in df.groupby("Ville"):`.
 
+## Niveau examen · Copy-on-Write, `pd.cut` et les regroupements à plusieurs clés
+
+Trois outils du TP 4 ne sont pas dans les diapos de manipulation, et ce sont précisément ceux qui donnent les sorties les plus « piégeuses » : l'affectation en chaîne sous Pandas 3, le découpage en classes avec `pd.cut`, et le `groupby` sur deux colonnes.
+
+### Copy-on-Write : pourquoi `df[masque]["col"] = 0` ne fait rien
+
+Depuis Pandas 3, toute sélection se comporte comme une **copie**. Écrire en deux temps, d'abord `df[masque]` puis `["n"] = 0`, modifie cette copie, jamais `df`.
+
+```python
+df = pd.DataFrame({"v": ["A", "B", "A"], "n": [1, 2, 5]})
+df[df["n"] > 1]["n"] = 0
+print(df["n"].tolist())
+df.loc[df["n"] > 1, "n"] = 0
+print(df["n"].tolist())
+```
+
+```sortie
+[1, 2, 5]
+[1, 0, 0]
+```
+
+> [!retenir] Pour modifier des cases choisies par une condition, une seule écriture est sûre : `df.loc[condition, "colonne"] = valeur`, en **un seul** crochet.
+
+### `pd.cut` : des classes fermées à droite
+
+`pd.cut(serie, bins=[b0, b1, b2, …], labels=[…])` range chaque valeur dans un intervalle **(b0, b1]**, **(b1, b2]**… : ouvert à gauche, fermé à droite. Une valeur égale à la borne de gauche du premier intervalle n'appartient à **aucune** classe et donne `NaN`.
+
+```python
+x = pd.Series([0, 1, 5, 10])
+print(pd.cut(x, bins=[0, 5, 10]).astype(str).tolist())
+print(pd.cut(x, bins=[0, 5, 10], right=False).astype(str).tolist())
+print(pd.cut(x, bins=[0, 5, 10], include_lowest=True).astype(str).tolist())
+```
+
+```sortie
+[nan, '(0.0, 5.0]', '(0.0, 5.0]', '(5.0, 10.0]']
+['[0.0, 5.0)', '[0.0, 5.0)', '[5.0, 10.0)', nan]
+['(-0.001, 5.0]', '(-0.001, 5.0]', '(-0.001, 5.0]', '(5.0, 10.0]']
+```
+
+> [!piege] Dans le TP 4, la classe « Très léger » est (0, 50] : la personne de 50,00 kg y entre, celle de 50,02 kg passe dans « Léger ». Le choix des bornes change les effectifs : vérifie toujours avec `value_counts()`.
+
+> [!astuce] `pd.cut` coupe selon des **bornes que tu choisis** ; `pd.qcut(serie, 4)` coupe en 4 classes de **même effectif** (les quartiles). Si l'énoncé dit « quatre groupes de taille égale », c'est `qcut`.
+
+### `groupby` sur deux colonnes et `observed=True`
+
+Avec deux clés, le résultat a un **index à deux niveaux** (un `MultiIndex`). Quand une des clés est une catégorie (comme le résultat de `pd.cut`), `observed=True` ne garde que les combinaisons qui existent vraiment dans les données.
+
+```python
+d = pd.DataFrame({"Age": [21, 21, 22], "Cat": pd.Categorical(["L", "M", "L"], categories=["L", "M", "T"]), "S": [10, 20, 30]})
+print(d.groupby(["Age", "Cat"], observed=True)["S"].mean().to_dict())
+print(len(d.groupby(["Age", "Cat"], observed=False)["S"].mean()))
+```
+
+```sortie
+{(21, 'L'): 10.0, (21, 'M'): 20.0, (22, 'L'): 30.0}
+6
+```
+
+Sans `observed=True`, Pandas crée une ligne pour chaque combinaison possible (2 âges × 3 catégories = 6), y compris celles qui n'existent pas, remplies de `NaN`.
+
+### `agg`, `transform`, `size`, `count` : quatre réponses différentes
+
+```python
+df = pd.DataFrame({"v": ["A", "B", "A"], "n": [1, 2, 5]})
+g = df.groupby("v")["n"]
+print(g.sum().to_dict(), g.agg(["min", "max"]).loc["A"].tolist())
+print(g.transform("mean").tolist(), df.groupby("v").size().tolist())
+```
+
+```sortie
+{'A': 6, 'B': 2} [1, 5]
+[3.0, 2.0, 3.0] [2, 1]
+```
+
+| Méthode | Nombre de lignes du résultat | Usage |
+|---|---|---|
+| `g.sum()`, `g.mean()`, `g.agg([...])` | une par groupe | tableau récapitulatif |
+| `g.transform("mean")` | autant que le DataFrame | ajouter « la moyenne de mon groupe » à chaque ligne |
+| `df.groupby("v").size()` | une par groupe | effectif, `NaN` compris |
+| `g.count()` | une par groupe | nombre de valeurs **non manquantes** |
+
 ## Ce qui tombe à l'examen
 
 **Probable :** un `groupby` à prévoir (somme ou moyenne par groupe), un filtre avec condition, la différence `loc` / `iloc` sur un découpage, et `agg` contre `transform`.
@@ -452,6 +534,97 @@ print(ventes.groupby("Ville").filter(lambda x: x["Ventes_DH"].sum() > 40000)["Ve
 - la ville la plus fréquente
 - le nombre de lignes
 = unique() donne les valeurs, nunique() leur nombre.
+
+? `df = pd.DataFrame({"v": ["A", "B", "A"], "n": [1, 2, 5]})`. Que vaut `df.groupby("v")["n"].sum().to_dict()` ?
++ `{'A': 6, 'B': 2}`
+- `{'A': 1, 'B': 2}`
+- `{'A': 3.0, 'B': 2.0}`
+- `{'A': 5, 'B': 2}`
+= Groupe A : lignes 0 et 2, 1 + 5 = 6. Groupe B : 2.
+
+? Même `df` : que vaut `df.groupby("v")["n"].transform("mean").tolist()` ?
+- `[3.0, 2.0]`
+- `[2.67, 2.67, 2.67]`
+- `[1.0, 2.0, 5.0]`
++ `[3.0, 2.0, 3.0]`
+= `transform` renvoie une valeur **par ligne** : la moyenne de son groupe. A vaut (1 + 5) / 2 = 3, B vaut 2.
+
+? Sous Pandas 3, même `df` : après `df[df["n"] > 1]["n"] = 0`, que vaut `df["n"].tolist()` ?
+- `[1, 0, 0]`
+- `[0, 0, 0]`
++ `[1, 2, 5]`
+- `[0, 2, 5]`
+= Copy-on-Write : `df[df["n"] > 1]` est une copie, on modifie la copie. Pour modifier `df` : `df.loc[df["n"] > 1, "n"] = 0`.
+
+? Même `df` : que vaut `df.groupby("v")["n"].agg(["min", "max"]).loc["A"].tolist()` ?
+- `[1, 2]`
++ `[1, 5]`
+- `[2, 5]`
+- `[6]`
+= Une ligne par groupe, une colonne par fonction : pour A, min 1 et max 5.
+
+? Même `df` : que vaut `df["n"].idxmax()` ?
+- 5
+- `'A'`
++ 2
+- 3
+= `idxmax` renvoie l'**étiquette** de la ligne du maximum (ici la ligne 2, qui contient 5), pas la valeur.
+
+? Même `df` : que vaut `df["v"].map({"A": "x"}).tolist()` ?
+- `['x', 'B', 'x']`
++ `['x', nan, 'x']`
+- `['x', 'x']`
+- `KeyError`
+= Avec un dictionnaire, `map` donne `NaN` aux valeurs absentes du dictionnaire. Pour garder B : `replace({"A": "x"})`.
+
+? Que vaut `pd.cut(pd.Series([1, 5, 10]), bins=[0, 5, 10]).astype(str).tolist()` ?
+- `['[0, 5)', '[5, 10)', 'nan']`
++ `['(0, 5]', '(0, 5]', '(5, 10]']`
+- `['(0, 5]', '(5, 10]', '(5, 10]']`
+- `['(0, 5]', '(0, 5]', 'nan']`
+= Les intervalles sont fermés à droite : 5 est dans (0, 5] et 10 dans (5, 10].
+
+? Que donne `pd.cut(pd.Series([0]), bins=[0, 5, 10]).isna().iloc[0]` ?
+- `False`, 0 est dans (0, 5]
+- `ValueError`
+- `False`, 0 est dans une classe à part
++ `True`, 0 n'appartient à aucune classe
+= 0 est exclu de (0, 5] car l'intervalle est ouvert à gauche : la valeur n'a pas de classe, d'où `NaN`. `include_lowest=True` l'inclurait.
+
+? Même `df` : que vaut `df.groupby("v").size().tolist()` ?
+- `[3]`
+- `[6, 2]`
++ `[2, 1]`
+- `[1, 1, 1]`
+= `size` compte les lignes de chaque groupe : A en a 2, B en a 1.
+
+? Même `df` : que vaut `pd.concat([df, df]).index.tolist()` ?
+- `[0, 1, 2, 3, 4, 5]`
++ `[0, 1, 2, 0, 1, 2]`
+- `[0, 1, 2]`
+- `ValueError`
+= `concat` garde les index d'origine, d'où des doublons. `ignore_index=True` renumérote de 0 à 5.
+
+? Même `df` : que fait `df.drop(0).loc[0]` ?
++ Il lève `KeyError`
+- Il renvoie l'ancienne ligne 1
+- Il renvoie une ligne vide
+- Il renvoie la ligne supprimée
+= Après `drop(0)`, l'étiquette 0 n'existe plus. `loc` cherche une étiquette, pas une position : `iloc[0]` renverrait la ligne d'étiquette 1.
+
+? Même `df` : combien de lignes renvoie `df.query("n >= 2")` ?
+- 1
+- 3
++ 2
+- 0
+= `query` filtre avec une condition écrite en texte : 2 et 5 sont supérieurs ou égaux à 2.
+
+? Un groupby sur deux clés, dont une catégorie à 3 modalités, avec 2 âges : combien de lignes avec `observed=False` ?
+- 3
+- 2
++ 6
+- 5
+= Toutes les combinaisons possibles : 2 âges × 3 catégories = 6, même celles qui n'existent pas. `observed=True` n'en garderait que 3.
 ```
 
 ## Pour viser 18+

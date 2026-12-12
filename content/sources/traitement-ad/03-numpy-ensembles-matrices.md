@@ -333,6 +333,58 @@ True
 - Selon la version de NumPy, les valeurs peuvent s'afficher en complexes (`3.618+0.j`) : `np.real(...)` garde la partie réelle, comme sur la diapo.
 - `np.linalg.eig(A)` : valeurs **et** vecteurs. Les vecteurs propres sont les **colonnes** de `vecs` (d'où `vecs[:, 0]`).
 
+## Niveau examen · les propriétés qui font gagner du temps
+
+En QCM, tu n'as pas le temps d'inverser une matrice 3 × 3 à la main. Les questions de matrices se résolvent presque toujours avec une **propriété** plutôt qu'un calcul.
+
+| Propriété | Ce qu'elle permet de répondre vite |
+|---|---|
+| (A × B) a la forme (lignes de A, colonnes de B) | la forme d'un produit, sans calculer |
+| A × B existe ⟺ colonnes de A = lignes de B | « ce code lève-t-il une erreur ? » |
+| det(k·A) = kⁿ · det(A) pour A de taille n × n | det(2A) = 8 det(A) en 3 × 3 |
+| det(A × B) = det(A) × det(B), det(Aᵀ) = det(A) | det sans multiplier |
+| A inversible ⟺ det(A) ≠ 0 ; deux lignes proportionnelles ⟹ det = 0 | `LinAlgError: Singular matrix` |
+| trace = somme de la diagonale = somme des valeurs propres | `np.trace`, `eigvals` |
+| matrice diagonale : valeurs propres = les termes de la diagonale | `eigvals` sans calcul |
+| Aᵀ × A est toujours carrée (n × n si A est m × n) | forme de `A.T @ A` |
+
+```python
+A = np.array([[1, 2], [3, 4]])
+print((A * A).tolist(), (A @ A).tolist())
+print(np.trace(np.arange(9).reshape(3, 3)))
+print(np.linalg.solve([[2, 1], [1, 3]], [3, 5]).round(2).tolist())
+print(np.linalg.eigvalsh(np.array([[2, 0], [0, 3]])).tolist())
+print(0.1 + 0.2 == 0.3, np.allclose(0.1 + 0.2, 0.3))
+```
+
+```sortie
+[[1, 4], [9, 16]] [[7, 10], [15, 22]]
+12
+[0.8, 1.4]
+[2.0, 3.0]
+False True
+```
+
+> [!retenir] Pour résoudre A·x = b, `np.linalg.solve(A, b)` est **plus précis et plus rapide** que `np.linalg.inv(A) @ b`. Si le prof demande « résoudre le système », c'est la réponse attendue.
+
+> [!attention] Selon la version de NumPy, `np.linalg.eigvals` peut afficher des complexes comme `(2+0j)` même quand les valeurs propres sont réelles. Pour une matrice symétrique (cas le plus fréquent en analyse de données), `np.linalg.eigvalsh` renvoie directement des réels triés.
+
+> [!piege] Les fonctions d'ensemble (`unique`, `union1d`, `intersect1d`, `setdiff1d`) renvoient un tableau **trié** et **sans doublon**, quel que soit l'ordre d'entrée. `np.setdiff1d([5, 1, 2, 3], [2])` donne `[1, 3, 5]`, pas `[5, 1, 3]`.
+
+```python
+print(np.unique([3, 1, 3, 2]).tolist())
+print(np.setdiff1d([5, 1, 2, 3], [2]).tolist())
+print(np.isin([1, 2, 3], [2, 3, 4]).tolist())
+```
+
+```sortie
+[1, 2, 3]
+[1, 3, 5]
+[False, True, True]
+```
+
+`np.isin(a, b)` (anciennement `in1d`) répond case par case « cet élément de `a` est-il dans `b` ? ». Il garde la forme de `a`, contrairement aux fonctions d'ensemble.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** prévoir le résultat de `intersect1d`, `union1d`, `setdiff1d`, calculer un déterminant 2 × 2, un produit matriciel 2 × 2, et dire si `np.linalg.inv` va marcher. Le TP/TD 2 (exercice 2) contient le piège de la question 9.
@@ -428,6 +480,97 @@ True
 - det(A) = λ
 - A·λ = v
 = A ne fait que multiplier v par λ.
+
+? `A = np.array([[1, 2], [3, 4]])`. Que vaut `(A * A).tolist()` ?
+- `[[7, 10], [15, 22]]`
++ `[[1, 4], [9, 16]]`
+- `[[2, 4], [6, 8]]`
+- `[[1, 2], [3, 4]]`
+= `*` multiplie case par case : 1×1, 2×2, 3×3, 4×4. Le produit matriciel `A @ A` donnerait [[7, 10], [15, 22]].
+
+? Même matrice A : que vaut `(A @ A)[1, 1]` ?
+- 16
+- 8
+- 15
++ 22
+= Ligne 1 de A fois colonne 1 de A : 3 × 2 + 4 × 4 = 6 + 16 = 22.
+
+? Que vaut `np.setdiff1d([5, 1, 2, 3], [2]).tolist()` ?
+- `[5, 1, 3]`
++ `[1, 3, 5]`
+- `[2]`
+- `[5, 3, 1]`
+= Les éléments du premier absents du second, **triés** : 1, 3, 5.
+
+? Que vaut `np.isin([1, 2, 3], [2, 3, 4]).tolist()` ?
+- `[2, 3]`
+- `[False, True, True, False]`
++ `[False, True, True]`
+- `True`
+= Une réponse par élément du **premier** tableau : 1 est absent, 2 et 3 sont présents.
+
+? Que renvoie `np.linalg.solve([[2, 1], [1, 3]], [3, 5]).round(2).tolist()` ?
+- `[1.0, 1.0]`
+- `[1.4, 0.8]`
++ `[0.8, 1.4]`
+- `[3.0, 5.0]`
+= Système 2x + y = 3 et x + 3y = 5 : x = 0,8 et y = 1,4. Vérification : 2 × 0,8 + 1,4 = 3.
+
+? Que vaut `np.trace(np.arange(9).reshape(3, 3))` ?
+- 36
++ 12
+- 0
+- 6
+= La trace est la somme de la diagonale : 0 + 4 + 8 = 12.
+
+? Que fait `np.linalg.inv(np.array([[1, 2], [2, 4]]))` ?
+- Il renvoie `[[4, -2], [-2, 1]]`
+- Il renvoie la matrice identité
+- Il renvoie une matrice de zéros
++ Il lève `LinAlgError` (matrice singulière)
+= La 2e ligne vaut 2 fois la 1re : det = 1 × 4 − 2 × 2 = 0. Une matrice de déterminant nul n'a pas d'inverse.
+
+? A est une matrice 3 × 3 avec det(A) = 5. Que vaut det(2A) ?
+- 10
+- 20
+- 15
++ 40
+= Multiplier une matrice n × n par k multiplie son déterminant par kⁿ : 2³ × 5 = 40. Chaque ligne est multipliée par 2.
+
+? Que vaut `np.linalg.eigvalsh(np.array([[2, 0], [0, 3]])).tolist()` ?
+- `[0.0, 0.0]`
+- `[5.0]`
++ `[2.0, 3.0]`
+- `[6.0, 1.0]`
+= Pour une matrice diagonale, les valeurs propres sont les termes de la diagonale. Contrôle : leur somme (5) est la trace, leur produit (6) le déterminant.
+
+? A est de forme (5, 3). Quelle est la forme de `A.T @ A` ?
+- `(5, 5)`
++ `(3, 3)`
+- `(5, 3)`
+- `ValueError`
+= (3, 5) @ (5, 3) donne (3, 3). À l'inverse, `A @ A.T` serait (5, 5).
+
+? Qu'affiche `print(0.1 + 0.2 == 0.3, np.allclose(0.1 + 0.2, 0.3))` ?
+- `True True`
++ `False True`
+- `False False`
+- `True False`
+= 0.1 + 0.2 vaut 0.30000000000000004 en binaire : `==` échoue. `np.allclose` compare avec une tolérance.
+
+? Que vaut `np.array_equal([1, 2], [1, 2.0])` ?
+- `False`
++ `True`
+- `[True, True]`
+- `TypeError`
+= `array_equal` compare les valeurs et les formes, pas les types : 2 et 2.0 sont égaux.
+
+? Que vaut `np.dot([[1, 0], [0, 1]], [2, 3]).tolist()` ?
+- `5`
++ `[2, 3]`
+- `[[2, 0], [0, 3]]`
+- `[[2, 3], [2, 3]]`
+= L'identité fois un vecteur rend ce vecteur. Le résultat a une seule dimension.
 ```
 
 ## Pour viser 18+

@@ -334,6 +334,69 @@ Les TP/TD donnent la forme la plus probable des exercices d'examen : une petite 
 - 13
 - 0
 = Le masque [False, True, True, False] se somme comme [0, 1, 1, 0].
+
+? Avec `fin` inclus, que renvoie `changer_car("banane", "a", "o", 2)` ?
++ `'banone'`
+- `'bonone'`
+- `'banane'`
+- `'bonane'`
+= Seuls les `a` d'indice 2 ou plus sont remplacés : celui d'indice 1 reste, celui d'indice 3 devient `o`.
+
+? Parmi 0, 5, 10, 153, 370, 371 et 407, lesquels sont des nombres d'Armstrong ?
+- `[153, 370, 371, 407]`
+- `[5, 153, 370]`
++ `[0, 5, 153, 370, 371, 407]`
+- `[0, 5, 10, 153]`
+= Tout nombre à un chiffre l'est (n¹ = n), 0 compris (grâce au cas spécial). 10 ne l'est pas : 1² + 0² = 1. Les quatre à 3 chiffres sont 153, 370, 371 et 407.
+
+? Que renvoie `verifie_ordre([1, 3, 2, 3])` ?
+- `False`
++ `True`
+- `None`
+- `IndexError`
+= On trouve 1 (indice 0), puis 2 (indice 2), puis 3 (indice 3). Le premier 3 est ignoré car on attendait 2 à ce moment.
+
+? Que renvoie `verifie_ordre([3, 2, 1])` ?
+- `True`
+- `None`
++ `False`
+- `IndexError`
+= Le 1 arrive en dernier : on n'atteint jamais l'état « 1 trouvé » avant la fin de la liste.
+
+? TD2 : `tab1 = np.arange(6) + 2`. Que vaut `tab1[tab1 > 3].tolist()` ?
+- `[3, 4, 5]`
++ `[4, 5, 6, 7]`
+- `[False, False, True, True, True, True]`
+- `[5, 6, 7]`
+= `tab1` vaut [2, 3, 4, 5, 6, 7] ; on garde les valeurs strictement supérieures à 3.
+
+? TD2 : que vaut `np.vstack((np.arange(6).reshape(2, 3) + 2, [4, -5, 2])).sum()` ?
+- 27
++ 28
+- 1
+- 33
+= Les deux premières lignes font 2 + 3 + … + 7 = 27, la ligne ajoutée fait 4 − 5 + 2 = 1 : total 28.
+
+? TD2 : que vaut `np.floor(np.array([-1.5, 2.7])).astype(int).tolist()` ?
+- `[-1, 2]`
++ `[-2, 2]`
+- `[-1, 3]`
+- `[-2, 3]`
+= `floor` va vers le bas : −1,5 devient −2 et 2,7 devient 2. Un simple `astype(int)` aurait donné −1 (troncature vers 0).
+
+? TD2 : quelle est la dernière ligne de `np.arange(2, 14).reshape(4, 3)` ?
+- `[12, 13, 14]`
++ `[11, 12, 13]`
+- `[10, 11, 12]`
+- `[2, 3, 4]`
+= 12 valeurs de 2 à 13 (14 exclu), rangées par lignes de 3 : la dernière est 11, 12, 13.
+
+? TD2 : `mat1` est de forme (3, 4) et `mat2` de forme (4, 3). Quelle est la forme de `mat1 @ mat2` ?
+- `(4, 4)`
++ `(3, 3)`
+- `(3, 4)`
+- `ValueError`
+= (3, 4) @ (4, 3) : les 4 du milieu se simplifient, il reste (3, 3). `mat1 * mat2` lèverait une erreur.
 ```
 
 ## Pour viser 18+

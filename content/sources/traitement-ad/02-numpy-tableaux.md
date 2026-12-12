@@ -449,6 +449,88 @@ print(np.append(m, [7, 8]))
 [1 2 3 4 5 6 7 8]
 ```
 
+## Niveau examen · la diffusion (broadcasting) et l'indexation avancée
+
+Deux mécanismes expliquent presque toutes les sorties « surprenantes » de NumPy : la **diffusion**, qui permet d'opérer entre tableaux de formes différentes, et la différence entre **découpage** (une vue) et **indexation par liste ou par masque** (une copie).
+
+### La règle de la diffusion
+
+Quand NumPy combine deux tableaux, il compare leurs formes **en partant de la droite**. Deux dimensions sont compatibles si elles sont **égales** ou si l'une des deux vaut **1** (elle est alors « étirée »). S'il manque des dimensions à gauche, NumPy les remplace par 1.
+
+```etapes Prévoir la forme de a + b
+Aligner les formes à droite :: (2, 3) et (3,) deviennent (2, 3) et (1, 3).
+Comparer chaque axe :: 2 contre 1 : compatible (le 1 s'étire). 3 contre 3 : égal.
+Écrire la forme du résultat :: Le maximum sur chaque axe : (2, 3).
+Si un axe est incompatible :: Par exemple 3 contre 2 : ValueError, operands could not be broadcast together.
+```
+
+```python
+a = np.arange(6).reshape(2, 3)
+print((a + np.array([10, 20, 30])).tolist())
+print((np.ones((3, 1)) + np.ones((1, 4))).shape)
+x = np.arange(4)
+print((x[:, None] * x).shape)
+```
+
+```sortie
+[[10, 21, 32], [13, 24, 35]]
+(3, 4)
+(4, 4)
+```
+
+> [!retenir] `x[:, None]` (ou `x[:, np.newaxis]`) transforme un vecteur de forme (4,) en colonne (4, 1). Colonne fois ligne donne un tableau 4 × 4 : c'est la table de multiplication en une ligne.
+
+> [!piege] `np.ones((2, 3)) + np.ones((3, 2))` lève `ValueError` : en partant de la droite, 3 contre 2 n'est ni égal ni 1. Transposer l'un des deux règle le problème.
+
+### Vue ou copie : la règle complète
+
+| Écriture | Résultat | Modifier le résultat modifie `a` ? |
+|---|---|---|
+| `a[1:3]`, `a[:, 0]`, `a.reshape(...)`, `a.ravel()` (en général), `a.T` | une **vue** | oui |
+| `a[[0, 2]]` (liste d'indices) | une **copie** | non |
+| `a[a > 2]` (masque) | une **copie** | non |
+| `a.copy()`, `a.flatten()` | une **copie** | non |
+
+```python
+a = np.arange(5)
+b = a[[0, 2]]
+b[0] = 99
+print(a.tolist())
+a[a > 2] = 0
+print(a.tolist())
+m = np.arange(6).reshape(2, 3)
+r = m.ravel()
+r[0] = 99
+print(m[0, 0])
+```
+
+```sortie
+[0, 1, 2, 3, 4]
+[0, 1, 2, 0, 0]
+99
+```
+
+> [!piege] Lire `a[a > 2]` crée une copie, mais **écrire** `a[a > 2] = 0` modifie bien `a` en place. Ce n'est pas contradictoire : dans le second cas, NumPy écrit directement dans les cases sélectionnées.
+
+> [!astuce] Pour savoir si deux tableaux partagent leur mémoire : `np.shares_memory(a, b)`. Utile pour vérifier une réponse sur ton PC pendant les révisions.
+
+### `a[1]` ou `a[1:2]` : la dimension compte
+
+```python
+a = np.arange(6).reshape(2, 3)
+print(a[1].shape, a[1:2].shape)
+print(np.arange(10)[::-3].tolist())
+print(np.arange(12).reshape(3, 4)[:, [0, -1]].tolist())
+```
+
+```sortie
+(3,) (1, 3)
+[9, 6, 3, 0]
+[[0, 3], [4, 7], [8, 11]]
+```
+
+Un indice entier **supprime** l'axe ; une tranche le **garde**, même si elle ne contient qu'un élément. Avec un pas négatif, la tranche part de la fin : `[::-3]` donne 9, 6, 3, 0.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** prévoir le résultat d'une indexation 2D (`a[1, 2]`, `a[:, 1]`, `a[a > 3]`), la forme après `reshape`, et le piège de la vue. Le TP/TD 2 (exercice 1) est entièrement bâti là-dessus.
@@ -550,6 +632,104 @@ Un masque aplatit :: `a[a > 3]` renvoie toujours un tableau 1D.
 - `a.sort()` renvoie une copie triée
 - `np.sort` trie dans l'ordre décroissant
 = La fonction ne touche pas l'original ; la méthode le modifie et renvoie `None`.
+
+? `a = np.arange(6).reshape(2, 3)`. Que vaut `(a + np.array([10, 20, 30])).tolist()` ?
+- `[[10, 20, 30], [13, 24, 35]]`
+- `[[10, 21, 32], [33, 34, 35]]`
+- `ValueError`
++ `[[10, 21, 32], [13, 24, 35]]`
+= Diffusion : le vecteur (3,) est ajouté à **chaque** ligne. Ligne 0 : 0+10, 1+20, 2+30 ; ligne 1 : 3+10, 4+20, 5+30.
+
+? Quelle est la forme de `np.ones((3, 1)) + np.ones((1, 4))` ?
++ `(3, 4)`
+- `(3, 1)`
+- `(1, 4)`
+- `ValueError`
+= Sur chaque axe, l'un des deux vaut 1 et s'étire : on prend le maximum, 3 et 4.
+
+? Que donne `np.ones((2, 3)) + np.ones((3, 2))` ?
++ `ValueError`
+- Un tableau de forme `(2, 2)`
+- Un tableau de forme `(3, 3)`
+- Un tableau de forme `(2, 3)`
+= En comparant depuis la droite : 3 contre 2, ni égaux ni égaux à 1. Les formes sont incompatibles.
+
+? `a = np.arange(5); b = a[[0, 2]]; b[0] = 99`. Que vaut `a[0]` ?
+- 99
+- 2
+- `IndexError`
++ 0
+= Une **liste** d'indices crée une copie : modifier `b` ne touche pas `a`. Seul le découpage `a[0:3]` donne une vue.
+
+? `a = np.arange(5); a[a > 2] = 0`. Que vaut `a.tolist()` ?
+- `[0, 1, 2, 3, 4]`
+- `[3, 4]`
+- `[0, 0, 0, 3, 4]`
++ `[0, 1, 2, 0, 0]`
+= Une affectation avec masque écrit **dans** `a` : les cases où la condition est vraie (3 et 4) reçoivent 0.
+
+? `a = np.arange(6).reshape(2, 3)`. Que valent `a[1].shape` et `a[1:2].shape` ?
++ `(3,) (1, 3)`
+- `(3,) (3,)`
+- `(1, 3) (1, 3)`
+- `(1, 3) (3,)`
+= Un indice entier supprime l'axe (vecteur 1D), une tranche le garde (matrice d'une ligne).
+
+? Que vaut `np.arange(10)[::-3].tolist()` ?
++ `[9, 6, 3, 0]`
+- `[0, 3, 6, 9]`
+- `[9, 6, 3]`
+- `[7, 4, 1]`
+= Pas négatif : on part de la fin (9) et on recule de 3 : 9, 6, 3, 0.
+
+? Que valent `a.dtype` et `(a / 2).dtype` pour `a = np.array([1, 2, 3])` ?
+- `int64 int64`
++ `int64 float64`
+- `float64 float64`
+- `int32 float32`
+= Des entiers donnent `int64` (sous Linux et Mac ; `int64` aussi sous Windows depuis NumPy 2). La division `/` renvoie toujours des flottants. Pour une division entière : `//`.
+
+? Que vaut `np.where(np.array([1, 5, 3]) > 2, 1, 0).tolist()` ?
+- `[1]`
+- `[5, 3]`
++ `[0, 1, 1]`
+- `[1, 0, 0]`
+= `np.where(condition, si_vrai, si_faux)` choisit case par case : 1 > 2 faux → 0 ; 5 > 2 vrai → 1 ; 3 > 2 vrai → 1.
+
+? `m = np.arange(6).reshape(2, 3); r = m.ravel(); r[0] = 99`. Que vaut `m[0, 0]` ?
+- 0
+- `ValueError`
+- 6
++ 99
+= `ravel` renvoie une **vue** quand c'est possible (tableau contigu), donc `m` change. `flatten` renverrait une copie.
+
+? Que vaut `np.arange(12).reshape(3, 4)[:, [0, -1]].tolist()` ?
+- `[[0, 1, 2, 3], [8, 9, 10, 11]]`
+- `[0, 11]`
++ `[[0, 3], [4, 7], [8, 11]]`
+- `[[0, 4, 8], [3, 7, 11]]`
+= Toutes les lignes, colonnes 0 et dernière : chaque ligne garde 2 valeurs. La forme est (3, 2).
+
+? `x = np.arange(4)`. Quelle est la forme de `x[:, None] * x` ?
+- `(4,)`
++ `(4, 4)`
+- `(4, 1)`
+- `(1, 4)`
+= `x[:, None]` est une colonne (4, 1) ; multipliée par la ligne (4,), la diffusion donne (4, 4).
+
+? `a = np.zeros(3); a[1:] = [5, 6]`. Que vaut `a.tolist()` ?
+- `[0, 5, 6]`
+- `[5.0, 6.0, 0.0]`
++ `[0.0, 5.0, 6.0]`
+- `ValueError`
+= `np.zeros` crée des flottants : les entiers 5 et 6 sont convertis en 5.0 et 6.0. Le `tolist()` le montre.
+
+? Que vaut `np.hstack(([1, 2], [3])).tolist()` ?
++ `[1, 2, 3]`
+- `[[1, 2], [3]]`
+- `ValueError`
+- `[[1, 2, 3]]`
+= Pour des vecteurs 1D, `hstack` met bout à bout. Les longueurs peuvent différer.
 ```
 
 ## Pour viser 18+

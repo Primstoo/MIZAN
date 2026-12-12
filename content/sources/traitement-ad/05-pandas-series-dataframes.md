@@ -352,6 +352,66 @@ print(df["Age"].describe().round(2).to_dict())
 
 > [!attention] Avec **Pandas 3**, les colonnes de texte s'affichent avec le type `str` au lieu de `object` (Pandas 2). Le cours a été écrit avec Pandas 2 : ne sois pas surpris par cette différence.
 
+## Niveau examen · l'alignement par index et les nouveautés de Pandas 3
+
+Ton TP 4 tourne sous **Pandas 3**. Plusieurs sorties ont changé par rapport aux cours en ligne écrits pour Pandas 1 ou 2. Un QCM qui affiche une sortie de Pandas 3 piège celui qui a révisé sur un vieux tutoriel.
+
+### L'alignement par étiquettes
+
+Quand Pandas combine deux Series, il ne travaille pas position par position comme NumPy : il **aligne les étiquettes**. Une étiquette présente d'un seul côté donne `NaN`.
+
+```python
+s1 = pd.Series([1, 2], index=["a", "b"])
+s2 = pd.Series([10, 20], index=["b", "c"])
+print((s1 + s2).to_dict())
+print(s1.add(s2, fill_value=0).to_dict())
+```
+
+```sortie
+{'a': nan, 'b': 12.0, 'c': nan}
+{'a': 1.0, 'b': 12.0, 'c': 20.0}
+```
+
+> [!retenir] L'index du résultat est l'**union** des index. Pour remplacer les absents par 0 avant le calcul : `s1.add(s2, fill_value=0)`.
+
+### Étiquette ou position : le cas des index entiers
+
+```python
+s = pd.Series([10, 20, 30], index=[2, 0, 1])
+print(s[0], s.loc[0], s.iloc[0])
+```
+
+```sortie
+20 20 10
+```
+
+Avec un index d'entiers, `s[0]` cherche l'**étiquette** 0 (qui vaut 20), pas la première position. C'est la source d'erreurs la plus fréquente : prends l'habitude de `loc` (étiquette) et `iloc` (position).
+
+### Ce qui change avec Pandas 3
+
+| Situation | Pandas 1 et 2 | Pandas 3 (ton TP 4) |
+|---|---|---|
+| Type d'une colonne de texte dans `df.dtypes` | `object` | `str` |
+| `type(df)` affiché | `pandas.core.frame.DataFrame` | `pandas.DataFrame` |
+| `df[masque]["col"] = 0` (affectation en chaîne) | modifie parfois `df`, avec un avertissement | **ne modifie jamais** `df` (Copy-on-Write) |
+| Nom de la Series rendue par `value_counts()` | le nom de la colonne (avant 2.0) | `count` |
+
+```python
+print(pd.Series(["a", "b"]).dtype)
+print(pd.Series([1, 2, None]).dtype)
+print(pd.Series([3, 1, 3, 2]).value_counts().to_dict())
+```
+
+```sortie
+str
+float64
+{3: 2, 1: 1, 2: 1}
+```
+
+> [!piege] Une colonne d'entiers qui contient une valeur manquante devient `float64` : `NaN` est un flottant. Pour garder des entiers avec des manquants, il faut le type `"Int64"` (I majuscule).
+
+> [!astuce] `value_counts()` trie les valeurs de la plus fréquente à la moins fréquente. Son premier élément répond donc à « quelle est la valeur la plus fréquente ? », comme `idxmax()` (voir le TP 4).
+
 ## Ce qui tombe à l'examen
 
 **Probable :** créer un DataFrame à partir d'un dictionnaire, accéder à une valeur par étiquette ou par position, et les options de `read_csv` (`sep`, `header`, `skiprows`, `index_col`, `usecols`).
@@ -453,6 +513,90 @@ df.describe() :: les statistiques des colonnes numériques.
 - `"split"`
 - `"index"`
 = records = une liste d'objets, un par ligne : le format des APIs web.
+
+? `s1 = pd.Series([1, 2], index=["a", "b"])` et `s2 = pd.Series([10, 20], index=["b", "c"])`. Que vaut `(s1 + s2).tolist()` ?
+- `[11, 22]`
+- `[1.0, 12.0, 20.0]`
+- `[12]`
++ `[nan, 12.0, nan]`
+= Pandas aligne les étiquettes : seule `b` est commune (2 + 10). `a` et `c` n'existent que d'un côté, d'où `nan`.
+
+? Sous Pandas 3, qu'affiche `pd.Series(["a", "b"]).dtype` ?
+- `object`
++ `str`
+- `category`
+- `string[pyarrow]`
+= Pandas 3 donne aux colonnes de texte le type `str`. Avant Pandas 3, on lisait `object`. Ton TP 4 affiche bien `str` pour Nom et Prénom.
+
+? Quel est le type de `pd.Series([1, 2, None])` ?
+- `int64`
+- `object`
+- `str`
++ `float64`
+= La valeur manquante est un `NaN`, qui est un flottant : toute la colonne passe en `float64`.
+
+? `s = pd.Series([10, 20, 30], index=[2, 0, 1])`. Que vaut `s[0]` ?
+- 10
++ 20
+- 30
+- `KeyError`
+= Avec un index d'entiers, `[]` cherche l'**étiquette** 0, qui porte la valeur 20. La première position serait `s.iloc[0]`.
+
+? Même Series : que vaut `s.iloc[0]` ?
++ 10
+- 20
+- 2
+- 30
+= `iloc` ignore les étiquettes : position 0, valeur 10.
+
+? Que vaut `pd.Series([3, 1, 3, 2]).value_counts().tolist()` ?
+- `[3, 1, 3, 2]`
+- `[1, 1, 2]`
++ `[2, 1, 1]`
+- `[3, 1, 2]`
+= Le nombre d'apparitions de chaque valeur, de la plus fréquente à la moins fréquente : 3 apparaît 2 fois, 1 et 2 une fois.
+
+? `df = pd.DataFrame({"a": [1, 2, 3]})`. Que valent `df.shape` et `df["a"].shape` ?
++ `(3, 1) (3,)`
+- `(3, 1) (3, 1)`
+- `(1, 3) (3,)`
+- `(3,) (3,)`
+= Un DataFrame est toujours en 2D (lignes, colonnes). Une colonne extraite avec `df["a"]` est une Series, en 1D.
+
+? Que valent `pd.Series([1, 2, 3]).std()` et `np.std([1, 2, 3])` ?
+- `0.8165 0.8165`
+- `1.0 1.0`
+- `0.8165 1.0`
++ `1.0 0.8165`
+= Pandas divise par n − 1 (écart-type d'échantillon), NumPy par n : √(2/2) = 1 et √(2/3) ≈ 0,8165.
+
+? `df = pd.DataFrame([[1, 2], [3, 4]], columns=["x", "y"])`. Que vaut `df.loc[1, "y"]` ?
++ 4
+- 2
+- 3
+- `KeyError`
+= Ligne d'étiquette 1 (la seconde), colonne `y` : 4.
+
+? `s = pd.Series([5, 6, 7])`. Que vaut `s[s > 5].index.tolist()` ?
+- `[0, 1]`
+- `[6, 7]`
++ `[1, 2]`
+- `[True, True]`
+= Le filtre garde les étiquettes d'origine : 6 et 7 étaient aux étiquettes 1 et 2. L'index n'est pas renuméroté.
+
+? Que fait `pd.read_csv("f.csv", index_col=0)` ?
+- Il saute la première ligne
+- Il ne lit que la première colonne
+- Il numérote les lignes à partir de 0
++ Il utilise la première colonne du fichier comme index
+= Sans `index_col`, Pandas crée un `RangeIndex` 0, 1, 2… (c'est le cas du TP 4, où `id` reste une colonne ordinaire).
+
+? Sur un DataFrame avec des colonnes `Nom` (texte) et `Age` (entier), quelles colonnes `df.describe()` résume-t-il ?
+- `Nom` et `Age`
+- `Nom`, la colonne de texte
+- `Age` et l'index du DataFrame
++ `Age`, la colonne numérique
+= Par défaut, `describe()` ne garde que les colonnes numériques. Avec `include="all"`, il ajoute `unique`, `top` et `freq` pour le texte.
 ```
 
 ## Pour viser 18+

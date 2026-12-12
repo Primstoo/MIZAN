@@ -5,24 +5,26 @@
   "etablissement": "FSABM",
   "fichier": "traitement-ad.html",
   "cle": "tad_scores",
-  "resume": "Fonctions Python, NumPy (tableaux, matrices, aléatoire, ufuncs) et Pandas (Series, DataFrames, groupby). Séances 1 à 6 + TP corrigés.",
+  "resume": "Fonctions Python, NumPy (tableaux, matrices, aléatoire, ufuncs, statistiques) et Pandas (Series, DataFrames, groupby, nettoyage). Séances 1 à 6, TP/TD 1 à 4 corrigés, mini-projet et examen blanc QCM.",
   "conventions": "Cours du Pr Y. Madani, licence MIACSD S5 à la FSA Béni Mellal. Python 3, import numpy as np, import pandas as pd. Exemples en contexte marocain (DH, FSABM, ONCF).",
-  "intro": "Ce module suit **les 6 séances du Pr Y. Madani** (octobre–novembre 2026) et corrige les TP/TD 1 et 2.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre en entier : les grilles colorées montrent ce que fait chaque instruction sur un tableau.\n2. Recopie et exécute les exemples (Google Colab ou ton PC). Lire du code ne suffit pas.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.** En dessous, relis les encadrés « Piège ».\n4. Le bouton du tuteur (en bas à droite) répond à tes questions sur le chapitre ouvert.\n\n**Ce qui est sûr** : tout le contenu vient des diapositives des séances et des fiches de TP. Les exemples de code ont été exécutés.\n**À vérifier** : le barème et le format de l'examen ne sont pas publics. Demande-les au prof.",
+  "intro": "Ce module suit **les 6 séances du Pr Y. Madani** (octobre–novembre 2026), corrige les **TP/TD 1 à 4** et prépare le mini-projet sur la qualité de l'air.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre en entier, y compris la section « Niveau examen » : c'est là que sont les comportements qui piègent au QCM.\n2. Recopie et exécute les exemples (Google Colab ou ton PC). Lire du code ne suffit pas.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.** En dessous, relis les encadrés « Piège ».\n4. Termine par l'examen blanc QCM (chapitre 12), en 50 minutes, sans notes.\n5. Le bouton du tuteur (en bas à droite) répond à tes questions sur le chapitre ouvert.\n\n**Ce qui est sûr** : le prof a annoncé un examen d'au moins 90 % de QCM sur les notions de cours et les TP. Toutes les sorties de code ont été obtenues en exécutant le code (Python 3, NumPy 2, Pandas 3).\n**À vérifier** : la durée, le nombre de questions et l'éventuel retrait de points pour une mauvaise réponse n'ont pas été publiés.",
   "examen": {
-    "source": "séances 1 à 6 et TP/TD 1 et 2 du Pr Madani ; aucun sujet d'examen vu",
-    "duree": "1 h 30 (supposé)",
+    "source": "annonce du Pr Madani (18 novembre 2026) : au moins 90 % de QCM sur les notions de cours et les TP ; séances 1 à 6, TP/TD 1 à 4 ; aucun sujet d'examen vu",
+    "duree": "non publiée (prévoir environ 1 h)",
     "documents": "non autorisés (supposé)",
     "repartition": {
-      "cours": 30,
-      "exercices": 70
+      "qcm": 90,
+      "exercices": 10
     },
     "types": [
-      "écrire une fonction Python (arguments par défaut, *args, récursion)",
-      "prévoir la forme et le contenu d'un tableau NumPy après indexation, reshape, masque",
-      "opérations d'ensemble, produit matriciel, déterminant et inverse",
-      "tirages aléatoires (bornes, graine, choice, shuffle) et statistiques",
-      "créer, lire et inspecter un DataFrame",
-      "filtrer, trier, groupby, agg, transform, apply"
+      "prédire la sortie, la forme ou l'erreur d'une ligne de code NumPy ou Pandas",
+      "comportements des fonctions Python (arguments par défaut, *args, portée, lambda)",
+      "indexation, vues et copies, diffusion, masques",
+      "produit matriciel, déterminant, inverse, valeurs propres",
+      "tirages aléatoires (bornes, graine) et statistiques (moyenne, médiane, variance, écart-type, corrélation)",
+      "TP 3 : agrégation par axe, croissance avec np.diff, covariance et corrélation",
+      "TP 4 : exploration, loc et iloc, tri, apply, pd.cut, groupby",
+      "nettoyage et visualisation (mini-projet)"
     ],
     "pieges": [
       "print au lieu de return",
@@ -32,7 +34,11 @@
       "A * B au lieu de A @ B",
       "loc inclut la fin, iloc l'exclut",
       "oublier de réaffecter après drop, rename, sort_values",
-      "np.std divise par n, Series.std par n − 1"
+      "np.std divise par n, Series.std par n − 1",
+      "pd.cut est fermé à droite",
+      "np.cov divise par n − 1",
+      "value_counts : idxmax donne la valeur, max l'effectif",
+      "affectation en chaîne sans effet en Pandas 3"
     ],
     "calibre": false
   },
@@ -44,6 +50,10 @@
     "05-pandas-series-dataframes.md",
     "06-pandas-manipulation.md",
     "07-tp-corriges.md",
-    "08-revision.md"
+    "08-revision.md",
+    "09-tp3-statistiques.md",
+    "10-tp4-pandas-personne.md",
+    "11-nettoyage-visualisation.md",
+    "12-examen-blanc-qcm.md"
   ]
 }

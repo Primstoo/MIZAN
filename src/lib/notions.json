@@ -1310,6 +1310,30 @@
     "t": "Fiche de révision et examen blanc",
     "imp": 3,
     "g": "cours"
+   },
+   {
+    "id": "tp3-statistiques",
+    "t": "TP/TD 3 corrigé · statistiques descriptives avec NumPy",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "tp4-pandas-personne",
+    "t": "TP/TD 4 corrigé · Pandas sur le fichier Personne.csv",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "nettoyage-visualisation",
+    "t": "Nettoyer, visualiser et tester · Pandas, Seaborn et SciPy",
+    "imp": 4,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc-qcm",
+    "t": "Examen blanc QCM · format annoncé pour décembre",
+    "imp": 5,
+    "g": "cours"
    }
   ]
  },

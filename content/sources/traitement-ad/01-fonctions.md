@@ -350,6 +350,102 @@ Cas de base :: `factorielle(1)` renvoie **1** : on arrête d'empiler.
 Dépilement :: 2 × 1 = 2 → 3 × 2 = 6 → 4 × 6 = 24 → 5 × 24 = **120**
 ```
 
+## Niveau examen · les comportements qui piègent
+
+Le Pr Madani annonce un examen à 90 % de QCM. Un QCM de Python ne teste presque jamais une définition : il te montre trois lignes de code et te demande ce qu'elles affichent. Les cinq comportements ci-dessous font perdre le plus de points, parce que le code « a l'air » de faire autre chose.
+
+> [!retenir] Devant un code à prédire, déroule-le **ligne par ligne sur ton brouillon**, en notant la valeur de chaque variable. Ne devine jamais à l'œil : les pièges sont faits pour l'œil.
+
+**1. Une valeur par défaut est créée une seule fois**, quand Python lit le `def`, pas à chaque appel. Une liste par défaut garde donc ce qu'on y a ajouté d'un appel à l'autre.
+
+```python
+def ajoute(x, L=[]):
+    L.append(x)
+    return L
+
+ajoute(1)
+print(ajoute(2))
+```
+
+```sortie
+[1, 2]
+```
+
+La correction standard : `def ajoute(x, L=None):` puis `if L is None: L = []`.
+
+**2. Une lambda capture la variable, pas sa valeur du moment** (on parle de liaison tardive). Toutes les lambdas créées dans la boucle lisent `i` au moment de l'appel, quand la boucle est finie.
+
+```python
+fs = [lambda: i for i in range(3)]
+print([g() for g in fs])
+fs = [lambda i=i: i for i in range(3)]
+print([g() for g in fs])
+```
+
+```sortie
+[2, 2, 2]
+[0, 1, 2]
+```
+
+**3. Une affectation dans une fonction rend la variable locale** pour toute la fonction. `x += 1` lit `x` avant de l'écrire : comme `x` est locale et pas encore définie, Python lève `UnboundLocalError`. Il faut `global x` (variable du module) ou `nonlocal x` (variable de la fonction englobante).
+
+```python
+x = 1
+def f():
+    try:
+        x += 1
+    except UnboundLocalError as e:
+        print(type(e).__name__)
+f()
+
+def compteur():
+    n = 0
+    def inc():
+        nonlocal n
+        n += 1
+        return n
+    return inc
+
+c = compteur()
+c()
+print(c())
+```
+
+```sortie
+UnboundLocalError
+2
+```
+
+**4. Un générateur se consomme une seule fois.** Après un premier parcours, il est vide.
+
+```python
+g = (x * x for x in range(3))
+print(sum(g), sum(g))
+```
+
+```sortie
+5 0
+```
+
+**5. Après `*`, les paramètres sont obligatoirement nommés.** Dans `def f(a, *, b)`, l'appel `f(1, 2)` lève `TypeError` : `b` doit s'écrire `b=2`.
+
+> [!astuce] Ordre des paramètres à connaître par cœur : `def f(positionnels, avec_defaut=…, *args, nommes_seulement, **kwargs)`. Pour prédire un appel, remplis d'abord les positionnels de gauche à droite, puis `*args` reçoit le reste des valeurs sans nom (un **tuple**), puis `**kwargs` reçoit les noms inconnus (un **dictionnaire**).
+
+```python
+def f(a, b=2, *args, c=3, **kw):
+    return a + b + c + len(args) + len(kw)
+
+print(f(1, 1, 1, 1, c=0, d=5))
+```
+
+```sortie
+5
+```
+
+Détail : `a = 1`, `b = 1`, `args = (1, 1)`, `c = 0`, `kw = {"d": 5}`. Total : 1 + 1 + 0 + 2 + 1 = 5.
+
+> [!piege] Une fonction récursive « naïve » peut faire exploser le nombre d'appels. `fib(n) = fib(n - 1) + fib(n - 2)` appelle 15 fois la fonction pour `fib(5)` et 177 fois pour `fib(10)`. Le résultat est juste, mais la méthode est exponentielle.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucun sujet du Pr Madani n'a encore été vu sur ToumaiLearn. Ce qui suit vient de ses séances et des TP/TD 1 et 2, dont la forme (petites fonctions à écrire, sortie à prédire) est la meilleure indication.
@@ -439,6 +535,104 @@ Puis `**kwargs` :: tous les arguments nommés en trop, rangés dans un dictionna
 - convertissent `x` en entier
 - sont exigées depuis Python 3.0
 = Python reste à typage dynamique ; les annotations servent à la lecture et aux outils.
+
+? `def f(*a, **k): return len(a), len(k)`. Que renvoie `f(1, 2, x=3)` ?
+- `(3, 0)`
++ `(2, 1)`
+- `(1, 2)`
+- `TypeError`
+= Les valeurs sans nom (1 et 2) vont dans le tuple `a`, le paramètre nommé `x=3` va dans le dictionnaire `k` : 2 et 1.
+
+? `fs = [lambda: i for i in range(3)]`. Que vaut `[g() for g in fs]` ?
+- `[0, 1, 2]`
+- `[0, 0, 0]`
+- `NameError`
++ `[2, 2, 2]`
+= Liaison tardive : chaque lambda lit `i` au moment de l'appel, quand la boucle est finie et que `i` vaut 2. Pour figer la valeur : `lambda i=i: i`.
+
+? `def f(a, *, b): return a + b`. Que fait l'appel `f(1, 2)` ?
+- Il renvoie `3`
+- Il renvoie `(1, 2)`
+- Il renvoie `None`
++ Il lève `TypeError`
+= Après `*`, `b` ne peut être passé que par son nom : il faut écrire `f(1, b=2)`.
+
+? `def ajoute(x, L=[]): L.append(x); return L`. Après `ajoute(1)`, que renvoie `ajoute(2)` ?
+- `[2]`
+- `[1]`
++ `[1, 2]`
+- `[2, 1]`
+= La liste par défaut est créée une seule fois, à la définition. Le premier appel y a déjà mis 1.
+
+? `g = (x * x for x in range(3))`. Qu'affiche `print(sum(g), sum(g))` ?
++ `5 0`
+- `5 5`
+- `0 5`
+- `5 None`
+= 0 + 1 + 4 = 5 au premier parcours. Un générateur se consomme une seule fois : le second `sum` reçoit un générateur vide, d'où 0.
+
+? `def f(): return 1, 2`. Quel est le type de `f()` ?
+- `list`
+- `int`
+- `dict`
++ `tuple`
+= `return 1, 2` renvoie un seul objet : le tuple `(1, 2)`. On peut le déballer avec `a, b = f()`.
+
+? `x = 1`, puis `def f(): x += 1` et `f()`. Que se passe-t-il ?
+- `x` vaut 2
+- `x` reste à 1, sans erreur
++ `UnboundLocalError`
+- La fonction renvoie 2
+= L'affectation rend `x` locale à toute la fonction ; `x += 1` la lit avant qu'elle existe. Il faut `global x`.
+
+? `compteur()` définit `n = 0` et renvoie une fonction interne `inc` qui fait `nonlocal n; n += 1; return n`. Après `c = compteur(); c()`, que renvoie `c()` ?
+- `1`
++ `2`
+- `0`
+- `UnboundLocalError`
+= `inc` garde un lien vers le `n` de `compteur` (une fermeture). Premier appel : 1, second : 2.
+
+? Avec `def fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)`, combien d'appels de `fib` en tout l'appel `fib(5)` déclenche-t-il ?
+- 5
+- 6
++ 15
+- 8
+= Chaque appel en relance deux : 1 + 2 + 4 + 4 + 2 + 2 = 15 appels, alors que `fib(5)` ne vaut que 5. La récursion naïve est exponentielle.
+
+? Qu'affiche `print(print("a"))` ?
+- `a` seulement
+- `None` seulement
+- `a` deux fois
++ `a` puis `None`
+= Le `print` intérieur affiche `a` et renvoie `None` ; le `print` extérieur affiche ce `None`.
+
+? `def f(a, b=2, *args, c=3, **kw): return a + b + c + len(args) + len(kw)`. Que renvoie `f(1, 1, 1, 1, c=0, d=5)` ?
+- 6
+- 8
++ 5
+- 7
+= a = 1, b = 1, args = (1, 1), c = 0, kw = {"d": 5} : 1 + 1 + 0 + 2 + 1 = 5.
+
+? Que vaut `sorted(["bb", "a", "ccc"], key=len, reverse=True)` ?
+- `['a', 'bb', 'ccc']`
++ `['ccc', 'bb', 'a']`
+- `['ccc', 'a', 'bb']`
+- `[3, 2, 1]`
+= `key=len` trie selon la longueur, `reverse=True` du plus long au plus court. La liste rendue contient les chaînes, pas les longueurs.
+
+? Que vaut `list(map(lambda x: x % 3, [3, 4, 5]))` ?
+- `[1, 1, 1]`
+- `[3, 4, 5]`
++ `[0, 1, 2]`
+- `[0, 0, 0]`
+= `map` applique la lambda à chaque élément : 3 % 3 = 0, 4 % 3 = 1, 5 % 3 = 2.
+
+? Que vaut `list(filter(lambda x: x > 1, [0, 1, 2, 3]))` ?
+- `[False, False, True, True]`
+- `[0, 1]`
++ `[2, 3]`
+- `[1, 2, 3]`
+= `filter` garde les éléments pour lesquels la lambda renvoie vrai. Il rend les éléments, pas les booléens.
 ```
 
 ## Pour viser 18+
