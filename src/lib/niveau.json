@@ -3121,6 +3121,18 @@
    ],
    "a": 0,
    "e": "Cartographiable."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Le stratotype est",
+   "o": [
+    "la coupe de référence d'une unité",
+    "le meilleur fossile d'une zone",
+    "une discordance",
+    "une faille"
+   ],
+   "a": 0,
+   "e": "À la localité type."
   }
  ],
  "microbiologie": [

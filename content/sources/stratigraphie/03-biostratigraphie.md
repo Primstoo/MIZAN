@@ -56,6 +56,54 @@ Exemples : ammonites (Mésozoïque), graptolites (Paléozoïque inférieur), tri
 
 On relie deux coupes éloignées en reconnaissant les mêmes biozones. Les limites de biozones sont des lignes de temps, contrairement aux limites de formations.
 
+## Niveau examen · construire des biozones à partir des extensions
+
+**1. L'exercice type.** On te donne l'extension verticale de plusieurs espèces sur une coupe numérotée en bancs, et on te demande de définir des zones.
+
+| Espèce | Apparition (banc) | Disparition (banc) |
+|---|---|---|
+| A | 1 | 6 |
+| B | 4 | 9 |
+| C | 7 | 10 |
+
+```etapes Lire le tableau
+Zone d'extension de B :: bancs 4 à 9 (toute la durée de B)
+Zone d'association A + B :: là où A et B coexistent : bancs 4 à 6
+Zone d'intervalle :: entre l'apparition de B (banc 4) et l'apparition de C (banc 7) : bancs 4 à 6
+Zone d'extension partielle de C sans A :: bancs 7 à 10
+```
+
+> [!astuce] Trace d'abord une barre verticale par espèce sur ton brouillon. Les zones se lisent ensuite comme des chevauchements de barres : c'est plus rapide et sans erreur.
+
+**2. Fossile stratigraphique ou fossile de faciès ?**
+
+| | Fossile stratigraphique | Fossile de faciès |
+|---|---|---|
+| sert à | dater | reconstituer le milieu |
+| qualité clé | évolution rapide, large répartition, indépendant du milieu | exigences écologiques étroites |
+| exemples | ammonites, graptolites, foraminifères planctoniques | coraux récifaux, rudistes, stromatolithes |
+
+> [!piege] Les coraux sont abondants et faciles à reconnaître, mais ils ne vivent qu'en eaux chaudes, claires et peu profondes : ils renseignent sur le **milieu**, pas sur l'**âge**. Le contrôle demande souvent de justifier cette différence.
+
+**3. Les bons fossiles par ère.**
+
+| Intervalle | Fossiles stratigraphiques |
+|---|---|
+| Cambrien | trilobites |
+| Ordovicien, Silurien | graptolites |
+| Carbonifère, Permien | fusulines (foraminifères) |
+| Jurassique, Crétacé | ammonites |
+| Paléogène | nummulites (gros foraminifères) |
+| Crétacé à actuel | foraminifères planctoniques |
+
+> [!retenir] Pourquoi les ammonites sont le meilleur exemple : espèces de courte durée (souvent moins d'un million d'années), coquille qui flotte après la mort (large répartition), présentes dans des faciès variés. Une zone d'ammonites est l'un des découpages les plus fins du Mésozoïque.
+
+```exercice Biozone
+? Espèce A : bancs 2 à 8 ; espèce B : bancs 5 à 12. Combien de bancs compte la zone d'association A + B ?
+reponse: 4
+= Chevauchement des bancs 5 à 8 : 4 bancs (5, 6, 7, 8).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles du Pr Rhalmi (1 h, BCG S3 section A) sont des contrôles de cours : des définitions (souvent 5 points pour 10 termes), des questions d'explication et des questions de synthèse notées sur 5 points. Les sujets 2015-2016 et 2019-2020 sont corrigés dans le dernier chapitre. Au contrôle 2019-2020, la différence entre étude biostratigraphique et étude paléoécologique valait 5 points. On attend aussi les qualités d'un bon fossile stratigraphique et les types de biozones.
@@ -149,6 +197,69 @@ Corrélation :: Mise en équivalence d'âge de couches éloignées.
 - l'âge en années
 - l'ordre des couches
 = Environnement.
+
+? Une zone d'association est définie par
++ un ensemble de taxons qui coexistent
+- l'extension complète d'un seul taxon
+- le maximum d'abondance d'un taxon
+- une lithologie homogène
+= Plusieurs espèces ensemble.
+
+? Une zone d'intervalle est comprise entre
+- deux failles
++ deux événements biologiques
+- deux formations
+- deux discordances
+= Apparitions ou disparitions.
+
+? A : bancs 1 à 6 ; B : bancs 4 à 9. Zone d'association A + B :
+- bancs 1 à 9
+- bancs 6 à 9
++ bancs 4 à 6
+- bancs 1 à 4
+= Chevauchement des extensions.
+
+? Les coraux récifaux sont surtout des fossiles
+- stratigraphiques
+- remaniés
+- de l'ère primaire uniquement
++ de faciès
+= Ils indiquent un milieu chaud, clair et peu profond.
+
+? Les graptolites sont de bons fossiles stratigraphiques
++ de l'Ordovicien et du Silurien
+- du Jurassique et du Crétacé
+- du Paléogène et du Néogène
+- du Pléistocène et de l'Holocène
+= Paléozoïque inférieur.
+
+? Les nummulites caractérisent
+- le Cambrien
++ le Paléogène
+- le Trias
+- le Carbonifère
+= Gros foraminifères.
+
+? Un bon fossile stratigraphique doit avoir
+- une très longue durée de vie de l'espèce
+- une répartition très locale
++ une évolution rapide
+- des exigences écologiques étroites
+= Pour une datation précise.
+
+? La coquille des ammonites favorise une large répartition car
+- elle était fixée au fond
+- elle était très lourde
+- elle se dissolvait vite
++ elle flottait après la mort
+= Les courants la dispersaient.
+
+? Les limites de biozones sont, en première approximation,
++ des lignes de temps
+- des limites de faciès
+- des failles
+- des surfaces d'érosion
+= D'où leur usage pour corréler.
 ```
 
 ## Pour viser 18+

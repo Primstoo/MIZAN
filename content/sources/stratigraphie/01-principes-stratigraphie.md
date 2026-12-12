@@ -50,6 +50,43 @@ Une **discordance angulaire** montre : dépôt, déformation, érosion, puis nou
 
 Transgression : la mer avance sur le continent, les dépôts deviennent plus marins vers le haut. Régression : la mer recule, les dépôts deviennent plus continentaux.
 
+## Niveau examen · reconstituer une histoire géologique
+
+**La question type** : une coupe avec des couches, un pli, une faille, une surface d'érosion et un filon. On te demande l'ordre des événements, en citant le principe utilisé à chaque étape. Le principe cité vaut autant que l'ordre.
+
+**Exemple résolu.** Sur une coupe : les couches A (en bas), B et C sont plissées ; une faille F décale A, B et C mais s'arrête sous une surface d'érosion ; au-dessus, la couche D est horizontale ; un filon volcanique V traverse toutes les couches, D comprise.
+
+```etapes Chronologie justifiée
+A, puis B, puis C :: principe de **superposition** (et d'horizontalité : elles étaient horizontales au dépôt)
+Plissement :: il affecte A, B et C, donc il est postérieur à C (**recoupement** : ce qui déforme est plus récent)
+Faille F :: elle décale les couches plissées : postérieure au pli ; elle n'atteint pas D : antérieure à D
+Érosion puis dépôt de D :: la surface entre C et D est une **discordance angulaire** ; elle représente une **lacune**
+Filon V :: il recoupe D : c'est le dernier événement (**recoupement**)
+```
+
+Ordre final : A, B, C, plissement, F, érosion, D, V.
+
+> [!piege] Oublier l'érosion comme **événement** à part entière. Une discordance, ce sont trois événements : déformation, érosion (souvent après une émersion), puis transgression et nouveau dépôt.
+
+**Les discordances et lacunes à nommer correctement.**
+
+| Ce qu'on voit | Nom |
+|---|---|
+| couches inclinées, tronquées, sous des couches d'un autre pendage | discordance angulaire |
+| couches parallèles, mais surface d'érosion ravinant la couche inférieure | discordance de ravinement (lacune d'érosion) |
+| couches parallèles, contact net sans érosion visible, mais des zones fossiles manquent | lacune décelée par les fossiles |
+| sédiments posés directement sur un granite ou des roches métamorphiques | discordance sur le socle |
+
+**La loi de Walther**, l'outil des meilleures copies : dans une série **continue**, les faciès superposés verticalement se déposaient côte à côte latéralement. Une série qui passe de sables littoraux à des argiles puis à des calcaires de large raconte donc une **transgression** (la mer avance, la profondeur augmente vers le haut).
+
+> [!retenir] Transgression : faciès de plus en plus profonds vers le haut, souvent un conglomérat de base sur la discordance. Régression : faciès de moins en moins profonds vers le haut, jusqu'à des dépôts continentaux ou évaporitiques.
+
+```exercice Chronologie
+? Une coupe montre, de bas en haut : C, une faille F qui décale C, une surface d'érosion, D, puis un filon V qui recoupe C et D. Donne l'ordre des quatre lettres C, F, D, V (sans espace).
+reponse: CFDV
+= C, puis F (elle recoupe C), puis D (au-dessus de la surface qui tronque F), puis V (il recoupe D). Principes : superposition et recoupement.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles du Pr Rhalmi (1 h, BCG S3 section A) sont des contrôles de cours : des définitions (souvent 5 points pour 10 termes), des questions d'explication et des questions de synthèse notées sur 5 points. Les sujets 2015-2016 et 2019-2020 sont corrigés dans le dernier chapitre. Les principes servent dans toute question de chronologie relative : ordonner des événements sur une coupe (dépôts, plis, failles, érosion, intrusion).
@@ -147,6 +184,69 @@ Transgression :: Avancée de la mer sur le continent.
 - les failles qui recoupent la série
 - les plis formés pendant la tectonique
 = Avant déformation.
+
+? Le principe qui date une faille par rapport aux couches qu'elle décale est
++ le recoupement
+- l'inclusion
+- l'identité paléontologique
+- l'horizontalité
+= Ce qui recoupe est plus récent.
+
+? Une discordance angulaire implique au minimum
+- un simple arrêt de sédimentation sans érosion
++ une déformation, une érosion puis un nouveau dépôt
+- un dépôt continu, sans aucune interruption
+- une intrusion magmatique dans les couches
+= Trois événements successifs.
+
+? Un galet de granite dans un conglomérat est
+- plus récent que le conglomérat
+- du même âge que le conglomérat
++ plus ancien que le conglomérat
+- impossible à dater
+= Principe d'inclusion.
+
+? La loi de Walther dit que, dans une série continue,
+- les faciès sont identiques partout
+- les couches ont toutes le même âge
+- les fossiles sont remaniés
++ les faciès superposés étaient voisins latéralement
+= Ce qui se dépose côte à côte finit empilé.
+
+? Une série sables puis argiles puis calcaires de large traduit
++ une transgression
+- une régression
+- une discordance angulaire
+- une lacune d'érosion
+= Approfondissement vers le haut.
+
+? Un conglomérat de base posé sur une discordance marque souvent
+- la fin d'une régression
++ le début d'une transgression
+- une intrusion
+- un plissement
+= La mer revient sur une surface érodée.
+
+? Des sédiments posés directement sur un granite forment
+- une discordance de ravinement
+- une série continue
++ une discordance sur le socle
+- une lacune sans érosion
+= Le socle a été mis à nu par l'érosion.
+
+? Une lacune repérée seulement par l'absence de zones fossiles, sans érosion visible :
+- discordance angulaire
+- faille inverse
+- concordance parfaite
++ lacune décelée par les fossiles
+= Les couches restent parallèles.
+
+? Le principe de continuité est mis en défaut par
++ les variations latérales de faciès
+- la superposition
+- les filons
+- les fossiles stratigraphiques
+= Une même couche change de nature latéralement.
 ```
 
 ## Pour viser 18+

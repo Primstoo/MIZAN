@@ -52,6 +52,63 @@ Il faut savoir qu'un organisme mort est en général détruit (décomposition, c
 
 Différence de forme entre mâles et femelles d'une même espèce. Chez les **ammonites**, les macroconques (grandes, femelles probables) et microconques (petites, à apophyses jugales, mâles probables). Chez les **ostracodes**, les carapaces des femelles sont souvent renflées à l'arrière (logement des œufs).
 
+## Niveau examen · distinguer les modes de fossilisation sans hésiter
+
+**1. La question piège : perminéralisation ou épigénie ?** Les deux donnent un fossile « en pierre ». La différence tient à ce qui reste de la matière d'origine.
+
+| | Perminéralisation | Épigénie (remplacement) |
+|---|---|---|
+| matière d'origine | **gardée** : les minéraux remplissent seulement les vides | **disparue** : remplacée molécule à molécule |
+| structure fine | cellules souvent visibles au microscope | forme conservée, structure fine souvent perdue |
+| exemple type | bois silicifié, os perminéralisés | ammonite pyritisée, coquille silicifiée |
+
+> [!astuce] Mnémotechnique : **per**minéralisation = les minéraux passent **à travers** (per) les pores et s'ajoutent ; **épi**génie = un nouveau minéral prend la place (« naît par-dessus »).
+
+**2. Moule interne, moule externe, empreinte.** Une coquille enfouie puis dissoute laisse :
+
+```etapes Ce que garde le sédiment
+Moule interne :: le sédiment qui remplissait la coquille ; il montre la face interne (cicatrices musculaires, cloisons)
+Moule externe (empreinte) :: le creux laissé dans le sédiment autour ; il montre l'ornementation externe
+Contre-empreinte :: un nouveau remplissage du creux : une copie de l'extérieur de la coquille
+```
+
+**3. Les conditions qui favorisent la fossilisation** (question d'explication fréquente) : **enfouissement rapide** (à l'abri des nécrophages et de l'oxygène), **milieu pauvre en oxygène** (moins de décomposition), **parties dures** (coquille, os, dents), sédiment fin. D'où le biais : on connaît surtout les organismes à squelette des milieux de sédimentation calme.
+
+> [!retenir] La **taphonomie** étudie tout ce qui se passe entre la mort et la découverte du fossile : décomposition, transport, enfouissement, diagenèse. C'est elle qui explique pourquoi une thanatocénose n'est pas une biocénose.
+
+**4. Biocénose ou thanatocénose, sur le terrain.**
+
+| Indice | Biocénose en place | Thanatocénose (transportée) |
+|---|---|---|
+| bivalves | valves en connexion, position de vie | valves séparées, triées, souvent convexité vers le haut |
+| tailles | jeunes et adultes mélangés | tri par taille (le courant classe) |
+| état | coquilles intactes | fragments, usure, émoussé |
+| terriers | organismes dans leur terrier | absents ou recoupés |
+
+**5. Rédiger la question « dimorphisme sexuel » sur 3 points.** Définition (1 point), exemple 1 avec le détail morphologique (1 point), exemple 2 (1 point). L'erreur qui coûte : décrire deux espèces différentes. Les macroconques et microconques ont longtemps été classées comme espèces distinctes avant qu'on comprenne qu'il s'agissait des deux sexes : c'est le meilleur argument à citer.
+
+```exercice Vrai ou faux · fossilisation
+? Vrai ou faux : Dans une perminéralisation, la matière d'origine a disparu.
+reponse: faux
+= **Faux.** Elle est conservée ; les minéraux remplissent seulement les pores.
+
+? Vrai ou faux : Un moule interne montre l'ornementation externe de la coquille.
+reponse: faux
+= **Faux.** Il montre la face interne ; l'ornementation se lit sur le moule externe.
+
+? Vrai ou faux : Un enfouissement rapide favorise la fossilisation.
+reponse: vrai
+= **Vrai.** Il protège des nécrophages et de l'oxygène.
+
+? Vrai ou faux : Des valves de bivalves séparées et triées par taille indiquent un transport.
+reponse: vrai
+= **Vrai.** C'est une thanatocénose.
+
+? Vrai ou faux : Un terrier fossile est un ichnofossile.
+reponse: vrai
+= **Vrai.** Trace d'activité, pas l'organisme lui-même.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles du Pr Rhalmi (1 h, BCG S3 section A) sont des contrôles de cours : des définitions (souvent 5 points pour 10 termes), des questions d'explication et des questions de synthèse notées sur 5 points. Les sujets 2015-2016 et 2019-2020 sont corrigés dans le dernier chapitre. C'est le chapitre le plus payant des contrôles : les définitions (ichnofossile, perminéralisation, endobionte, limnivore…) et deux questions d'explication (dimorphisme sexuel, extraction des éléments volatils) reviennent presque mot pour mot.
@@ -145,6 +202,69 @@ Dimorphisme sexuel :: Mâles et femelles de formes différentes (macroconques et
 - des juvéniles
 - des femelles
 = Dimorphisme sexuel.
+
+? Dans une perminéralisation, la matière organique d'origine est
++ conservée, les pores sont remplis de minéraux
+- entièrement remplacée
+- transformée en film de carbone
+- dissoute sans trace
+= Exemple : bois silicifié.
+
+? Une ammonite pyritisée illustre
+- la carbonisation
++ l'épigénie
+- la conservation intégrale
+- la perminéralisation
+= La coquille est remplacée par de la pyrite.
+
+? Le moule interne d'une coquille montre
+- l'ornementation externe
+- la couleur d'origine
++ les détails de la face interne
+- les parties molles
+= C'est le remplissage.
+
+? La taphonomie étudie
+- la classification et la nomenclature des espèces
+- la datation absolue des roches par la radioactivité
+- la propagation des ondes sismiques dans le globe
++ les processus entre la mort et la découverte du fossile
+= Décomposition, transport, enfouissement.
+
+? La fossilisation est favorisée par
++ un enfouissement rapide
+- une forte oxygénation
+- un milieu agité
+- l'absence de parties dures
+= À l'abri des nécrophages.
+
+? Des bivalves en position de vie, valves en connexion, indiquent
+- une thanatocénose transportée
++ une biocénose en place
+- un remaniement
+- une épigénie
+= Pas de transport.
+
+? La carbonisation laisse
+- une copie en pyrite
+- un moule interne
++ un film de carbone
+- l'organisme entier
+= H, O et N partent.
+
+? Macroconques et microconques d'ammonites sont interprétées comme
+- deux genres distincts
+- deux stades larvaires
+- des fossiles remaniés
++ les deux sexes d'une même espèce
+= Dimorphisme sexuel.
+
+? Une empreinte de pas de dinosaure est
++ un ichnofossile
+- une perminéralisation
+- un moule interne
+- une épigénie
+= Trace d'activité.
 ```
 
 ## Pour viser 18+

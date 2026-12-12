@@ -712,7 +712,7 @@
     "semestre": "S3",
     "etablissement": "FST Béni Mellal",
     "fichier": "stratigraphie.html",
-    "resume": "Stratigraphie, lithostratigraphie, biostratigraphie, fossilisation et paléoécologie pour la filière BCG, avec les contrôles corrigés du Pr Rhalmi.",
+    "resume": "Stratigraphie, lithostratigraphie, biostratigraphie, fossilisation et paléoécologie pour la filière BCG, avec les contrôles corrigés du Pr Rhalmi, des méthodes niveau examen et un examen blanc corrigé.",
     "cles": [
       "stratigraphie_scores",
       "stratigraphie_scores_etat",
@@ -720,7 +720,7 @@
     ],
     "cle": "stratigraphie_scores",
     "format": "score10",
-    "chapitres": 6,
+    "chapitres": 7,
     "annexes": []
   },
   {

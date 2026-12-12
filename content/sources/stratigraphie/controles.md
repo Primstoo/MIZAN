@@ -11,3 +11,4 @@
 | 2019-2020 | Biostratigraphie vs paléoécologie (5 pts) | La biostratigraphie | oui | méthode « Ce qui tombe » | aucune |
 | 2019-2020 | Trois causes des crises (5 pts) | Paléoécologie et crises biologiques | oui | méthode + exercices | aucune |
 | 2019-2020 | Reconstituer un paléoenvironnement (5 pts) | Paléoécologie et crises biologiques | oui | étapes de rédaction | aucune |
+| examen blanc n°2 | Définitions, explications, synthèse sur une coupe | tous les chapitres | oui | sujet complet corrigé (1 h) | aucune |
