@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { estAdmin } from "@/lib/acces";
-import { dateFr, NOMS, offreDe, offresActives, QUOTA_TUTEUR } from "@/lib/offres";
+import { dateFr, NOMS, offreDe, QUOTA_TUTEUR } from "@/lib/offres";
+import { acces, enPeriodeGratuite, limitesActives } from "@/lib/reglages";
 import ActiverCode from "./ActiverCode";
 import { lienSupport } from "@/lib/contact";
 
@@ -11,6 +12,7 @@ const prix = (v: string | undefined, d: string) => v || d;
 
 export default async function Offres() {
   const { data: { user } } = await (await createClient()).auth.getUser();
+  const a = await acces();
   const o = await offreDe(user!.id);
   const chef = estAdmin(user);
   const offres: { id: "free" | "essentiel" | "premium"; nom: string; prix: string; points: string[] }[] = [
@@ -27,7 +29,7 @@ export default async function Offres() {
           {o.plan === "free" ? "Tu utilises l'offre gratuite." : `Active jusqu'au ${dateFr(o.fin!)}${o.source === "invite" ? " (essai offert par invitation)" : o.bonus && o.plan === o.bonus.plan ? " (bonus de parrainage)" : ""}.`}
           {o.bonus && o.plan !== o.bonus.plan ? ` Bonus ${NOMS[o.bonus.plan]} jusqu'au ${dateFr(o.bonus.fin)}.` : ""}
         </p>
-        {!offresActives() && <p className="alert ok small">Bêta : toutes les fonctions restent ouvertes pour l&apos;instant{chef ? " (OFFRES_ACTIVES n'est pas à 1)" : ""}.</p>}
+        {!limitesActives(a) && <p className="alert ok small">{enPeriodeGratuite(a) ? <>Ouverture : <strong>tout est gratuit jusqu&apos;au {dateFr(a.gratuit_jusqu!)}</strong>.</> : <>Toutes les fonctions sont ouvertes pour l&apos;instant.</>}</p>}
       </header>
 
       <div className="offres">

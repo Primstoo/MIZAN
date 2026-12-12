@@ -11,7 +11,8 @@ import { ordreDesModeles } from "@/lib/tuteur-ordre";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // secondes : plusieurs modèles peuvent être essayés à la suite
 
-const QUOTA_BASE = Number(process.env.TUTOR_DAILY_QUOTA || 40);
+// Quota quotidien par personne quand les offres ne s'appliquent pas (période gratuite) : le même pour tout le monde.
+const QUOTA_BASE = Math.max(1, Number(process.env.TUTOR_DAILY_QUOTA) || 10);
 // Les modèles gratuits sont souvent retirés (gemini-2.5-flash fermé le 16/10/2026,
 // llama-3.3-70b chez Groq le 16/08/2026). On essaie donc une liste, alias « latest » d'abord.
 const liste = (v: string | undefined, def: string[]) => (v ? v.split(",").map((x) => x.trim()).filter(Boolean) : def);
@@ -124,7 +125,8 @@ export async function POST(req: Request) {
   const day = jourMaroc();
   // Offres (OFFRES_ACTIVES=1) : quota et options selon Gratuit / Essentiel / Premium. Sinon : règle de la bêta.
   let QUOTA = QUOTA_BASE + (await bonusTuteur(user.id));
-  if (offresActives() && !estAdmin(user)) {
+  const limites = await offresActives();
+  if (limites && !estAdmin(user)) {
     const { plan } = await offreDe(user.id);
     if (body.tier === "complex" && RANG[plan] < 2)
       return err("forbidden", "Le mode Approfondi est inclus dans les offres Essentiel et Premium (voir Moi > Mon offre).", 403);
@@ -133,9 +135,9 @@ export async function POST(req: Request) {
     QUOTA = QUOTA_TUTEUR[plan];
   }
   // Réservation atomique d'une question : même avec 50 requêtes simultanées, le quota tient.
-  const { data: compte, error: eq } = await admin.rpc("reserver_question", { p_user: user.id, p_day: day, p_quota: QUOTA });
+  const { data: compte, error: eq } = await admin.rpc("reserver_question", { p_user: user.id, p_day: day, p_quota: estAdmin(user) ? 100000 : QUOTA });
   if (eq) { console.error("[tutor] quota", eq.message); return err("upstream_error", "Tuteur momentanément indisponible", 503); }
-  if (compte === null) return err("rate_limited", `Quota du jour atteint (${QUOTA} questions). Reviens demain${offresActives() ? ", ou passe à une offre supérieure (Moi > Mon offre)" : ""}.`, 429);
+  if (compte === null) return err("rate_limited", `Quota du jour atteint (${QUOTA} questions). Reviens demain${limites ? ", ou passe à une offre supérieure (Moi > Mon offre)" : ""}.`, 429);
   const used = Number(compte) - 1;
 
   // Essai des modèles dans l'ordre ; on passe au suivant tant qu'aucun mot n'a été envoyé.

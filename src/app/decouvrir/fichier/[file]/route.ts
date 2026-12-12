@@ -3,17 +3,22 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { MODULES } from "@/lib/modules";
 import { verrouillerAnnales } from "@/lib/annales";
+import { offresActives } from "@/lib/offres";
 
 // Module en mode visiteur : même fichier que pour les membres, sans le pont (ni tuteur, ni synchronisation).
+export const dynamic = "force-dynamic";
+
 export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
   const params = await props.params;
   // Page du module ou l'une de ses annexes (outils intégrés dans les chapitres).
   const m = MODULES.find((x) => x.fichier === params.file || (x.annexes ?? []).includes(params.file));
   if (!m) return new NextResponse("Module introuvable", { status: 404 });
-  // Visiteur = offre gratuite : annales et examens blancs retirés côté serveur, comme dans /app/modules.
-  const html = verrouillerAnnales(await readFile(path.join(process.cwd(), "content", "modules", params.file), "utf8"), m.titre);
+  // Visiteur = offre gratuite : annales et examens blancs retirés côté serveur quand les limites s'appliquent.
+  // Pendant une période gratuite (Suivi admin), le visiteur voit le module complet.
+  const brut = await readFile(path.join(process.cwd(), "content", "modules", params.file), "utf8");
+  const html = (await offresActives()) ? verrouillerAnnales(brut, m.titre) : brut;
   // Ni le module ni ses annexes ne doivent apparaître seuls dans Google : seule la page /decouvrir/<module> est indexée.
-  const entetes = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Frame-Options": "SAMEORIGIN", "X-Robots-Tag": "noindex" };
+  const entetes = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Frame-Options": "SAMEORIGIN", "X-Robots-Tag": "noindex" };
   if (params.file !== m.fichier) return new NextResponse(html, { headers: entetes });
   const tete = `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">

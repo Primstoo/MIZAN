@@ -6,9 +6,10 @@ import { jourMaroc } from "@/lib/parcours";
 import { botActif } from "@/lib/telegram";
 import Webhook from "./Webhook";
 import OffresAdmin from "./Offres";
-import { offresActives } from "@/lib/offres";
+import { dateFr, QUOTA_TUTEUR } from "@/lib/offres";
+import { acces, enPeriodeGratuite, limitesActives } from "@/lib/reglages";
 import { gererEtab } from "../fac/actions";
-import { creerSession, statutReservation, majLien, majDateModule, statutDocument } from "../actions";
+import { creerSession, statutReservation, majLien, majDateModule, statutDocument, reglerAcces } from "../actions";
 
 // Suivi du pilote, réservé aux admins (ADMIN_EMAILS) : qui est entré, qui révise quoi,
 // combien coûte le tuteur. Ce sont les chiffres à montrer avant de lancer une offre payante.
@@ -18,10 +19,13 @@ const jourMoins = (n: number) => jourMaroc(new Date(Date.now() - n * 864e5));
 
 export const metadata = { title: "Suivi du pilote" };
 
-export default async function Suivi() {
+export default async function Suivi(props: { searchParams: Promise<{ acces?: string }> }) {
+  const retourAcces = (await props.searchParams).acces;
   const { data: { user } } = await (await createClient()).auth.getUser();
   if (!estAdmin(user)) notFound();
   const db = admin();
+  const a = await acces();
+  const quotaGratuit = Math.max(1, Number(process.env.TUTOR_DAILY_QUOTA) || 10);
   const [{ data: membres }, { data: prog }, { data: usage }, { data: invites }, { data: dates }, { data: sessions }, { data: resas }] = await Promise.all([
     db.from("members").select("user_id, email, invite_code, joined_at").order("joined_at", { ascending: false }),
     db.from("progress").select("user_id, module_slug, updated_at"),
@@ -86,6 +90,31 @@ export default async function Suivi() {
     <main className="page">
       <h1 className="page-title">Suivi du pilote</h1>
       <p><a href="/app/admin/infos" className="btn alt small">Infos de la fac à valider</a></p>
+
+      <section className="bloc" id="acces">
+        <h2>Accès et limites</h2>
+        <p className={`alert ${limitesActives(a) ? "" : "ok"} small`} role="status">
+          {enPeriodeGratuite(a)
+            ? <>Période gratuite en cours jusqu&apos;au <strong>{dateFr(a.gratuit_jusqu!)}</strong> : tout est ouvert, tuteur limité à <strong>{quotaGratuit} questions par personne et par jour</strong>. Ensuite, les limites reviennent toutes seules.</>
+            : limitesActives(a)
+              ? <>Limites actives : Gratuit {QUOTA_TUTEUR.free} questions/jour, Essentiel {QUOTA_TUTEUR.essentiel}, Premium {QUOTA_TUTEUR.premium} ; annales, examens blancs et infos complètes réservés aux offres payantes.</>
+              : <>Tout est ouvert, sans date de fin. Tuteur limité à <strong>{quotaGratuit} questions par personne et par jour</strong>.</>}
+        </p>
+        {retourAcces === "ok" && <p className="alert ok small">Réglage enregistré. Les élèves le voient immédiatement (quelques minutes pour les visiteurs sans compte).</p>}
+        {retourAcces === "date" && <p className="alert bad small">Choisis une date.</p>}
+        {retourAcces === "passe" && <p className="alert bad small">Cette date est déjà passée.</p>}
+        {retourAcces === "table" && <p className="alert bad small">Enregistrement impossible : la table « reglages » manque. Colle supabase/migration-2026-12-reglages-acces.sql dans le SQL Editor de Supabase.</p>}
+        <form action={reglerAcces} className="row" style={{ flexWrap: "wrap", gap: 8, alignItems: "flex-end" }}>
+          <input type="hidden" name="action" value="gratuit" />
+          <label className="small">Tout gratuit jusqu&apos;au (inclus)<input type="date" name="jusqu" required defaultValue={a.gratuit_jusqu ? a.gratuit_jusqu.slice(0, 10) : jourMaroc(new Date(Date.now() + 14 * 864e5))} /></label>
+          <button className="btn small">{enPeriodeGratuite(a) ? "Modifier la date" : "Lancer la période gratuite"}</button>
+        </form>
+        <div className="row" style={{ flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+          <form action={reglerAcces}><input type="hidden" name="action" value="limites" /><button className="btn alt small" disabled={limitesActives(a)}>Remettre les limites maintenant</button></form>
+          <form action={reglerAcces}><input type="hidden" name="action" value="ouvert" /><button className="btn alt small" disabled={!a.limites && !a.gratuit_jusqu}>Tout ouvert sans date de fin</button></form>
+        </div>
+        <p className="muted small">Le quota du tuteur pendant la période gratuite se règle sur Vercel avec TUTOR_DAILY_QUOTA (défaut 10).</p>
+      </section>
       <div className="kpis">
         <div className="card kpi"><strong>{M.length}</strong>membres</div>
         <div className="card kpi"><strong>{actifs7.size}</strong>actifs sur 7 jours</div>
@@ -241,7 +270,7 @@ export default async function Suivi() {
 
       <section className="bloc">
         <h2>Offres</h2>
-        <p className="muted small">{offresActives() ? "Offres actives : les limites Gratuit / Essentiel / Premium s'appliquent." : "Bêta : offres désactivées (mettre OFFRES_ACTIVES=1 dans Vercel pour appliquer les limites). Les codes et activations fonctionnent déjà."}</p>
+        <p className="muted small">Les codes et activations fonctionnent même pendant une période gratuite (les jours achetés comptent dès maintenant). Réglage des limites : section « Accès et limites » en haut.</p>
         <OffresAdmin />
         <h3>Abonnés en cours ({abosActifs.length})</h3>
         <div className="tabw"><table className="tab"><thead><tr><th>Élève</th><th>Offre</th><th>Jusqu&apos;au</th><th>Origine</th><th>Invité par</th></tr></thead><tbody>
