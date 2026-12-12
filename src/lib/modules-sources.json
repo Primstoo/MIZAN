@@ -603,7 +603,7 @@
     "semestre": "S3",
     "etablissement": "FST Béni Mellal",
     "fichier": "biologie-vegetale.html",
-    "resume": "Biologie végétale de la filière BCG : classification, algues, champignons, bryophytes, cryptogames vasculaires, gymnospermes et angiospermes, multiplication végétative, avec les contrôles corrigés (thallophytes et embryophytes).",
+    "resume": "Biologie végétale de la filière BCG : classification, algues, champignons, bryophytes, cryptogames vasculaires, gymnospermes et angiospermes, multiplication végétative, avec les contrôles corrigés (thallophytes et embryophytes) et un examen blanc complet.",
     "cles": [
       "biologie-vegetale_scores",
       "biologie-vegetale_scores_etat",
@@ -611,7 +611,7 @@
     ],
     "cle": "biologie-vegetale_scores",
     "format": "score10",
-    "chapitres": 7,
+    "chapitres": 8,
     "annexes": []
   },
   {

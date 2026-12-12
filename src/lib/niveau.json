@@ -3041,6 +3041,18 @@
    ],
    "a": 0,
    "e": "La fronde."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Le pigment caractéristique des algues brunes est",
+   "o": [
+    "la fucoxanthine",
+    "la phycoérythrine",
+    "la chlorophylle b",
+    "la phycocyanine"
+   ],
+   "a": 0,
+   "e": "Un caroténoïde."
   }
  ],
  "stratigraphie": [

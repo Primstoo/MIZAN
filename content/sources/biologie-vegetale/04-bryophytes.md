@@ -39,6 +39,55 @@ Trois groupes : Mousses (Bryopsida), Hépatiques (Marchantiophyta, souvent thall
 
 Propagules (chez Marchantia, groupées dans des **corbeilles à propagules**), fragmentation, bulbilles. C'est une reproduction **asexuée**.
 
+## Niveau examen · le sporogone, pièce par pièce et ploïdie par ploïdie
+
+**La question qui fait la différence : n ou 2n ?** Sur un schéma de mousse, chaque structure a une ploïdie qu'on doit pouvoir justifier.
+
+| Structure | Ploïdie | Pourquoi |
+|---|---|---|
+| tige feuillée (gamétophore), rhizoïdes | n | c'est le gamétophyte |
+| anthéridie, archégone | n | organes du gamétophyte |
+| pied, soie, capsule (le sporogone) | 2n | issus du zygote |
+| **coiffe** (calyptra) qui recouvre la capsule | **n** | reste de la paroi de l'archégone, arrachée par la croissance de la soie |
+| spores | n | produites par méiose dans la capsule |
+| protonéma | n | filament issu de la germination d'une spore |
+
+> [!piege] La coiffe est posée sur la capsule (2n), mais elle est **haploïde** : elle vient de l'archégone. C'est le piège favori des schémas annotés.
+
+**De la spore à la mousse.** Spore n → **protonéma** (filament vert ramifié) → bourgeons → gamétophores feuillés. Le protonéma est une étape propre aux mousses, à ne pas confondre avec le prothalle des fougères.
+
+**La dissémination des spores.**
+- Mousses : la capsule s'ouvre par un **opercule** ; les dents du **péristome** se courbent avec l'humidité et libèrent les spores par temps sec.
+- Hépatiques (Marchantia) : des **élatères** (cellules spiralées sensibles à l'humidité) projettent les spores.
+
+**Conduction et eau.** Pas de vrais vaisseaux, pas de lignine. Certaines mousses (Polytrichum) ont des cellules allongées qui conduisent l'eau (**hydroïdes**, l'hadrome) et les sucres (**leptoïdes**, le leptome) : ce sont des ébauches. Les sphaignes stockent l'eau dans de grandes **cellules mortes** (hyalocystes) et forment les tourbières.
+
+> [!retenir] Pourquoi les mousses restent petites et près de l'eau : pas de lignine pour se tenir, pas de vaisseaux pour monter l'eau, et des anthérozoïdes **flagellés** qui doivent nager jusqu'à l'archégone (zoïdogamie).
+
+> [!astuce] Les propagules (multiplication végétative) se forment dans des **corbeilles** chez Marchantia, mais aussi à l'aisselle des feuilles chez certaines mousses. Une affirmation « toujours en corbeilles » est donc fausse.
+
+```exercice Vrai ou faux piégés
+? Vrai ou faux : La coiffe qui recouvre la capsule d'une mousse est diploïde.
+reponse: faux
+= **Faux.** Elle est haploïde : c'est un reste de l'archégone.
+
+? Vrai ou faux : Le sporogone des mousses est chlorophyllien et autonome.
+reponse: faux
+= **Faux.** Il vit fixé sur le gamétophyte, qui le nourrit.
+
+? Vrai ou faux : La germination d'une spore de mousse donne un protonéma.
+reponse: vrai
+= **Vrai.** Filament haploïde qui porte ensuite les bourgeons des gamétophores.
+
+? Vrai ou faux : Les Bryophytes fixent leur gamétophyte au sol par des racines.
+reponse: faux
+= **Faux.** Par des rhizoïdes : les Bryophytes n'ont pas de vraies racines.
+
+? Vrai ou faux : La fécondation des Bryophytes nécessite de l'eau.
+reponse: vrai
+= **Vrai.** Les anthérozoïdes flagellés nagent jusqu'à l'oosphère.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Les Bryophytes sont le groupe le plus interrogé du contrôle Embryophytes : organisation (pas de racines, pas de vaisseaux lignifiés), cycle et multiplication végétative.
@@ -135,6 +184,69 @@ Propagules :: Organes de multiplication végétative (corbeilles chez Marchantia
 - est indépendant
 - est haploïde
 = Il en dépend pour sa nutrition.
+
+? La coiffe d'une capsule de mousse est
++ haploïde
+- diploïde
+- triploïde
+- dicaryotique
+= Reste de l'archégone.
+
+? Le pied, la soie et la capsule forment
+- le gamétophore, haploïde
++ le sporogone, diploïde
+- le protonéma
+- l'archégone
+= Issus du zygote.
+
+? Une spore de mousse germe en
+- prothalle
+- sporogone
++ protonéma
+- tubercule
+= Filament vert ramifié.
+
+? Les dents du péristome servent à
+- fixer la mousse au sol
+- conduire l'eau
+- protéger l'archégone
++ libérer les spores par temps sec
+= Elles bougent avec l'humidité.
+
+? Chez Marchantia, la projection des spores est assurée par
++ des élatères
+- un péristome
+- un opercule seul
+- des rhizoïdes
+= Cellules spiralées hygroscopiques.
+
+? Les hydroïdes de Polytrichum sont
+- de vrais vaisseaux lignifiés
++ des cellules qui conduisent l'eau
+- des spores
+- des organes sexuels
+= Ébauche de conduction : l'hadrome.
+
+? Les sphaignes retiennent l'eau grâce à
+- des vaisseaux
+- des racines
++ de grandes cellules mortes
+- une cuticule épaisse
+= Hyalocystes.
+
+? La fécondation des mousses se fait par
+- un tube pollinique
+- le transport par le vent
+- le transport par les insectes
++ des anthérozoïdes qui nagent
+= Zoïdogamie.
+
+? Une raison pour laquelle les mousses restent petites :
++ l'absence de lignine et de vrais vaisseaux
+- la présence d'un sporophyte dominant
+- une fécondation par le vent
+- un cycle diplophasique
+= Elles ne peuvent ni se tenir ni monter l'eau haut.
 ```
 
 ## Pour viser 18+

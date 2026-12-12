@@ -66,11 +66,11 @@ Deux vrais contrôles de la FST Béni Mellal. Le premier (Thallophytes) note −
 ```etapes
 Lire le mot fort :: « toujours », « tous », « jamais », « uniquement » rendent souvent l'affirmation fausse
 Vérifier le détail :: réserve, ploïdie, nom de l'organe (rhizoïde, crampon, propagule)
-Doser le risque :: au vrai ou faux pénalisé, une réponse au hasard ne rapporte en moyenne que 0,25 point et peut faire baisser ta note : réponds quand tu as un indice
+Doser le risque :: au vrai ou faux pénalisé, réponds dès que tu as plus d'une chance sur trois d'avoir juste si une bonne réponse vaut 1 point, plus d'une chance sur deux si elle vaut 0,5 point
 QCM multiple :: juger chaque proposition seule, comme un vrai ou faux
 ```
 
-> [!astuce] Au vrai ou faux à −0,5, répondre au hasard rapporte en moyenne 0,5 × 1 − 0,5 × 0,5 = 0,25 point par question. Ce n'est rentable que si tu as un vrai indice ; sinon le risque de baisser ta note est réel.
+> [!astuce] Au vrai ou faux à −0,5, fais le calcul avant l'examen. Si une bonne réponse vaut 1 point, répondre à pile ou face rapporte en moyenne 0,5 × 1 − 0,5 × 0,5 = +0,25 point : il vaut mieux répondre dès que tu hésites entre vrai et faux. Si une bonne réponse ne vaut que 0,5 point, le hasard rapporte 0 en moyenne : ne réponds qu'avec un indice. Le barème des sujets reçus ne donne pas la valeur d'une bonne réponse : demande-la au début de l'épreuve.
 
 ## QCM d'entraînement
 

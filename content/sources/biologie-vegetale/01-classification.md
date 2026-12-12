@@ -51,6 +51,51 @@ Il faut distinguer haploïde (n chromosomes) et diploïde (2n).
 *Haplodiplophasique, alternance de deux générations, mousses (n dominante), fougères (2n dominante)
 ```
 
+## Niveau examen · la place de la méiose décide de tout
+
+**L'idée qui débloque tous les cycles.** Les trois types de cycles ne s'apprennent pas par cœur : ils se **déduisent** d'une seule question, *à quel moment a lieu la méiose ?*
+
+| Méiose | Juste après… | Cycle | Exemples du cours |
+|---|---|---|---|
+| zygotique | la fécondation (le zygote se divise par méiose) | haplophasique : seul le zygote est 2n | Chlamydomonas, Spirogyra, Mucor |
+| gamétique | juste avant la fécondation (elle produit les gamètes) | diplophasique : seuls les gamètes sont n | Fucus, Diatomées (et l'être humain) |
+| sporique | sur un individu 2n qui forme des spores | haplodiplophasique : deux générations | Ulva, Laminaria, mousses, fougères, Spermaphytes |
+
+```etapes Dessiner un cycle sans se tromper
+Placer :: un cercle, avec **fécondation** en haut et **méiose** en bas
+Colorier :: tout ce qui va de la fécondation à la méiose est 2n, tout le reste est n
+Nommer :: l'individu 2n qui fait la méiose est le **sporophyte** ; l'individu n qui fait les gamètes est le **gamétophyte**
+Comparer :: lequel est le plus grand et le plus durable ? C'est la phase dominante
+```
+
+**Isomorphe ou hétéromorphe.** Dans un cycle haplodiplophasique, les deux générations peuvent se ressembler (Ulva : gamétophyte et sporophyte ont le même thalle foliacé) ou être très différentes (Laminaria : sporophyte de plusieurs mètres, gamétophyte microscopique).
+
+> [!retenir] La tendance de l'évolution des Embryophytes : le **gamétophyte se réduit**. Dominant chez les mousses, autonome mais minuscule chez les fougères (prothalle), réduit à quelques cellules chez les Spermaphytes (grain de pollen, sac embryonnaire).
+
+> [!piege] « Les Embryophytes ont un sporophyte dominant » : **faux**, à cause des Bryophytes, où le sporophyte vit sur le gamétophyte. Un mot comme « tous » ou « toujours » dans un vrai ou faux doit te faire chercher le groupe qui fait exception.
+
+```exercice Vrai ou faux piégés
+? Vrai ou faux : Chez Fucus, la méiose a lieu lors de la formation des gamètes.
+reponse: vrai
+= **Vrai.** Fucus est diplophasique : méiose gamétique.
+
+? Vrai ou faux : Un cycle haplophasique comporte un sporophyte pluricellulaire diploïde.
+reponse: faux
+= **Faux.** Seul le zygote est 2n : il subit la méiose tout de suite.
+
+? Vrai ou faux : Chez Ulva, gamétophyte et sporophyte ont la même forme.
+reponse: vrai
+= **Vrai.** Cycle haplodiplophasique isomorphe.
+
+? Vrai ou faux : Les Thallophytes n'ont ni vraies racines, ni vraies tiges, ni vraies feuilles.
+reponse: vrai
+= **Vrai.** C'est la définition du thalle, même chez les grandes algues brunes.
+
+? Vrai ou faux : Chez les Spermaphytes, le gamétophyte est l'individu dominant.
+reponse: faux
+= **Faux.** Le gamétophyte est réduit au grain de pollen et au sac embryonnaire.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). La classification sert de grille de lecture pour toutes les autres questions : avant de répondre, demande-toi dans quel groupe est l'organisme cité.
@@ -147,6 +192,69 @@ Cycle haplodiplophasique :: Alternance d'un gamétophyte n et d'un sporophyte 2n
 - un embryophyte
 - un champignon
 = Autotrophe.
+
+? Le cycle est haplophasique quand la méiose est
++ zygotique
+- gamétique
+- sporique
+- absente
+= Le zygote se divise aussitôt par méiose.
+
+? Chez Fucus, le cycle est
+- haplophasique
++ diplophasique
+- haplodiplophasique isomorphe
+- haplodiplophasique hétéromorphe
+= Méiose gamétique, dans les conceptacles.
+
+? L'individu qui produit des spores par méiose s'appelle
+- le gamétophyte
+- le prothalle
++ le sporophyte
+- le protonéma
+= Il est diploïde.
+
+? Cycle haplodiplophasique à générations semblables :
+- Laminaria
+- Fucus
+- Chlamydomonas
++ Ulva
+= Isomorphe : deux thalles foliacés identiques.
+
+? Chez Laminaria, le gamétophyte est
++ microscopique
+- plus grand que le sporophyte
+- identique au sporophyte
+- diploïde
+= Cycle hétéromorphe à sporophyte dominant.
+
+? Chez les mousses, la phase dominante est
+- le sporophyte, diploïde
++ le gamétophyte, haploïde
+- le zygote
+- le protonéma diploïde
+= Le sporogone vit sur le gamétophyte.
+
+? Au fil de l'évolution des Embryophytes, le gamétophyte
+- devient dominant
+- devient diploïde
++ se réduit
+- disparaît chez les fougères
+= Mousse, puis prothalle, puis pollen et sac embryonnaire.
+
+? Dans un cycle, tout ce qui va de la fécondation à la méiose est
+- n
+- 3n
+- n + n
++ 2n
+= La fécondation double, la méiose divise par deux.
+
+? Un mot comme « tous » dans un vrai ou faux de biologie végétale doit faire chercher
++ le groupe qui fait exception
+- la date de découverte
+- l'auteur de la classification
+- la taille de l'organisme
+= C'est la source la plus fréquente de « faux ».
 ```
 
 ## Pour viser 18+

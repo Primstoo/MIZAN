@@ -47,6 +47,59 @@ Sporophyte autonome avec racines, tige (souvent rhizome) et feuilles (frondes). 
 
 Isosporée : un seul type de spores (la plupart des fougères). Hétérosporée : microspores (mâles) et macrospores (femelles), comme Selaginella : c'est un pas vers la graine.
 
+## Niveau examen · de la fougère à la graine, l'histoire de l'hétérosporie
+
+**1. Le cycle de la fougère, avec les mots exacts.**
+
+```etapes Cycle du polypode (fougère isosporée)
+Sporophyte 2n :: feuilles (frondes) à préfoliaison en crosse, tige souterraine (rhizome), racines, trachéides
+Sores :: groupes de sporanges sous la fronde, souvent protégés par une **indusie**
+Sporange :: méiose, spores n ; un **anneau** de cellules à parois épaissies ouvre le sporange en séchant
+Prothalle n :: lame verte en cœur, quelques millimètres, autonome, avec rhizoïdes ; porte anthéridies et archégones sur sa face inférieure
+Fécondation :: dans une pellicule d'eau, anthérozoïdes flagellés
+Jeune sporophyte :: grandit d'abord sur le prothalle, puis devient indépendant quand le prothalle meurt
+```
+
+**2. Isosporie ou hétérosporie.**
+
+| | Isosporée | Hétérosporée |
+|---|---|---|
+| spores | un seul type | microspores et macrospores |
+| prothalles | un seul, souvent bisexué, libre | prothalle mâle et prothalle femelle, réduits |
+| développement du prothalle | hors de la spore | **à l'intérieur de la paroi** de la spore (endosporie) |
+| exemples | polypode, prêle, lycopode | Selaginella, Isoetes, fougères aquatiques (Marsilea, Salvinia) |
+
+> [!retenir] L'hétérosporie est l'étape qui mène à la graine. Ajoute : une seule macrospore qui reste **dans** le macrosporange, sur la plante mère, entourée d'un tégument : tu obtiens un **ovule**. Les microspores deviennent les grains de pollen.
+
+**3. Trois groupes à distinguer.**
+- **Lycopodes et sélaginelles** : petites feuilles à une seule nervure (microphylles), sporanges à l'aisselle des feuilles, souvent en épis.
+- **Prêles (Equisetum)** : tige articulée, feuilles en verticilles réduites à des écailles, sporanges sous des écailles en épi terminal, spores munies d'**élatères**.
+- **Fougères** : grandes feuilles (mégaphylles) à nervures ramifiées, sores sous les frondes.
+
+> [!piege] « Les Cryptogames vasculaires ont des graines » : **faux**. Ce sont des plantes à spores, comme les Bryophytes. Ce qui les distingue des Bryophytes, ce sont les **vaisseaux** (trachéides) et le **sporophyte dominant**.
+
+```exercice Vrai ou faux piégés
+? Vrai ou faux : Le prothalle de la fougère est diploïde.
+reponse: faux
+= **Faux.** Il est issu d'une spore : haploïde, c'est le gamétophyte.
+
+? Vrai ou faux : Chez la fougère, la méiose a lieu dans les sporanges.
+reponse: vrai
+= **Vrai.** Les sporanges du sporophyte 2n produisent les spores n.
+
+? Vrai ou faux : Selaginella produit des microspores et des macrospores.
+reponse: vrai
+= **Vrai.** Elle est hétérosporée.
+
+? Vrai ou faux : La fécondation des fougères se fait sans eau.
+reponse: faux
+= **Faux.** Les anthérozoïdes flagellés doivent nager jusqu'à l'archégone.
+
+? Vrai ou faux : Les spores de prêle portent des élatères.
+reponse: vrai
+= **Vrai.** Ces bandes s'enroulent et se déroulent avec l'humidité.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Pour les fougères et leurs alliés, on attend la comparaison avec les mousses et le cycle à sporophyte dominant.
@@ -143,6 +196,69 @@ Hétérosporie :: Deux types de spores (micro et macro), annonce la graine.
 - des vaisseaux parfaits
 - des tubes criblés
 = Les tubes criblés sont dans le phloème.
+
+? Chez la fougère, la phase dominante est
++ le sporophyte, diploïde
+- le prothalle, haploïde
+- le protonéma
+- le sporogone
+= Plante feuillée avec racines et trachéides.
+
+? Le prothalle de la fougère porte
+- les sores
++ les organes sexuels
+- les sporanges
+- les jeunes frondes
+= C'est le gamétophyte : anthéridies et archégones.
+
+? L'indusie est
+- un organe sexuel femelle
+- une spore à élatères
++ une membrane qui protège un sore
+- la tige souterraine
+= Sous la fronde.
+
+? L'ouverture du sporange de la fougère est due à
+- le péristome
+- les élatères
+- la pression des racines
++ l'anneau, qui se déforme en séchant
+= Mécanisme de catapulte.
+
+? L'hétérosporie, c'est
++ deux types de spores
+- un seul type de spores
+- l'absence totale de spores
+- des spores à deux noyaux
+= Microspores (mâles) et macrospores (femelles).
+
+? L'endosporie signifie que le prothalle
+- grandit hors de la spore
++ grandit dans la spore
+- est diploïde
+- porte des sores
+= Il se développe dans la paroi de la spore ; caractère des espèces hétérosporées.
+
+? L'étape évolutive qui prépare la graine est
+- l'isosporie
+- la zoïdogamie
++ l'hétérosporie
+- la présence de rhizoïdes
+= La macrospore retenue sur la plante mère donne l'ovule.
+
+? Les prêles se reconnaissent à
+- de grandes frondes en crosse
+- des microphylles en spirale
+- un thalle sans tige ni feuilles
++ une tige articulée
+= Equisetum : tige articulée, feuilles en verticilles réduites à des écailles.
+
+? Ce qui distingue une fougère d'une mousse :
++ des vaisseaux et un sporophyte dominant
+- une fécondation sans eau
+- des graines
+- un gamétophyte dominant
+= Les deux restent des plantes à spores.
 ```
 
 ## Pour viser 18+

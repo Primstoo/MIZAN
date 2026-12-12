@@ -47,6 +47,54 @@ Il faut savoir que la chlorophylle a est présente chez tous les organismes phot
 - **Asexuée** : spores (zoospores flagellées ou aplanospores), fragmentation.
 - **Sexuée** : isogamie (gamètes semblables), hétérogamie, oogamie (gros gamète femelle immobile). La **cystogamie** (fusion du contenu de deux cellules) existe chez des algues filamenteuses comme Spirogyra.
 
+## Niveau examen · le tableau qui répond à la moitié des vrai ou faux
+
+Toutes les algues ont la **chlorophylle a**. Ce qui les distingue tient en six colonnes : apprends ce tableau en entier, chaque case a déjà fait l'objet d'une question piège.
+
+| Caractère | Vertes (Chlorophycophytes) | Brunes (Phéophycophytes) | Rouges (Rhodophycophytes) |
+|---|---|---|---|
+| chlorophylles | a et b | a et c | a (pas de b ni de c) |
+| pigment accessoire | caroténoïdes | fucoxanthine (couleur brune) | phycoérythrine, phycocyanine |
+| réserve | amidon **dans** le plaste | laminarine et mannitol, **hors** du plaste | amidon floridéen, **hors** du plaste |
+| paroi | cellulose | cellulose et alginates | cellulose, agar et carraghénanes |
+| flagelles | égaux (isocontes) | inégaux (hétérocontes) | **aucun, à aucun stade** |
+| exemples | Ulva, Chlamydomonas, Spirogyra | Fucus, Laminaria | Porphyra, Polysiphonia |
+
+> [!astuce] Phrase pour retenir les rouges : « **rouges sans fouet** ». Aucune cellule flagellée chez les algues rouges, même pas les gamètes mâles : c'est une question classique.
+
+**Les cycles des algues du cours, en une ligne chacun.**
+- Chlamydomonas, Spirogyra : haplophasique (méiose zygotique).
+- Fucus : diplophasique (méiose gamétique dans les conceptacles).
+- Ulva : haplodiplophasique isomorphe.
+- Laminaria : haplodiplophasique hétéromorphe, sporophyte dominant.
+- Algues rouges (Polysiphonia) : cycle à **trois générations** (trigénétique) : gamétophyte n, carposporophyte 2n qui vit sur le gamétophyte femelle, tétrasporophyte 2n.
+
+**Cénobe ou colonie ?** Un **cénobe** a un nombre de cellules **fixé dès sa formation** et ne grandit plus par divisions (Volvox, Pediastrum). Une colonie quelconque peut ajouter des cellules.
+
+> [!retenir] Les produits des algues sont des questions de culture générale qui tombent : l'**agar** (gélose des boîtes de Petri) et les **carraghénanes** viennent des algues rouges, les **alginates** (épaississants E400 à E405) des algues brunes.
+
+```exercice Vrai ou faux piégés
+? Vrai ou faux : Les algues rouges produisent des gamètes mâles flagellés.
+reponse: faux
+= **Faux.** Aucune cellule flagellée chez les Rhodophycophytes ; les gamètes mâles (spermaties) sont transportés par l'eau.
+
+? Vrai ou faux : La chlorophylle a est présente chez toutes les algues.
+reponse: vrai
+= **Vrai.** C'est le pigment commun ; b et c distinguent les groupes.
+
+? Vrai ou faux : Chez les algues vertes, l'amidon est stocké hors du plaste.
+reponse: faux
+= **Faux.** Il est dans le plaste ; hors du plaste chez les rouges (amidon floridéen).
+
+? Vrai ou faux : Un cénobe est un filament ramifié.
+reponse: faux
+= **Faux.** C'est une colonie à nombre de cellules fixé.
+
+? Vrai ou faux : L'agar est extrait des algues rouges.
+reponse: vrai
+= **Vrai.** Comme les carraghénanes ; les alginates viennent des brunes.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les contrôles de la FST Béni Mellal (BCG S3) sont en vrai ou faux, où une réponse fausse retire 0,5 point, et en QCM à réponses multiples. Ils se jouent sur des détails précis : le nom d'une réserve, la ploïdie d'une structure, le mot exact (rhizoïde, crampon, cénobe). Sur les algues, les questions portent sur les pigments, les réserves, les types de thalles et le vocabulaire de la reproduction.
@@ -143,6 +191,69 @@ Cénobe :: Colonie au nombre de cellules fixé dès sa formation.
 - la pollinisation
 - la germination de graines
 = Fusion de deux cellules.
+
+? Le pigment présent chez toutes les algues est
++ la chlorophylle a
+- la chlorophylle b
+- la fucoxanthine
+- la phycoérythrine
+= Pigment commun aux organismes photosynthétiques à oxygène.
+
+? Les algues dépourvues de toute cellule flagellée sont
+- les algues vertes
++ les algues rouges
+- les algues brunes
+- les Diatomées
+= Rhodophycophytes.
+
+? La laminarine est la réserve des
+- algues rouges
+- algues vertes
++ algues brunes
+- champignons
+= Avec le mannitol.
+
+? La couleur brune des Phéophycophytes vient de
+- la chlorophylle c
+- la phycocyanine
+- l'amidon floridéen
++ la fucoxanthine
+= Un caroténoïde qui masque la chlorophylle.
+
+? Les alginates sont extraits
++ des algues brunes
+- des algues rouges
+- des algues vertes
+- des champignons
+= Épaississants alimentaires.
+
+? Les flagelles des cellules mobiles des algues brunes sont
+- égaux (isocontes)
++ inégaux (hétérocontes)
+- absents
+- au nombre de huit
+= Un flagelle antérieur garni de poils et un flagelle postérieur lisse.
+
+? Le cycle de Polysiphonia (algue rouge) compte
+- une génération
+- deux générations isomorphes
++ trois générations
+- deux générations haploïdes
+= Gamétophyte, carposporophyte et tétrasporophyte.
+
+? Volvox est un exemple de
+- thalle siphoné
+- némathothalle
+- thalle foliacé
++ cénobe
+= Nombre de cellules fixé dès la formation.
+
+? L'amidon floridéen est stocké
++ dans le cytoplasme, hors du plaste
+- dans le plaste
+- dans la vacuole sous forme de laminarine
+- dans la paroi
+= Caractère des algues rouges.
 ```
 
 ## Pour viser 18+

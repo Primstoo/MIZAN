@@ -10,3 +10,4 @@
 | 2019-2020 | QCM levures, chlorophylle a, caryogamie | Les champignons | oui | QCM | aucune |
 | 2020-2021 | Mousses, propagules, reproduction des Bryophytes | Les Bryophytes | oui | QCM, exercices de ploïdie | aucune |
 | 2020-2021 | Anthophytes, xylème homogène, plantes à spores | Gymnospermes, Angiospermes | oui | QCM, exercices | vérifier la définition des Anthophytes du prof |
+examen blanc | sujet n°2 : vrai ou faux Thallophytes et QCM multiples Embryophytes | examen-blanc-2 | oui | comprendre | corrigé justifié, barème supposé
