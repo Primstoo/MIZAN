@@ -892,7 +892,7 @@
     "semestre": "S4",
     "etablissement": "FST Béni Mellal",
     "fichier": "tectonique.html",
-    "resume": "Tectonique de la filière BCG : contraintes et déformation, failles, plis et schistosité, les grands domaines structuraux du Maroc, la tectonique au service des ressources, avec l'examen 2020 corrigé.",
+    "resume": "Tectonique de la filière BCG : contraintes et déformation, failles, plis et schistosité, les grands domaines structuraux du Maroc, la tectonique au service des ressources, avec l'examen 2020 corrigé, des méthodes niveau examen et un examen blanc corrigé (schémas et synthèse).",
     "cles": [
       "tectonique_scores",
       "tectonique_scores_etat",
@@ -900,7 +900,7 @@
     ],
     "cle": "tectonique_scores",
     "format": "score10",
-    "chapitres": 5,
+    "chapitres": 6,
     "annexes": []
   },
   {

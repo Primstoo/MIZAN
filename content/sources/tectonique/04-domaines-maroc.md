@@ -44,6 +44,57 @@ Il faut savoir situer sur une carte le Rif, l'Atlas et l'Anti-Atlas.
 
 Une boutonnière est une fenêtre d'érosion qui fait affleurer le socle ancien au cœur d'un anticlinal de couverture (Kerdous dans l'Anti-Atlas, avec les plutons de Tafraout).
 
+## Niveau examen · placer une observation dans l'histoire du Maroc
+
+**1. Les quatre domaines en un tableau qu'on peut dessiner.**
+
+| Domaine | Roches qui affleurent | Déformation principale | Ressources typiques |
+|---|---|---|---|
+| Rif | séries mésozoïques et cénozoïques, nappes | alpine : nappes de charriage, chevauchements | argiles, matériaux ; risque sismique (Al Hoceima) |
+| Meseta et Massif central | schistes et granites paléozoïques | hercynienne : plis, schistosité, granites | plomb, zinc, étain du Massif central, matériaux de construction |
+| Moyen et Haut Atlas | calcaires et marnes mésozoïques | rifting Trias-Jurassique puis inversion alpine | aquifères karstiques des calcaires du Lias, sel du Trias |
+| Anti-Atlas | socle précambrien, couverture paléozoïque | panafricaine (précambrienne) et hercynienne | or, argent, cobalt, cuivre (Bou Azzer, Imiter) |
+
+> [!retenir] Le phosphate du Maroc est dans les **bassins sédimentaires** de la Meseta occidentale (plateau des phosphates, Khouribga), pas dans une chaîne plissée : c'est une ressource **sédimentaire**, déposée au Crétacé terminal et au Paléogène, peu déformée. Citer cet exemple montre que tu sais distinguer ressource tectonique et ressource sédimentaire.
+
+**2. L'histoire en cinq actes** (la version qui rapporte tous les points).
+
+```etapes Chronologie à réciter
+Précambrien (orogenèse panafricaine, vers 600 Ma) :: formation du socle de l'Anti-Atlas
+Fin du Paléozoïque (orogenèse hercynienne, vers 300 Ma) :: plis, schistosité et granites de la Meseta ; l'Anti-Atlas est aussi plissé
+Trias-Jurassique (rifting) :: ouverture de l'Atlantique central et de la Téthys ; failles normales ; bassins de l'Atlas ; basaltes et sel du Trias
+Crétacé-Paléogène :: dépôts marins, dont les phosphates
+Cénozoïque (orogenèse alpine) :: rapprochement Afrique-Europe ; inversion des bassins atlasiques (les anciennes failles normales rejouent en failles inverses) ; nappes du Rif
+```
+
+> [!astuce] Le mot qui fait la différence : **inversion tectonique**. Les failles normales du rifting rejouent en failles inverses pendant la compression alpine. C'est ce qui a fait de l'Atlas une chaîne intracontinentale.
+
+**3. Lire la sortie de Khénifra.** Schistes paléozoïques plissés et schistosés : orogenèse hercynienne. Couches rouges du Trias posées en **discordance** dessus, avec des basaltes : rifting. La discordance est la frontière entre le socle hercynien et la couverture mésozoïque.
+
+**4. La boutonnière, expliquée en trois temps.** Un anticlinal de couverture se forme ; l'érosion attaque sa charnière, plus fracturée ; le socle ancien apparaît au cœur, entouré de couches plus jeunes. Exemple : la boutonnière du Kerdous dans l'Anti-Atlas.
+
+```exercice Vrai ou faux · Maroc
+? Vrai ou faux : L'Atlas est une chaîne de collision comme le Rif.
+reponse: faux
+= **Faux.** C'est une chaîne intracontinentale née de l'inversion de bassins.
+
+? Vrai ou faux : Les schistes plissés de la Meseta datent de l'orogenèse hercynienne.
+reponse: vrai
+= **Vrai.** Fin du Paléozoïque.
+
+? Vrai ou faux : Les phosphates de Khouribga sont une ressource sédimentaire.
+reponse: vrai
+= **Vrai.** Dépôts marins du Crétacé terminal et du Paléogène.
+
+? Vrai ou faux : Pendant l'inversion alpine, d'anciennes failles normales rejouent en failles inverses.
+reponse: vrai
+= **Vrai.** C'est la définition de l'inversion tectonique.
+
+? Vrai ou faux : Plus on va vers le nord du Maroc, plus les roches qui affleurent sont anciennes.
+reponse: faux
+= **Faux.** C'est l'inverse : l'Anti-Atlas, au sud, montre le socle précambrien.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les exemples marocains donnent de la valeur à la synthèse de 2020 : métaux de l'Anti-Atlas, schistes et granites de la Meseta, bassins de l'Atlas. Un exemple précis et bien placé vaut plus qu'une liste.
@@ -135,6 +186,69 @@ Boutonnière :: Fenêtre d'érosion sur le socle (Kerdous).
 - diminue
 - reste identique
 = Rif jeune, Anti-Atlas ancien.
+
+? Les nappes de charriage du Maroc sont surtout dans
++ le Rif
+- l'Anti-Atlas
+- la Meseta
+- le plateau des phosphates
+= Déformation alpine.
+
+? Le socle précambrien affleure surtout dans
+- le Rif
++ l'Anti-Atlas
+- le Moyen Atlas
+- le bassin du Gharb
+= Boutonnières.
+
+? L'inversion tectonique désigne
+- l'érosion de la charnière d'un anticlinal de couverture
+- le dépôt des phosphates dans les bassins de la Meseta
++ le rejeu en failles inverses d'anciennes failles normales
+- la formation d'une schistosité perpendiculaire à σ1
+= Atlas, au Cénozoïque.
+
+? Le rifting du Trias-Jurassique a produit
+- des nappes de charriage
+- la schistosité hercynienne
+- le socle précambrien
++ des failles normales et des bassins
+= Extension.
+
+? Les mines d'argent d'Imiter et de cobalt de Bou Azzer sont dans
++ l'Anti-Atlas
+- le Rif
+- le Moyen Atlas
+- le Gharb
+= Socle précambrien.
+
+? Les phosphates de Khouribga sont
+- des filons hydrothermaux
++ sédimentaires et peu déformés
+- des granites hercyniens
+- des nappes alpines
+= Plateau des phosphates.
+
+? À Khénifra, les couches rouges du Trias reposent sur les schistes
+- en concordance
+- par une faille normale
++ en discordance
+- par un filon
+= Socle et couverture.
+
+? Une boutonnière fait affleurer
+- un synclinal rempli d'eau
+- un filon de quartz
+- un graben
++ le socle au cœur d'un anticlinal érodé
+= Kerdous.
+
+? L'orogenèse hercynienne date d'environ
++ 300 Ma
+- 600 Ma
+- 66 Ma
+- 20 Ma
+= Fin du Paléozoïque.
 ```
 
 ## Pour viser 18+

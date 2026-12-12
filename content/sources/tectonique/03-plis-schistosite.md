@@ -47,6 +47,70 @@ Par le plan axial : droit, déjeté, déversé, couché. Par la forme : isopaque
 
 Feuilletage acquis par une roche sous l'effet de la compression, souvent parallèle au plan axial des plis. Elle se superpose à la stratification. Observée dans les schistes paléozoïques de la région de Khénifra.
 
+## Niveau examen · reconnaître un pli par l'âge des couches, pas par sa forme
+
+**1. Anticlinal ou antiforme ?** C'est la question qui sépare les copies.
+
+| Terme | Défini par | Définition |
+|---|---|---|
+| antiforme | la **forme** | pli convexe vers le haut (en « ∩ ») |
+| synforme | la **forme** | pli concave vers le haut (en « ∪ ») |
+| anticlinal | l'**âge** des couches | les couches les **plus anciennes** sont au cœur |
+| synclinal | l'**âge** des couches | les couches les **plus récentes** sont au cœur |
+
+> [!piege] Dans une région très déformée, un pli peut être retourné : un **synclinal** en forme de ∩ (synclinal antiforme). Définir l'anticlinal par sa forme est une erreur signalée dans le profil d'examen de ce module.
+
+**2. Sur une carte géologique** (lecture sans relief) : un anticlinal érodé montre une bande de couches **anciennes au centre**, encadrée par des couches de plus en plus récentes, **symétriquement** de part et d'autre. Le synclinal montre l'inverse. Si l'axe du pli plonge, les bandes se referment en « nez » : la fermeture d'un anticlinal pointe **dans le sens du plongement**.
+
+**3. Classer un pli : les trois critères.**
+
+| Critère | Classes |
+|---|---|
+| plan axial | droit (vertical), déjeté (incliné, flancs de pendage opposé), déversé (un flanc renversé), couché (plan axial presque horizontal) |
+| angle entre les flancs | ouvert, serré, isoclinal (flancs parallèles) |
+| épaisseur des couches | isopaque (épaisseur constante, plis concentriques), anisopaque (couches amincies sur les flancs, épaissies à la charnière : plis semblables) |
+
+**4. Mesurer un raccourcissement.** On suit une couche repère le long du pli et on compare sa longueur à la largeur actuelle. Une couche longue de 15 km qui occupe aujourd'hui 10 km : raccourcissement = (15 − 10) / 15 = **33 %**. C'est la preuve chiffrée d'une compression.
+
+**5. Schistosité et stratification : savoir si un flanc est renversé.** La schistosité de plan axial coupe la stratification sur les flancs.
+
+```etapes Règle du flanc normal
+1. Mesure le pendage de la stratification (S0) et celui de la schistosité (S1).
+2. Si S1 est plus raide que S0 et pend dans le même sens : flanc **normal**.
+3. Si S0 est plus raide que S1 : flanc **renversé** (la série y est à l'envers).
+4. L'intersection de S0 et S1 est parallèle à l'axe du pli.
+```
+
+> [!astuce] La schistosité est un fossile de la contrainte : perpendiculaire à σ1, elle indique la direction du raccourcissement même quand les plis ne sont pas visibles à l'affleurement.
+
+```exercice Raccourcissement
+? Une couche plissée a une longueur dépliée de 20 km et occupe aujourd'hui 12 km. Raccourcissement en pourcentage ?
+reponse: 40
+= (20 − 12) / 20 = 0,40 soit 40 %.
+```
+
+```exercice Vrai ou faux · plis
+? Vrai ou faux : Un anticlinal a les couches les plus anciennes en son cœur.
+reponse: vrai
+= **Vrai.** C'est la définition par l'âge.
+
+? Vrai ou faux : Un anticlinal a toujours une forme convexe vers le haut.
+reponse: faux
+= **Faux.** Il peut être renversé ; la forme définit l'antiforme.
+
+? Vrai ou faux : Dans un pli isoclinal, les flancs sont parallèles.
+reponse: vrai
+= **Vrai.** Pli très serré.
+
+? Vrai ou faux : La schistosité de plan axial est parallèle au plan axial du pli.
+reponse: vrai
+= **Vrai.** Elle se forme perpendiculairement à σ1.
+
+? Vrai ou faux : Un pli couché a un plan axial vertical.
+reponse: faux
+= **Faux.** Presque horizontal ; vertical = pli droit.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Dans la synthèse de 2020, l'**anticlinal** est le piège à pétrole classique et le **synclinal** peut porter un aquifère. Les plis servent aussi de preuve de compression dans toute question sur l'histoire d'une région (sortie de Khénifra).
@@ -143,6 +207,69 @@ Schistosité :: Feuilletage tectonique, parallèle au plan axial.
 - à l'Anti-Atlas et au Sahara
 - au Rif et à sa zone alpine
 = Khénifra est dans le Massif central (Meseta), au contact du Moyen Atlas : on y voit les schistes plissés hercyniens de la sortie.
+
+? Un anticlinal est défini par
++ les couches les plus anciennes au cœur
+- une forme en ∩
+- une forme en ∪
+- des couches récentes au cœur
+= Définition par l'âge.
+
+? Un pli de forme en ∩ s'appelle
+- un synclinal
++ un antiforme
+- un synforme
+- une boutonnière
+= Définition par la forme.
+
+? Sur une carte, un anticlinal érodé montre au centre
+- les couches les plus récentes
+- une faille normale
++ les couches les plus anciennes
+- un filon
+= Symétrie des bandes.
+
+? Un pli dont un flanc est renversé est
+- droit
+- ouvert
+- isopaque
++ déversé
+= Plan axial incliné, flanc retourné.
+
+? Un pli à plan axial presque horizontal est
++ couché
+- droit
+- déjeté
+- ouvert
+= Stade avancé de la déformation.
+
+? Couche dépliée 15 km, largeur actuelle 10 km : raccourcissement
+- 50 %
++ 33 %
+- 67 %
+- 10 %
+= (15 − 10) / 15.
+
+? Un pli à épaisseur de couche constante est
+- anisopaque
+- isoclinal
++ isopaque
+- couché
+= Plis concentriques.
+
+? L'intersection de la stratification et de la schistosité est parallèle
+- au plan de faille
+- à σ1
+- à la surface topographique
++ à l'axe du pli
+= Linéation d'intersection.
+
+? La fermeture d'un anticlinal plongeant pointe
++ dans le sens du plongement
+- dans le sens opposé au plongement
+- vers le nord géographique
+- vers le cœur du synclinal voisin
+= Nez de l'anticlinal.
 ```
 
 ## Pour viser 18+

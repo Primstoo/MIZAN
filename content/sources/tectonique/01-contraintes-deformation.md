@@ -47,6 +47,62 @@ Trois contraintes principales : σ1 (la plus forte), σ2, σ3 (la plus faible).
 
 Élastique (réversible), plastique ou ductile (permanente sans rupture), puis rupture. La profondeur, la température, la pression de confinement, l'eau et la lenteur favorisent le ductile.
 
+## Niveau examen · relier contraintes, angle des failles et profondeur
+
+**1. Le modèle d'Anderson, avec les angles.** Une faille se forme environ à **30° de σ1** (angle de friction des roches) et contient σ2.
+
+| Régime | σ verticale | Pendage typique des failles | Structures |
+|---|---|---|---|
+| extension | σ1 | **environ 60°** | failles normales, horsts, grabens |
+| compression | σ3 | **environ 30°** | failles inverses, chevauchements, plis |
+| décrochement | σ2 | **environ 90°** (verticales) | décrochements dextres ou senestres |
+
+> [!astuce] Raccourci : faille raide (60°) = extension ; faille plate (30° ou moins) = compression ; faille verticale à stries horizontales = décrochement. Tu peux reconnaître le régime sur un schéma avant même de chercher le sens du mouvement.
+
+**2. La contrainte due au poids des roches.** En profondeur, la contrainte verticale vaut σv = ρ × g × z. Avec ρ = 2700 kg/m³ et z = 3 km : σv = 2700 × 9,81 × 3000 ≈ **79,5 MPa**, soit environ 800 fois la pression atmosphérique. C'est cette pression de confinement qui rend les roches ductiles en profondeur.
+
+**3. Ce qui fait passer du cassant au ductile.**
+
+| Facteur | Favorise le ductile quand il… |
+|---|---|
+| profondeur, pression de confinement | augmente |
+| température | augmente |
+| vitesse de déformation | diminue (déformation lente) |
+| eau dans les roches | est présente |
+| nature de la roche | est tendre (argiles, sel, calcaires chauds) plutôt que rigide (quartzites, granites froids) |
+
+> [!retenir] Une même roche peut casser en surface et plisser en profondeur. Dans une coupe, les failles dominent dans les niveaux superficiels et rigides ; les plis et la schistosité dans les niveaux profonds ou tendres.
+
+**4. Déformation élastique, plastique, rupture.** Sur une courbe contrainte-déformation : d'abord une droite (élastique, réversible), puis une courbe (plastique, permanente), puis la rupture. Un séisme libère l'énergie élastique accumulée quand la faille finit par glisser.
+
+```exercice Contrainte lithostatique
+? Calcule la contrainte verticale (en MPa) à 2 km de profondeur pour une roche de masse volumique 2500 kg/m³ (g = 9,81 m/s²).
+reponse: 49.0 ~0.5
+= σv = 2500 × 9,81 × 2000 ≈ 49,0 MPa.
+```
+
+```exercice Vrai ou faux · contraintes
+? Vrai ou faux : En extension, la contrainte verticale est σ1.
+reponse: vrai
+= **Vrai.** Le poids des roches est la contrainte la plus forte.
+
+? Vrai ou faux : Les failles inverses ont un pendage typique d'environ 60°.
+reponse: faux
+= **Faux.** Environ 30° ; ce sont les failles normales qui ont 60°.
+
+? Vrai ou faux : La chaleur favorise la déformation ductile.
+reponse: vrai
+= **Vrai.** Les minéraux se déforment sans casser.
+
+? Vrai ou faux : Une déformation rapide favorise le comportement ductile.
+reponse: faux
+= **Faux.** Une déformation rapide favorise la rupture.
+
+? Vrai ou faux : La schistosité est perpendiculaire à σ1.
+reponse: vrai
+= **Vrai.** Les minéraux s'aplatissent perpendiculairement au raccourcissement.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le sujet de septembre 2020 est une **synthèse** (1 h 30) : montrer comment la tectonique aide à trouver et protéger l'eau, le pétrole, les métaux et les matériaux. Ce chapitre fournit la phrase d'ouverture de chaque partie : quel régime de contraintes a produit la structure dont tu parles.
@@ -144,6 +200,69 @@ Ductile :: Déformation permanente sans rupture.
 - les fossiles
 - les minéraux seuls
 = Failles et plis.
+
+? Une faille se forme environ à
++ 30° de σ1
+- 90° de σ1
+- 0° de σ1
+- 60° de σ3
+= Angle de friction des roches.
+
+? Les failles normales ont un pendage typique d'environ
+- 30°
++ 60°
+- 10°
+- 90°
+= Extension, σ1 verticale.
+
+? Une faille verticale à stries horizontales indique
+- une extension
+- une compression
++ un décrochement
+- une discordance
+= σ2 verticale.
+
+? La contrainte verticale à 3 km (ρ = 2700 kg/m³) vaut environ
+- 8 MPa
+- 795 MPa
+- 2,7 MPa
++ 79,5 MPa
+= ρ × g × z.
+
+? Une déformation lente favorise
++ le comportement ductile
+- la rupture
+- les diaclases
+- les séismes
+= Le temps permet aux minéraux de se réorganiser.
+
+? Une déformation élastique est
+- permanente
++ réversible
+- une rupture
+- ductile et permanente
+= La roche reprend sa forme.
+
+? En compression, la contrainte verticale est
+- σ1
+- σ2
++ σ3
+- nulle
+= La roche se raccourcit horizontalement.
+
+? Les plis se forment surtout dans des conditions
+- superficielles, froides, rapides
+- sans aucune contrainte
+- en extension pure
++ profondes, chaudes, lentes
+= Comportement ductile.
+
+? Un séisme correspond à
++ la libération brutale d'énergie élastique
+- une déformation ductile lente
+- la formation d'une schistosité
+- un dépôt sédimentaire
+= Glissement sur une faille.
 ```
 
 ## Pour viser 18+

@@ -3350,6 +3350,18 @@
    ],
    "a": 0,
    "e": "Cénozoïque."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Le plan de faille pend vers l'est : le compartiment est est",
+   "o": [
+    "le toit",
+    "le mur",
+    "le miroir",
+    "un horst"
+   ],
+   "a": 0,
+   "e": "Il est au-dessus du plan."
   }
  ],
  "thermo-appliquee-ests": [

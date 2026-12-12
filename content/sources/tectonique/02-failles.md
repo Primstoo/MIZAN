@@ -47,6 +47,63 @@ Le rejet est le déplacement d'un repère (une couche) entre les deux compartime
 
 Diaclases : fractures sans déplacement. Fentes de tension : ouvertes et souvent remplies de calcite ou de quartz. Elles guident la circulation de l'eau et des minéralisations.
 
+## Niveau examen · nommer une faille, mesurer ses rejets, trouver son sens
+
+**1. Toit et mur, sans se tromper.** Sur une faille inclinée, le **toit** est le compartiment **au-dessus** du plan de faille, le **mur** celui **en dessous** (comme un mineur : il marche sur le mur et a le toit au-dessus de la tête).
+
+```etapes Nommer une faille sur une coupe
+1. Repère le plan de faille et le compartiment au-dessus (le toit).
+2. Suis une même couche des deux côtés.
+3. Le toit est descendu : faille **normale** (extension). Le toit est monté : faille **inverse** (compression).
+4. Faille très peu inclinée et grand déplacement : **chevauchement** ; si c'est une nappe déplacée sur des dizaines de km : **nappe de charriage**.
+```
+
+> [!piege] Juger le mouvement d'après le compartiment le plus haut **dans le paysage**. L'érosion efface le relief : seul le décalage d'une même couche compte.
+
+**2. Les rejets par trigonométrie.** Une faille normale de pendage 60° décale une couche de 100 m verticalement.
+
+| Rejet | Calcul | Valeur |
+|---|---|---|
+| vertical | donné | 100 m |
+| sur le plan de faille (rejet net, faille sans composante horizontale) | 100 / sin 60° | 115,5 m |
+| horizontal (écartement) | 100 / tan 60° | 57,7 m |
+
+> [!retenir] Une faille normale **allonge** la croûte (l'écartement horizontal crée un vide comblé par le toit qui descend) ; une faille inverse la **raccourcit** (les couches se répètent dans un forage qui traverse la faille). Dans un forage, une faille normale fait **manquer** des couches, une faille inverse les **répète**.
+
+**3. Le sens d'un décrochement.** Place-toi sur un compartiment et regarde l'autre de l'autre côté de la faille : s'il est parti vers la **droite**, le décrochement est **dextre** ; vers la gauche, **senestre**. Le résultat est le même quel que soit le compartiment choisi.
+
+**4. Lire un miroir de faille.** Les **stries** donnent la direction du mouvement ; les petites marches (ressauts) et les **crochons** (couches tordues contre la faille) donnent le sens. Des stries horizontales sur une faille verticale : décrochement ; des stries dans le sens de la pente : faille normale ou inverse.
+
+**5. Les associations de failles.** Deux failles normales qui encadrent un compartiment effondré : **graben** (fossé), compartiment soulevé : **horst**. Une faille courbe qui s'aplatit en profondeur : faille **listrique**, avec un pli en « rollover » dans le toit (piège à pétrole classique).
+
+```exercice Rejets
+? Une faille inverse de pendage 30° a un rejet vertical de 50 m. Quel est l'écartement horizontal (raccourcissement), en mètres ?
+reponse: 86.6 ~1
+= 50 / tan 30° ≈ 86,6 m. Le rejet sur le plan vaut 50 / sin 30° = 100 m.
+```
+
+```exercice Vrai ou faux · failles
+? Vrai ou faux : Le toit est le compartiment situé au-dessus du plan de faille.
+reponse: vrai
+= **Vrai.** Le mur est en dessous.
+
+? Vrai ou faux : Dans une faille normale, le toit monte.
+reponse: faux
+= **Faux.** Il descend ; c'est la faille inverse dont le toit monte.
+
+? Vrai ou faux : Un forage qui traverse une faille inverse peut recouper deux fois la même couche.
+reponse: vrai
+= **Vrai.** La faille inverse répète les couches.
+
+? Vrai ou faux : Un graben est un compartiment soulevé entre deux failles normales.
+reponse: faux
+= **Faux.** C'est un horst ; le graben est effondré.
+
+? Vrai ou faux : Une diaclase est une fracture sans déplacement.
+reponse: vrai
+= **Vrai.** S'il y a déplacement, c'est une faille.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Dans la synthèse de 2020, les failles sont partout : drains pour l'eau souterraine, pièges à pétrole, filons de métaux, danger pour les barrages. Un schéma de faille **annoté** (toit, mur, rejet, sens du mouvement) vaut des points à lui seul.
@@ -146,6 +203,69 @@ Stries :: Indiquent la direction du mouvement sur le miroir de faille.
 - la photosynthèse
 - la sédimentation marine
 = Perméabilité.
+
+? Le compartiment situé au-dessus du plan de faille s'appelle
++ le toit
+- le mur
+- le miroir
+- le crochon
+= Comme au-dessus de la tête d'un mineur.
+
+? Un toit qui descend le long du plan indique une faille
+- inverse
++ normale
+- décrochante
+- de chevauchement
+= Extension.
+
+? Une faille normale de pendage 60° et de rejet vertical 100 m a un écartement horizontal de
+- 100 m
+- 173,2 m
++ 57,7 m
+- 115,5 m
+= 100 / tan 60°.
+
+? Dans un forage, une faille normale fait
+- répéter des couches
+- plisser les couches
+- apparaître une schistosité
++ manquer des couches
+= Le toit est descendu.
+
+? Le compartiment opposé est parti vers la droite : le décrochement est
++ dextre
+- senestre
+- normal
+- inverse
+= Même résultat depuis l'un ou l'autre bloc.
+
+? Les stries d'un miroir de faille donnent
+- l'âge de la faille
++ la direction du mouvement
+- la profondeur de la faille
+- la nature de la roche
+= Les ressauts et crochons donnent le sens.
+
+? Un compartiment effondré entre deux failles normales est
+- un horst
+- un anticlinal
++ un graben
+- une nappe
+= Fossé d'effondrement.
+
+? Une faille courbe qui s'aplatit en profondeur est
+- décrochante
+- verticale
+- une diaclase
++ listrique
+= Avec un rollover dans le toit.
+
+? Un chevauchement est une faille
++ inverse peu inclinée
+- normale très inclinée
+- verticale
+- sans déplacement
+= Forte compression.
 ```
 
 ## Pour viser 18+
