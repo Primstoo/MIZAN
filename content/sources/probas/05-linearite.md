@@ -17,6 +17,29 @@ $$E(XY)=\sum_i\sum_j x_iy_j\,p_{ij}=\sum_i\sum_j x_iy_j\,p_{i\bullet}p_{\bullet 
 <div class="box trap"><b>Piège.</b> La première égalité n'a besoin d'aucune hypothèse. La seconde exige l'indépendance : la réciproque est fausse ($E(XY)=E(X)E(Y)$ n'entraîne pas l'indépendance, voir la notion « Covariance nulle »).</div>
 ```
 
+## Niveau examen · les preuves et la variance d'une somme
+
+**Preuve de $E(X+Y)=E(X)+E(Y)$** à partir de la loi du couple $p_{ij}=P(X=x_i,Y=y_j)$ :
+$$E(X+Y)=\sum_{i,j}(x_i+y_j)p_{ij}=\sum_i x_i\underbrace{\sum_j p_{ij}}_{P(X=x_i)}+\sum_j y_j\underbrace{\sum_i p_{ij}}_{P(Y=y_j)}=E(X)+E(Y).$$
+Aucune hypothèse d'indépendance : la linéarité est **toujours** vraie.
+
+**Preuve de $E(XY)=E(X)E(Y)$ si $X$ et $Y$ sont indépendantes** : $p_{ij}=P(X=x_i)P(Y=y_j)$, donc
+$$E(XY)=\sum_{i,j}x_iy_j\,P(X=x_i)P(Y=y_j)=\Big(\sum_i x_iP(X=x_i)\Big)\Big(\sum_j y_jP(Y=y_j)\Big).$$
+C'est **à cette ligne** qu'il faut écrire « par indépendance ».
+
+**Variance d'une somme.** En développant $E\big[(X+Y)^2\big]-\big(E(X)+E(Y)\big)^2$ :
+$$V(X+Y)=V(X)+V(Y)+2\,\text{Cov}(X,Y),\qquad V(X-Y)=V(X)+V(Y)-2\,\text{Cov}(X,Y).$$
+
+**Application aux trois pièces** ($V(X)=V(Y)=\frac12$, $\text{Cov}(X,Y)=-\frac14$) : $V(X+Y)=\frac12+\frac12-\frac12=\frac12$ et $V(X-Y)=\frac32$. Vérification directe : $X+Y$ vaut 1, 2, 3 avec probabilités $\frac14,\frac12,\frac14$, donc $E=2$, $E\big((X+Y)^2\big)=\frac92$ et $V=\frac12$.
+
+> [!piege] Écrire $V(X-Y)=V(X)-V(Y)$. Une variance n'est jamais négative : les variances s'**additionnent** toujours, seul le signe devant la covariance change.
+
+```exercice Entraînement niveau examen
+? {linearite} $X$ et $Y$ indépendantes, $V(X)=1$ et $V(Y)=2$. Calcule $V(2X-3Y)$.
+reponse: 22 ~0.001
+= Indépendance : $\text{Cov}=0$, donc $4V(X)+9V(Y)=4+18$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombé en 2023-24 (exercice 2, 4 points) : les deux démonstrations, mot pour mot. Une question de cours pure, donc des points sûrs si la rédaction est complète.
@@ -46,6 +69,41 @@ Citer l'hypothèse :: écrire « par indépendance » sur la ligne où $p_{ij}$ 
 + $p_{ij}=p_{i\bullet}\,p_{\bullet j}$
 - $\sum_j p_{ij}=1$
 = C'est la définition de l'indépendance pour un couple discret.
+
+? {linearite} $E(X+Y)=E(X)+E(Y)$ est vraie :
++ toujours
+- seulement si $X$ et $Y$ sont indépendantes
+- seulement si $\text{Cov}(X,Y)=0$
+- seulement pour des variables positives
+= La preuve n'utilise que les sommes de lignes et de colonnes.
+
+? {linearite} Trois pièces : $V(X)=V(Y)=\frac12$, $\text{Cov}(X,Y)=-\frac14$. $V(X+Y)$ ?
+- $1$
++ $\frac12$
+- $\frac32$
+- $\frac34$
+= $\frac12+\frac12+2\times(-\frac14)$.
+
+? {linearite} Avec les mêmes valeurs, $V(X-Y)$ ?
+- $0$
+- $\frac12$
++ $\frac32$
+- $-\frac12$
+= $\frac12+\frac12-2\times(-\frac14)$.
+
+? {linearite} $X$, $Y$ indépendantes, $V(X)=1$, $V(Y)=2$. $V(2X-3Y)$ ?
+- $-4$
+- $14$
+- $-7$
++ $22$
+= $4\times1+9\times2$ : les variances s'additionnent.
+
+? {linearite} Dans la preuve de $E(XY)=E(X)E(Y)$, où l'indépendance intervient-elle ?
++ Pour écrire $p_{ij}=P(X=x_i)P(Y=y_j)$
+- Pour sommer sur $i$ puis sur $j$
+- Pour écrire $E(X)=\sum x_iP(X=x_i)$
+- Elle n'intervient pas
+= C'est la seule ligne où on factorise la probabilité du couple.
 ```
 
 ## Pour viser 18+

@@ -27,6 +27,33 @@ $$P(X=k)=\frac{C_{N_A}^k\,C_{N-N_A}^{n-k}}{C_N^n},\qquad \max\{0,\,n-(N-N_A)\}\l
 <div class="box trap">Le poly dit que les indicatrices $X_i$ de l'hypergéométrique sont « indépendantes » : c'est inexact (sans remise, elles sont dépendantes). Le calcul de $E(X)$ reste juste, car la linéarité de l'espérance n'a pas besoin d'indépendance. Ne recopie pas cette phrase.</div>
 ```
 
+## Niveau examen · la loi hypergéométrique bien comprise
+
+**Cadre.** Une population de $N$ objets contient $m$ « succès ». On tire $n$ objets **sans remise** (ou d'un seul coup). $X$ = nombre de succès tirés.
+$$P(X=k)=\frac{\binom mk\binom{N-m}{n-k}}{\binom Nn}.$$
+
+**Moments.** Avec $p=\frac mN$ :
+$$E(X)=np,\qquad V(X)=np(1-p)\,\frac{N-n}{N-1}.$$
+L'espérance est la même qu'en binomiale ; la variance est **plus petite**, d'un facteur $\frac{N-n}{N-1}$ (le facteur d'exhaustivité). Sans remise, on ne peut pas retirer deux fois la même pièce : les résultats sont moins dispersés.
+
+**Exemple.** Lot de 20 pièces dont 6 défectueuses ; on en contrôle 5.
+- $P(X=0)=\frac{\binom{14}5}{\binom{20}5}=\frac{2002}{15504}\approx0{,}129$.
+- $E(X)=5\times0{,}3=1{,}5$.
+- $V(X)=5\times0{,}3\times0{,}7\times\frac{15}{19}\approx0{,}829$, contre $1{,}05$ en binomiale.
+
+**Preuve de $E(X)=np$ sans calcul.** On numérote les tirages et on pose $X_i=1$ si le $i$-ème objet tiré est un succès. Par symétrie, chaque $X_i$ suit $\mathcal B\left(\frac mN\right)$ (le $i$-ème objet a la même chance que le premier d'être un succès). Par linéarité, $E(X)=n\frac mN$. Les $X_i$ ne sont pas indépendantes : c'est pourquoi la variance diffère.
+
+> [!retenir] Si $N$ est grand devant $n$ (en pratique $n\le\frac N{10}$), le facteur $\frac{N-n}{N-1}$ est proche de 1 et l'hypergéométrique s'approche par $\mathcal B(n,\frac mN)$.
+
+```exercice Entraînement niveau examen
+? {autresdiscretes} Lot de 20 pièces dont 6 défectueuses, on en contrôle 5 sans remise. Calcule $V(X)$ (3 chiffres).
+reponse: 0.829 ~0.002
+= $5\times0{,}3\times0{,}7\times\frac{15}{19}$.
+? {autresdiscretes} Même lot : calcule $P(X=0)$ (3 chiffres).
+reponse: 0.129 ~0.002
+= $\frac{\binom{14}5}{\binom{20}5}=\frac{2002}{15504}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombé en 2020-21 ord. (8 points) : loi hypergéométrique du nombre de garçons choisis, valeurs extrêmes $m$ et $M$, $P(X=k)$, puis les différences entre binomiale, binomiale négative, géométrique et hypergéométrique.
@@ -70,4 +97,39 @@ reponse: 30 ~0
 + Binomiale négative
 - Hypergéométrique
 = BN : on attend le $n$-ième succès.
+
+? {autresdiscretes} Lot de 20 pièces dont 6 défectueuses, 5 contrôlées sans remise. $E(X)$ ?
++ $1{,}5$
+- $1{,}2$
+- $3$
+- $0{,}3$
+= $n\frac mN=5\times\frac6{20}$.
+
+? {autresdiscretes} Comparée à la binomiale de mêmes $n$ et $p$, la variance hypergéométrique est :
+- plus grande
++ plus petite
+- égale
+- parfois négative
+= Facteur $\frac{N-n}{N-1}<1$.
+
+? {autresdiscretes} Quel est le facteur d'exhaustivité ?
+- $\frac nN$
+- $\frac{N-1}{N-n}$
++ $\frac{N-n}{N-1}$
+- $\frac mN$
+= Il corrige la variance binomiale pour un tirage sans remise.
+
+? {autresdiscretes} Même lot : $P(X=0)$ vaut :
+- $0{,}7^5$
+- $\frac{\binom65}{\binom{20}5}$
+- $\frac{14}{20}$
++ $\frac{\binom{14}5}{\binom{20}5}$
+= On choisit les 5 pièces parmi les 14 bonnes.
+
+? {autresdiscretes} Quand peut-on remplacer l'hypergéométrique par une binomiale ?
++ Quand $N$ est grand devant $n$
+- Quand on tire presque toute la population
+- Quand $m=N$
+- Jamais
+= Le facteur d'exhaustivité tend alors vers 1.
 ```

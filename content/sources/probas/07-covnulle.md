@@ -50,6 +50,36 @@ $P(1,0)=p_1-p_1p_2=p_1(1-p_2)$ ; $P(0,1)=p_2-p_1p_2=(1-p_1)p_2$ ; $P(0,0)=1-p_1-
 <div class="box prof">Le prof a aussi donné en TD un tableau ($X\in\{0,1\}$, $Y\in\{0,1,2\}$, cases 1/20, 1/4, 0 / 17/60, 1/4, 1/6) où $\text{Cov}=0$ mais $P(X=0,Y=2)=0\neq\frac3{10}\cdot\frac16$ : non indépendantes. Même message.</div>
 ```
 
+## Niveau examen · le contre-exemple et le cas Bernoulli rédigés
+
+**Covariance nulle sans indépendance.** $X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$.
+
+- $E(X)=0$ et $E(XY)=E(X^3)=\frac{-1+0+1}3=0$, donc $\text{Cov}(X,Y)=0-0\cdot E(Y)=0$.
+- $P(X=0,Y=0)=P(X=0)=\frac13$, mais $P(X=0)P(Y=0)=\frac13\cdot\frac13=\frac19$ : **pas indépendantes**.
+- Intuition : $Y$ est une fonction de $X$ (dépendance totale), mais la relation n'est pas **linéaire** ; la covariance ne mesure que la partie linéaire.
+
+**Le théorème du cas Bernoulli** (2021-22 ratt.) : si $X$ et $Y$ ne prennent que les valeurs 0 et 1, alors $\text{Cov}(X,Y)=0\iff X$ et $Y$ indépendantes.
+
+```etapes Preuve en quatre cases
+Case (1,1) :: $E(XY)=P(X=1,Y=1)$ et $E(X)=P(X=1)$, $E(Y)=P(Y=1)$. Donc $\text{Cov}=0$ donne $P(X=1,Y=1)=P(X=1)P(Y=1)$.
+Case (1,0) :: $P(X=1,Y=0)=P(X=1)-P(X=1,Y=1)=P(X=1)\big(1-P(Y=1)\big)=P(X=1)P(Y=0)$.
+Case (0,1) :: même calcul en échangeant les rôles de $X$ et $Y$.
+Case (0,0) :: $P(X=0,Y=0)=P(Y=0)-P(X=1,Y=0)=P(Y=0)\big(1-P(X=1)\big)=P(X=0)P(Y=0)$.
+```
+
+La réciproque (indépendance ⇒ covariance nulle) est vraie pour toutes les variables ; l'énoncé demande en général « montrer l'équivalence » : il faut les **deux sens**.
+
+> [!piege] S'arrêter après la case (1,1). Les quatre cases doivent être établies, sinon la preuve d'indépendance est incomplète.
+
+```exercice Entraînement niveau examen
+? {covnulle} $X$ uniforme sur $\{-2,-1,1,2\}$ et $Y=X^2$. Calcule $\text{Cov}(X,Y)$.
+reponse: 0 ~0.001
+= $E(X)=0$ et $E(X^3)=\frac{-8-1+1+8}4=0$.
+? {covnulle} Même exemple. Calcule $P(X=1,Y=1)-P(X=1)P(Y=1)$ (montre la dépendance).
+reponse: 0.125 ~0.001
+= $P(X=1,Y=1)=\frac14$, $P(X=1)P(Y=1)=\frac14\cdot\frac12=\frac18$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombé en 2020-21 ratt. (5 points, Bernoulli) et en 2021-22 ratt. (8 points, les trois parties). C'est un exercice de **démonstration** : la rédaction compte plus que les calculs.
@@ -96,6 +126,41 @@ reponse: 0.1 ~0.001
 + Non en général ; oui pour deux Bernoulli
 - Oui, si les deux variables sont continues
 = Contre-exemple $Z$ et $Z^2$. Exception : variables de Bernoulli.
+
+? {covnulle} $X$ uniforme sur $\{-1,0,1\}$, $Y=X^2$. $\text{Cov}(X,Y)$ ?
++ $0$
+- $\frac23$
+- $\frac13$
+- $-\frac13$
+= $E(X)=0$ et $E(X^3)=0$.
+
+? {covnulle} Ces deux variables sont-elles indépendantes ?
+- Oui, car leur covariance est nulle
++ Non : $P(X=0,Y=0)=\frac13\neq\frac19$
+- Oui, car $E(X)=0$
+- On ne peut pas conclure
+= Covariance nulle n'implique pas l'indépendance.
+
+? {covnulle} Pour deux variables de Bernoulli, $\text{Cov}(X,Y)=0$ équivaut à :
+- $P(X=1)=P(Y=1)$
+- $E(XY)=0$
++ l'indépendance de $X$ et $Y$
+- $X=Y$
+= C'est le théorème du cas Bernoulli : 4 cases à établir.
+
+? {covnulle} Dans la preuve du cas Bernoulli, quelle case découle directement de $\text{Cov}=0$ ?
+- La case $(0,0)$
+- La case $(1,0)$
+- La case $(0,1)$
++ La case $(1,1)$
+= Car $E(XY)=P(X=1,Y=1)$.
+
+? {covnulle} Que mesure la covariance ?
++ La partie linéaire du lien entre $X$ et $Y$
+- Tout le lien entre $X$ et $Y$
+- La différence des espérances
+- La somme des variances
+= $Y=X^2$ dépend entièrement de $X$ et pourtant $\text{Cov}=0$.
 ```
 
 ## Pour viser 18+

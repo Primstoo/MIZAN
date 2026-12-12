@@ -49,6 +49,44 @@ $$P(X\le x)=\Phi\left(\frac{x-m}\sigma\right).$$</p>
 <div class="box trap"><b>Erreur dans le corrigé du TD 15</b> (« exercices_proba », page 19). Avec $P(X<3)=0{,}1587$ et $P(X>12)=0{,}0228$, il faut $\frac{3-m}\sigma=-1$ et $\frac{12-m}\sigma=2$, donc $\sigma=3$ et $m=6$, puis $P(1<X<10)=\Phi(1{,}33)-\Phi(-1{,}67)\approx0{,}9082+0{,}9525-1=0{,}861$. Le corrigé trouve $m=1{,}9$, $\sigma=5{,}05$ et $0{,}51$ : c'est faux (il a lu la table à l'envers). Vérifié par calcul.</div>
 ```
 
+## Niveau examen · centrer-réduire, lire la table, remonter aux paramètres
+
+Ici $\mathcal N(m,\sigma)$ désigne la loi normale de moyenne $m$ et d'**écart-type** $\sigma$ (convention du cours : vérifie toujours si l'énoncé donne $\sigma$ ou $\sigma^2$).
+
+**1. Les quatre lectures de table à maîtriser** ($U\sim\mathcal N(0,1)$, $\Phi$ sa fonction de répartition) :
+- $P(U\le a)=\Phi(a)$ ;
+- $P(U>a)=1-\Phi(a)$ ;
+- $P(U\le-a)=1-\Phi(a)$ (symétrie, la table ne donne que $a\ge0$) ;
+- $P(|U|\le a)=2\Phi(a)-1$.
+
+**Exemple.** $X\sim\mathcal N(60,10)$. $P(50\le X\le65)=P(-1\le U\le0{,}5)=\Phi(0{,}5)-(1-\Phi(1))=0{,}6915-0{,}1587=0{,}5328$.
+
+**2. Le problème inverse à deux quantiles** (tombé plusieurs fois). On sait $P(X<40)=0{,}0228$ et $P(X>70)=0{,}1587$.
+```etapes Retrouver m et σ
+Lire la table :: $\Phi(-2)=0{,}0228$ et $1-\Phi(1)=0{,}1587$
+Écrire le système :: $\frac{40-m}\sigma=-2$ et $\frac{70-m}\sigma=1$
+Soustraire :: $\frac{30}\sigma=3$, donc $\sigma=10$
+Remplacer :: $m=70-10=60$
+```
+
+**3. Les quantiles à connaître par cœur** : $P(|U|\le1{,}96)=0{,}95$, $P(U\le1{,}645)=0{,}95$, $P(|U|\le2{,}576)=0{,}99$. Et la règle 68-95-99,7 : environ 68 % des valeurs à moins d'un écart-type, 95 % à moins de deux, 99,7 % à moins de trois.
+
+**4. Combinaisons linéaires.** Si $X\sim\mathcal N(m_1,\sigma_1)$ et $Y\sim\mathcal N(m_2,\sigma_2)$ sont **indépendantes**, $X-Y\sim\mathcal N\left(m_1-m_2,\sqrt{\sigma_1^2+\sigma_2^2}\right)$ : les **variances** s'additionnent, pas les écarts-types.
+
+> [!piege] Écrire $\sigma_{X+Y}=\sigma_X+\sigma_Y$. C'est faux : $\sigma_{X+Y}=\sqrt{\sigma_X^2+\sigma_Y^2}$ pour des variables indépendantes.
+
+```exercice Entraînement niveau examen
+? {normale} $X\sim\mathcal N(60,10)$. Calcule $P(50\le X\le65)$ (4 chiffres, table).
+reponse: 0.5328 ~0.001
+= $\Phi(0{,}5)-1+\Phi(1)=0{,}6915-0{,}1587$.
+? {normale} $X\sim\mathcal N(m,\sigma)$ avec $P(X<40)=0{,}0228$ et $P(X>70)=0{,}1587$. Calcule $\sigma$.
+reponse: 10 ~0.01
+= Système $40=m-2\sigma$, $70=m+\sigma$.
+? {normale} $X\sim\mathcal N(10,3)$ et $Y\sim\mathcal N(8,4)$ indépendantes. Écart-type de $X-Y$ ?
+reponse: 5 ~0.001
+= $\sqrt{9+16}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombée dans **4 sujets sur 11** : la table et le problème inverse en 2016-17 ord. (5 points), les questions a, b, c en 2019-20, 2021-22 et 2022-23 ratt., chaque fois en exercice 1 enchaîné avec le Khi-deux (10 à 12 points).
@@ -99,6 +137,48 @@ reponse: 0.86 ~0.006
 + $\mathcal N(3m-2,\,3\sigma)$
 - $\mathcal N(3m,\,3\sigma)$
 = $\mathcal N(am+b,\,a\sigma)$ avec le 2e paramètre = écart-type.
+
+? {normale} $X\sim\mathcal N(60,10)$. $P(50\le X\le65)$ vaut :
++ $\Phi(0{,}5)+\Phi(1)-1$
+- $\Phi(0{,}5)-\Phi(1)$
+- $\Phi(1{,}5)$
+- $2\Phi(0{,}5)-1$
+= $P(-1\le U\le0{,}5)=\Phi(0{,}5)-\Phi(-1)$.
+
+? {normale} $P(X<40)=0{,}0228$ et $P(X>70)=0{,}1587$. Que valent $m$ et $\sigma$ ?
+- $m=55$, $\sigma=15$
++ $m=60$, $\sigma=10$
+- $m=60$, $\sigma=5$
+- $m=50$, $\sigma=10$
+= $\frac{40-m}\sigma=-2$ et $\frac{70-m}\sigma=1$.
+
+? {normale} Quelle valeur $a$ vérifie $P(|U|\le a)=0{,}95$ ?
+- $1{,}645$
+- $2{,}576$
++ $1{,}96$
+- $1$
+= $\Phi(1{,}96)=0{,}975$.
+
+? {normale} $X\sim\mathcal N(10,3)$, $Y\sim\mathcal N(8,4)$ indépendantes. Loi de $X-Y$ ?
+- $\mathcal N(2,1)$
+- $\mathcal N(2,7)$
+- $\mathcal N(18,5)$
++ $\mathcal N(2,5)$
+= Moyennes qui se soustraient, variances qui s'additionnent : $\sqrt{9+16}$.
+
+? {normale} $P(U\le-1{,}5)$ se lit dans la table comme :
++ $1-\Phi(1{,}5)$
+- $-\Phi(1{,}5)$
+- $\Phi(1{,}5)-1$
+- $\Phi(1{,}5)$
+= Symétrie de la loi normale centrée réduite.
+
+? {normale} Environ quelle part des valeurs d'une loi normale est à moins de 2 écarts-types de la moyenne ?
+- 68 %
++ 95 %
+- 99,7 %
+- 50 %
+= Règle 68-95-99,7.
 ```
 
 ## Pour viser 18+

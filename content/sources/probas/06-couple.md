@@ -59,6 +59,44 @@ $$\text{Cov}(X,Y)=E(XY)-E(X)E(Y)=\tfrac34-1=-\tfrac14.$$
 <p>$P(X+Y=k)=\sum_{i}P(X=i,\,Y=k-i)$ : on additionne les cases d'une même « anti-diagonale ».</p>
 ```
 
+## Niveau examen · la variante que le sujet peut proposer
+
+Le correcteur connaît les copies apprises par cœur. Une variante suffit à les départager : **on change la définition de $Y$**. Garde la méthode, pas les nombres.
+
+**Variante.** On lance trois pièces. $X$ = nombre de faces sur les deux premières, $Z$ = nombre de **faces** sur les deux dernières.
+
+| Issue | FFF | FFP | FPF | FPP | PFF | PFP | PPF | PPP |
+|---|---|---|---|---|---|---|---|---|
+| $X$ | 2 | 2 | 1 | 1 | 1 | 1 | 0 | 0 |
+| $Z$ | 2 | 1 | 1 | 0 | 2 | 1 | 1 | 0 |
+
+| $X\backslash Z$ | 0 | 1 | 2 | $P(X=i)$ |
+|---|---|---|---|---|
+| 0 | 1/8 | 1/8 | 0 | 1/4 |
+| 1 | 1/8 | 2/8 | 1/8 | 1/2 |
+| 2 | 0 | 1/8 | 1/8 | 1/4 |
+| $P(Z=j)$ | 1/4 | 1/2 | 1/4 | 1 |
+
+- **Indépendance** : $P(X=0,Z=2)=0\neq\frac14\cdot\frac14$, donc non.
+- **Covariance** : $E(XZ)=1\cdot1\cdot\frac28+1\cdot2\cdot\frac18+2\cdot1\cdot\frac18+2\cdot2\cdot\frac18=\frac{10}8=\frac54$, donc $\text{Cov}(X,Z)=\frac54-1=+\frac14$.
+- **Signe** : cette fois la pièce du milieu en face augmente $X$ **et** $Z$ : covariance positive. Dans l'exercice classique (faces puis piles), elle vaut $-\frac14$.
+- **Coefficient de corrélation** : $\rho=\frac{\text{Cov}}{\sigma_X\sigma_Z}=\frac{1/4}{1/2}=\frac12$ (et $-\frac12$ dans l'exercice classique).
+- **Loi de $X+Z$** (anti-diagonales) : 0, 1, 2, 3, 4 avec probabilités $\frac18,\frac28,\frac28,\frac28,\frac18$ ; $V(X+Z)=\frac12+\frac12+2\cdot\frac14=\frac32$.
+- **Loi conditionnelle** : $P(Z=2\mid X=2)=\frac{1/8}{2/8}=\frac12$.
+
+> [!retenir] Pour **prouver** l'indépendance, il faut vérifier les 9 cases ; pour la **réfuter**, une seule case suffit, écrite avec les nombres. Une case nulle avec des marges non nulles réfute immédiatement.
+
+> [!astuce] Contrôle de cohérence : la covariance a le signe que suggère l'expérience. Si une même pièce fait monter les deux variables, elle doit être positive.
+
+```exercice Entraînement niveau examen
+? {couple} Variante ($X$ = faces sur les pièces 1-2, $Z$ = faces sur les pièces 2-3). Calcule $\text{Cov}(X,Z)$.
+reponse: 0.25 ~0.001
+= $E(XZ)=\frac54$, $E(X)=E(Z)=1$.
+? {couple} Même variante. Calcule $P(X+Z=2)$.
+reponse: 0.25 ~0.001
+= Cases $(1,1)$ : $\frac28$, $(0,2)$ et $(2,0)$ : 0. Total $\frac14$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice le plus répété : **5 sujets sur 11** (2016-17 ratt., 2019-20, 2020-21 ratt., 2021-22, 2023-24), entre 4 et 8 points. Les questions sont toujours dans cet ordre : tableau, marges, indépendance, covariance, parfois loi de (min, max) ou de $X+Y$.
@@ -113,6 +151,55 @@ reponse: 0.5 ~0.001
 + trouver une seule case où $p_{ij}\neq p_{i\bullet}p_{\bullet j}$
 - montrer que les lois marginales de $X$ et $Y$ sont différentes
 = Un seul contre-exemple suffit. Des marges différentes ne prouvent rien ; $\text{Cov}\neq0$ suffirait aussi, mais le contre-exemple est plus rapide.
+
+? {couple} Variante : $X$ = faces sur les pièces 1-2, $Z$ = faces sur les pièces 2-3. $\text{Cov}(X,Z)$ ?
++ $\frac14$
+- $-\frac14$
+- $0$
+- $\frac12$
+= $E(XZ)=\frac54$ et $E(X)E(Z)=1$.
+
+? {couple} Dans l'exercice classique (faces sur 1-2, piles sur 2-3), le coefficient de corrélation vaut :
+- $-\frac14$
++ $-\frac12$
+- $0$
+- $-1$
+= $\frac{-1/4}{\sqrt{1/2}\sqrt{1/2}}$.
+
+? {couple} Variante : $P(X+Z=2)$ ?
+- $\frac12$
+- $\frac38$
++ $\frac14$
+- $\frac18$
+= Seule la case $(1,1)$, de probabilité $\frac28$, est non nulle sur cette anti-diagonale.
+
+? {couple} Variante : $P(Z=2\mid X=2)$ ?
+- $\frac14$
+- $\frac18$
+- $1$
++ $\frac12$
+= $\frac{P(X=2,Z=2)}{P(X=2)}=\frac{1/8}{1/4}$.
+
+? {couple} Variante : $V(X+Z)$ ?
++ $\frac32$
+- $1$
+- $\frac12$
+- $2$
+= $\frac12+\frac12+2\times\frac14$.
+
+? {couple} Pour **prouver** que $X$ et $Y$ sont indépendantes à partir d'un tableau 3×3, il faut :
+- vérifier une case
++ vérifier les 9 cases
+- vérifier que les marges sont égales
+- vérifier que $\text{Cov}(X,Y)=0$
+= L'indépendance est une égalité pour tous les couples de valeurs.
+
+? {couple} Pourquoi la covariance de la variante est-elle positive ?
+- Parce que $E(X)=E(Z)$
+- Parce que le tableau somme à 1
++ La pièce du milieu en face augmente $X$ et $Z$
+- Parce que les pièces sont équilibrées
+= Une cause commune qui fait monter les deux variables donne une covariance positive.
 ```
 
 ## Pour viser 18+

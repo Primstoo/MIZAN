@@ -20,6 +20,29 @@ importance: 2
 <div class="box trap"><b>Piège.</b> Incompatibles ($A\cap B=\emptyset$) n'est pas indépendants. Si $P(A)>0$ et $P(B)>0$, deux événements incompatibles sont même forcément <b>dépendants</b> ($0\neq P(A)P(B)$).</div>
 ```
 
+## Niveau examen · deux à deux ne veut pas dire mutuellement
+
+**Le contre-exemple à connaître.** On lance deux pièces équilibrées. $A$ = « première pièce face », $B$ = « deuxième pièce face », $C$ = « les deux pièces donnent le même côté ».
+
+- $P(A)=P(B)=P(C)=\frac12$.
+- $P(A\cap B)=P(\{FF\})=\frac14=P(A)P(B)$, et de même $P(A\cap C)=P(\{FF\})=\frac14$, $P(B\cap C)=\frac14$ : **indépendants deux à deux**.
+- Mais $P(A\cap B\cap C)=P(\{FF\})=\frac14\neq\frac18=P(A)P(B)P(C)$ : **pas mutuellement indépendants**.
+
+**Incompatibles n'est pas indépendants.** Si $P(A)>0$, $P(B)>0$ et $A\cap B=\emptyset$, alors $P(A\cap B)=0\neq P(A)P(B)$ : deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants.
+
+**Preuve qui tombe : si $A$ et $B$ sont indépendants, $A$ et $\overline B$ aussi.**
+$$P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)\big(1-P(B)\big)=P(A)P(\overline B).$$
+
+**Application : systèmes de composants.** Trois composants indépendants fonctionnent chacun avec probabilité 0,9. En **série** (tous doivent marcher) : $0{,}9^3=0{,}729$. En **parallèle** (un seul suffit) : $1-0{,}1^3=0{,}999$.
+
+> [!retenir] Pour prouver l'indépendance mutuelle de trois événements, il faut **quatre** égalités : les trois paires et le triplet.
+
+```exercice Entraînement niveau examen
+? {independance} Quatre composants indépendants, fiabilité 0,8 chacun, montés en parallèle. Probabilité que le système fonctionne (4 chiffres) ?
+reponse: 0.9984 ~0.0001
+= $1-0{,}2^4=1-0{,}0016$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les 11 sujets de la FSABM (2016 à 2024) ne posent presque pas de question à part sur ce chapitre : il sert d'outil dans les exercices sur les lois. Il doit donc être rapide et sûr, pour garder ton temps pour les questions qui rapportent le plus. Usage type : justifier un produit de probabilités, par exemple pour la loi du maximum de variables indépendantes.
@@ -62,4 +85,46 @@ Rédiger :: écrire le mot « indépendants » au moment où tu fais le produit
 + Pas forcément
 - Oui, si $P(A)=P(B)=P(C)$
 = Il faut en plus $P(A\cap B\cap C)=P(A)P(B)P(C)$.
+
+? {independance} Deux pièces : $A$ = 1re face, $B$ = 2e face, $C$ = mêmes côtés. $P(A\cap B\cap C)$ ?
++ $\frac14$
+- $\frac18$
+- $\frac12$
+- $0$
+= $A\cap B\cap C=\{FF\}$.
+
+? {independance} Ces trois événements sont :
+- mutuellement indépendants
++ indépendants par paires seulement
+- dépendants par paires
+- incompatibles par paires
+= Les paires vérifient le produit, le triplet non ($\frac14\neq\frac18$).
+
+? {independance} $A$ et $B$ incompatibles avec $P(A)>0$ et $P(B)>0$. Sont-ils indépendants ?
+- Oui, toujours
+- Seulement si $P(A)=P(B)$
++ Non, jamais
+- On ne peut pas savoir
+= $P(A\cap B)=0$ alors que $P(A)P(B)>0$.
+
+? {independance} Trois composants indépendants de fiabilité 0,9 **en série**. Fiabilité du système ?
+- $0{,}999$
+- $0{,}9$
+- $0{,}271$
++ $0{,}729$
+= Tous doivent fonctionner : $0{,}9^3$.
+
+? {independance} Les mêmes composants **en parallèle** ?
++ $0{,}999$
+- $0{,}729$
+- $0{,}27$
+- $0{,}9$
+= Il suffit qu'un seul fonctionne : $1-0{,}1^3$.
+
+? {independance} Combien d'égalités faut-il vérifier pour l'indépendance mutuelle de trois événements ?
+- 3
++ 4
+- 1
+- 8
+= Les trois paires et le triplet.
 ```

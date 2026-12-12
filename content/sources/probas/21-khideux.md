@@ -47,6 +47,34 @@ Plus généralement $\chi^2_n+\chi^2_m=\chi^2_{n+m}$ (indépendantes) : en ajout
 <div class="box prof">Le nombre de degrés de liberté = nombre de v.a indépendantes qui entrent dans la construction (moins le nombre de relations entre elles).</div>
 ```
 
+## Niveau examen · de $U^2$ à $\chi^2(n)$, preuve complète
+
+**Étape 1 : $U^2\sim\chi^2(1)$**, avec $U\sim\mathcal N(0,1)$. Pour $y>0$ :
+$$G(y)=P(U^2\le y)=P(-\sqrt y\le U\le\sqrt y)=\Phi(\sqrt y)-\Phi(-\sqrt y)=2\Phi(\sqrt y)-1.$$
+Pour $y\le0$, $G(y)=0$. On dérive :
+$$g(y)=2\cdot\frac1{2\sqrt y}\varphi(\sqrt y)=\frac1{\sqrt y}\cdot\frac1{\sqrt{2\pi}}e^{-y/2}=\frac{(1/2)^{1/2}}{\Gamma(1/2)}\,y^{\frac12-1}e^{-\frac12y}.$$
+On a utilisé $\sqrt{2\pi}=\sqrt2\,\Gamma(\frac12)$. C'est la densité de $\gamma\left(\frac12,\frac12\right)$.
+
+**Étape 2 : la somme.** Si $U_1,\dots,U_n$ sont **indépendantes** et de loi $\mathcal N(0,1)$, les $U_i^2$ sont indépendantes de loi $\gamma(\frac12,\frac12)$. La somme de Gamma indépendantes **de même $\theta$** est une Gamma (on additionne les $p$) :
+$$\chi^2(n)=\sum_{i=1}^nU_i^2\sim\gamma\left(\frac n2,\frac12\right).$$
+
+**Étape 3 : moments.** $E=\frac{p}\theta=\frac{n/2}{1/2}=n$ et $V=\frac p{\theta^2}=\frac{n/2}{1/4}=2n$.
+
+**Cas $n=2$ et $n=4$, calculables à la main.**
+- $\chi^2(2)=\gamma(1,\frac12)=\mathcal E(\frac12)$ : $P(\chi^2_2\le x)=1-e^{-x/2}$.
+- $\chi^2(4)=\gamma(2,\frac12)$ : $P(\chi^2_4\le x)=1-e^{-x/2}\left(1+\frac x2\right)$. Par exemple $P(\chi^2_4\le2)=1-2e^{-1}\approx0{,}264$.
+
+> [!piege] Oublier le facteur 2 en dérivant $2\Phi(\sqrt y)-1$, ou oublier la dérivée $\frac1{2\sqrt y}$ de $\sqrt y$. Les deux erreurs donnent une « densité » d'intégrale différente de 1 : vérifie-le si tu as un doute.
+
+```exercice Entraînement niveau examen
+? {khideux} $X\sim\chi^2(10)$. Calcule $V(X)$.
+reponse: 20 ~0.001
+= $V=2n$.
+? {khideux} $X\sim\chi^2(4)$. Calcule $P(X\le2)$ (3 chiffres).
+reponse: 0.264 ~0.002
+= $1-e^{-1}(1+1)$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le Khi-deux termine l'exercice Normale ou l'exercice Gamma dans **4 sujets sur 11** (2019-20, 2021-22, 2022-23, 2023-24). L'énoncé donne toujours $\chi^2_1=\gamma(\frac12,\frac12)$ et $\Gamma(\frac12)=\sqrt\pi$ : ce sont des indices, pas des décorations.
@@ -103,6 +131,48 @@ reponse: 20 ~0
 + $\Gamma(\frac12)=\sqrt\pi$
 - $\Phi(-x)=1-\Phi(x)$
 = On remplace $\sqrt\pi$ par $\Gamma(\frac12)$.
+
+? {khideux} $U\sim\mathcal N(0,1)$. Pour $y>0$, $P(U^2\le y)$ vaut :
++ $2\Phi(\sqrt y)-1$
+- $\Phi(\sqrt y)$
+- $\Phi(y^2)$
+- $1-\Phi(\sqrt y)$
+= $P(-\sqrt y\le U\le\sqrt y)$.
+
+? {khideux} $\chi^2(n)$ est la loi :
+- $\gamma\left(n,\frac12\right)$
++ $\gamma\left(\frac n2,\frac12\right)$
+- $\gamma\left(\frac n2,2\right)$
+- $\mathcal N(n,2n)$
+= Somme de $n$ variables $\gamma(\frac12,\frac12)$ indépendantes.
+
+? {khideux} $X\sim\chi^2(10)$. $E(X)$ et $V(X)$ ?
+- $5$ et $10$
+- $10$ et $10$
++ $10$ et $20$
+- $20$ et $40$
+= $E=n$, $V=2n$.
+
+? {khideux} $\chi^2(2)$ est aussi la loi :
+- $\mathcal E(2)$
+- $\mathcal N(0,2)$
+- $\mathcal U[0,2]$
++ $\mathcal E\left(\frac12\right)$
+= $\gamma(1,\frac12)=\mathcal E(\frac12)$.
+
+? {khideux} Pour additionner des Gamma indépendantes, quelle condition faut-il ?
++ Le même paramètre $\theta$
+- Le même paramètre $p$
+- Des paramètres entiers
+- Des paramètres $p$ égaux
+= On additionne alors les $p$.
+
+? {khideux} $X\sim\chi^2(4)$. $P(X\le2)$ ?
+- $1-e^{-1}$
++ $1-2e^{-1}$
+- $e^{-1}$
+- $1-e^{-2}$
+= $1-e^{-x/2}(1+\frac x2)$ en $x=2$.
 ```
 
 ## Pour viser 18+

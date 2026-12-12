@@ -44,6 +44,33 @@ $$E(aX+b)=aE(X)+b\qquad V(aX+b)=a^2\,V(X)\qquad \sigma(X)=\sqrt{V(X)}$$
 <div class="box trap"><b>Pièges.</b> $V(-3X+1)=9V(X)$, jamais $-3V(X)$ ; la constante $+1$ disparaît dans la variance. Et $V(X)=E(X^2)-E(X)^2$, pas $E(X)^2-E(X^2)$.</div>
 ```
 
+## Niveau examen · les variantes de l'exercice 1
+
+**Preuve de $V(aX+b)=a^2V(X)$** (à savoir refaire si l'énoncé dit « montrer ») :
+$$V(aX+b)=E\Big[\big(aX+b-E(aX+b)\big)^2\Big]=E\Big[\big(aX+b-aE(X)-b\big)^2\Big]=a^2E\Big[\big(X-E(X)\big)^2\Big]=a^2V(X).$$
+
+**Variante : trouver la constante.** $P(X=k)=ck$ pour $k\in\{1,2,3,4\}$.
+
+1. Loi : $c\ge0$ et $c(1+2+3+4)=10c=1$, donc $c=\frac1{10}$.
+2. $E(X)=\frac{1\cdot1+2\cdot2+3\cdot3+4\cdot4}{10}=\frac{30}{10}=3$.
+3. $E(X^2)=\frac{1+8+27+64}{10}=10$, donc $V(X)=10-9=1$.
+4. $Y=2X-5$ : $E(Y)=2\cdot3-5=1$ et $V(Y)=4\cdot1=4$.
+
+**La fonction de répartition de $\mathcal B(2,p)$, avec $p=\frac13$.** $P(X=0)=\frac49$, $P(X=1)=\frac49$, $P(X=2)=\frac19$.
+$$F(x)=\begin{cases}0 & x<0\\ \frac49 & 0\le x<1\\ \frac89 & 1\le x<2\\ 1 & x\ge2\end{cases}$$
+Les intervalles sont **fermés à gauche** : $F(1)=\frac89$, pas $\frac49$.
+
+> [!piege] Sur la variante « trouver $c$ », oublier d'écrire $c\ge0$ : la positivité fait partie des deux conditions.
+
+```exercice Entraînement niveau examen
+? {vad} $P(X=k)=ck$ pour $k=1,\dots,4$. Calcule $V(2X-5)$.
+reponse: 4 ~0.001
+= $c=\frac1{10}$, $E(X)=3$, $E(X^2)=10$, $V(X)=1$, puis $2^2\times1$.
+? {vad} $X\sim\mathcal B(2,\frac13)$. Calcule $F(1{,}5)$ (4 chiffres).
+reponse: 0.8889 ~0.0005
+= $P(X=0)+P(X=1)=\frac49+\frac49=\frac89$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombé 2 fois sur 11 sujets (2020-21 ord., 2022-23 ratt.), toujours en **exercice 1, sur 4 points**, avec la même loi $(1-p)^2,\ 2p(1-p),\ p^2$. C'est le cadeau du sujet : à faire en premier, en 10 minutes.
@@ -97,6 +124,48 @@ reponse: 0.6 ~0.001
 - $E(X)$ existe
 - que $F$ est continue
 = Positivité (donc $\le1$) et somme égale à 1.
+
+? {vad} $P(X=k)=ck$ pour $k\in\{1,2,3,4\}$. Que vaut $c$ ?
++ $\frac1{10}$
+- $\frac14$
+- $\frac1{4}\cdot\frac1{10}$
+- $10$
+= $c(1+2+3+4)=1$.
+
+? {vad} Avec cette loi, $E(X)$ ?
+- $2{,}5$
++ $3$
+- $\frac{10}4$
+- $1$
+= $\frac{1+4+9+16}{10}$.
+
+? {vad} Avec cette loi, $V(X)$ ?
+- $10$
+- $\frac{5}4$
++ $1$
+- $7$
+= $E(X^2)=10$, donc $10-3^2$.
+
+? {vad} $V(X)=1$. Que vaut $V(2X-5)$ ?
+- $-1$
+- $2$
+- $-3$
++ $4$
+= $V(aX+b)=a^2V(X)$ : la constante disparaît.
+
+? {vad} $X\sim\mathcal B(2,\frac13)$. Que vaut $F(1)$ ?
++ $\frac89$
+- $\frac49$
+- $\frac13$
+- $1$
+= $F(1)=P(X\le1)=\frac49+\frac49$.
+
+? {vad} Pour la loi $(1-p)^2,\ 2p(1-p),\ p^2$, que vaut $P(X\ge1)$ ?
+- $p^2$
++ $1-(1-p)^2$
+- $2p(1-p)$
+- $1-p^2$
+= Complémentaire de $X=0$.
 ```
 
 ## Pour viser 18+

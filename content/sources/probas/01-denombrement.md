@@ -25,6 +25,36 @@ $$P(A)=\frac{\text{Card}(A)}{\text{Card}(\Omega)}=\frac{\text{nombre de cas favo
 <div class="box trap"><b>Piège.</b> « Simultanément » = combinaisons. Ne multiplie pas par 2 pour l'ordre, sinon il faut aussi compter $\Omega$ avec ordre ($7\times6=42$) : le résultat est le même, mais mélanger les deux conventions donne une erreur.</div>
 ```
 
+## Niveau examen · choisir la formule sans hésiter
+
+Trois questions suffisent à choisir le bon outil : **l'ordre compte-t-il ?**, **y a-t-il remise ?**, **tire-t-on tout d'un coup ?**
+
+| Situation | Ordre | Remise | Nombre de résultats |
+|---|---|---|---|
+| Codes, mots, tirages successifs avec remise | oui | oui | $n^p$ |
+| Podium, tirages successifs sans remise | oui | non | $A_n^p=\frac{n!}{(n-p)!}$ |
+| Poignée, main de cartes, tirage simultané | non | non | $C_n^p=\binom np$ |
+
+**Exemple corrigé (style examen).** Une urne contient 5 boules rouges et 3 noires. On tire 3 boules.
+
+1. *Tirage simultané.* $\Omega$ = ensemble des parties à 3 éléments, $\text{card}\,\Omega=\binom83=56$, résultats équiprobables (boules indiscernables au toucher). $P(\text{exactement 2 rouges})=\frac{\binom52\binom31}{56}=\frac{30}{56}=\frac{15}{28}$.
+2. *Successivement sans remise.* $\text{card}\,\Omega=A_8^3=336$. On choisit la place de la noire (3 façons) : $\frac{3\times5\times4\times3}{336}=\frac{15}{28}$. **Même résultat** : l'ordre est compté au numérateur comme au dénominateur.
+3. *Successivement avec remise.* Les tirages sont indépendants : $\binom32\left(\frac58\right)^2\frac38=\frac{225}{512}$.
+4. *Au moins une noire* (tirage simultané) : on passe par le contraire, « aucune noire ». $1-\frac{\binom53}{56}=1-\frac{10}{56}=\frac{23}{28}$.
+
+> [!retenir] La rédaction qui prend tous les points : (1) décrire $\Omega$ ; (2) donner $\text{card}\,\Omega$ ; (3) **justifier l'équiprobabilité** en une phrase ; (4) compter les cas favorables en expliquant chaque facteur ; (5) faire le quotient.
+
+> [!astuce] Dès que tu lis « au moins un », pense au complémentaire « aucun ». C'est presque toujours un seul terme à calculer au lieu de plusieurs.
+
+```exercice Entraînement niveau examen
+? {denombrement} Urne de 5 rouges et 3 noires, tirage simultané de 3 boules. Probabilité d'obtenir exactement 2 rouges (en décimal, 4 chiffres) ?
+reponse: 0.5357 ~0.0005
+= $\frac{\binom52\binom31}{\binom83}=\frac{30}{56}=\frac{15}{28}\approx0{,}5357$.
+? {denombrement} Même urne, tirages successifs **avec remise**. Probabilité d'obtenir exactement 2 rouges (4 chiffres) ?
+reponse: 0.4395 ~0.0005
+= $3\left(\frac58\right)^2\frac38=\frac{225}{512}\approx0{,}4395$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les 11 sujets de la FSABM (2016 à 2024) ne posent presque pas de question à part sur ce chapitre : il sert d'outil dans les exercices sur les lois. Il doit donc être rapide et sûr, pour garder ton temps pour les questions qui rapportent le plus. Usage type : compter les cas d'un tirage pour trouver une loi, par exemple une loi hypergéométrique.
@@ -74,4 +104,46 @@ reponse: 0.2857142857142857 ~0.002
 - 9
 - 3
 = Ordre + « remise » (chaque lancer a 2 issues) : $2^3=8$.
+
+? {denombrement} On tire simultanément 3 boules dans une urne de 8. Combien de résultats possibles ?
++ 56
+- 336
+- 512
+- 24
+= Tirage simultané : combinaisons $\binom83$.
+
+? {denombrement} Urne : 5 rouges, 3 noires, tirage simultané de 3. $P(\text{exactement 2 rouges})$ ?
+- $\frac{10}{56}$
++ $\frac{15}{28}$
+- $\frac{225}{512}$
+- $\frac{5}{8}$
+= $\frac{\binom52\binom31}{\binom83}=\frac{30}{56}$.
+
+? {denombrement} Même urne, 3 tirages successifs **sans remise**. $P(\text{exactement 2 rouges})$ ?
+- $\frac{5}{28}$, trois fois moins
+- $\frac{225}{512}$, comme avec remise
++ $\frac{15}{28}$, comme pour le tirage simultané
+- $\frac{45}{28}$, trois fois plus
+= L'ordre est compté au numérateur et au dénominateur : le résultat ne change pas.
+
+? {denombrement} Même urne, tirage simultané. $P(\text{au moins une noire})$ ?
+- $\frac{5}{28}$
+- $\frac38$
+- $\frac{3}{56}$
++ $\frac{23}{28}$
+= $1-P(\text{aucune noire})=1-\frac{\binom53}{56}$.
+
+? {denombrement} Combien de mots de 4 lettres **distinctes** avec les 26 lettres de l'alphabet ?
++ $A_{26}^4=358\,800$
+- $26^4=456\,976$
+- $\binom{26}4=14\,950$
+- $4!=24$
+= L'ordre compte, sans répétition : arrangements.
+
+? {denombrement} Quelle étape de rédaction est la plus souvent oubliée ?
+- Le calcul de $\text{card}\,\Omega$
++ La justification de l'équiprobabilité
+- Le quotient final
+- La simplification de la fraction
+= Sans équiprobabilité, la formule cas favorables sur cas possibles ne s'applique pas.
 ```

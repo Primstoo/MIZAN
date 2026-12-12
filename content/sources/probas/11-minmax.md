@@ -43,6 +43,27 @@ $$E(M_n)=\int_0^1 x\cdot nx^{n-1}dx=\frac n{n+1},\qquad E(m_n)=\int_0^1 xn(1-x)^
 <div class="box trap"><b>Pièges.</b> Écrire le mot « indépendantes » au moment de transformer l'intersection en produit (c'est là que sont les points). Ne pas oublier les zones $x<0$ et $x>a$.</div>
 ```
 
+## Niveau examen · le minimum d'exponentielles et les questions chiffrées
+
+**Le minimum de $n$ exponentielles indépendantes $\mathcal E(\lambda)$.**
+$$P(m_n>x)=\prod_{i=1}^nP(X_i>x)=\left(e^{-\lambda x}\right)^n=e^{-n\lambda x}\ (x\ge0)\quad\Longrightarrow\quad m_n\sim\mathcal E(n\lambda).$$
+*Application.* Trois ampoules indépendantes, de durée de vie exponentielle de moyenne 1000 h ($\lambda=\frac1{1000}$). La première panne survient en moyenne après $\frac{1000}3\approx333$ h. La dernière, en moyenne après $1000\left(1+\frac12+\frac13\right)\approx1833$ h (résultat hors programme, utile pour vérifier un calcul). Probabilité que les trois soient grillées avant 1000 h : $P(M_3\le1000)=\left(1-e^{-1}\right)^3\approx0{,}253$.
+
+**Questions chiffrées sur la densité $\frac2a(1-\frac xa)$.** Avec $F(\frac a2)=\frac34$ :
+- $P(M_n\le\frac a2)=\left(\frac34\right)^n$ ; pour $n=2$ : $\frac9{16}$.
+- $P(m_n>\frac a2)=\left(1-\frac34\right)^n=\left(\frac14\right)^n$ ; pour $n=2$ : $\frac1{16}$.
+
+> [!retenir] Maximum : $F^n$. Minimum : $1-(1-F)^n$. Et le mot « indépendantes » écrit **au moment** de remplacer la probabilité de l'intersection par un produit.
+
+```exercice Entraînement niveau examen
+? {minmax} Trois ampoules indépendantes de durée $\mathcal E(\frac1{1000})$. Calcule $P(M_3\le1000)$ (3 chiffres).
+reponse: 0.253 ~0.002
+= $\left(1-e^{-1}\right)^3$.
+? {minmax} Même situation : espérance (en heures) de la première panne $m_3$ (1 décimale).
+reponse: 333.3 ~0.2
+= $m_3\sim\mathcal E(\frac3{1000})$, espérance $\frac{1000}3$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Tombé en 2016-17 ratt. (8 points, uniforme : max, min et espérances) et en dernière question de la densité $\frac2a(1-\frac xa)$ (2022-23 ratt. et ses variantes).
@@ -88,6 +109,48 @@ reponse: 0.125 ~0.001
 + $F(x)^n$
 - $nF(x)$
 = Tous les $X_i\le x$, indépendance, produit.
+
+? {minmax} $X_1,\dots,X_n$ indépendantes de loi $\mathcal E(\lambda)$. Loi de leur minimum ?
++ $\mathcal E(n\lambda)$
+- $\mathcal E(\frac\lambda n)$
+- $\gamma(n,\lambda)$
+- $\mathcal E(\lambda)$
+= $P(m_n>x)=e^{-n\lambda x}$.
+
+? {minmax} Trois ampoules de durée moyenne 1000 h, indépendantes. Durée moyenne avant la première panne ?
+- 1000 h
++ environ 333 h
+- 3000 h
+- environ 1833 h
+= $m_3\sim\mathcal E(\frac3{1000})$.
+
+? {minmax} Même situation : $P(M_3\le1000)$ ?
+- $1-e^{-3}$
+- $e^{-3}$
++ $(1-e^{-1})^3$
+- $1-(e^{-1})^3$
+= Le maximum : $F(1000)^3$.
+
+? {minmax} Densité $\frac2a(1-\frac xa)$, $n=2$. $P(M_2\le\frac a2)$ ?
+- $\frac34$
+- $\frac14$
+- $\frac1{16}$
++ $\frac9{16}$
+= $F(\frac a2)^2=\left(\frac34\right)^2$.
+
+? {minmax} Même densité, $n=2$. $P(m_2>\frac a2)$ ?
++ $\frac1{16}$
+- $\frac9{16}$
+- $\frac14$
+- $\frac7{16}$
+= $\left(1-F(\frac a2)\right)^2=\left(\frac14\right)^2$.
+
+? {minmax} Pour le minimum, quel événement transforme-t-on en intersection ?
+- « le minimum est au plus $x$ »
++ « le minimum dépasse $x$ »
+- « le maximum dépasse $x$ »
+- « le minimum vaut exactement $x$ »
+= $m_n>x$ signifie que tous les $X_i$ sont $>x$.
 ```
 
 ## Pour viser 18+

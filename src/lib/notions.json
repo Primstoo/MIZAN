@@ -847,6 +847,10 @@
    {
     "id": "annales-fstbm-bcg",
     "t": "Annales corrigées · deux contrôles FST Béni Mellal (BCG, S3)"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 (format FSABM, 1 h 30)"
    }
   ],
   "items": [
@@ -981,6 +985,12 @@
     "t": "Contrôles BCG : séries groupées et densités",
     "imp": 4,
     "g": "annales-fstbm-bcg"
+   },
+   {
+    "id": "examen2",
+    "t": "Examen blanc n°2",
+    "imp": 4,
+    "g": "examen-blanc-2"
    }
   ]
  },

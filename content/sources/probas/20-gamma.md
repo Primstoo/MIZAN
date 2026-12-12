@@ -53,6 +53,33 @@ car $\Gamma(p+1)=p\,\Gamma(p)$. De même $E(X^2)=\frac1{\theta^2}\frac{\Gamma(p+
 <p>Les questions 5 et 6 (Khi-deux) sont dans la notion suivante.</p>
 ```
 
+## Niveau examen · les calculs de $\Gamma$ qui débloquent l'exercice
+
+**La fonction $\Gamma$.** $\Gamma(p)=\int_0^{+\infty}x^{p-1}e^{-x}dx$ pour $p>0$.
+
+1. $\Gamma(1)=\int_0^\infty e^{-x}dx=1$.
+2. **Relation de récurrence** (IPP avec $u=x^p$, $v'=e^{-x}$) :
+$$\Gamma(p+1)=\big[-x^pe^{-x}\big]_0^{+\infty}+p\int_0^\infty x^{p-1}e^{-x}dx=p\,\Gamma(p).$$
+Le crochet est nul en 0 (car $p>0$) et en $+\infty$ (croissances comparées) : **ces deux justifications valent des points**.
+3. Donc $\Gamma(n)=(n-1)!$ pour $n$ entier : $\Gamma(5)=24$.
+4. $\Gamma\left(\frac12\right)=\sqrt\pi$. *Preuve* : le changement $x=t^2$ donne $\Gamma(\frac12)=2\int_0^\infty e^{-t^2}dt=2\cdot\frac{\sqrt\pi}2$ (intégrale de Gauss).
+5. Conséquence : $\Gamma\left(\frac52\right)=\frac32\cdot\frac12\cdot\sqrt\pi=\frac34\sqrt\pi$.
+
+**Lien avec la loi $\gamma(p,\theta)$.** Densité $f(x)=\frac{\theta^p}{\Gamma(p)}x^{p-1}e^{-\theta x}$ pour $x>0$. Le changement $y=\theta x$ ramène toute intégrale à une valeur de $\Gamma$ :
+$$E(X^k)=\frac{\theta^p}{\Gamma(p)}\int_0^\infty x^{p+k-1}e^{-\theta x}dx=\frac{\Gamma(p+k)}{\Gamma(p)\theta^k}.$$
+Avec $k=1$ : $E=\frac p\theta$ ; avec $k=2$ : $E(X^2)=\frac{p(p+1)}{\theta^2}$, donc $V=\frac p{\theta^2}$.
+
+> [!astuce] Devant une intégrale du type $\int_0^\infty x^ae^{-bx}dx$, ne fais pas d'IPP en série : pose $y=bx$, tu obtiens $\frac{\Gamma(a+1)}{b^{a+1}}$ en une ligne.
+
+```exercice Entraînement niveau examen
+? {gamma} Calcule $\int_0^\infty x^3e^{-2x}\,dx$.
+reponse: 0.375 ~0.001
+= $\frac{\Gamma(4)}{2^4}=\frac6{16}$.
+? {gamma} $X\sim\gamma(3,2)$. Calcule $E(X^2)$.
+reponse: 3 ~0.001
+= $\frac{p(p+1)}{\theta^2}=\frac{12}4$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice le plus lourd en points : 10 points en 2022-23 ord., 12 points en 2023-24 ord., avec exactement les mêmes questions 1 à 4. S'il retombe, c'est plus de la moitié de la note.
@@ -107,6 +134,48 @@ reponse: 0.75 ~0.001
 + $\gamma(n,\theta)$
 - $\gamma(1,n\theta)$
 = Convolution des Gamma de même $\theta$.
+
+? {gamma} $\Gamma(5)$ vaut :
++ $24$
+- $120$
+- $5$
+- $4$
+= $\Gamma(n)=(n-1)!$.
+
+? {gamma} $\Gamma\left(\frac12\right)$ vaut :
+- $\frac{\sqrt\pi}2$
++ $\sqrt\pi$
+- $\pi$
+- $1$
+= Changement $x=t^2$ et intégrale de Gauss.
+
+? {gamma} $\Gamma\left(\frac52\right)$ vaut :
+- $\frac32\sqrt\pi$
+- $2\sqrt\pi$
++ $\frac34\sqrt\pi$
+- $\frac12\sqrt\pi$
+= $\frac32\cdot\frac12\cdot\Gamma(\frac12)$.
+
+? {gamma} $\int_0^\infty x^3e^{-2x}dx$ vaut :
+- $\frac34$
+- $6$
+- $\frac3{16}$
++ $\frac38$
+= $\frac{\Gamma(4)}{2^4}=\frac6{16}$.
+
+? {gamma} Dans l'IPP de $\Gamma(p+1)$, pourquoi le crochet est-il nul en 0 ?
++ Car $p>0$, donc $x^p\to0$
+- Car $e^{-x}\to0$
+- Car $\Gamma(0)=1$
+- Il n'est pas nul
+= C'est une des deux justifications attendues.
+
+? {gamma} $X\sim\gamma(3,2)$. $V(X)$ ?
+- $\frac32$
++ $\frac34$
+- $3$
+- $\frac38$
+= $\frac p{\theta^2}=\frac34$.
 ```
 
 ## Pour viser 18+

@@ -48,6 +48,38 @@ Propriétés : $0\le F\le1$, $F$ croissante, $\lim_{-\infty}F=0$, $\lim_{+\infty
 <p>Pour $-1\le x\le0$ : $F(x)=\int_{-1}^x\tfrac34\sqrt{1+t}\,dt=\tfrac12(1+x)^{3/2}$. Pour $0\le x\le1$ : $F(x)=1-\tfrac12(1-x)^{3/2}$ (par symétrie). $F=0$ avant $-1$, $F=1$ après 1.</p>
 ```
 
+## Niveau examen · trouver la constante, puis les trois zones
+
+**Exemple complet.** $f(x)=c\,x(2-x)$ sur $[0,2]$, 0 ailleurs.
+
+1. *Constante.* $f\ge0$ impose $c\ge0$. $\int_0^2x(2-x)dx=\left[x^2-\frac{x^3}3\right]_0^2=4-\frac83=\frac43$, donc $c=\frac34$.
+2. *Répartition, trois zones.*
+$$F(x)=\begin{cases}0 & x<0\\ \frac34\left(x^2-\frac{x^3}3\right) & 0\le x\le2\\ 1 & x>2\end{cases}$$
+3. *Probabilités.* $P(X\le1)=F(1)=\frac34\cdot\frac23=\frac12$ (logique : $f$ est symétrique autour de 1). $P(\frac12\le X\le1)=F(1)-F(\frac12)=\frac12-\frac5{32}=\frac{11}{32}$.
+
+**La loi uniforme : la discussion complète (2022-23 ord., 5 pts).** $X\sim\mathcal U[a,b]$, on cherche $P(x_1\le X\le x_2)$ avec $x_1\le x_2$. On écrit $P=\frac{\text{longueur de }[x_1,x_2]\cap[a,b]}{b-a}$ et on distingue :
+
+| Cas | $P(x_1\le X\le x_2)$ |
+|---|---|
+| $x_2<a$ ou $x_1>b$ | 0 |
+| $x_1<a\le x_2\le b$ | $\frac{x_2-a}{b-a}$ |
+| $a\le x_1\le x_2\le b$ | $\frac{x_2-x_1}{b-a}$ |
+| $a\le x_1\le b<x_2$ | $\frac{b-x_1}{b-a}$ |
+| $x_1<a$ et $x_2>b$ | 1 |
+
+Exemple : $X\sim\mathcal U[2,6]$, $P(1\le X\le3)=\frac{3-2}4=\frac14$ et $P(3\le X\le8)=\frac{6-3}4=\frac34$.
+
+> [!piege] Ne donner que $\frac{x_2-x_1}{b-a}$ : c'est le seul cas que tout le monde écrit, et il ne vaut qu'une partie des points.
+
+```exercice Entraînement niveau examen
+? {densite} $f(x)=c\,x(2-x)$ sur $[0,2]$. Calcule $P(\frac12\le X\le1)$ (4 chiffres).
+reponse: 0.3438 ~0.0005
+= $c=\frac34$, $F(1)-F(\frac12)=\frac12-\frac5{32}=\frac{11}{32}$.
+? {densite} $X\sim\mathcal U[2,6]$. Calcule $P(3\le X\le8)$.
+reponse: 0.75 ~0.001
+= $[3,8]\cap[2,6]=[3,6]$, longueur 3 sur 4.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La densité ouvre presque tous les exercices continus. En question isolée : $\mathcal U[0,1]$ et $P(x_1\le X\le x_2)$ en 2019-20 et 2022-23 (4 à 5 points), « trouver $a$ pour que $f$ soit une densité » dans les contrôles BCG.
@@ -96,6 +128,48 @@ reponse: 0.25 ~0.001
 - $P(X\le2)$
 + 0
 = Un point a une probabilité nulle.
+
+? {densite} $f(x)=c\,x(2-x)$ sur $[0,2]$. Que vaut $c$ ?
++ $\frac34$
+- $\frac43$
+- $\frac12$
+- $\frac38$
+= $\int_0^2x(2-x)dx=\frac43$.
+
+? {densite} Avec cette densité, $P(X\le1)$ ?
+- $\frac23$
++ $\frac12$
+- $\frac14$
+- $\frac34$
+= $f$ est symétrique autour de 1.
+
+? {densite} Avec cette densité, $P(\frac12\le X\le1)$ ?
+- $\frac5{32}$
+- $\frac14$
++ $\frac{11}{32}$
+- $\frac{21}{32}$
+= $F(1)-F(\frac12)=\frac12-\frac5{32}$.
+
+? {densite} $X\sim\mathcal U[2,6]$. $P(1\le X\le3)$ ?
+- $\frac12$
+- $\frac13$
+- $0$
++ $\frac14$
+= Seule la partie $[2,3]$ compte : longueur 1 sur 4.
+
+? {densite} $X\sim\mathcal U[2,6]$. $P(3\le X\le8)$ ?
++ $\frac34$
+- $\frac54$
+- $1$
+- $\frac58$
+= Longueur de $[3,6]$ sur 4.
+
+? {densite} Combien de zones faut-il écrire pour $F$ quand $f$ est nulle hors de $[a,b]$ ?
+- 1
++ 3
+- 2
+- 4
+= $x<a$, $a\le x\le b$ et $x>b$.
 ```
 
 ## Pour viser 18+

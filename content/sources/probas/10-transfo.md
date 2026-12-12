@@ -47,6 +47,34 @@ Les deux cas ensemble : $g(y)=\dfrac1{|a|}f\left(\dfrac{y-b}a\right)$.</p>
 <div class="box prof"><b>Ce que le correcteur attend.</b> La ligne $G(y)=P(Y\le y)$ écrite explicitement, la discussion sur le signe de $a$ quand il n'est pas imposé, et la conclusion « on reconnaît la densité de … ».</div>
 ```
 
+## Niveau examen · trois transformations à savoir faire seul
+
+La méthode est toujours la même : **$G(y)=P(Y\le y)$, on isole $X$, on reconnaît $F$, on dérive**. Ce qui change, c'est le sens des inégalités et le support.
+
+**1. $Y=-\frac1\lambda\ln X$ avec $X\sim\mathcal U(0,1)$.** Pour $y\ge0$ :
+$$G(y)=P\left(-\tfrac1\lambda\ln X\le y\right)=P(\ln X\ge-\lambda y)=P\big(X\ge e^{-\lambda y}\big)=1-e^{-\lambda y}.$$
+Pour $y<0$, $G(y)=0$. On reconnaît $Y\sim\mathcal E(\lambda)$ : c'est ainsi qu'un ordinateur simule une exponentielle.
+
+**2. $Y=X^2$ avec $X\sim\mathcal U[-1,1]$** (transformation non monotone). Pour $0\le y\le1$ :
+$$G(y)=P(-\sqrt y\le X\le\sqrt y)=\frac{2\sqrt y}2=\sqrt y,\qquad g(y)=\frac1{2\sqrt y}.$$
+$G(y)=0$ si $y<0$, $1$ si $y>1$. Contrôle : $E(Y)=\int_0^1\frac y{2\sqrt y}dy=\frac13=E(X^2)$.
+
+**3. $Y=aX+b$ avec $a<0$.** L'inégalité **change de sens** en divisant par $a$ :
+$$G(y)=P\left(X\ge\tfrac{y-b}a\right)=1-F\left(\tfrac{y-b}a\right),\qquad g(y)=-\frac1af\left(\tfrac{y-b}a\right)=\frac1{|a|}f\left(\tfrac{y-b}a\right).$$
+
+> [!piege] Pour $Y=X^2$, écrire $P(X^2\le y)=P(X\le\sqrt y)$ : on oublie la moitié négative. Et oublier que $G(y)=0$ pour $y<0$.
+
+> [!retenir] Avant de dériver, écris toujours les zones de $y$ : là où $G$ vaut 0, là où elle vaut 1, et la formule entre les deux.
+
+```exercice Entraînement niveau examen
+? {transfo} $X\sim\mathcal U[-1,1]$ et $Y=X^2$. Calcule $P(Y\le\frac14)$.
+reponse: 0.5 ~0.001
+= $G(\frac14)=\sqrt{\frac14}$.
+? {transfo} $X\sim\mathcal U(0,1)$ et $Y=-\frac12\ln X$. Calcule $E(Y)$.
+reponse: 0.5 ~0.001
+= $Y\sim\mathcal E(2)$, donc $E(Y)=\frac12$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Cette méthode est le cœur des exercices Normale et Gamma (10 à 12 points) : « montrer que $aX+b\sim\mathcal N(am+b,a\sigma)$ », « loi de $\theta X$ », « loi de $2Y$ », « loi de $U^2$ ». Elle sert dans **6 sujets sur 11**.
@@ -99,6 +127,48 @@ reponse: 2 ~0
 + $G(y)=P(Y\le y)$
 - $E(Y)=g(E(X))$
 = On part toujours de la fonction de répartition.
+
+? {transfo} $X\sim\mathcal U(0,1)$ et $Y=-\frac1\lambda\ln X$. Loi de $Y$ ?
++ $\mathcal E(\lambda)$
+- $\mathcal U(0,\lambda)$
+- $\mathcal N(0,\lambda)$
+- $\gamma(2,\lambda)$
+= $G(y)=1-e^{-\lambda y}$ pour $y\ge0$.
+
+? {transfo} $X\sim\mathcal U[-1,1]$, $Y=X^2$. Densité de $Y$ sur $]0,1]$ ?
+- $2y$
++ $\frac1{2\sqrt y}$
+- $\sqrt y$
+- $\frac12$
+= $G(y)=\sqrt y$, on dérive.
+
+? {transfo} Même $Y=X^2$ : $E(Y)$ ?
+- $\frac12$
+- $0$
++ $\frac13$
+- $\frac23$
+= $E(X^2)$ pour la loi uniforme sur $[-1,1]$.
+
+? {transfo} Pour $Y=X^2$, quelle écriture est correcte pour $y\ge0$ ?
+- $P(X^2\le y)=P(X\le\sqrt y)$
+- $P(X^2\le y)=P(X\le y^2)$
+- $P(X^2\le y)=F(y)^2$
++ $P(X^2\le y)=P(-\sqrt y\le X\le\sqrt y)$
+= La transformation n'est pas monotone : deux bornes.
+
+? {transfo} $Y=aX+b$ avec $a<0$. $G(y)$ vaut :
++ $1-F\left(\frac{y-b}a\right)$
+- $F\left(\frac{y-b}a\right)$
+- $F(ay+b)$
+- $aF(y)+b$
+= Diviser par $a<0$ change le sens de l'inégalité.
+
+? {transfo} Même $Y=X^2$, $X\sim\mathcal U[-1,1]$ : $P(Y\le\frac14)$ ?
+- $\frac14$
++ $\frac12$
+- $\frac1{16}$
+- $\frac34$
+= $\sqrt{\frac14}$.
 ```
 
 ## Pour viser 18+
