@@ -1,4 +1,5 @@
 import Mascotte from "@/components/Mascotte";
+import { lienSupport } from "@/lib/contact";
 
 // Entrée unique : présentation courte, puis créer un compte, se connecter ou découvrir sans compte.
 export default function Accueil() {
@@ -18,7 +19,7 @@ export default function Accueil() {
             <a href="/login?mode=connexion" className="cx-google">J&apos;ai déjà un compte</a>
           </div>
           <a href="/visiteur" className="cx-decouvrir">Découvrir sans compte</a>
-          <p className="cx-legal"><a href="/confidentialite">Politique de confidentialité</a></p>
+          <p className="cx-legal"><a href="/confidentialite">Politique de confidentialité</a> · <a href={lienSupport()} target="_blank" rel="noopener noreferrer">Contacter le support</a></p>
         </div>
       </section>
     </main>

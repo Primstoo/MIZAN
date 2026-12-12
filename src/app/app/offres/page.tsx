@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { estAdmin } from "@/lib/acces";
 import { dateFr, NOMS, offreDe, offresActives, QUOTA_TUTEUR } from "@/lib/offres";
 import ActiverCode from "./ActiverCode";
+import { lienSupport } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mon offre" };
@@ -47,6 +48,7 @@ export default async function Offres() {
         <p className="muted small" style={{ whiteSpace: "pre-line" }}>
           {process.env.OFFRE_PAIEMENT_INFO || process.env.LIVE_PAIEMENT_INFO || "Paiement par CashPlus, Orange Money ou virement. Contacte l'équipe ToumaiLearn : tu reçois un code d'activation après le paiement."}
         </p>
+        <a href={lienSupport("Bonjour, je veux prendre une offre ToumaiLearn. Comment je paie ? ")} target="_blank" rel="noopener noreferrer" className="btn" style={{ alignSelf: "flex-start" }}>Payer ou poser une question sur WhatsApp</a>
         <ActiverCode />
       </section>
 

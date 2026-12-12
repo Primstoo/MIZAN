@@ -1,4 +1,5 @@
 "use client";
+import { lienSupport } from "@/lib/contact";
 // Écran affiché si une page plante : message clair et bouton pour réessayer.
 export default function Erreur({ reset }: { error: Error; reset: () => void }) {
   return (
@@ -10,6 +11,7 @@ export default function Erreur({ reset }: { error: Error; reset: () => void }) {
         <button className="btn" onClick={() => reset()}>Réessayer</button>
         <a href="/app" className="btn alt">Revenir à mon espace</a>
       </div>
+      <a href={lienSupport("Bonjour, une page de ToumaiLearn a planté : ")} target="_blank" rel="noopener noreferrer" className="lien-support">Le problème continue ? Contacter le support sur WhatsApp</a>
     </main>
   );
 }

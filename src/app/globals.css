@@ -433,3 +433,10 @@ a.rg-ligne:hover{background:var(--accsoft)}
 .mode-emploi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
 .mode-emploi summary{font-weight:700;cursor:pointer;min-height:32px}
 .mode-emploi ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+/* Bouton Support (WhatsApp) présent sur toutes les pages : bas gauche, sous les fenêtres (porte, visite), au-dessus de la barre d'onglets mobile. */
+.bouton-support{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
+.bouton-support svg{color:var(--acc)}
+.bouton-support:hover,.bouton-support:focus-visible{border-color:var(--acc)}
+@media (max-width:700px){.shell .bouton-support{bottom:calc(76px + env(safe-area-inset-bottom))}.bouton-support span{display:none}.bouton-support{padding:0;width:44px;justify-content:center}}
+@media print{.bouton-support{display:none}}
+.lien-support{font-size:14px}
