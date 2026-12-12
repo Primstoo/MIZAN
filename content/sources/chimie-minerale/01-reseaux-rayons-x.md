@@ -72,6 +72,43 @@ $$2\,d_{hkl}\sin\theta = n\lambda$$
 
 **Exemple.** Réseau P, a = 3,98 Å, λ = 1,541 Å : $d_{100} = 3{,}98$ Å, $\sin\theta = \frac{1{,}541}{7{,}96}$, θ ≈ 11,2°, **2θ ≈ 22,3°**.
 
+## Niveau examen · indexer un diagramme de poudre
+
+**Ce qu'on te donne en général** : une liste d'angles $2\theta$ et la longueur d'onde ($\lambda_{K\alpha}(\text{Cu}) = 1{,}5406\ \text{Å}$). **Ce qu'on te demande** : le réseau (P, I ou F) et le paramètre $a$.
+
+**1. La clé : les rapports de $\sin^2\theta$.** En cubique, $\sin^2\theta = \dfrac{\lambda^2}{4a^2}\,(h^2 + k^2 + l^2)$. Divise chaque $\sin^2\theta$ par le premier : tu obtiens les rapports des $N = h^2 + k^2 + l^2$ permis.
+
+| Réseau | Raies permises | Premières valeurs de $N$ | Rapports |
+|---|---|---|---|
+| P | toutes | 1, 2, 3, 4, 5, 6, **8** | 1 : 2 : 3 : 4 : 5 : 6 : 8 |
+| I (centré) | $h + k + l$ pair | 2, 4, 6, 8, 10, 12, **14** | 1 : 2 : 3 : 4 : 5 : 6 : 7 |
+| F (faces centrées) | $h, k, l$ de même parité | 3, 4, 8, 11, 12 | 1 : 1,33 : 2,67 : 3,67 : 4 |
+
+> [!piege] P et I donnent **les mêmes six premiers rapports**. Seule la septième raie tranche : rapport 8 pour P (car $N = 7$ est impossible), rapport 7 pour I ($N = 14$). Avec trois raies seulement, il faut un autre argument : la masse volumique, ou le fait qu'aucun métal courant n'est cubique P.
+
+**2. Exemple résolu : un métal cubique.** Raies à $2\theta = 44{,}68°$, $65{,}03°$, $82{,}35°$.
+
+```etapes Indexer
+sin²θ :: $0{,}1445$ ; $0{,}2890$ ; $0{,}4334$
+Rapports :: 1 : 2 : 3, donc P ou I ; un métal → **I** (cubique centré), raies (110), (200), (211)
+Paramètre :: $d_{110} = \lambda / (2\sin\theta) = 2{,}027\ \text{Å}$, puis $a = d\sqrt2 = 2{,}866\ \text{Å}$
+Contrôle :: avec $a$, recalcule $2\theta_{211}$ : on retrouve $82{,}35°$
+```
+
+C'est le fer α. Les angles ont été recalculés à partir de $a = 2{,}866\ \text{Å}$.
+
+**3. Pour le cuivre** (cubique F, $a = 3{,}615\ \text{Å}$) : (111) à $43{,}32°$, (200) à $50{,}45°$, (220) à $74{,}13°$.
+
+> [!astuce] Combien de raies au maximum ? $\sin\theta \le 1$ impose $N \le 4a^2/\lambda^2$. Pour le cuivre, $N \le 22$ : on voit au plus 8 raies ($N$ = 3, 4, 8, 11, 12, 16, 19, 20). Une question classique pour viser 18.
+
+> [!retenir] Le premier pic : **(100)** pour P, **(110)** pour I, **(111)** pour F. Plus le réseau est « rempli », plus le premier pic correspond à un $N$ élevé.
+
+```exercice Indexation
+? Un cubique F a son premier pic à $2\theta = 38{,}2°$ avec $\lambda = 1{,}5406\ \text{Å}$. Calcule $a$ en Å.
+reponse: 4.08 ~0.02
+= Premier pic (111). $\theta = 19{,}1°$, $d = \lambda/(2\sin\theta) \approx 2{,}354\ \text{Å}$, $a = d\sqrt3 \approx 4{,}08\ \text{Å}$ (c'est l'or ou l'argent).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. La diffraction tombe à la fin de la partie A de l'examen : réseau de Bravais, premier pic, distance $d$ et angle $2\theta$. Le comptage des nœuds sert dans toutes les questions de masse volumique.
@@ -170,6 +207,69 @@ Premier pic en F :: (111).
 - un ensemble désordonné
 - un seul atome
 = Définition.
+
+? Le premier pic d'un réseau cubique I (centré) est
++ (110)
+- (100)
+- (111)
+- (200)
+= $h + k + l$ doit être pair.
+
+? Le premier pic d'un réseau cubique F est
+- (100)
++ (111)
+- (110)
+- (200)
+= $h, k, l$ de même parité.
+
+? Rapports de $\sin^2\theta$ : 1 : 1,33 : 2,67. Le réseau est
+- cubique P
+- cubique I
++ cubique F
+- hexagonal
+= N = 3, 4, 8.
+
+? Rapports 1 : 2 : 3 sur les trois premières raies : on peut conclure
+- cubique F
+- cubique P avec certitude
+- cubique I avec certitude
++ P ou I, pas encore lequel
+= Les six premiers rapports sont identiques pour P et I.
+
+? La raie qui sépare un cubique P d'un cubique I est
++ la septième
+- la première
+- la deuxième
+- la quatrième
+= Rapport 8 pour P, 7 pour I.
+
+? Un plan (200) dans un cubique a une distance réticulaire
+- $a$
++ $a/2$
+- $a/4$
+- $a\sqrt2$
+= $a/\sqrt{4}$.
+
+? Quand $a$ augmente, les pics de diffraction se déplacent vers
+- les grands $2\theta$
+- aucun côté
++ les petits $2\theta$
+- les intensités négatives
+= $d$ augmente, $\sin\theta$ diminue.
+
+? La condition pour qu'une réflexion existe :
+- $\lambda \ge 2d$
+- $d \le \lambda/4$
+- $\lambda = d$
++ $\lambda \le 2d$
+= $\sin\theta \le 1$.
+
+? En cubique, $d_{hkl}$ vaut
++ $a/\sqrt{h^2+k^2+l^2}$
+- $a\sqrt{h^2+k^2+l^2}$
+- $a/(h+k+l)$
+- $a(h+k+l)$
+= Formule du cours, valable en cubique.
 ```
 
 ## Pour viser 18+

@@ -59,6 +59,51 @@ $$\rho = \frac{Z\,M}{N_A\,V_{\text{maille}}} \qquad C = \frac{Z\cdot\frac43\pi r
 *Tétraédrique [4], 8, centres des 8 petits cubes, 0,225 r
 ```
 
+## Niveau examen · masse volumique, compacité et taille des sites
+
+**1. La masse volumique, sans erreur d'unité.**
+
+$$\rho = \frac{Z\,M}{N_A\,a^3}, \qquad a \text{ en cm} \;(1\ \text{pm} = 10^{-10}\ \text{cm}).$$
+
+| Métal | Réseau | $Z$ | $a$ (pm) | $\rho$ calculée (g/cm³) |
+|---|---|---|---|---|
+| Fer α | CC | 2 | 286,6 | 7,88 |
+| Cuivre | CFC | 4 | 361,5 | 8,93 |
+
+> [!piege] Laisser $a$ en pm donne $10^{30}$ fois trop peu. Fais toujours le contrôle d'ordre de grandeur : un métal a une masse volumique entre 0,5 et 23 g/cm³.
+
+**2. La relation de contact selon le réseau.** C'est la ligne qui rapporte le plus de points, et la plus souvent fausse.
+
+| Réseau | Contact le long de | Relation | Compacité |
+|---|---|---|---|
+| cubique simple | l'arête | $a = 2r$ | $\pi/6 \approx 0{,}524$ |
+| CC | la grande diagonale | $a\sqrt3 = 4r$ | $\pi\sqrt3/8 \approx 0{,}680$ |
+| CFC | la diagonale d'une face | $a\sqrt2 = 4r$ | $\pi/(3\sqrt2) \approx 0{,}740$ |
+| HC | l'arête de la base | $a = 2r$, $c = a\sqrt{8/3}$ | $\approx 0{,}740$ |
+
+**3. Les sites interstitiels et le carbone dans le fer.** Rayon maximal $r_s$ d'un atome logé sans écarter les voisins de rayon $r$ :
+
+| Réseau | Site | Nombre par maille | $r_s/r$ |
+|---|---|---|---|
+| CFC | octaédrique | 4 | $\sqrt2 - 1 \approx 0{,}414$ |
+| CFC | tétraédrique | 8 | $\sqrt{3/2} - 1 \approx 0{,}225$ |
+| CC | octaédrique | 6 | $2/\sqrt3 - 1 \approx 0{,}155$ |
+| CC | tétraédrique | 12 | $\sqrt{5/3} - 1 \approx 0{,}291$ |
+
+```etapes Pourquoi l'acier se trempe
+Fer γ (CFC, a ≈ 365 pm) :: $r = a\sqrt2/4 \approx 129$ pm, site octaédrique $\approx 53$ pm
+Fer α (CC, a = 286,6 pm) :: $r = a\sqrt3/4 \approx 124$ pm, plus grand site (tétraédrique) $\approx 36$ pm
+Conséquence :: le carbone (rayon ≈ 77 pm) se loge bien mieux dans le fer γ : solubilité ≈ 2 % en masse contre ≈ 0,02 % dans le fer α
+```
+
+> [!astuce] Paradoxe à retenir : le CC est **moins compact** que le CFC, mais ses sites sont **plus petits**. Il a plus de vide, réparti en un plus grand nombre de petits trous. C'est une question de réflexion idéale pour départager les copies.
+
+```exercice Masse volumique
+? L'aluminium est CFC, $a = 404{,}9\ \text{pm}$, $M = 26{,}98\ \text{g/mol}$. Calcule $\rho$ en g/cm³.
+reponse: 2.70 ~0.02
+= $\rho = \dfrac{4 \times 26{,}98}{6{,}022\times10^{23} \times (4{,}049\times10^{-8})^3} \approx 2{,}70\ \text{g/cm}^3$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. Le contrôle corrigé demande exactement ce chapitre sur le cobalt HC : paramètres $a$ et $c$, nombre d'atomes par maille, masse volumique, et la comparaison avec la variété CFC (même compacité 0,74).
@@ -157,6 +202,69 @@ Sites du CFC :: 4 octaédriques, 8 tétraédriques.
 - 12
 - 4
 = 8 voisins aux sommets.
+
+? Dans un CC, les atomes se touchent le long de
++ la grande diagonale du cube
+- l'arête
+- la diagonale d'une face
+- la hauteur du cube
+= $a\sqrt3 = 4r$.
+
+? Dans un CFC, la relation de contact est
+- $a\sqrt3 = 4r$
++ $a\sqrt2 = 4r$
+- $a = 2r$
+- $a = 4r$
+= Diagonale d'une face.
+
+? La compacité d'un CC vaut environ
+- 0,74
+- 0,52
++ 0,68
+- 0,34
+= $\pi\sqrt3/8$.
+
+? Pour calculer $\rho$ en g/cm³, $a$ doit être exprimé en
+- pm
+- Å
+- m
++ cm
+= Sinon un facteur 10³⁰ apparaît.
+
+? Nombre de sites octaédriques dans une maille CFC :
++ 4
+- 8
+- 6
+- 12
+= Centre du cube et milieux des 12 arêtes (×1/4).
+
+? Le rapport $r_s/r$ d'un site octaédrique de CFC vaut
+- $\sqrt3 - 1$
++ $\sqrt2 - 1$
+- $\sqrt{3/2} - 1$
+- $2/\sqrt3 - 1$
+= Environ 0,414.
+
+? Le carbone est plus soluble dans le fer γ que dans le fer α parce que
+- le fer γ est moins compact
+- le carbone est plus petit à haute température
++ les sites du fer γ (CFC) sont plus grands
+- le fer α n'a aucun site interstitiel
+= Le CFC a moins de sites, mais plus grands.
+
+? Dans une maille HC idéale, $c/a$ vaut
+- $\sqrt3 \approx 1{,}732$
+- $\sqrt2 \approx 1{,}414$
+- 2
++ $\sqrt{8/3} \approx 1{,}633$
+= Empilement ABAB de sphères en contact.
+
+? Le CFC et l'HC ont
++ la même compacité, 0,74
+- la même maille
+- le même nombre d'atomes par maille conventionnelle
+- le même premier pic de diffraction
+= Deux empilements compacts : ABC et AB.
 ```
 
 ## Pour viser 18+

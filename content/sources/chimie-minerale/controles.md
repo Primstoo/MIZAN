@@ -11,3 +11,4 @@ examen BCG | A c, d : réseaux de Bravais et premier pic | reseaux-rayons-x | ou
 examen BCG | B : Ellingham d'un métal à trois oxydes | ellingham | oui | appliquer | méthode rédigée et exercices sur les températures
 contrôle 2015-16 | liaisons, graphite et diamant | metaux-empilements | oui | comprendre | corrigé (chap. Annales)
 contrôle 2015-16 | cobalt HC : a, c, ρ | metaux-empilements | oui | appliquer | exercices fer α, site octaédrique, compacité
+examen blanc | sujet n°2 complet : nickel, AX type CsCl, indexation, Ellingham à deux oxydes | examen-blanc-2 | oui | appliquer | corrigé chiffré, barème supposé

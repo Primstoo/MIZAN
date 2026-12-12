@@ -621,7 +621,7 @@
     "semestre": "S3",
     "etablissement": "FST Béni Mellal",
     "fichier": "chimie-minerale.html",
-    "resume": "Chimie minérale 1 de la filière BCG : réseaux et diffraction X, empilements compacts des métaux, cristaux ioniques, diagrammes de phases, diagrammes d'Ellingham, avec les examens corrigés.",
+    "resume": "Chimie minérale 1 de la filière BCG : réseaux et diffraction X, empilements compacts des métaux, cristaux ioniques, diagrammes de phases, diagrammes d'Ellingham, avec les examens corrigés et un examen blanc complet.",
     "cles": [
       "chimie-minerale_scores",
       "chimie-minerale_scores_etat",
@@ -629,7 +629,7 @@
     ],
     "cle": "chimie-minerale_scores",
     "format": "score10",
-    "chapitres": 6,
+    "chapitres": 7,
     "annexes": []
   },
   {

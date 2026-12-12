@@ -56,6 +56,39 @@ $$\frac{m_1}{m_2} = \frac{x_2 - x_0}{x_0 - x_1}$$
 4. Au palier eutectique : le liquide restant cristallise en A + B à T constante (palier horizontal).
 ```
 
+## Niveau examen · règle des moments chiffrée et courbes de refroidissement
+
+**1. Un exemple complet.** Binaire A-B à eutectique. On refroidit $100\ \text{g}$ d'un mélange à $x_B = 0{,}40$ (fraction massique). À la température $T_1$, l'horizontale coupe le liquidus en $x_L = 0{,}60$ ; à gauche, c'est le solide A pur ($x = 0$).
+
+```etapes Règle des moments
+Placer :: A pur à 0, point global à 0,40, liquide à 0,60
+Fraction de liquide :: segment **opposé** au liquide sur la longueur totale : $\dfrac{0{,}40 - 0}{0{,}60 - 0} = 0{,}667$
+Masses :: liquide $\approx 66{,}7\ \text{g}$, solide A $\approx 33{,}3\ \text{g}$
+Contrôle :: 0,40 est à 0,20 du liquide et à 0,40 du solide : le liquide, plus proche, doit être le plus abondant, c'est bien le cas
+```
+
+> [!astuce] Vérifie la masse de B : dans le liquide, $66{,}7 \times 0{,}60 = 40\ \text{g}$, dans le solide A, 0 g. Total 40 g, c'est bien $0{,}40 \times 100$. Ce contrôle de 10 secondes rattrape une inversion de segments.
+
+**2. Lire et dessiner les courbes de refroidissement.**
+
+| Composition | Ce qu'on voit sur $T(t)$ |
+|---|---|
+| corps pur | une droite, **un palier** à la fusion, une droite |
+| composition eutectique | un seul **palier** à $T_E$, sans rupture de pente avant |
+| composition quelconque | **rupture de pente** au liquidus, puis **palier** à $T_E$ |
+
+**3. La longueur du palier eutectique** est proportionnelle à la quantité de liquide qui reste quand on arrive à $T_E$. Elle est **maximale à la composition eutectique** et nulle pour les corps purs. C'est la méthode de Tammann pour trouver $x_E$ expérimentalement.
+
+**4. La variance sur chaque morceau** (pression fixée, $v = c + 1 - \varphi$) : liquide seul $v = 2$ ; liquide + un solide $v = 1$ (la température varie, le liquide suit le liquidus) ; palier eutectique, trois phases, $v = 0$.
+
+> [!piege] Croire que la composition du liquide reste égale à $x_0$ pendant la cristallisation. Le liquide **change de composition** et descend le long du liquidus jusqu'à $x_E$ : c'est pour ça qu'on finit toujours à l'eutectique.
+
+```exercice Moments
+? 200 g d'un mélange à $x_B = 0{,}30$. À $T_1$, liquide à $x_L = 0{,}50$ en équilibre avec A pur. Masse de liquide en g ?
+reponse: 120
+= $m_L = 200 \times \dfrac{0{,}30 - 0}{0{,}50 - 0} = 120\ \text{g}$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Annales reçues : l'examen de Chimie minérale 1 de la filière BCG (1 h 30 : partie A sur un composé ionique, partie B sur un diagramme d'Ellingham) et un contrôle corrigé de cristallochimie de 2015-2016 (liaisons, carbone, cobalt HC). Deux sujets seulement : les fréquences ci-dessous restent indicatives. Aucun des deux sujets reçus ne porte sur les diagrammes binaires : le chapitre reste au programme, mais il pèse moins que la cristallochimie et Ellingham. Quand il tombe, on attend la lecture d'un diagramme à eutectique, la variance et la règle des moments.
@@ -152,6 +185,69 @@ Règle des moments :: Chaque phase est proportionnelle au segment opposé.
 - deux températures
 - deux pressions
 = Conode.
+
+? À pression fixée, un binaire avec trois phases en équilibre a une variance
++ 0
+- 1
+- 2
+- 3
+= $v = 2 + 1 - 3$.
+
+? Sur la courbe de refroidissement d'un mélange quelconque, l'arrivée au liquidus donne
+- un palier
++ une rupture de pente
+- une remontée de température
+- aucun changement visible
+= La cristallisation libère de la chaleur et ralentit le refroidissement.
+
+? La courbe de refroidissement de la composition eutectique montre
+- une rupture de pente puis un palier
+- deux paliers
++ un seul palier
+- aucun palier
+= Tout cristallise à T_E.
+
+? Le palier eutectique est le plus long pour
+- les corps purs
+- x = 0,5 toujours
+- les compositions proches de A
++ la composition eutectique
+= Tout le liquide est encore là à T_E.
+
+? Pendant la cristallisation de A, le liquide
++ s'enrichit en B
+- garde la composition initiale
+- s'enrichit en A
+- devient du B pur
+= A part dans le solide.
+
+? 100 g à $x_0 = 0{,}40$, liquide à 0,60, solide A pur : la masse de liquide est d'environ
+- 40 g
++ 67 g
+- 60 g
+- 33 g
+= 0,40 / 0,60.
+
+? Dans la règle des moments, la fraction d'une phase se lit sur
+- le segment du côté de cette phase
+- la verticale du point
++ le segment opposé à cette phase
+- le liquidus seulement
+= Comme un levier.
+
+? Dans le domaine liquide + solide A d'un binaire, à P fixée, la variance vaut
+- 0
+- 2
+- 3
++ 1
+= $v = 2 + 1 - 2$.
+
+? La méthode de Tammann sert à
++ trouver la composition eutectique
+- mesurer une masse volumique
+- indexer un diffractogramme
+- calculer une enthalpie de fusion
+= Longueur du palier en fonction de x.
 ```
 
 ## Pour viser 18+

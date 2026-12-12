@@ -2825,6 +2825,18 @@
    ],
    "a": 0,
    "e": "Trois phases."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Pour le nickel CFC de rayon 124,6 pm, le paramètre de maille vaut environ",
+   "o": [
+    "$352\\ \\text{pm}$",
+    "$249\\ \\text{pm}$",
+    "$288\\ \\text{pm}$",
+    "$498\\ \\text{pm}$"
+   ],
+   "a": 0,
+   "e": "$a = 4r/\\sqrt2$."
   }
  ],
  "reactivite-chimique": [
