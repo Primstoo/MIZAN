@@ -6,7 +6,9 @@ type Chap = { id: string; t: string; seance?: string; html: string; ex?: unknown
 
 export const estPayant = (c: Chap) => c.payant === true || /annale|examen|blanc/i.test(c.id);
 
-const WA = "https://wa.me/212672951255?text=";
+import { SUPPORT_WHATSAPP } from "./contact";
+
+const WA = `https://wa.me/${SUPPORT_WHATSAPP.replace(/\D/g, "")}?text=`;
 
 function apercu(c: Chap, titreModule: string) {
   const plan = Array.from(c.html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)).map((x) => x[1].replace(/<[^>]+>/g, "")).slice(0, 8);

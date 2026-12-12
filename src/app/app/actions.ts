@@ -16,6 +16,7 @@ import BANQUE from "@/lib/banque.json";
 import { notePrevue } from "@/lib/maitrise";
 import { chargerMaitrise } from "@/lib/parcours";
 import { nouveauCodeOffre, offresActives, offreDe, rangEffectif, type Plan } from "@/lib/offres";
+import { BORNES, lireAcces, type Acces, type Quotas } from "@/lib/reglages";
 
 type QCM = { n: string; a: number };
 const estSlug = (s: unknown): s is string => typeof s === "string" && MODULES.some((m) => m.slug === s);
@@ -280,7 +281,7 @@ export async function statutDocument(form: FormData): Promise<void> {
   await db.from("documents").update({ statut, ...(avant?.analyse === "pret" ? { partage: statut === "accepte" } : {}), note: String(form.get("note") || "").trim().slice(0, 200) || null }).eq("id", id);
   if (avant && avant.statut !== "accepte" && statut === "accepte") await pousser(avant.user_id, { title: "Document accepté ✓", body: "Merci ! Ton document a été accepté et aide toute ta promo.", url: "/app/contribuer", tag: "doc-" + id }).catch(() => 0);
   // Offres actives : une annale acceptée = 7 jours offerts (prolonge l'offre payée en cours, sinon Premium).
-  if (offresActives() && avant && avant.type === "annale" && avant.statut !== "accepte" && statut === "accepte") {
+  if (avant && avant.type === "annale" && avant.statut !== "accepte" && statut === "accepte" && (await offresActives())) {
     const o = await offreDe(avant.user_id);
     await db.rpc("accorder_offre", { p_user: avant.user_id, p_plan: o.base !== "free" ? o.base : "premium", p_jours: 7, p_source: "recompense" });
   }
@@ -436,4 +437,41 @@ export async function envoyerSupport(form: FormData): Promise<void> {
   }
   if (parti) redirect("/app/support?ok=1");
   redirect(lienWhatsApp(SUPPORT_WHATSAPP, `[Support ToumaiLearn · ${sujet}]\n${qui}\n\n${message}`));
+}
+
+// ---------- Accès : période gratuite et limites (Suivi admin) ----------
+// Une seule ligne « acces » dans public.reglages ; lue à chaque requête, donc effet immédiat, sans redéploiement.
+export async function reglerAcces(form: FormData): Promise<void> {
+  await chef();
+  const action = String(form.get("action") || "");
+  const db = admin();
+  const { data } = await db.from("reglages").select("valeur").eq("cle", "acces").maybeSingle();
+  const avant = lireAcces((data as { valeur?: unknown } | null)?.valeur);
+  let apres: Acces;
+  if (action === "gratuit") {
+    const date = String(form.get("jusqu") || "");
+    if (!estDate(date)) redirect("/app/admin?acces=date#acces");
+    // Fin de journée, heure du Maroc (UTC+1) : « jusqu'au 26 » inclut toute la journée du 26.
+    const fin = new Date(Date.parse(date + "T23:59:59+01:00")).toISOString();
+    if (Date.parse(fin) <= Date.now()) redirect("/app/admin?acces=passe#acces");
+    // Après la période gratuite, les limites reviennent d'elles-mêmes.
+    apres = { ...avant, gratuit_jusqu: fin, limites: true };
+  } else if (action === "limites") apres = { ...avant, gratuit_jusqu: null, limites: true };
+  else if (action === "ouvert") apres = { ...avant, gratuit_jusqu: null, limites: false };
+  else if (action === "quotas") {
+    const q: Quotas = { ...avant.quotas };
+    for (const k of Object.keys(BORNES) as (keyof Quotas)[]) {
+      const brut = String(form.get(k) ?? "").trim();
+      if (!brut) continue;
+      const x = Number(brut);
+      if (!Number.isInteger(x) || x < BORNES[k][0] || x > BORNES[k][1]) redirect("/app/admin?acces=quota#acces");
+      q[k] = x;
+    }
+    apres = { ...avant, quotas: q };
+  } else return;
+  const { error } = await db.from("reglages").upsert({ cle: "acces", valeur: apres, maj_le: new Date().toISOString(), maj_par: (await (await createClient()).auth.getUser()).data.user?.email ?? null });
+  if (error) redirect("/app/admin?acces=table#acces");
+  console.log("[acces]", JSON.stringify(avant), "→", JSON.stringify(apres));
+  revalidatePath("/app", "layout"); revalidatePath("/decouvrir", "layout");
+  redirect("/app/admin?acces=ok#acces");
 }

@@ -39,9 +39,10 @@ async function prevenir(etabId: string, semestre: string | null, type: TypeInfo,
   if (!cibles.length) return;
   const { data: liens } = await db.from("telegram_links").select("user_id, chat_id").eq("actif", true).not("chat_id", "is", null).in("user_id", cibles);
   const site = process.env.SITE_URL || "https://toumailearn.app";
+  const limites = await offresActives();
   for (const l of liens ?? []) {
     try {
-      const complet = !offresActives() || RANG[(await offreDe(l.user_id)).plan] >= 2;
+      const complet = !limites || RANG[(await offreDe(l.user_id)).plan] >= 2;
       const corps = complet ? esc(fr) : "Une nouvelle info vient de tomber dans un groupe de ta fac. Le texte complet est inclus dans les offres Essentiel et Premium.";
       await envoyer(l.chat_id, `📢 <b>${LIBELLE_INFO[type]}${date ? " · " + date.split("-").reverse().join("/") : ""}</b>\n${corps}`, { t: complet ? "Toutes les infos" : "Voir les offres", url: `${site}/app/${complet ? "infos" : "offres"}` });
     } catch (e) { console.error("[infos] telegram", l.user_id, String(e)); }

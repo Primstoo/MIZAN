@@ -18,7 +18,7 @@
 5. Se connecter avec l'e-mail admin, créer les codes d'invitation dans la page d'accueil.
 
 ## Réglages optionnels (Vercel → Environment Variables)
-`TUTOR_DAILY_QUOTA` (40), `INVITE_USES` (3), `INVITES_PER_MEMBER` (1), `GEMINI_MODEL`, `GROQ_MODEL`.
+`TUTOR_DAILY_QUOTA` (10), `INVITE_USES` (3), `INVITES_PER_MEMBER` (1), `GEMINI_MODEL`, `GROQ_MODEL`.
 Après toute modification de variable : Deployments → … → Redeploy.
 
 ## E-mails de connexion (obligatoire avant d'inviter)

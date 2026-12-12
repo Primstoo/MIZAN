@@ -1,3 +1,5 @@
+import { lienSupport } from "@/lib/contact";
+
 export const metadata = {
   title: "Confidentialité",
   description: "Quelles données ToumaiLearn garde, pourquoi, et comment les faire supprimer.",
@@ -39,7 +41,7 @@ export default function Confidentialite() {
         <p>La base de données est hébergée par Supabase en Irlande (Union européenne), le site par Vercel. Les e-mails de connexion partent d&apos;un service d&apos;envoi d&apos;e-mails. On ne vend aucune donnée et il n&apos;y a pas de publicité.</p>
 
         <h2>Documents des enseignants</h2>
-        <p>Les modules sont préparés à partir de supports de cours. Si tu es enseignant et que tu souhaites le retrait ou la correction d&apos;un contenu, écris-nous : il sera retiré rapidement.</p>
+        <p>Les modules sont préparés à partir de supports de cours. Si tu es enseignant et que tu souhaites le retrait ou la correction d&apos;un contenu, écris-nous : il sera retiré rapidement (<a href={lienSupport("Bonjour, je suis enseignant et je demande le retrait ou la correction d'un contenu ToumaiLearn : ")} target="_blank" rel="noopener noreferrer">WhatsApp du support</a>).</p>
 
         <h2>Supprimer ou récupérer tes données</h2>
         <p>Écris à <a href="mailto:toumailearn@gmail.com">toumailearn@gmail.com</a> depuis l&apos;adresse de ton compte : on supprime ton compte et tout ce qui y est rattaché, ou on t&apos;envoie une copie de tes données.</p>

@@ -20,8 +20,9 @@ const BETA = { n: env(process.env.IMPORT_QUOTA_BETA, 5), jours: 30 };
 
 export async function quotaImport(userId: string, chef: boolean) {
   if (chef) return { reste: 999, total: 999, jours: 30, plan: "premium" as Plan };
-  const plan: Plan = offresActives() ? (await offreDe(userId)).plan : "premium";
-  const q = offresActives() ? QUOTA_IMPORT[plan] : BETA;
+  const limites = await offresActives();
+  const plan: Plan = limites ? (await offreDe(userId)).plan : "premium";
+  const q = limites ? QUOTA_IMPORT[plan] : BETA;
   const depuis = new Date(Date.now() - q.jours * 86400000).toISOString();
   const { count } = await admin().from("documents").select("id", { count: "exact", head: true })
     .eq("user_id", userId).neq("analyse", "aucune").neq("analyse", "erreur").gte("created_at", depuis);

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client";
 import { createClient as createRawClient } from "@supabase/supabase-js";
 import Mascotte from "@/components/Mascotte";
 import { verifierInvitation } from "./actions";
+import { lienSupport } from "@/lib/contact";
 
 // Connexion sans mot de passe : lien par e-mail (flux implicite, marche dans tout navigateur),
 // et saisie du code en chiffres contenu dans l'e-mail (après configuration d'un SMTP).
@@ -167,7 +168,7 @@ export default function Login() {
           )}
           {msg && <p className={`alert ${msg.type}`} role="alert">{msg.texte}</p>}
 
-          <p className="cx-legal">En continuant, tu acceptes la <a href="/confidentialite">politique de confidentialité</a>.</p>
+          <p className="cx-legal">En continuant, tu acceptes la <a href="/confidentialite">politique de confidentialité</a>. Pas reçu le code, ou bloqué ? <a href={lienSupport("Bonjour, je n'arrive pas à me connecter à ToumaiLearn : ")} target="_blank" rel="noopener noreferrer">Contacter le support</a>.</p>
         </div>
       </section>
     </main>

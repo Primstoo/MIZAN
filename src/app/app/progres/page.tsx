@@ -18,7 +18,7 @@ export default async function Progres() {
     db.from("blancs").select("module_slug, note, created_at").eq("user_id", user!.id).order("created_at", { ascending: false }),
     db.from("notes_reelles").select("module_slug, note, note_prevue").eq("user_id", user!.id),
   ]);
-  const gratuit = offresActives() && (await offreDe(user!.id)).plan === "free";
+  const gratuit = (await offresActives()) && (await offreDe(user!.id)).plan === "free";
   const restes = new Map(p.examens.map((e) => [e.module_slug, e.reste]));
   const ordre = [...MODULES].sort((a, b) => (restes.get(a.slug) ?? 999) - (restes.get(b.slug) ?? 999));
   const couleur = (x: number) => (x >= 0.7 ? "" : x >= 0.35 ? "warn" : "bad");

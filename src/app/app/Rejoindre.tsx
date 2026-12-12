@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { rejoindre } from "./actions";
 import Deconnexion from "./Deconnexion";
+import { lienSupport } from "@/lib/contact";
 
 function Bouton() {
   const { pending } = useFormStatus();
@@ -30,6 +31,7 @@ export default function Rejoindre({ email }: { email?: string }) {
         <Bouton />
       </form>
       {msg && <p className="alert bad" role="alert">{msg}</p>}
+      <a href={lienSupport(`Bonjour, je n'ai pas de code d'invitation ToumaiLearn (compte ${email ?? ""}). `)} target="_blank" rel="noopener noreferrer" className="lien-support">Pas de code ? Demande-le au support sur WhatsApp</a>
       <div className="row between">
         <span className="small muted">Connecté : {email}</span>
         <Deconnexion />

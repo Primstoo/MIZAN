@@ -1,7 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import { estAdmin } from "@/lib/acces";
-import { dateFr, NOMS, offreDe, offresActives, QUOTA_TUTEUR } from "@/lib/offres";
+import { dateFr, NOMS, offreDe } from "@/lib/offres";
+import { acces, enPeriodeGratuite, limitesActives } from "@/lib/reglages";
 import ActiverCode from "./ActiverCode";
+import { lienSupport } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mon offre" };
@@ -10,11 +12,12 @@ const prix = (v: string | undefined, d: string) => v || d;
 
 export default async function Offres() {
   const { data: { user } } = await (await createClient()).auth.getUser();
+  const a = await acces();
   const o = await offreDe(user!.id);
   const chef = estAdmin(user);
   const offres: { id: "free" | "essentiel" | "premium"; nom: string; prix: string; points: string[] }[] = [
-    { id: "free", nom: "Gratuit", prix: "0 DH", points: [`${QUOTA_TUTEUR.free} questions au tuteur par jour`, "5 quiz par chapitre, squelette de base"] },
-    { id: "essentiel", nom: "Essentiel", prix: prix(process.env.PRIX_ESSENTIEL, "19 DH / mois · 49 DH / semestre"), points: [`${QUOTA_TUTEUR.essentiel} questions par jour, mode Approfondi`, "Quiz illimités, annales corrigées", "Squelette complet"] },
+    { id: "free", nom: "Gratuit", prix: "0 DH", points: [`${a.quotas.free} questions au tuteur par jour`, "5 quiz par chapitre, squelette de base"] },
+    { id: "essentiel", nom: "Essentiel", prix: prix(process.env.PRIX_ESSENTIEL, "19 DH / mois · 49 DH / semestre"), points: [`${a.quotas.essentiel} questions par jour, mode Approfondi`, "Quiz illimités, annales corrigées", "Squelette complet"] },
     { id: "premium", nom: "Premium", prix: prix(process.env.PRIX_PREMIUM, "39 DH / mois · 99 DH / semestre"), points: ["Tuteur sans limite pratique, photo de ton brouillon", "Examen blanc chronométré, live mensuel", "Squelette complet + pièces rares"] },
   ];
   return (
@@ -26,7 +29,7 @@ export default async function Offres() {
           {o.plan === "free" ? "Tu utilises l'offre gratuite." : `Active jusqu'au ${dateFr(o.fin!)}${o.source === "invite" ? " (essai offert par invitation)" : o.bonus && o.plan === o.bonus.plan ? " (bonus de parrainage)" : ""}.`}
           {o.bonus && o.plan !== o.bonus.plan ? ` Bonus ${NOMS[o.bonus.plan]} jusqu'au ${dateFr(o.bonus.fin)}.` : ""}
         </p>
-        {!offresActives() && <p className="alert ok small">Bêta : toutes les fonctions restent ouvertes pour l&apos;instant{chef ? " (OFFRES_ACTIVES n'est pas à 1)" : ""}.</p>}
+        {!limitesActives(a) && <p className="alert ok small">{enPeriodeGratuite(a) ? <>Ouverture : <strong>tout est gratuit jusqu&apos;au {dateFr(a.gratuit_jusqu!)}</strong>.</> : <>Toutes les fonctions sont ouvertes pour l&apos;instant.</>}</p>}
       </header>
 
       <div className="offres">
@@ -47,6 +50,7 @@ export default async function Offres() {
         <p className="muted small" style={{ whiteSpace: "pre-line" }}>
           {process.env.OFFRE_PAIEMENT_INFO || process.env.LIVE_PAIEMENT_INFO || "Paiement par CashPlus, Orange Money ou virement. Contacte l'équipe ToumaiLearn : tu reçois un code d'activation après le paiement."}
         </p>
+        <a href={lienSupport("Bonjour, je veux prendre une offre ToumaiLearn. Comment je paie ? ")} target="_blank" rel="noopener noreferrer" className="btn" style={{ alignSelf: "flex-start" }}>Payer ou poser une question sur WhatsApp</a>
         <ActiverCode />
       </section>
 

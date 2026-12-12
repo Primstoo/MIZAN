@@ -1,21 +1,17 @@
 import { admin } from "@/lib/acces";
 import { randomBytes } from "node:crypto";
+import { acces, limitesActives } from "@/lib/reglages";
 
 // Offres Gratuit / Essentiel / Premium (spec V1, 06/11/2026).
-// Tant que OFFRES_ACTIVES n'est pas à 1, rien ne change pour les élèves (bêta : quota historique, tout ouvert).
+// Les limites ne s'appliquent que si elles sont activées et qu'aucune période gratuite n'est en cours
+// (réglage dans Suivi admin, voir src/lib/reglages.ts ; sinon variable OFFRES_ACTIVES).
 export type Plan = "free" | "essentiel" | "premium";
 export const NOMS: Record<Plan, string> = { free: "Gratuit", essentiel: "Essentiel", premium: "Premium" };
 export const RANG: Record<Plan, number> = { free: 1, essentiel: 2, premium: 3 };
 
-export const offresActives = () => process.env.OFFRES_ACTIVES === "1";
+export const offresActives = async () => limitesActives(await acces());
 
-// Questions au tuteur par jour, selon l'offre. Réglables sans toucher au code.
-const n = (v: string | undefined, d: number) => (Number.isFinite(Number(v)) && v ? Number(v) : d);
-export const QUOTA_TUTEUR: Record<Plan, number> = {
-  free: n(process.env.TUTOR_QUOTA_FREE, 5),
-  essentiel: n(process.env.TUTOR_QUOTA_ESSENTIEL, 20),
-  premium: n(process.env.TUTOR_QUOTA_PREMIUM, 100), // plafond anti-abus « caché »
-};
+// Questions au tuteur par jour, selon l'offre : réglées dans Suivi admin (src/lib/reglages.ts).
 
 export type Offre = {
   plan: Plan;            // offre effective (plan payé ou bonus, le plus élevé)
@@ -44,7 +40,7 @@ export async function offreDe(userId: string): Promise<Offre> {
 
 // Rang utilisé pour les droits : en bêta (offres inactives), tout le monde a tout.
 export async function rangEffectif(userId: string, estChef = false) {
-  if (estChef || !offresActives()) return 3;
+  if (estChef || !(await offresActives())) return 3;
   return RANG[(await offreDe(userId)).plan];
 }
 
