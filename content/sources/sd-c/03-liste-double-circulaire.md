@@ -416,7 +416,7 @@ Insérer en début vs en fin d'une circulaire :: Même chaînage ; on retourne l
 = On avance jusqu'à `t->next == head`.
 
 ? Liste double 1 2 3 4. On supprime 2 puis la queue. Qu'affichent le parcours avant puis le parcours arrière (séparés par |) ?
-+ `1 3 | 3 1 `
++ `1 3 | 3 1`
 - `1 3 | 1 3`
 - `1 3 4 | 4 3 1`
 - `1 3 | 3`

@@ -302,15 +302,15 @@ Coût d'une insertion au milieu :: O(n) à cause du décalage.
 = Il faut fermer le `if` juste après `return;`.
 
 ? Liste tableau 10 20 30 40. Après `inserer(&L, 1, 15)`, que contient-elle ?
-+ `10 15 20 30 40 `
++ `10 15 20 30 40`
 - `15 10 20 30 40`
 - `10 15 30 40`
 - `10 20 15 30 40`
 = On décale 20, 30, 40 d'une case à droite, puis on écrit 15 en position 1.
 
 ? Puis on fait `supprimer(&L, 3)`. Que contient la liste ?
-- `10 15 20 40`
-+ `10 15 20 40 `
+- `10 15 20 30`
++ `10 15 20 40`
 - `10 15 30 40`
 - `10 20 30 40`
 = La position 3 contient 30 ; 40 est décalé d'une case à gauche.
@@ -326,7 +326,7 @@ Coût d'une insertion au milieu :: O(n) à cause du décalage.
 - `10 15 20 30 40`
 - `15 20 30 40 40`
 - `10 15 30 40 40`
-+ `10 15 20 20 20 `
++ `10 15 20 20 20`
 = 20 est recopié de case en case jusqu'au bout.
 
 ? Pour une liste tableau de n éléments, quelles positions sont valides pour une **insertion** ?

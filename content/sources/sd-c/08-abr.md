@@ -466,7 +466,7 @@ Hauteur avec vide = -1 :: Une feuille a hauteur 0 ; on compte les liens.
 - `50 35 40 45 80 60 65`
 - `50 40 35 45 60 65 80`
 - `50 45 35 40 80 60 65`
-+ `50 40 35 45 80 60 65 `
++ `50 40 35 45 80 60 65`
 = 30 n'a plus qu'un fils (40) : 40 remonte, avec 35 et 45 en dessous.
 
 ? On supprime enfin la racine 50. Quelle valeur devient la racine ?
