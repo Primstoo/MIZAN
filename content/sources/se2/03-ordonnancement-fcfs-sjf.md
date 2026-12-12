@@ -176,6 +176,63 @@ Débit = 5/40 processus par unité de temps
 
 SJF existe en deux modes ; la version préemptive et SRTF sont au chapitre suivant.
 
+## Niveau examen · le Gantt et le tableau complet
+
+L'exercice d'ordonnancement vaut le **tiers des points** des sujets 2025. Le correcteur vérifie quatre choses : le Gantt (avec les dates), le tableau **avec les calculs posés**, les deux moyennes, et le respect des dates d'arrivée.
+
+**1. FCFS puis SJF sur les mêmes processus.** P1 (arrivée 0, durée 8), P2 (1, 4), P3 (2, 9), P4 (3, 5).
+
+FCFS : P1 [0-8] | P2 [8-12] | P3 [12-21] | P4 [21-26].
+
+| Processus | Arrivée | Exécution | Fin | Rotation = fin − arrivée | Attente = rotation − exécution | Rendement |
+|---|---|---|---|---|---|---|
+| P1 | 0 | 8 | 8 | 8 − 0 = 8 | 8 − 8 = 0 | 8/8 |
+| P2 | 1 | 4 | 12 | 12 − 1 = 11 | 11 − 4 = 7 | 4/11 |
+| P3 | 2 | 9 | 21 | 21 − 2 = 19 | 19 − 9 = 10 | 9/19 |
+| P4 | 3 | 5 | 26 | 26 − 3 = 23 | 23 − 5 = 18 | 5/23 |
+
+TMR = 15,25 ; TMA = 8,75.
+
+SJF non préemptif : à t = 0, seul P1 est arrivé : il passe, même s'il est le plus long. À t = 8, tous sont là : P2 (4), puis P4 (5), puis P3 (9). P1 [0-8] | P2 [8-12] | P4 [12-17] | P3 [17-26].
+
+| Processus | Arrivée | Exécution | Fin | Rotation = fin − arrivée | Attente = rotation − exécution | Rendement |
+|---|---|---|---|---|---|---|
+| P1 | 0 | 8 | 8 | 8 − 0 = 8 | 8 − 8 = 0 | 8/8 |
+| P2 | 1 | 4 | 12 | 12 − 1 = 11 | 11 − 4 = 7 | 4/11 |
+| P3 | 2 | 9 | 26 | 26 − 2 = 24 | 24 − 9 = 15 | 9/24 |
+| P4 | 3 | 5 | 17 | 17 − 3 = 14 | 14 − 5 = 9 | 5/14 |
+
+TMR = 14,25 ; TMA = 7,75. SJF fait baisser l'attente moyenne de 1 unité.
+
+> [!piege] Faire passer P2 en premier en SJF « parce qu'il est le plus court ». À t = 0, P2 n'est **pas arrivé** : le CPU ne peut choisir que parmi les processus présents. C'est le premier piège listé dans le profil d'examen du module.
+
+**2. Le CPU inactif.** P1 (0, 3), P2 (6, 2), P3 (7, 4). Le CPU termine P1 à 3 et n'a rien à faire jusqu'à 6 :
+
+```grille Diagramme de Gantt (frise compacte)
+#cols: 0–3 | 3–6 | 6–8 | 8–12
+*P1 | ~inactif | *P2 | *P3
+```
+
+Écris le trou dans le Gantt (« inactif » ou une case vide) : un Gantt qui enchaîne P1 et P2 sans trou donne des dates de fin fausses pour tous les processus suivants.
+
+**3. L'effet convoi.** P1 (0, 20), P2 (1, 1), P3 (2, 1) en FCFS : attentes 0, 19 et 19, soit TMA = 12,67. Si les deux courts étaient passés d'abord, l'attente moyenne tomberait à (0 + 1 + 2) / 3 = 1. Un long processus en tête de file fait attendre tous les courts : c'est l'argument du cours pour SJF.
+
+```etapes Rédiger l'exercice d'ordonnancement (barème 2025)
+Gantt :: dates sous chaque frontière, trous d'inactivité visibles.
+Tableau :: une ligne par processus, colonnes fin, rotation, attente ; les soustractions écrites (16 − 0 = 16).
+Moyennes :: TMR et TMA avec la somme écrite (« (16 + 5 + 1 + 6) / 4 »).
+Rendement :: exécution / rotation, si l'énoncé le demande ; 1 = le processus n'a jamais attendu.
+Phrase finale :: comparer les algorithmes si l'énoncé en demande deux.
+```
+
+> [!retenir] SJF non préemptif **minimise le temps d'attente moyen** parmi les algorithmes non préemptifs, mais il exige de connaître les durées et peut **affamer** un long processus si des courts arrivent sans cesse.
+
+```exercice Temps d'attente moyen
+? En FCFS, P1 (0, 6), P2 (2, 3), P3 (3, 1). Quel est le temps d'attente moyen ?
+reponse: 3.33|3,33
+= Gantt : P1 [0-6] | P2 [6-9] | P3 [9-10]. Attentes : 6 − 0 − 6 = 0 ; 9 − 2 − 3 = 4 ; 10 − 3 − 1 = 6. TMA = 10 / 3 ≈ **3,33**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les deux sujets 2025 ont un exercice d'ordonnancement de 6 à 7 points (SRTF en normale, Round-Robin en rattrapage), avec Gantt puis tableau rotation, attente et rendement. FCFS et SJF servent de base : leurs formules sont les mêmes.
@@ -311,6 +368,69 @@ Ordonnanceur à long terme :: Contrôle nouveau → prêt : quels processus du d
 + 24
 - 8
 = 4! = 24.
+
+? En FCFS, P1 (0, 8), P2 (1, 4), P3 (2, 9), P4 (3, 5) : quand finit P4 ?
++ 26
+- 17
+- 21
+- 12
+= 8 + 4 + 9 + 5 = 26 : P4 passe en dernier.
+
+? Même jeu en SJF non préemptif : quel processus s'exécute en premier ?
+- P2, le plus court
++ P1, le seul arrivé à t = 0
+- P4
+- P3
+= On ne choisit que parmi les processus présents.
+
+? Même jeu en SJF : temps d'attente de P3 ?
+- 10
+- 17
++ 15
+- 8
+= P3 commence à 17 et finit à 26 : rotation 24, attente 24 − 9 = 15.
+
+? Temps de rotation d'un processus arrivé à 2, de durée 9, fini à 26 ?
+- 26
+- 15
+- 17
++ 24
+= Rotation = fin − arrivée.
+
+? Le rendement d'un processus de durée 4 et de rotation 8 vaut :
++ 0,5
+- 2
+- 4
+- 0,25
+= Rendement = exécution / rotation.
+
+? P1 (0, 3), P2 (6, 2) en FCFS : P2 finit à…
+- 5
++ 8
+- 6
+- 11
+= Le CPU est inactif de 3 à 6 : P2 s'exécute de 6 à 8.
+
+? L'effet convoi désigne…
+- Une famine des longs processus en SJF
+- Le coût des commutations en Round-Robin
++ Des processus courts bloqués derrière un long en FCFS
+- Un interblocage entre deux processus
+= D'où l'intérêt de SJF pour l'attente moyenne.
+
+? Quel algorithme non préemptif minimise l'attente moyenne ?
+- FCFS
+- Round-Robin
+- Priorité fixe
++ SJF
+= C'est un résultat classique, à condition de connaître les durées.
+
+? Quel défaut a SJF ?
++ Il peut affamer les longs processus
+- Il provoque des commutations à chaque unité
+- Il ignore les durées
+- Il ne termine jamais
+= Si des courts arrivent sans cesse, un long attend indéfiniment.
 ```
 
 ## Pour viser 18+

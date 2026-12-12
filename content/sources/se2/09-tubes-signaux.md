@@ -238,6 +238,103 @@ Pere : fils termine.
 
 > [!piege] Installe le gestionnaire **avant** le `fork()` (le fils en hérite) ou au tout début du fils. Si le signal arrive avant l'installation, le comportement par défaut de SIGUSR1 s'applique : le fils **meurt**.
 
+## Niveau examen · fin de tube, SIGPIPE et signaux
+
+Les questions sur les tubes portent presque toujours sur **qui ferme quoi**. Un tube oublié ouvert ne provoque pas d'erreur : il provoque un programme qui **ne se termine jamais**, et c'est ce que le correcteur veut te voir expliquer.
+
+**1. read renvoie 0 seulement quand plus personne ne peut écrire.**
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#include <string.h>
+int main(void) {
+    int p[2]; pipe(p);
+    if (fork() == 0) {
+        close(p[0]);
+        write(p[1], "bonjour", 7);
+        close(p[1]);                       /* plus aucun ecrivain : fin de fichier */
+        exit(0);
+    }
+    close(p[1]);                           /* INDISPENSABLE : sinon le pere reste ecrivain */
+    char buf[4]; ssize_t n;
+    while ((n = read(p[0], buf, sizeof buf)) > 0)
+        printf("lu %zd octets : %.*s\n", n, (int)n, buf);
+    printf("read renvoie %zd : fin du tube\n", n);
+    wait(NULL);
+    return 0;
+}
+```
+
+```sortie
+lu 4 octets : bonj
+lu 3 octets : our
+read renvoie 0 : fin du tube
+```
+
+> [!piege] Sans `close(p[1])` chez le père, le père est lui-même un écrivain potentiel : après les 7 octets, son `read` attend des données qui ne viendront jamais, et le programme se bloque. **Règle** : chaque processus ferme immédiatement l'extrémité qu'il n'utilise pas.
+
+**2. Écrire sans lecteur : SIGPIPE. Tuer un fils : kill et WTERMSIG.**
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#include <signal.h>
+#include <errno.h>
+#include <string.h>
+int main(void) {
+    int p[2]; pipe(p);
+    close(p[0]);                            /* plus aucun lecteur */
+    signal(SIGPIPE, SIG_IGN);               /* sinon SIGPIPE tue le processus */
+    ssize_t n = write(p[1], "x", 1);
+    printf("write renvoie %zd : %s\n", n, strerror(errno));
+
+    pid_t f = fork();
+    if (f == 0) { pause(); exit(0); }       /* le fils attend un signal */
+    kill(f, SIGTERM);
+    int st; waitpid(f, &st, 0);
+    if (WIFSIGNALED(st)) printf("fils tue par le signal %d (SIGTERM)\n", WTERMSIG(st));
+    printf("SIGKILL interceptable ? %s\n", signal(SIGKILL, SIG_IGN) == SIG_ERR ? "non" : "oui");
+    return 0;
+}
+```
+
+```sortie
+write renvoie -1 : Broken pipe
+fils tue par le signal 15 (SIGTERM)
+SIGKILL interceptable ? non
+```
+
+| Situation | Ce qui se passe |
+|---|---|
+| read, tube vide, il reste un écrivain | read **bloque** |
+| read, tube vide, plus aucun écrivain | read renvoie **0** (fin de fichier) |
+| write, plus aucun lecteur | le signal **SIGPIPE** tue l'écrivain (ou write renvoie −1, EPIPE, si SIGPIPE est ignoré) |
+| write, tube plein (64 Ko par défaut sous Linux) | write **bloque** jusqu'à ce qu'un lecteur vide le tube |
+
+**3. dup2 : l'ordre des appels pour `ls | wc -l`.**
+
+```etapes Brancher deux commandes sur un tube
+Créer :: pipe(p) **avant** les fork, pour que les deux fils héritent du tube.
+Fils 1 (ls) :: dup2(p[1], 1) puis close(p[0]) et close(p[1]), puis execlp("ls", "ls", NULL).
+Fils 2 (wc) :: dup2(p[0], 0) puis close(p[0]) et close(p[1]), puis execlp("wc", "wc", "-l", NULL).
+Père :: close(p[0]) et close(p[1]), puis deux wait. Sinon wc ne voit jamais la fin du tube.
+```
+
+> [!retenir] Après `dup2(p[1], 1)`, le descripteur 1 (sortie standard) **est** l'entrée du tube : on peut fermer p[1] sans rien perdre. Et `exec` ne revient jamais s'il réussit : tout code placé après n'est exécuté qu'en cas d'erreur.
+
+> [!astuce] SIGKILL (9) et SIGSTOP ne peuvent être ni interceptés ni ignorés : c'est la garantie que l'administrateur peut toujours arrêter un processus. SIGTERM (15), le signal envoyé par défaut par `kill`, peut l'être : le programme peut alors se terminer proprement.
+
+```exercice Tube
+? Un fils écrit 10 octets dans un tube puis se termine ; le père lit par paquets de 4 octets et a bien fermé p[1]. Combien d'appels à read le père fait-il, en comptant celui qui renvoie 0 ?
+reponse: 4
+= read renvoie 4, puis 4, puis 2, puis 0 : **4** appels.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les tubes et les signaux n'étaient pas dans les sujets 2025, mais ils sont au cœur des TP2 et TP3. S'ils tombent, on te demandera de compléter un programme père/fils qui communique par `pipe()`.
@@ -343,6 +440,69 @@ pause() :: Suspend le processus jusqu'à l'arrivée d'un signal.
 + msgget, msgsnd, msgrcv, msgctl
 - pipe, read, write
 = Primitives citées par le cours.
+
+? Un père lit un tube mais a oublié de fermer p[1]. Le fils écrit puis se termine. Que fait le dernier read du père ?
++ Il bloque indéfiniment
+- Il renvoie 0
+- Il renvoie −1
+- Il relit les mêmes données
+= Le père est encore un écrivain potentiel : pas de fin de fichier.
+
+? Quand read sur un tube renvoie-t-il 0 ?
+- Dès que le tube est vide
++ Tube vide et plus aucun écrivain
+- Quand le lecteur a fermé p[0]
+- Jamais : il renvoie −1
+= 0 signifie fin de fichier.
+
+? Un processus écrit dans un tube qui n'a plus de lecteur. Par défaut :
+- Les données sont stockées pour plus tard
+- write renvoie 0
++ Il reçoit SIGPIPE et se termine
+- Le noyau crée un lecteur
+= Avec SIGPIPE ignoré, write renvoie −1 et errno vaut EPIPE.
+
+? Quel signal ne peut être ni intercepté ni ignoré ?
+- SIGTERM
+- SIGINT
+- SIGUSR1
++ SIGKILL
+= Ainsi que SIGSTOP.
+
+? Un fils tué par SIGTERM : que donne WTERMSIG(st) chez le père ?
++ 15
+- 9
+- 0
+- 1
+= SIGTERM porte le numéro 15.
+
+? Pour que deux fils communiquent par un tube, pipe() doit être appelé…
+- Après les fork, dans chaque fils
++ Avant les fork
+- Dans le premier fils seulement
+- Après exec
+= Les descripteurs sont hérités au fork.
+
+? Après dup2(p[1], 1), écrire avec printf envoie les données…
+- À l'écran
+- Dans p[0] du même processus seulement
++ Dans le tube
+- Nulle part : la sortie est fermée
+= Le descripteur 1 désigne désormais l'entrée du tube.
+
+? Que fait execlp s'il réussit ?
+- Il revient avec 0
+- Il crée un nouveau processus
+- Il revient avec le PID du programme
++ Il ne revient jamais
+= Le code du processus est remplacé.
+
+? Un write dans un tube plein :
++ Il bloque
+- Écrase les anciennes données
+- Renvoie 0
+- Tue le lecteur
+= La capacité par défaut sous Linux est de 64 Ko.
 ```
 
 ## Pour viser 18+

@@ -216,6 +216,56 @@ RR | ordre d'arrivée + quantum | *oui
 Priorités | priorité la plus forte | les deux versions
 ```
 
+## Niveau examen · Round-Robin pas à pas et SRTF contre « SJF préemptif »
+
+Le rattrapage 2025 donnait un Round-Robin q = 2 sur **7 points**, la session normale un SRTF sur 6. La difficulté n'est jamais le calcul : c'est **la file d'attente** du Round-Robin et **le critère** de préemption.
+
+**1. Round-Robin q = 2 avec arrivées en cours.** P1 (0, 6), P2 (1, 3), P3 (2, 7), P4 (4, 2). Convention du cours : un processus qui arrive au moment où un autre finit son quantum passe **devant** lui.
+
+```etapes La file pas à pas
+t = 0 :: file [P1]. P1 s'exécute 0-2. Pendant ce temps arrivent P2 (1) et P3 (2).
+t = 2 :: P2 et P3 entrent avant P1, qui retourne en fin de file : [P2, P3, P1]. P2 s'exécute 2-4.
+t = 4 :: P4 arrive à 4, en même temps que la fin du quantum de P2 : P4 passe devant P2. File [P3, P1, P4, P2]. P3 s'exécute 4-6.
+t = 6 :: file [P1, P4, P2, P3]. P1 s'exécute 6-8.
+t = 8 :: file [P4, P2, P3, P1]. P4 s'exécute 8-10 et termine.
+t = 10 :: P2 n'a plus qu'1 unité : 10-11, terminé. Puis P3 11-13, P1 13-15 (terminé), P3 15-18 (terminé).
+```
+
+```grille Diagramme de Gantt (frise compacte)
+#cols: 0–2 | 2–4 | 4–6 | 6–8 | 8–10 | 10–11 | 11–13 | 13–15 | 15–18
+*P1 | *P2 | *P3 | *P1 | *P4 | *P2 | *P3 | *P1 | *P3
+```
+
+| Processus | Arrivée | Exécution | Fin | Rotation = fin − arrivée | Attente = rotation − exécution | Rendement |
+|---|---|---|---|---|---|---|
+| P1 | 0 | 6 | 15 | 15 − 0 = 15 | 15 − 6 = 9 | 6/15 |
+| P2 | 1 | 3 | 11 | 11 − 1 = 10 | 10 − 3 = 7 | 3/10 |
+| P3 | 2 | 7 | 18 | 18 − 2 = 16 | 16 − 7 = 9 | 7/16 |
+| P4 | 4 | 2 | 10 | 10 − 4 = 6 | 6 − 2 = 4 | 2/6 |
+
+TMR = 11,75 ; TMA = 7,25.
+
+> [!piege] Mettre P1 devant P2 et P3 à t = 2. P2 et P3 sont arrivés **pendant** le quantum de P1 : ils sont déjà dans la file quand P1 y retourne. Et à t = 4, oublier que P4 (arrivé pile à la fin du quantum) passe devant P2 : c'est le second piège du profil d'examen.
+
+**2. SRTF ou « SJF préemptif » : le cours distingue les deux.** SRTF compare le **temps restant** du processus en cours à la durée du nouveau ; le « SJF préemptif » du cours compare les **durées totales**. Ils diffèrent quand un processus a déjà bien avancé.
+
+Exemple : P1 (0, 8), P2 (3, 6).
+
+| Algorithme | À t = 3 | Gantt |
+|---|---|---|
+| SRTF | P1 a encore 5 < 6 : P1 continue | P1 [0-8] | P2 [8-14] |
+| « SJF préemptif » (cours) | durée totale de P1 = 8 > 6 : P2 prend le CPU | P1 [0-3] | P2 [3-9] | P1 [9-14] |
+
+> [!retenir] Lis l'énoncé mot à mot. « SRTF », « PCTER » ou « temps restant » : compare le **reste**. « SJF préemptif » dans un sujet du Pr Ouchitachen : compare les **durées totales**. Sur la copie, écris le critère utilisé en une phrase.
+
+**3. Priorité préemptive.** P1 (0, 5, priorité 3), P2 (1, 3, priorité 1), P3 (2, 4, priorité 2), petite valeur = forte priorité : P1 [0-1] | P2 [1-4] | P3 [4-8] | P1 [8-12]. P2 interrompt P1 à t = 1 ; P3 attend P2, puis passe avant P1, qui finit à 12. Le risque est la **famine** des faibles priorités ; le remède cité en cours est le **vieillissement** (la priorité augmente avec l'attente).
+
+```exercice Round-Robin
+? Dans l'exemple Round-Robin ci-dessus (q = 2), à quelle date P2 termine-t-il ?
+reponse: 11
+= P2 s'exécute 2-4, puis attend son tour derrière P3, P1 et P4 ; il lui reste 1 unité : 10-11. Fin à **11**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est **l'exercice le plus lourd** des deux sujets 2025 : SRTF en session normale (6 points), Round-Robin q = 2 en rattrapage (7 points). Entraîne-toi à faire un Gantt et son tableau en 15 minutes.
@@ -333,6 +383,69 @@ Algorithmes préemptifs du cours :: SRTF, RR ; SJF et priorités existent dans l
 + Il pénalise les processus longs (famine possible)
 - Il ignore les durées des processus
 = Les courts passent toujours devant.
+
+? Round-Robin q = 2, P1 (0, 6), P2 (1, 3), P3 (2, 7) : qui s'exécute de 2 à 4 ?
++ P2
+- P1
+- P3
+- Le CPU est inactif
+= P2 et P3 sont arrivés pendant le quantum de P1 et passent devant lui.
+
+? P4 arrive à t = 4, au moment où P2 termine son quantum. Selon la convention du cours :
+- P2 entre dans la file avant P4
++ P4 entre dans la file avant P2
+- P2 continue sans interruption
+- P4 prend aussitôt le CPU
+= Le processus qui arrive passe devant le processus préempté.
+
+? Dans cet exemple, à quelle date P1 termine-t-il ?
+- 8
+- 13
++ 15
+- 18
+= P1 s'exécute 0-2, 6-8 et 13-15.
+
+? SRTF, P1 (0, 8) puis P2 (3, 6) : que se passe-t-il à t = 3 ?
+- P2 prend le CPU : 6 < 8
+- P1 et P2 alternent
+- P1 est terminé
++ P1 continue : il lui reste 5 < 6
+= SRTF compare le temps restant.
+
+? Même exemple en « SJF préemptif » au sens du cours :
++ P2 prend le CPU (6 < 8)
+- P1 continue, car 5 < 6
+- Aucun changement possible
+- Le CPU devient inactif
+= Le cours compare les durées totales dans ce cas.
+
+? Quel est le remède à la famine en ordonnancement par priorités ?
+- Un quantum plus petit
++ Le vieillissement
+- FCFS
+- Désactiver la préemption
+= La priorité d'un processus qui attend augmente avec le temps.
+
+? En Round-Robin, si le quantum est plus grand que toutes les durées, on obtient :
+- SJF
+- SRTF
++ FCFS
+- Une famine
+= Chaque processus finit dans son premier quantum, dans l'ordre d'arrivée.
+
+? Priorité préemptive (petite valeur = forte priorité) : P1 (0, 5, prio 3), P2 (1, 3, prio 1). À t = 1 :
+- P1 continue jusqu'à 5
+- P1 et P2 partagent le CPU
+- P2 attend la fin de P1
++ P2 interrompt P1
+= P2 est plus prioritaire et l'algorithme est préemptif.
+
+? Un processus préempté en Round-Robin rejoint :
++ La fin de la file des prêts
+- La tête de la file des prêts
+- La file des bloqués
+- La file des terminés
+= Il n'attend rien : il est prêt, mais passe après les autres.
 ```
 
 ## Pour viser 18+

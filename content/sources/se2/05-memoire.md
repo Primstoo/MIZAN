@@ -212,6 +212,116 @@ Exemple du cours | A demande 5 Ko, reçoit 2 pages de 4 Ko : 3 Ko perdus | assez
 Remède | pages plus petites | compactage (coûteux)
 ```
 
+## Niveau examen · allocation, pagination, segmentation
+
+L'exercice mémoire pèse environ un cinquième des points (5 points en 2025). Il mélange trois calculs rapides ; chacun a son piège.
+
+**1. First-fit et next-fit ne diffèrent que si une zone précédente redevient utile.** Zones libres Z1 = 150, Z2 = 400, Z3 = 90, Z4 = 250 (Ko).
+
+```python
+def allouer(zones, requetes, strategie):
+    zones = [list(z) for z in zones]
+    pos = 0
+    for r in requetes:
+        ok = [i for i, z in enumerate(zones) if z[1] >= r]
+        if not ok:
+            print(f"{r:>4} : aucune zone (attente)"); continue
+        if strategie == "first":
+            i = ok[0]
+        else:                                   # next-fit : on repart de la dernière zone utilisée
+            i = next((j for j in ok if j >= pos), ok[0])
+        zones[i][1] -= r
+        pos = i
+        print(f"{r:>4} -> {zones[i][0]} (reste {zones[i][1]})")
+
+zones = [["Z1", 150], ["Z2", 400], ["Z3", 90], ["Z4", 250]]
+for s in ("first", "next"):
+    print(s)
+    allouer(zones, [100, 300, 40, 140], s)
+```
+
+```sortie
+first
+ 100 -> Z1 (reste 50)
+ 300 -> Z2 (reste 100)
+  40 -> Z1 (reste 10)
+ 140 -> Z4 (reste 110)
+next
+ 100 -> Z1 (reste 50)
+ 300 -> Z2 (reste 100)
+  40 -> Z2 (reste 60)
+ 140 -> Z4 (reste 110)
+```
+
+À la troisième demande (40 Ko), first-fit repart du **début** et trouve Z1 (reste 50). Next-fit repart de **Z2**, la dernière zone utilisée. Avec d'autres demandes (par exemple 120, 80, 200, 60), les deux donnent le même résultat : c'est pour cela que l'énoncé choisit ses demandes avec soin, et que la copie doit **montrer** d'où repart la recherche.
+
+> [!astuce] Écris sous chaque demande la liste des zones avec leur reste, et une flèche sur la zone d'où next-fit repart. Le correcteur suit ta flèche ; sans elle, une seule erreur fausse toute la suite.
+
+**2. Page et déplacement : division ou bits.**
+
+```python
+def page(adresse, taille):
+    return adresse // taille, adresse % taille
+
+for taille in (1024, 4096):
+    for a in (5000, 20480, 70000):
+        p, d = page(a, taille)
+        print(f"pages de {taille} o : {a} -> page {p}, deplacement {d}")
+# en binaire : pages de 4 Ko = 2^12, donc les 12 bits de poids faible forment le deplacement
+a = 70000
+print(bin(a), "->", bin(a >> 12), bin(a & 0xFFF), "=", a >> 12, a & 0xFFF)
+```
+
+```sortie
+pages de 1024 o : 5000 -> page 4, deplacement 904
+pages de 1024 o : 20480 -> page 20, deplacement 0
+pages de 1024 o : 70000 -> page 68, deplacement 368
+pages de 4096 o : 5000 -> page 1, deplacement 904
+pages de 4096 o : 20480 -> page 5, deplacement 0
+pages de 4096 o : 70000 -> page 17, deplacement 368
+0b10001000101110000 -> 0b10001 0b101110000 = 17 368
+```
+
+```etapes Traduire une adresse paginée
+Taille de page :: écris-la en puissance de 2 (4 Ko = 2¹²).
+Page :: numéro = adresse ÷ taille (division entière).
+Déplacement :: adresse mod taille (le reste), ou les 12 bits de poids faible.
+Adresse physique :: numéro de cadre (lu dans la table des pages) × taille + déplacement.
+```
+
+**3. Segmentation : la comparaison stricte.**
+
+```python
+segments = {0: (1400, 1000), 1: (6300, 400), 2: (4300, 400), 3: (3200, 1100)}   # (base, limite)
+for s, d in [(0, 430), (1, 400), (2, 399), (3, 1100), (3, 1099), (4, 10)]:
+    if s not in segments:
+        print(f"({s}:{d}) -> segment inexistant : erreur")
+        continue
+    base, limite = segments[s]
+    print(f"({s}:{d}) ->", base + d if d < limite else "deroutement (d >= limite)")
+```
+
+```sortie
+(0:430) -> 1830
+(1:400) -> deroutement (d >= limite)
+(2:399) -> 4699
+(3:1100) -> deroutement (d >= limite)
+(3:1099) -> 4299
+(4:10) -> segment inexistant : erreur
+```
+
+> [!piege] **d < limite**, pas d ≤ limite : un segment de limite 400 contient les déplacements 0 à 399. (1:400) est un déroutement. C'est le troisième piège du profil d'examen.
+
+**4. Ordres de grandeur à connaître.** Adresses logiques sur 32 bits, pages de 4 Ko : 2³² ÷ 2¹² = 2²⁰ pages, soit environ un million d'entrées ; à 4 octets par entrée, la table des pages fait **4 Mo** par processus. D'où les tables à plusieurs niveaux. Un processus de 10 000 octets avec des pages de 4 Ko occupe 3 pages : 12 288 − 10 000 = **2 288 octets** de fragmentation **interne** dans la dernière.
+
+> [!retenir] Pagination : fragmentation **interne** (fin de la dernière page), pas de fragmentation externe. Segmentation et allocation contiguë : fragmentation **externe** (trous entre les zones), corrigée par le compactage.
+
+```exercice Adresse paginée
+? Pages de 2 Ko. Quel est le déplacement de l'adresse logique 9000 ?
+reponse: 808
+= 2 Ko = 2048. 9000 = 4 × 2048 + 808 : page 4, déplacement **808**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les deux sujets 2025 ont un exercice de mémoire (3 à 5 points) : page et déplacement d'une adresse (2 Ko et 8 Ko en normale), traduction d'adresses segmentées, et allocation first-fit / next-fit en rattrapage.
@@ -329,6 +439,69 @@ Fragmentation interne vs externe :: Interne : place perdue DANS une zone alloué
 + (2, 2, 1200)
 - (2, 9, 392)
 = 9392 = 2 × 4096 + 1200.
+
+? Pages de 4 Ko : page et déplacement de l'adresse 70000 ?
++ Page 17, déplacement 368
+- Page 17, déplacement 70000
+- Page 68, déplacement 368
+- Page 16, déplacement 4464
+= 70000 = 17 × 4096 + 368.
+
+? Segment de base 6300 et de limite 400 : l'adresse (1:400) donne…
+- 6700
++ Un déroutement
+- 6699
+- 400
+= Valide seulement si d < limite.
+
+? Segment de base 4300 et de limite 400 : (2:399) donne…
+- Un déroutement
+- 4700
++ 4699
+- 399
+= 399 < 400 : adresse = 4300 + 399.
+
+? Après Z1 et Z2, next-fit cherche une zone pour 40 Ko en partant de…
+- Z1, le début de la liste
+- La plus petite zone suffisante
+- La plus grande zone
++ Z2, la dernière zone utilisée
+= C'est la seule différence avec first-fit.
+
+? Quelle stratégie choisit la plus petite zone suffisante ?
++ Best-fit
+- First-fit
+- Next-fit
+- Worst-fit
+= Elle laisse les plus petits restes, souvent inutilisables.
+
+? Adresses sur 32 bits, pages de 4 Ko : nombre de pages possibles ?
+- 2¹²
++ 2²⁰
+- 2³²
+- 2¹⁰
+= 2³² ÷ 2¹² = 2²⁰.
+
+? Un processus de 10 000 octets, pages de 4 Ko : fragmentation interne ?
+- 0 octet
+- 1 808 octets
++ 2 288 octets
+- 4 096 octets
+= 3 pages = 12 288 octets ; 12 288 − 10 000 = 2 288.
+
+? La pagination provoque quel type de fragmentation ?
+- Externe
+- Interne et externe
+- Ni interne ni externe
++ Interne
+= Les cadres sont tous de la même taille : seule la fin de la dernière page est perdue.
+
+? Pages de 4 Ko : combien de bits de poids faible forment le déplacement ?
++ 12
+- 4
+- 10
+- 20
+= 4 Ko = 2¹².
 ```
 
 ## Pour viser 18+

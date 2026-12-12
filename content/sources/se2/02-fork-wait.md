@@ -275,6 +275,121 @@ Un **thread** est un fil d'exécution **à l'intérieur** d'un processus. Il **p
 
 Le cours cite trois défauts des processus lourds : gestion lourde par recopie, gaspillage de mémoire, perte de temps. Le **multithreading** permet d'exécuter plusieurs parties d'un même processus en (pseudo-)parallèle.
 
+## Niveau examen · compter les processus sans se tromper
+
+Les deux sujets 2025 ouvrent par **« combien de processus ce programme engendre-t-il ? »** (2 points). Le piège : confondre processus **engendrés** (créés) et processus **au total** (créés + le processus initial). Écris toujours les deux sur ta copie, puis réponds à la question posée.
+
+**1. Les cinq formes qui reviennent.** Chaque résultat ci-dessous a été obtenu en exécutant le programme : chaque processus écrit un octet dans un tube, le processus initial les compte à la fin (la technique du chapitre).
+
+| Code | Arbre | Total | Créés |
+|---|---|---|---|
+| `for (i = 0; i < 3; i++) fork();` | chacun se dédouble 3 fois | 2³ = 8 | 7 |
+| `for (i = 0; i < 3; i++) if (fork() == 0) break;` | **éventail** : le père crée 3 fils | 3 + 1 = 4 | 3 |
+| `for (i = 0; i < 3; i++) if (fork() != 0) break;` | **chaîne** : chaque fils crée le suivant | 3 + 1 = 4 | 3 |
+| `(fork() && fork()) \|\| fork();` | évaluation paresseuse | 5 | 4 |
+| `if (fork() == 0) fork(); else fork(), fork();` | fils : 1 fork, donc 2 ; père : 2 fork **enchaînés**, donc 4 | 6 | 5 |
+
+Vérification du cas le plus piégeux, l'expression logique :
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main(void) {
+    int p[2]; pipe(p);
+    pid_t original = getpid();
+    (fork() && fork()) || fork();
+    write(p[1], "x", 1);              /* je suis un processus */
+    while (wait(NULL) > 0) ;
+    if (getpid() != original) exit(0);
+    close(p[1]);
+    char c; int total = 0;
+    while (read(p[0], &c, 1) == 1) total++;
+    printf("%d processus au total, dont %d crees\n", total, total - 1);
+    return 0;
+}
+```
+
+```sortie
+5 processus au total, dont 4 crees
+```
+
+```etapes Raisonner sur (fork() && fork()) || fork()
+Premier fork :: père (valeur > 0) et fils F1 (valeur 0).
+F1 :: 0 && … est faux sans évaluer le second fork ; il passe au || et exécute le troisième fork : F1 et F2.
+Père :: évalue le second fork : père (> 0) et F3 (0).
+Père :: (vrai && vrai) est vrai : le || n'est pas évalué. Il s'arrête.
+F3 :: (vrai && 0) est faux : il exécute le troisième fork : F3 et F4.
+Total :: père, F1, F2, F3, F4 = 5 processus, 4 créés.
+```
+
+> [!piege] Dans la branche du père, `fork(), fork();` ne crée pas 2 processus mais 3 : le fils né du premier fork exécute **lui aussi** le second. Beaucoup de copies répondent 5 au lieu de 6 pour la dernière ligne du tableau.
+
+> [!astuce] Pour une boucle `for (i = 0; i < n; i++) fork();` sans break : **2ⁿ** au total, **2ⁿ − 1** créés. Avec break dans le fils (éventail) ou dans le père (chaîne) : **n + 1** au total. Reconnais la forme en 10 secondes, puis dessine l'arbre pour justifier.
+
+**2. Le piège du tampon de printf.**
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main(void) {
+    printf("A");                 /* pas de \n : reste dans le tampon */
+    fork();
+    printf("B\n");
+    while (wait(NULL) > 0) ;
+    return 0;
+}
+```
+
+```sortie
+AB
+AB
+```
+
+Le « A » n'a pas encore été écrit à l'écran au moment du fork : il est dans le **tampon** de printf, qui fait partie de la mémoire du processus. Le fils hérite d'une copie du tampon : « A » sort **deux fois**. Avec `printf("A\n")` vers un terminal, ou `fflush(stdout)` avant le fork, il ne sortirait qu'une fois.
+
+> [!piege] Une question « qu'affiche ce programme ? » avec un printf sans \n avant un fork est un classique des examens de systèmes. La réponse attendue mentionne le tampon et la copie de la mémoire au fork.
+
+**3. Le code de retour transmis par exit.**
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main(void) {
+    int codes[] = {3, 256 + 7, -1};
+    for (int i = 0; i < 3; i++) {
+        fflush(stdout);              /* vide le tampon avant fork (voir le point 2) */
+        if (fork() == 0) exit(codes[i]);
+        int st;
+        wait(&st);
+        if (WIFEXITED(st)) printf("exit(%d) -> WEXITSTATUS = %d\n", codes[i], WEXITSTATUS(st));
+    }
+    return 0;
+}
+```
+
+```sortie
+exit(3) -> WEXITSTATUS = 3
+exit(263) -> WEXITSTATUS = 7
+exit(-1) -> WEXITSTATUS = 255
+```
+
+> [!retenir] Le père ne reçoit que les **8 bits de poids faible** du code d'exit : exit(263) donne 7 (263 mod 256), exit(-1) donne 255. On le lit avec `WEXITSTATUS(st)` après avoir testé `WIFEXITED(st)`.
+
+```exercice Compter les processus
+? Combien de processus sont **créés** par `for (i = 0; i < 4; i++) fork();` ?
+reponse: 15
+= 2⁴ = 16 processus au total, dont **15** créés (on retire le processus initial).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Session normale 2025 : exercice 1, « nombre total de processus engendrés » par une boucle avec `fork()` (2 points). C'est la question fork type : on te donne un programme, tu comptes.
@@ -427,6 +542,69 @@ execlp vs execvp :: execlp : arguments en liste terminée par NULL. execvp : arg
 - exit()
 - getppid()
 = waitpid prend le PID du fils en premier paramètre.
+
+? Combien de processus au total pour `for (i = 0; i < 3; i++) fork();` ?
++ 8
+- 3
+- 4
+- 7
+= 2³ = 8 au total, dont 7 créés.
+
+? Combien de processus sont **créés** par la même boucle ?
+- 8
++ 7
+- 3
+- 6
+= On retire le processus initial : 8 − 1.
+
+? `for (i = 0; i < 3; i++) if (fork() == 0) break;` produit :
+- Une chaîne de 4 processus
+- 8 processus
++ Un éventail : un père et 3 fils
+- 2 processus
+= Le fils sort de la boucle ; seul le père continue de créer.
+
+? `for (i = 0; i < 3; i++) if (fork() != 0) break;` produit :
+- Un éventail : un père et 3 fils
+- 8 processus
+- Un seul processus
++ Une chaîne : chaque fils crée le suivant
+= Le père sort ; le fils continue la boucle.
+
+? Combien de processus au total pour `(fork() && fork()) || fork();` ?
++ 5
+- 8
+- 4
+- 6
+= Évaluation paresseuse : le père n'exécute pas le troisième fork.
+
+? `printf("A"); fork(); printf("B\n");` affiche :
+- A une fois, puis B deux fois
++ AB deux fois
+- AB une fois
+- A, puis une erreur
+= Le tampon contenant A est copié dans le fils.
+
+? Un fils fait `exit(263)`. Que vaut `WEXITSTATUS(st)` chez le père ?
+- 263
+- 255
++ 7
+- 0
+= Seuls les 8 bits de poids faible : 263 mod 256 = 7.
+
+? Que renvoie fork() dans le fils ?
+- Le PID du fils
+- Le PID du père
+- −1
++ 0
+= Le père reçoit le PID du fils, le fils reçoit 0, −1 signale un échec.
+
+? Un fils terminé dont le père n'a pas encore fait wait() est :
++ Un zombie
+- Un orphelin
+- Bloqué
+- Prêt
+= Son entrée reste dans la table des processus pour garder son code de retour.
 ```
 
 ## Pour viser 18+

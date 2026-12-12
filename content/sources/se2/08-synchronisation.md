@@ -214,6 +214,90 @@ Lecteur() {                          Redacteur() {
 
 > [!retenir] Le **premier** lecteur ferme la porte aux rédacteurs, le **dernier** la rouvre. Les lecteurs suivants entrent sans attendre : conforme au cours (« si le fichier est déjà en lecture, toute nouvelle lecture est honorée, même si des rédacteurs attendent »). Revers : les rédacteurs peuvent subir une **famine**.
 
+## Niveau examen · tracer un sémaphore, analyser une solution fausse
+
+Le sujet 2025 demandait d'**analyser** une solution lecteurs/rédacteurs, puis de la **corriger** (3 points). Le correcteur veut un **scénario précis** (« L1 entre, puis R1… ») qui montre le problème, pas une phrase vague.
+
+**1. Tracer un sémaphore à la main.** S initialisé à 2. Les processus font, dans cet ordre : A.P(), B.P(), C.P(), D.P(), A.V(), B.V(), C.V().
+
+| Opération | Compteur | File des bloqués | Effet |
+|---|---|---|---|
+| départ | 2 | vide | |
+| A.P() | 1 | vide | A entre |
+| B.P() | 0 | vide | B entre |
+| C.P() | 0 | C | C se bloque |
+| D.P() | 0 | C, D | D se bloque |
+| A.V() | 0 | D | C est réveillé et entre (le compteur ne bouge pas) |
+| B.V() | 0 | vide | D est réveillé et entre |
+| C.V() | 1 | vide | personne n'attend : le compteur remonte |
+
+> [!retenir] Invariant à vérifier sur ta copie : **compteur + nombre de processus dans la zone protégée = valeur initiale**, tant que personne n'attend. À la fin, D est encore dans la zone : 1 + 1 = 2.
+
+**2. Imposer un ordre avec des sémaphores à 0.** Graphe : S1 avant S2 et S3 ; S2 et S3 avant S4. Un sémaphore à 0 par arc (ou un seul sémaphore pour S4, pris deux fois).
+
+```c nontest
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+sem_t s12, s13, s4;                  /* S1 -> S2, S1 -> S3, (S2 et S3) -> S4 */
+
+void *T4(void *x) { sem_wait(&s4); sem_wait(&s4); printf("S4 (apres S2 et S3)\n"); return NULL; }
+void *T2(void *x) { sem_wait(&s12); printf("S2 (apres S1)\n"); fflush(stdout); sem_post(&s4); return NULL; }
+void *T3(void *x) { sem_wait(&s13); printf("S3 (apres S1)\n"); fflush(stdout); sem_post(&s4); return NULL; }
+void *T1(void *x) { printf("S1\n"); fflush(stdout); sem_post(&s12); sem_post(&s13); return NULL; }
+
+int main(void) {
+    sem_init(&s12, 0, 0); sem_init(&s13, 0, 0); sem_init(&s4, 0, 0);
+    pthread_t t[4];
+    pthread_create(&t[3], NULL, T4, NULL);        /* lancés dans le désordre exprès */
+    pthread_create(&t[1], NULL, T2, NULL);
+    pthread_create(&t[2], NULL, T3, NULL);
+    pthread_create(&t[0], NULL, T1, NULL);
+    for (int i = 0; i < 4; i++) pthread_join(t[i], NULL);
+    return 0;
+}
+```
+
+```sortie
+S1
+S2 (apres S1)
+S3 (apres S1)
+S4 (apres S2 et S3)
+```
+
+Les threads sont créés dans le désordre, et pourtant S1 sort toujours en premier et S4 en dernier. L'ordre entre S2 et S3 peut varier d'une exécution à l'autre : le graphe ne l'impose pas.
+
+**3. Analyser une solution lecteurs/rédacteurs fausse.** Voici une version où le lecteur ne protège pas le compteur :
+
+```c nontest
+Semaphore Acces = 1;  int nb = 0;
+Lecteur() {                          Redacteur() {
+  nb++;                                 Acces.P();
+  if (nb == 1) Acces.P();               Ecrire();
+  Lire();                               Acces.V();
+  nb--;                               }
+  if (nb == 0) Acces.V();
+}
+```
+
+```etapes Scénario qui casse la solution
+Départ :: nb = 0, Acces = 1.
+L1 :: exécute nb++ (nb = 1) et est préempté avant le test.
+L2 :: exécute nb++ (nb = 2), teste nb == 1 : faux. Il lit **sans** avoir pris Acces.
+R1 :: fait Acces.P() : Acces vaut 1, il entre et écrit **pendant que L2 lit**. L'exclusion est violée.
+Correction :: entourer chaque mise à jour et chaque test de nb par Mutex.P() / Mutex.V(), avec Mutex = 1 (la solution du cours).
+```
+
+> [!piege] Répondre « il manque un mutex » sans scénario. Le barème donne la moitié des points à l'**exemple d'exécution** qui montre l'erreur. Numérote les étapes, donne les valeurs des variables à chaque étape.
+
+> [!astuce] Une solution lecteurs/rédacteurs correcte peut encore **affamer les rédacteurs** : tant qu'un lecteur est dedans, les nouveaux lecteurs entrent. Si l'énoncé demande « priorité aux rédacteurs », il faut un sémaphore de plus qui bloque les nouveaux lecteurs dès qu'un rédacteur attend.
+
+```exercice Sémaphore
+? S est initialisé à 3. Cinq processus font P(S), puis deux d'entre eux font V(S). Combien de processus sont encore bloqués ?
+reponse: 0
+= Les 3 premiers entrent, les 2 suivants se bloquent. Chaque V réveille un bloqué (le compteur reste à 0). Il reste **0** processus bloqué, et 3 processus dans la zone.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Rattrapage 2025 : un exercice lecteurs/rédacteurs (3 points) avec une solution fausse à analyser puis à corriger. La session normale 2025 n'avait pas de synchronisation.
@@ -327,6 +411,69 @@ Les 3 problèmes classiques du cours :: Section critique (exclusion mutuelle), l
 - Les files de messages
 + La pagination
 = La pagination relève de la gestion mémoire.
+
+? S = 2. A.P(), B.P(), C.P() : que vaut le compteur et qui est bloqué ?
++ 0, et C est bloqué
+- −1, et C est bloqué
+- 0, personne n'est bloqué
+- 1, et C est bloqué
+= Dans le modèle du cours, le compteur ne descend pas sous 0.
+
+? S = 0, un processus bloqué dans la file. Un autre fait V(S). Le compteur vaut ensuite :
+- 1
++ 0
+- −1
+- 2
+= V réveille le bloqué au lieu d'incrémenter.
+
+? Pour qu'une instruction S2 attende la fin de S1, on initialise le sémaphore à…
+- 1
+- N
++ 0
+- −1
+= Celui qui attend fait P, celui qui donne le signal fait V.
+
+? Dans le producteur, faire Mutex.P() avant Vide.P() peut provoquer…
+- Une famine des consommateurs seulement
+- Un débordement du tampon
+- Rien : l'ordre est indifférent
++ Un interblocage quand le tampon est plein
+= Le producteur dort en tenant le mutex ; le consommateur ne peut plus entrer.
+
+? Dans la solution du cours, quel lecteur fait Acces.P() ?
++ Le premier lecteur
+- Chaque lecteur
+- Le dernier lecteur
+- Aucun lecteur
+= Le premier ferme aux rédacteurs, le dernier rouvre.
+
+? Solution lecteurs/rédacteurs sans mutex sur nb : quel est le risque ?
+- Deux lecteurs en même temps
++ Lecture et écriture simultanées
+- Un interblocage certain dès le départ
+- Aucun risque
+= Deux lecteurs peuvent sauter le test nb == 1.
+
+? La solution lecteurs/rédacteurs du cours peut affamer…
+- Les lecteurs
+- Le mutex
++ Les rédacteurs
+- Personne
+= Tant que des lecteurs arrivent, le dernier lecteur ne sort jamais.
+
+? Valeur initiale d'un sémaphore qui compte N cases libres ?
+- 0
+- 1
+- N − 1
++ N
+= C'est Vide dans le producteur/consommateur.
+
+? S = 3 et 2 processus dans la zone, personne n'attend : le compteur vaut…
++ 1
+- 2
+- 3
+- 0
+= Invariant : compteur + processus dans la zone = valeur initiale.
 ```
 
 ## Pour viser 18+

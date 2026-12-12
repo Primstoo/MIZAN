@@ -2413,6 +2413,12 @@
     "t": "Annale corrigée · session normale 2025 (08/07/2025)",
     "imp": 5,
     "g": "cours"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 (format 2025, 1 h 30)",
+    "imp": 4,
+    "g": "cours"
    }
   ]
  },

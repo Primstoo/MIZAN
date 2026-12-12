@@ -138,6 +138,41 @@ File des prêts -> Élu -> requête d'E/S -> File du périphérique -> File des 
 
 Une fois élu, le processus peut : faire une E/S (→ file du périphérique), créer un fils et attendre sa fin, être **réquisitionné** (→ retour dans la file des prêts), ou se terminer.
 
+## Niveau examen · états, transitions et commutations
+
+Les sujets 2025 ne consacrent pas un exercice entier à ce chapitre, mais ses notions servent de **justification** dans tous les autres : pourquoi un processus quitte le CPU, pourquoi il attend, combien de commutations coûte un Gantt. Le correcteur attend le **mot exact** (élu, prêt, bloqué) et la **cause** de chaque transition.
+
+| Transition | Cause | Qui la déclenche |
+|---|---|---|
+| Nouveau → Prêt | le processus est admis (PCB créé, mémoire allouée) | le SE |
+| Prêt → Élu | l'ordonnanceur le choisit | l'ordonnanceur, puis le dispatcheur |
+| Élu → Prêt | **préemption** : fin du quantum, arrivée d'un processus prioritaire | l'ordonnanceur (interruption d'horloge) |
+| Élu → Bloqué | demande d'E/S, attente d'un événement, P() sur un sémaphore à 0 | le processus lui-même |
+| Bloqué → Prêt | fin de l'E/S, l'événement attendu arrive, V() | une interruption, un autre processus |
+| Élu → Terminé | exit(), fin de main, signal mortel | le processus ou le SE |
+
+> [!piege] **Bloqué → Élu n'existe pas.** Un processus réveillé passe toujours par la file des prêts : le CPU est peut-être occupé, et c'est l'ordonnanceur qui décide. De même, **Prêt → Bloqué** est impossible : il faut être en train de s'exécuter pour demander une E/S.
+
+**Compter les commutations de contexte.** Chaque changement de processus sur le CPU est une commutation : sauvegarde du contexte (registres, compteur ordinal) dans le PCB du sortant, restauration du PCB de l'entrant.
+
+```etapes Compter les commutations sur un Gantt
+Lire la frise :: liste les blocs de gauche à droite.
+Compter les changements :: une commutation à chaque frontière où le processus change.
+Cas particuliers :: deux blocs consécutifs du même processus ne comptent pas ; un temps d'inactivité suivi d'un processus compte selon la convention de l'énoncé (à préciser sur la copie).
+```
+
+Exemple du cours (SRTF) : P1 | P2 | P3 | P2 | P4 | P1. Il y a **5 frontières**, donc 5 commutations. En FCFS avec les mêmes processus, il n'y en aurait que 3 : la préemption a un coût, que les algorithmes préemptifs paient en échange d'un meilleur temps d'attente.
+
+> [!astuce] Si l'énoncé donne un coût de commutation (par exemple 1 unité), décale chaque bloc d'autant : le temps total augmente de (nombre de commutations × coût), et c'est ce qui rend un quantum trop petit catastrophique en Round-Robin.
+
+> [!retenir] Le PCB contient : identifiant (PID, PPID), **état**, **compteur ordinal** et registres, informations d'ordonnancement (priorité), informations mémoire (tables de pages ou segments), fichiers ouverts, comptabilité. Le code du programme **n'est pas** dans le PCB.
+
+```exercice Commutations
+? Un Gantt Round-Robin donne la frise P1 | P2 | P1 | P3 | P3 | P2 | P1 (les deux P3 sont consécutifs : le quantum de P3 a expiré mais il était seul prêt). Combien de commutations de contexte ?
+reponse: 5
+= Frontières : P1→P2, P2→P1, P1→P3, (P3→P3 : pas de commutation), P3→P2, P2→P1. Total **5**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les deux sujets de 2025 (normale et rattrapage) n'ont pas de question de cours sur ce chapitre : les 4 exercices sont des calculs. Mais les états et la commutation servent à justifier un Gantt (pourquoi un processus bloqué en E/S quitte le CPU).
@@ -249,6 +284,62 @@ Vrai et faux parallélisme :: Vrai : plusieurs CPU. Faux (pseudo-parallélisme) 
 - un fichier sur disque
 - un registre du processeur
 = Le cours le précise : chaque file chaîne des PCB.
+
+? Quelle transition est impossible ?
++ Bloqué → Élu
+- Élu → Bloqué
+- Bloqué → Prêt
+- Élu → Prêt
+= Un processus réveillé passe par la file des prêts.
+
+? Un processus élu demande la lecture d'un fichier sur disque. Il passe :
+- Élu → Prêt
++ Élu → Bloqué
+- Prêt → Bloqué
+- Élu → Terminé
+= Il attend la fin de l'E/S sans occuper le CPU.
+
+? La fin du quantum d'un processus en Round-Robin provoque :
+- Élu → Bloqué
+- Bloqué → Prêt
++ Élu → Prêt
+- Prêt → Élu pour le même processus
+= C'est une préemption : le processus est prêt, il n'attend rien.
+
+? Que contient le PCB ?
+- Le code exécutable du programme
+- Le contenu des fichiers ouverts
+- La pile de tous les autres processus
++ L'état et les registres sauvegardés
+= Le PCB décrit le processus ; le code est en mémoire, pointé par les informations mémoire.
+
+? Combien de commutations dans la frise P1 | P2 | P3 | P2 | P4 | P1 ?
++ 5
+- 6
+- 4
+- 3
+= Une par frontière : 6 blocs, 5 frontières.
+
+? Quel composant charge effectivement le contexte du processus choisi sur le CPU ?
+- L'ordonnanceur à long terme
++ Le dispatcheur
+- Le PCB
+- Le compilateur
+= L'ordonnanceur choisit, le dispatcheur commute.
+
+? Un processus bloqué sur une E/S reçoit la fin de son E/S. Il passe :
+- Bloqué → Élu
+- Bloqué → Terminé
++ Bloqué → Prêt
+- Prêt → Élu
+= Il redevient candidat au CPU, sans le prendre aussitôt.
+
+? Pourquoi un quantum trop petit est-il mauvais en Round-Robin ?
+- Les processus ne finissent jamais
+- On revient à FCFS
+- Il provoque des interblocages
++ Trop de temps perdu en commutations
+= Chaque commutation coûte du temps sans faire avancer un processus.
 ```
 
 ## Pour viser 18+

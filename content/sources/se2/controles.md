@@ -16,3 +16,4 @@ date | question | notion | couverte | niveau entraîné | action
 2025 R | first-fit / next-fit, adresses segmentées | memoire-allocation-pagination | oui | appliquer | examen blanc corrigé (chap. 11)
 2025 R | i-node : taille max, blocs d'un fichier | fichiers-disques | oui | appliquer | examen blanc corrigé (chap. 11)
 2025 R | lecteurs/rédacteurs : défaut et correction | synchronisation-semaphores | oui | analyser | corrigé (chap. 11)
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 9) et examen blanc n°2 | toutes | oui | analyser | 88 QCM ajoutés, Gantt, pages et disques recalculés par simulateur, exemples C (fork, tube, sémaphores) compilés et exécutés ; barème officiel toujours inconnu

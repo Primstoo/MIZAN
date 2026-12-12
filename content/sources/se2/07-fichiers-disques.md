@@ -186,6 +186,111 @@ trajet([11, 12, 16, 34, 36, 1, 9])            # C-LOOK
 
 **Choisir** : SSTF est courant (simple) mais peut affamer les requêtes éloignées et **favorise le centre** du disque ; SCAN et C-SCAN sont meilleurs quand la charge est forte ; SSTF et LOOK sont de bons choix par défaut. Les disques modernes ordonnancent souvent eux-mêmes.
 
+## Niveau examen · le bras, la FAT et l'i-node sur un nouvel énoncé
+
+L'exercice disque vaut 4 à 5 points. Il se traite avec trois réflexes : **le trajet du bras** (un mouvement par ligne), **les puissances de 2** pour la FAT, et **les blocs d'index** pour l'i-node.
+
+**1. Les six algorithmes sur un même énoncé.** Disque de 400 cylindres (0 à 399), tête en 120, en train de monter ; requêtes dans l'ordre d'arrivée : 310, 45, 180, 95, 270, 20, 140, 350.
+
+```python
+def trajet(nom, chemin):
+    total = sum(abs(b - a) for a, b in zip(chemin, chemin[1:]))
+    print(f"{nom:6} {total:4} : " + " -> ".join(map(str, chemin)))
+
+trajet("FIFO", [120, 310, 45, 180, 95, 270, 20, 140, 350])
+trajet("SSTF", [120, 140, 180, 95, 45, 20, 270, 310, 350])
+trajet("SCAN", [120, 140, 180, 270, 310, 350, 399, 95, 45, 20])
+trajet("C-SCAN", [120, 140, 180, 270, 310, 350, 399, 0, 20, 45, 95])
+trajet("LOOK", [120, 140, 180, 270, 310, 350, 95, 45, 20])
+trajet("C-LOOK", [120, 140, 180, 270, 310, 350, 20, 45, 95])
+```
+
+```sortie
+FIFO   1430 : 120 -> 310 -> 45 -> 180 -> 95 -> 270 -> 20 -> 140 -> 350
+SSTF    550 : 120 -> 140 -> 180 -> 95 -> 45 -> 20 -> 270 -> 310 -> 350
+SCAN    658 : 120 -> 140 -> 180 -> 270 -> 310 -> 350 -> 399 -> 95 -> 45 -> 20
+C-SCAN  773 : 120 -> 140 -> 180 -> 270 -> 310 -> 350 -> 399 -> 0 -> 20 -> 45 -> 95
+LOOK    560 : 120 -> 140 -> 180 -> 270 -> 310 -> 350 -> 95 -> 45 -> 20
+C-LOOK  635 : 120 -> 140 -> 180 -> 270 -> 310 -> 350 -> 20 -> 45 -> 95
+```
+
+```etapes SSTF pas à pas : à chaque étape, compare les deux voisins
+Depuis 120 :: 95 (distance 25) ou 140 (distance 20) : on va en 140.
+Depuis 140 :: 95 (distance 45) ou 180 (distance 40) : on va en 180.
+Depuis 180 :: 95 (distance 85) ou 270 (distance 90) : on va en 95.
+Depuis 95 :: 45 (distance 50) ou 270 (distance 175) : on va en 45.
+Depuis 45 :: 20 (distance 25) ou 270 (distance 225) : on va en 20.
+Depuis 20 :: 270 (distance 250) : on va en 270.
+Depuis 270 :: 310 (distance 40) : on va en 310.
+Depuis 310 :: 350 (distance 40) : on va en 350.
+```
+
+> [!piege] Depuis 180, le voisin du dessous (95, à 85) bat celui du dessus (270, à 90) : SSTF **redescend**, puis doit remonter de 20 à 270. Les copies qui « continuent dans le même sens » appliquent LOOK sans le savoir. En SSTF, on ne garde aucun sens : on compare **les deux** distances à chaque requête.
+
+| Algorithme | Total | Ce qui fait la différence |
+|---|---|---|
+| FIFO | 1430 | aucun tri : allers-retours inutiles |
+| SSTF | 550 | le plus proche à chaque fois (risque de famine des extrémités) |
+| SCAN | 658 | va jusqu'au bout (399) avant de redescendre |
+| LOOK | 560 | fait demi-tour à la dernière requête (350) |
+| C-SCAN | 773 | retour au cylindre 0 compté (convention du cours) |
+| C-LOOK | 635 | saute de 350 à la plus basse requête (20) |
+
+> [!attention] Requête hors du disque : sur un disque de 800 cylindres (0 à 799), une requête au cylindre 920 **n'existe pas**. Écris-le sur la copie et ignore-la dans le calcul : c'est un piège du sujet 2025.
+
+**2. La FAT quand le nombre de bits n'est pas multiple de 8.** Disque de 2 To, blocs de 4 Ko.
+
+```etapes FAT d'un disque de 2 To en blocs de 4 Ko
+Blocs :: 2 To ÷ 4 Ko = 2⁴¹ ÷ 2¹² = 2²⁹ blocs.
+Bits :: 29 bits pour numéroter un bloc.
+Entrée :: 29 bits ne tiennent pas dans 3 octets (24 bits) : on arrondit à 4 octets.
+Taille :: 2²⁹ × 4 = 2³¹ octets = 2 Go.
+En blocs :: 2³¹ ÷ 2¹² = 2¹⁹ = 524 288 blocs pour la FAT.
+```
+
+> [!retenir] Arrondis le nombre de bits **à l'octet supérieur** pour la taille d'une entrée (21 bits → 3 octets, 29 bits → 4 octets), sauf si l'énoncé impose la taille de l'adresse : c'est elle qui compte alors (sujet 2025, Q11).
+
+**3. L'i-node avec des blocs de 4 Ko.** Pointeurs de 4 octets, donc 1024 pointeurs par bloc d'index.
+
+```python
+import math
+BLOC, PTR = 4096, 4
+N = BLOC // PTR
+print("pointeurs par bloc d'index :", N)
+print("taille max : environ", round((12 + N + N**2 + N**3) * BLOC / 2**40, 3), "Tio")
+
+def blocs(taille):
+    data = math.ceil(taille / BLOC)
+    index, reste = 0, data - 12
+    if reste > 0:                        # indirection simple
+        index += 1; reste -= N
+    if reste > 0:                        # indirection double
+        index += 1 + math.ceil(reste / N); reste -= N * N
+    return data, index
+
+for t in (40 * 1024, 5 * 2**20, 10 * 2**20):
+    d, i = blocs(t)
+    print(f"{t:>9} octets : {d} blocs de données + {i} d'index = {d + i}")
+```
+
+```sortie
+pointeurs par bloc d'index : 1024
+taille max : environ 4.004 Tio
+    40960 octets : 10 blocs de données + 0 d'index = 10
+  5242880 octets : 1280 blocs de données + 3 d'index = 1283
+ 10485760 octets : 2560 blocs de données + 4 d'index = 2564
+```
+
+Lecture pour 5 Mo : 1280 blocs de données. 12 directs, 1024 par l'indirection simple (1 bloc d'index), il en reste 244 pour l'indirection double : 1 bloc d'index de premier niveau + 1 de second niveau. Total **3 blocs d'index**, 1283 blocs. Un fichier de 40 Ko (10 blocs) n'utilise que des pointeurs directs : aucun bloc d'index.
+
+> [!astuce] Retiens les seuils pour des blocs de 4 Ko : 48 Ko en direct, puis environ 4 Mo de plus avec l'indirection simple, 4 Go avec la double, 4 To avec la triple. Un fichier de quelques Mo utilise toujours l'indirection double.
+
+```exercice FAT
+? Disque de 64 Go, blocs de 4 Ko, entrée de FAT arrondie à l'octet supérieur. Combien de blocs de 4 Ko occupe la FAT ?
+reponse: 12288
+= 64 Go ÷ 4 Ko = 2³⁶ ÷ 2¹² = 2²⁴ blocs, donc 24 bits = 3 octets par entrée. FAT = 2²⁴ × 3 = 48 Mo. 48 Mo ÷ 4 Ko = 3 × 2²⁴ ÷ 2¹² = 3 × 2¹² = **12288 blocs**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les deux sujets 2025 ont un exercice fichiers et disque (4 à 5 points) : déplacement du bras en FIFO, nombre de blocs et bits d'adresse d'un disque, taille de la FAT (normale) ; taille maximale d'un fichier et blocs utilisés avec un i-node (rattrapage).
@@ -308,6 +413,69 @@ C-SCAN :: Sert dans un seul sens ; au bout, retour au début sans servir.
 + 99
 - 12
 = 98 blocs de données (> 12), donc 1 bloc d'index simple en plus.
+
+? Tête en 120, requêtes 310, 45, 180, 95, 270, 20, 140, 350 : déplacement total en FIFO ?
++ 1430
+- 1585
+- 550
+- 773
+= 190 + 265 + 135 + 85 + 175 + 250 + 120 + 210.
+
+? Même énoncé, SSTF : après 120 → 140 → 180, la tête va en…
+- 270
++ 95
+- 310
+- 20
+= 95 est à 85, 270 à 90.
+
+? Différence entre SCAN et LOOK ?
+- SCAN sert les requêtes dans l'ordre d'arrivée
+- LOOK revient au cylindre 0 sans servir
++ LOOK fait demi-tour à la dernière requête, SCAN au bout du disque
+- Ce sont deux noms du même algorithme
+= Dans l'énoncé, SCAN monte jusqu'à 399, LOOK s'arrête à 350.
+
+? Quel algorithme peut affamer les requêtes situées aux extrémités du disque ?
+- FIFO
+- C-SCAN
+- C-LOOK
++ SSTF
+= Il sert toujours la requête la plus proche, qui est souvent au centre.
+
+? Disque de 2 To, blocs de 4 Ko : combien de bits pour numéroter un bloc ?
++ 29
+- 32
+- 41
+- 24
+= 2⁴¹ ÷ 2¹² = 2²⁹.
+
+? Une adresse de bloc de 29 bits occupe dans la FAT…
+- 3 octets
++ 4 octets
+- 29 octets
+- 3,625 octets
+= On arrondit à l'octet supérieur : 29 bits > 24 bits.
+
+? Blocs de 4 Ko, pointeurs de 4 octets : pointeurs par bloc d'index ?
+- 256
+- 4096
++ 1024
+- 512
+= 4096 ÷ 4.
+
+? Fichier de 5 Mo, blocs de 4 Ko, i-node classique : combien de blocs d'index ?
+- 1
+- 2
+- 0
++ 3
+= 1 simple, puis 1 + 1 pour l'indirection double.
+
+? Disque de 800 cylindres (0 à 799), requête au cylindre 920 :
++ Elle est invalide et ne doit pas entrer dans le calcul
+- On la sert au cylindre 799
+- On la sert au cylindre 120 (920 − 800)
+- Elle coûte 920 cylindres de déplacement
+= Piège du sujet 2025 : le cylindre n'existe pas.
 ```
 
 ## Pour viser 18+
