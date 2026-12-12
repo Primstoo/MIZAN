@@ -413,6 +413,42 @@ indice: Séparateur « : », chiffres 0-9 et a-f, au plus 4 chiffres par groupe,
 = Le broadcast dérangeait toutes les machines du réseau. IPv6 le remplace par le <b>multicast</b> (par exemple FF02::1 pour joindre tous les nœuds du lien), qui ne touche que les machines concernées.
 ```
 
+## Niveau examen · un plan VLSM complet, pas à pas
+
+Le sujet type donne un bloc, une liste de réseaux avec leur nombre d'hôtes, et des liaisons entre routeurs. Il attend un tableau complet. Voici un énoncé de ce niveau, résolu comme le correcteur l'attend.
+
+**Énoncé.** Bloc 172.20.0.0/22. Il faut : LAN Wi-Fi 50 hôtes, LAN Production 300, LAN Serveurs 25, LAN Bureaux 120, et trois liaisons point à point entre R1, R2 et R3.
+
+```etapes Plan VLSM en cinq gestes
+Vérifie que ça tient :: Le bloc /22 contient 2¹⁰ = 1 024 adresses. Les besoins arrondis (512 + 128 + 64 + 32 + 3 × 4 = 748) tiennent. Écris ce calcul : il montre que tu as vérifié.
+Trie du plus grand au plus petit :: Production 300, Bureaux 120, Wi-Fi 50, Serveurs 25, puis les trois liaisons.
+Choisis h pour chaque réseau :: Le plus petit h tel que 2ʰ − 2 ≥ hôtes. 300 → h = 9 (510), 120 → h = 7 (126), 50 → h = 6 (62), 25 → h = 5 (30), liaison → h = 2 (2).
+Place chaque réseau à la suite :: Le réseau suivant commence à la diffusion du précédent + 1. Le préfixe vaut /(32 − h).
+Remplis le tableau :: Réseau, masque, plage, diffusion. Laisse l'espace libre en fin de bloc pour une extension.
+```
+
+| Réseau | Hôtes demandés | Hôtes possibles | Adresse réseau | Masque | Plage d'hôtes | Diffusion |
+|---|---|---|---|---|---|---|
+| LAN Production | 300 | 510 | 172.20.0.0/23 | 255.255.254.0 | 172.20.0.1 à 172.20.1.254 | 172.20.1.255 |
+| LAN Bureaux | 120 | 126 | 172.20.2.0/25 | 255.255.255.128 | 172.20.2.1 à 172.20.2.126 | 172.20.2.127 |
+| LAN Wi-Fi | 50 | 62 | 172.20.2.128/26 | 255.255.255.192 | 172.20.2.129 à 172.20.2.190 | 172.20.2.191 |
+| LAN Serveurs | 25 | 30 | 172.20.2.192/27 | 255.255.255.224 | 172.20.2.193 à 172.20.2.222 | 172.20.2.223 |
+| Liaison R1-R2 | 2 | 2 | 172.20.2.224/30 | 255.255.255.252 | 172.20.2.225 à 172.20.2.226 | 172.20.2.227 |
+| Liaison R2-R3 | 2 | 2 | 172.20.2.228/30 | 255.255.255.252 | 172.20.2.229 à 172.20.2.230 | 172.20.2.231 |
+| Liaison R1-R3 | 2 | 2 | 172.20.2.232/30 | 255.255.255.252 | 172.20.2.233 à 172.20.2.234 | 172.20.2.235 |
+
+Espace libre : de 172.20.2.236 à 172.20.3.255, pour un futur réseau.
+
+> [!retenir] Deux contrôles avant de rendre : chaque adresse réseau est un multiple de la taille de son bloc dans l'octet concerné (192 est un multiple de 32, 224 de 4), et aucune plage ne recouvre la suivante.
+
+> [!piege] 300 hôtes ne tiennent pas dans un /24 (254 hôtes). Il faut un /23, qui franchit la frontière d'un octet : 172.20.0.0 à 172.20.1.255. Les adresses 172.20.0.255 et 172.20.1.0 sont alors des **hôtes valides**, pas une diffusion ni un réseau.
+
+**Une adresse qui finit par 255 peut être un hôte.** 172.16.20.255/20 : le réseau est 172.16.16.0, la diffusion 172.16.31.255. L'adresse 172.16.20.255 est donc un hôte ordinaire. Seul le calcul avec le masque décide, jamais le dernier octet.
+
+**Deux machines dans le même réseau ?** On applique à chacune **son propre** masque. A = 192.168.5.40/26 et B = 192.168.5.70/26 : A est dans 192.168.5.0, B dans 192.168.5.64. Elles sont dans deux réseaux différents et ont besoin d'un routeur, même si les trois premiers octets sont identiques.
+
+> [!astuce] Ordre de traitement à l'examen : fais d'abord les questions « réseau, diffusion, plage » (deux minutes chacune, points sûrs), puis le plan VLSM (le plus long). Garde 5 minutes pour les deux contrôles ci-dessus.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le TD 4 entier porte sur ce chapitre, et c'est la partie la plus calculatoire du module : un exercice d'adressage complet est presque certain.
@@ -738,6 +774,76 @@ Déduis tout le reste :: Diffusion = réseau + pas − 1 dans cet octet, 255 apr
 - de l'identification IPv4
 - du protocole IPv4
 = Il diminue de 1 à chaque routeur.
+
+? {n45} Quelle est l'adresse réseau de 10.1.70.200/18 ?
++ `10.1.64.0`
+- `10.1.0.0`
+- `10.1.70.0`
+- `10.1.127.0`
+= /18 : octet intéressant le 3e, masque 192, pas 64. 70 tombe dans le bloc 64 à 127.
+
+? {n45} Diffusion de 10.1.70.200/18 ?
+- `10.1.70.255`
++ `10.1.127.255`
+- `10.1.255.255`
+- `10.1.63.255`
+= Réseau 10.1.64.0, pas 64 dans le 3e octet : diffusion 10.1.(64 + 64 − 1).255.
+
+? {n45} L'adresse 172.16.20.255/20 est :
+- L'adresse de diffusion
+- L'adresse du réseau
++ Une adresse d'hôte
+- Une adresse invalide
+= Réseau 172.16.16.0, diffusion 172.16.31.255 : 172.16.20.255 est entre les deux.
+
+? {n59} Combien d'hôtes au plus dans un réseau qui doit accueillir 300 machines, avec le plus petit bloc possible ?
++ 510
+- 254
+- 300
+- 1022
+= Plus petit h tel que 2ʰ − 2 ≥ 300 : h = 9, donc /23 et 510 hôtes.
+
+? {n46} Combien de sous-réseaux /27 peut-on découper dans un /22 ?
+- 5
+- 16
++ 32
+- 64
+= On emprunte 27 − 22 = 5 bits : 2⁵ sous-réseaux.
+
+? {n46} A = 192.168.5.40/26 et B = 192.168.5.70/26. Sont-elles dans le même réseau ?
++ Non, A est dans .0 et B dans .64
+- Oui, les trois premiers octets sont égaux
+- Oui, le masque est le même
+- Non, B est une diffusion
+= Pas de 64 dans le 4e octet : 40 → bloc 0 à 63, 70 → bloc 64 à 127.
+
+? {n59} Dans un plan VLSM, pourquoi place-t-on d'abord le plus grand réseau ?
+- Parce qu'il a plus de routeurs
+- Pour économiser les masques
++ Pour garder les blocs alignés
+- Parce que le routeur le demande
+= Un bloc de 2ʰ adresses doit commencer sur un multiple de 2ʰ. En partant du plus grand, chaque bloc suivant tombe naturellement aligné, sans trou ni chevauchement.
+
+? {n59} Quel masque pour une liaison entre deux routeurs, sans gaspiller ?
+- 255.255.255.254
+- 255.255.255.248
++ 255.255.255.252
+- 255.255.255.0
+= Deux hôtes : 2² − 2 = 2, donc h = 2 et /30.
+
+? {n59} Bloc 172.20.0.0/22. Le premier réseau placé est un /23. Où commence le réseau suivant ?
++ `172.20.2.0`
+- `172.20.1.0`
+- `172.20.0.255`
+- `172.20.1.255`
+= Un /23 contient 512 adresses, de 172.20.0.0 à 172.20.1.255. Le suivant commence juste après.
+
+? {n45} Combien d'adresses d'hôtes dans un /21 ?
+- 2048
++ 2046
+- 1024
+- 510
+= 32 − 21 = 11 bits machine : 2¹¹ − 2.
 ```
 
 ## Pour viser 18+

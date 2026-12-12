@@ -97,6 +97,10 @@
    {
     "id": "entrainement",
     "t": "Entraînement : calculs, rédaction, TD inédit"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · sujet complet, corrigé et barème"
    }
   ],
   "items": [
@@ -489,6 +493,12 @@
     "t": "Ch4 · État de liens : OSPF, Dijkstra, configuration à zone unique",
     "imp": 5,
     "g": "routage"
+   },
+   {
+    "id": "n66",
+    "t": "Examen blanc n°2 · sujet complet, corrigé et barème",
+    "imp": 4,
+    "g": "examen-blanc-2"
    }
   ]
  },

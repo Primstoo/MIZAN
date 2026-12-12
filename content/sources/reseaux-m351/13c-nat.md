@@ -252,6 +252,39 @@ Dans `show ip nat statistics`, **Hits** compte les paquets traduits avec une ent
 
 > [!prof] La conclusion du cours dit que « le NAT » permet à plusieurs machines de sortir avec une seule adresse publique : c'est vrai du **PAT** en particulier. En examen, précise le type.
 
+## Niveau examen · suivre un paquet à travers le PAT, et les masques génériques non alignés
+
+**1. La trace complète, aller et retour.** Le sujet pointilleux ne demande pas seulement la table : il demande les **quatre champs** (IP source, port source, IP destination, port destination) à chaque point du trajet. Réseau : PC1 192.168.10.10, PC2 192.168.10.11, routeur R2 en PAT sur 209.165.200.225, serveur Web 209.165.201.1 port 80. PC1 et PC2 choisissent tous les deux le port source 1555.
+
+| Point | Paquet | IP source : port | IP destination : port |
+|---|---|---|---|
+| PC1 → R2 | aller de PC1 | 192.168.10.10 : 1555 | 209.165.201.1 : 80 |
+| R2 → serveur | aller de PC1 traduit | **209.165.200.225 : 1555** | 209.165.201.1 : 80 |
+| PC2 → R2 | aller de PC2 | 192.168.10.11 : 1555 | 209.165.201.1 : 80 |
+| R2 → serveur | aller de PC2 traduit | **209.165.200.225 : 1024** (port libre choisi par R2) | 209.165.201.1 : 80 |
+| serveur → R2 | réponse à PC2 | 209.165.201.1 : 80 | 209.165.200.225 : 1024 |
+| R2 → PC2 | réponse retraduite | 209.165.201.1 : 80 | **192.168.10.11 : 1555** |
+
+> [!retenir] À l'aller, R2 change la **source**. Au retour, il change la **destination**. Le serveur ne voit qu'une adresse : seul le port public distingue PC1 de PC2. Quand le port d'origine est déjà pris, R2 en choisit un autre ; le numéro exact (1024 ici) dépend du routeur, dis-le sur la copie.
+
+> [!piege] Le port du **serveur** (80) ne change jamais, ni à l'aller ni au retour. Les étudiants qui « traduisent » aussi le port destination perdent la ligne entière.
+
+**2. Pourquoi Internet ne peut pas joindre un PC derrière un NAT dynamique.** Une entrée de NAT dynamique ou de PAT n'existe que **quand un PC interne a ouvert la connexion**. Un paquet qui arrive de l'extérieur sans entrée correspondante est jeté. C'est exactement pour ça qu'un serveur interne a besoin d'une entrée **statique**, ou d'une redirection de port :
+
+`ip nat inside source static tcp 192.168.10.254 80 209.165.201.5 80`
+
+Cette ligne ne publie que le port 80 : un autre port vers 209.165.201.5 n'atteint pas le serveur.
+
+**3. Masque générique d'un réseau non aligné sur un octet.** Masque générique = 255.255.255.255 − masque, octet par octet.
+
+| Réseau | Masque | Masque générique | Ligne d'ACL |
+|---|---|---|---|
+| 192.168.0.0/16 | 255.255.0.0 | 0.0.255.255 | `access-list 1 permit 192.168.0.0 0.0.255.255` |
+| 172.16.4.0/22 | 255.255.252.0 | 0.0.3.255 | `access-list 1 permit 172.16.4.0 0.0.3.255` |
+| 10.1.1.32/27 | 255.255.255.224 | 0.0.0.31 | `access-list 1 permit 10.1.1.32 0.0.0.31` |
+
+> [!astuce] Un masque générique valide s'écrit toujours 2ⁿ − 1 dans l'octet qui change (0, 1, 3, 7, 15, 31, 63, 127, 255). Si tu trouves 0.0.4.255, tu as recopié le pas (4) au lieu de pas − 1 (3).
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le chapitre 5 se prête à trois formes de questions : le **vocabulaire des quatre adresses**, le **choix du type de NAT** pour une situation, et l'**écriture de la configuration Cisco**.
@@ -538,6 +571,62 @@ R2 ne peut garder ni 1444 ni 1445 (déjà utilisés). Il prend un autre port lib
 - no ip nat inside
 - clear ip route *
 = clear ip nat translation * supprime les entrées dynamiques ; les entrées statiques restent.
+
+? {n54} Masque générique pour autoriser 172.16.4.0/22 dans une ACL ?
+- 0.0.4.255
+- 255.255.252.0
+- 0.0.0.255
++ 0.0.3.255
+= 255.255.255.255 − 255.255.252.0 = 0.0.3.255.
+
+? {n54} Masque générique de 10.1.1.32/27 ?
++ 0.0.0.31
+- 0.0.0.32
+- 0.0.0.224
+- 0.0.0.63
+= 255 − 224 = 31 dans le dernier octet.
+
+? {n55} En PAT, au retour de la réponse du serveur, quel champ R2 modifie-t-il ?
++ L'adresse et le port de destination
+- L'adresse et le port source
+- Le port du serveur
+- Le TTL seulement
+= À l'aller R2 change la source, au retour il change la destination pour retrouver le PC interne.
+
+? {n55} Deux PC derrière un PAT utilisent le même port source 1555 vers le même serveur. Que fait R2 ?
++ Il donne un autre port au second
+- Il refuse le second PC
+- Il utilise une deuxième adresse
+- Il garde 1555 pour les deux
+= Sur l'adresse publique, chaque couple adresse : port doit être unique, sinon R2 ne saurait pas à qui rendre la réponse.
+
+? {n55} Quel port reste identique à l'aller et au retour d'une connexion PAT vers un site web ?
++ Le port 80 du serveur
+- Le port source du PC
+- Le port public choisi par R2
+- Le port source de PC2
+= Le NAT ne touche qu'au côté interne. Le port du serveur n'est jamais traduit.
+
+? {n53} Un client sur Internet essaie de joindre un PC interne derrière un NAT dynamique, sans connexion en cours. Que se passe-t-il ?
+- Le routeur choisit un PC au hasard
+- Le paquet arrive au premier PC du pool
+- Le routeur crée une entrée statique
++ Le paquet est jeté par le routeur
+= Une entrée dynamique n'est créée que par un paquet sortant. Sans entrée, rien à traduire.
+
+? {n54} `ip nat inside source static tcp 192.168.10.254 80 209.165.201.5 80` : un client ouvre 209.165.201.5 sur le port 443. Que se passe-t-il ?
+- Elle arrive sur le port 80
+- Elle arrive sur le port 443
+- R2 crée une règle pour 443
++ La connexion n'atteint pas le serveur
+= La redirection ne publie que le couple TCP 80. Pour HTTPS, il faut une deuxième ligne avec 443.
+
+? {n52} Dans la table NAT, l'adresse publique qui représente PC1 sur Internet s'appelle :
++ Globale interne
+- Locale interne
+- Locale externe
+- Globale externe
+= Interne : la machine est chez nous. Globale : on la regarde depuis Internet.
 ```
 
 ## Pour viser 18+

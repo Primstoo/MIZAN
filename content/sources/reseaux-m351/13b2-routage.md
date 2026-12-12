@@ -296,6 +296,54 @@ indice: Ordre de choix : router-id, puis loopback la plus haute, puis interface 
 = Aucun routeur OSPF n'est derrière : envoyer des Hello y est inutile (et donne des informations à n'importe quel PC). L'interface ne forme pas de voisinage mais son réseau reste annoncé.
 ```
 
+## Niveau examen · route récapitulative, refragmentation et Dijkstra
+
+**1. Calculer une route récapitulative.** Énoncé type : « R1 joint les réseaux 172.16.8.0/24 à 172.16.15.0/24. Écris une seule route pour les annoncer. »
+
+```etapes Récapituler en quatre gestes
+Repère l'octet qui change :: Ici le 3ᵉ, de 8 à 15.
+Écris-le en binaire :: 8 = 0000 1000, 15 = 0000 1111. Les 5 premiers bits (00001) sont communs, les 3 derniers varient.
+Compte les bits communs :: 16 bits des deux premiers octets + 5 = /21.
+Écris la route :: Réseau 172.16.8.0, masque 255.255.248.0 : `ip route 172.16.8.0 255.255.248.0 <saut>`.
+```
+
+> [!piege] Une récapitulative peut couvrir **plus** que ce qui existe. Récapituler 192.168.0.0/24, 192.168.1.0/24 et 192.168.2.0/24 en 192.168.0.0/22 inclut aussi 192.168.3.0, qui n'est pas derrière ce routeur. Les paquets pour 192.168.3.x y partiront quand même. Sur la copie, signale-le : soit on écrit /23 + /24, soit on accepte ce réseau en trop et on le dit.
+
+> [!astuce] Vérification en dix secondes : le premier réseau doit être un multiple du bloc récapitulé. Un /21 regroupe 8 réseaux /24 : 8 est bien un multiple de 8. Récapituler 172.16.10.0 à .17.0 en un seul /21 est impossible.
+
+**2. Fragmenter, puis refragmenter plus loin.** Un datagramme de 4 000 octets (20 d'en-tête + 3 980 de données) passe d'abord par un lien de MTU 1 500. Données par fragment : (1 500 − 20) arrondi au multiple de 8 inférieur = 1 480.
+
+| Fragment | Longueur totale | Données | MF | Décalage (blocs de 8) | Données couvertes |
+|---|---|---|---|---|---|
+| F1 | 1500 | 1480 | 1 | 0 | octets 0 à 1479 |
+| F2 | 1500 | 1480 | 1 | 185 | octets 1480 à 2959 |
+| F3 | 1040 | 1020 | 0 | 370 | octets 2960 à 3979 |
+
+Le fragment F1 rencontre ensuite un lien de MTU 576. Données max : (576 − 20) = 556, arrondi à **552** (multiple de 8). Il est refragmenté :
+
+| Fragment | Longueur totale | Données | MF | Décalage |
+|---|---|---|---|---|
+| F1.1 | 572 | 552 | 1 | 0 |
+| F1.2 | 572 | 552 | 1 | 69 |
+| F1.3 | 396 | 376 | 1 | 138 |
+
+> [!retenir] Trois règles de la refragmentation : ① le décalage reste compté **par rapport au datagramme d'origine** ; ② tous les morceaux gardent la même identification ; ③ le dernier morceau de F1 garde **MF = 1**, car F1 n'était pas le dernier fragment. Seul le tout dernier morceau du datagramme a MF = 0. Le réassemblage se fait uniquement chez le destinataire.
+
+> [!piege] Le nombre de données par fragment doit être un multiple de 8 (sauf pour le dernier). 556 n'en est pas un : avec 556, le décalage du fragment suivant tomberait à 69,5 blocs, impossible.
+
+**3. Dijkstra à la main (OSPF).** Coûts des liens : R1-R2 = 64 (série), R1-R3 = 1, R3-R4 = 10, R4-R2 = 1, R3-R2 = 64. On cherche le meilleur chemin de R1 vers R2.
+
+```etapes Dijkstra, la méthode à rédiger
+Initialise :: R1 à 0, tous les autres à l'infini.
+Fixe le plus proche non visité :: Puis mets à jour ses voisins : nouvelle distance = distance fixée + coût du lien, si c'est mieux.
+Répète :: Ordre de fixation ici : R1 (0), R3 (1), R4 (11), R2 (12).
+Lis le chemin :: En remontant les prédécesseurs depuis R2 : R1 → R3 → R4 → R2, coût **12**.
+```
+
+Le lien direct R1-R2 (coût 64) perd contre un chemin de trois sauts (coût 12). C'est la différence avec RIP, qui aurait choisi le lien direct : 1 saut contre 3.
+
+> [!astuce] Présente Dijkstra en tableau, une ligne par itération et une colonne par routeur (distance, prédécesseur). Le correcteur suit les itérations : un tableau juste avec une seule erreur de lecture finale garde presque tous les points.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucun sujet du Pr Darif n'a encore été vu sur ToumaiLearn. Le chapitre 4 et les TP 3 et 4 donnent les formes probables : fragmentation chiffrée, écriture de routes statiques, choix entre deux routes, coût OSPF et masque générique.
@@ -455,6 +503,75 @@ indice: Préfixe le plus long.
 - servir de secours à une route principale
 - relier deux interfaces d'un même routeur
 = Moins de lignes dans la table, par exemple 172.16.0.0/22 pour quatre /24.
+
+? {n62} Quelle route récapitule 10.4.16.0/24 à 10.4.31.0/24 ?
+- `10.4.16.0/21`
+- `10.4.0.0/19`
++ `10.4.16.0/20`
+- `10.4.16.0/24`
+= 16 = 0001 0000, 31 = 0001 1111 : 4 bits communs dans le 3ᵉ octet, 16 + 4 = /20.
+
+? {n62} Masque de la route récapitulative 172.16.8.0/21 ?
+- 255.255.240.0
++ 255.255.248.0
+- 255.255.252.0
+- 255.255.255.248
+= /21 : 8 + 8 + 5 bits à 1, et 1111 1000 = 248.
+
+? {n62} Table : 10.0.0.0/8 via A, 10.20.0.0/14 via B, 10.22.0.0/16 via C. Paquet pour 10.21.5.9 ?
+- Via A
+- Via C
+- Paquet jeté
++ Via B
+= 10.21 n'est pas dans 10.22.0.0/16, mais il est dans 10.20.0.0/14 (10.20 à 10.23) : c'est le plus long préfixe qui correspond.
+
+? {n61} Datagramme de 3 000 octets (en-tête 20), MTU 1 000. Combien de fragments ?
+- 3
++ 4
+- 5
+- 2
+= Données max 976 (multiple de 8 sous 980) : 2 980 / 976 → 4 fragments.
+
+? {n61} Même cas : décalage du 2ᵉ fragment ?
+- 976
++ 122
+- 980
+- 1000
+= 976 octets / 8 = 122 blocs.
+
+? {n61} Un fragment (MF = 1, décalage 185) est refragmenté. Que vaut MF sur son dernier morceau ?
++ 1
+- 0
+- Indéfini
+= Ce fragment n'était pas le dernier du datagramme : tous ses morceaux gardent MF = 1.
+
+? {n61} Où les fragments sont-ils réassemblés ?
+- Au routeur suivant
+- Au routeur qui a fragmenté
++ Chez le destinataire final
+- Au premier routeur de MTU plus grande
+= Les fragments peuvent prendre des chemins différents : seul le destinataire les remet en ordre grâce à l'identification et au décalage.
+
+? {n65} Liens R1-R2 = 64, R1-R3 = 1, R3-R4 = 10, R4-R2 = 1. Coût OSPF du meilleur chemin de R1 à R2 ?
+- 64
+- 3
++ 12
+- 11
+= R1 → R3 → R4 → R2 = 1 + 10 + 1, moins que le lien direct à 64.
+
+? {n64} Même réseau, avec RIP. Quel chemin R1 choisit-il vers R2 ?
+- R1 → R3 → R4 → R2
+- R1 → R3 → R2
+- Le chemin via R3 seul
++ Le lien direct R1-R2
+= RIP compte les sauts, pas la bande passante : 1 saut contre 3.
+
+? {n62} On récapitule 192.168.0.0/24, .1.0/24 et .2.0/24 en 192.168.0.0/22. Quel problème cela crée-t-il ?
+- 192.168.2.0 n'est plus joignable
+- La route est refusée par le routeur
+- Le masque devient 255.255.255.0
++ 192.168.3.0 est aussi annoncé
+= Un /22 couvre quatre /24 : .0, .1, .2 et .3.
 ```
 
 ## Pour viser 18+

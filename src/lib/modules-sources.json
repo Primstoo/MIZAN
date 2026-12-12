@@ -1004,14 +1004,14 @@
     "semestre": "S5",
     "etablissement": "FSABM",
     "fichier": "reseaux-M351.html",
-    "resume": "Introduction aux réseaux, topologies, débit, modèles OSI et TCP/IP, adressage IP (sous-réseaux, VLSM, IPv6), routage (statique, RIP, OSPF) et NAT.",
+    "resume": "Introduction aux réseaux, topologies, débit, modèles OSI et TCP/IP, adressage IP (sous-réseaux, VLSM, IPv6), routage (statique, RIP, OSPF) et NAT, avec pour chaque calcul une partie « niveau examen » (CRC et Hamming justifiés, en-tête IPv4 en hexadécimal, échange TCP complet, refragmentation, Dijkstra) et un second examen blanc corrigé.",
     "cles": [
       "m351-revision-v1",
       "mzt-reseau*"
     ],
     "cle": "m351-revision-v1",
     "format": "essais",
-    "chapitres": 24,
+    "chapitres": 25,
     "annexes": [
       "reseaux-M351-outils.html"
     ]

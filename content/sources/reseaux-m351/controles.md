@@ -6,3 +6,4 @@
 
 date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
+2026-12-12 | Le cours suffit-il pour un examen pointilleux sur les calculs ? | n21, n30, n31, n38, n42, n55, n59, n61, n62, n65 | oui | niveau examen | Sections « Niveau examen » dans 7 chapitres de calcul (75 QCM vérifiés par exécution) et examen blanc n°2 corrigé
