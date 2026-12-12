@@ -206,6 +206,106 @@ ALI
 - `Math` est **statique** : `new Math()` lève une TypeError. `Date` s'instancie avec `new`.
 - `Date` stocke un **timestamp** : millisecondes depuis le 1er janvier 1970 UTC (`getTime()`). Pour une API, envoie `toISOString()` (format ISO 8601, en UTC).
 
+## Niveau examen · this, classes, membres privés, copies
+
+L'examen 2025 posait une question sur le **membre privé**. Autour, les correcteurs testent : la valeur de `this`, l'ordre `super()` / `this`, les getters, et la différence entre copie superficielle et profonde.
+
+**1. this dépend de l'appel, sauf pour une fléchée.**
+
+```javascript
+"use strict";                                    // comme dans un module ou une classe
+const compte = {
+  titulaire: "Sara",
+  solde: 500,
+  affiche() { return this.titulaire + " : " + this.solde + " DH"; },
+  afficheFleche: () => this === compte,          // une fléchée n'a pas son propre this
+  plusTard() { return [1].map(() => this.titulaire); }   // fléchée dans une méthode : this de la méthode
+};
+console.log(compte.affiche());
+console.log(compte.afficheFleche(), compte.plusTard());
+const f = compte.affiche;                         // méthode détachée de son objet
+try { console.log(f()); } catch (e) { console.log(e.name); }
+```
+
+```sortie
+Sara : 500 DH
+false [ 'Sara' ]
+TypeError
+```
+
+| Écriture | Valeur de this |
+|---|---|
+| `obj.methode()` | obj |
+| fonction détachée `f()` (module ou mode strict) | undefined, donc TypeError en lisant this.x |
+| fonction fléchée | le this de l'endroit où elle a été écrite |
+| `new C()` | le nouvel objet |
+
+> [!piege] Écrire une **méthode** en fonction fléchée (`afficheFleche: () => this.solde`) : this n'est pas l'objet. Les fléchées sont faites pour les **rappels** (map, addEventListener), pas pour les méthodes.
+
+**2. Une classe complète : privé, statique, getter, héritage.**
+
+```javascript
+class Compte {
+  #solde = 0;                                     // champ privé
+  static nb = 0;
+  constructor(titulaire, depot = 0) { this.titulaire = titulaire; this.deposer(depot); Compte.nb++; }
+  deposer(m) { if (m < 0) throw new RangeError("montant négatif"); this.#solde += m; return this; }
+  get solde() { return this.#solde; }
+  toString() { return `${this.titulaire} (${this.#solde} DH)`; }
+}
+class Epargne extends Compte {
+  constructor(titulaire, depot, taux) { super(titulaire, depot); this.taux = taux; }
+  interets() { return this.solde * this.taux; }
+  toString() { return super.toString() + " épargne"; }
+}
+const e = new Epargne("Ali", 1000, 0.03);
+e.deposer(200).deposer(300);
+console.log(String(e), e.interets(), e.solde, Compte.nb);
+console.log(e instanceof Compte, Object.keys(e));
+e.solde = 9999;                                   // getter sans setter : ignoré
+console.log(e.solde);
+```
+
+```sortie
+Ali (1500 DH) épargne 45 1500 1
+true [ 'titulaire', 'taux' ]
+1500
+```
+
+```etapes Écrire une classe dérivée sans erreur
+extends :: class Epargne extends Compte.
+super() d'abord :: dans le constructeur, appeler super(…) avant tout this.
+Champs privés :: #solde n'est accessible que dans Compte ; la dérivée passe par le getter.
+Redéfinir :: toString() dans Epargne ; super.toString() rappelle la version de base.
+```
+
+`Object.keys(e)` ne montre pas `#solde` : un champ privé n'est **pas** une propriété ordinaire. Écrire `e.#solde` hors de la classe est une **erreur de syntaxe**, détectée avant même l'exécution.
+
+**3. Copier un objet : trois façons, trois résultats.**
+
+```javascript
+const etu = { nom: "Sara", notes: [12, 15], naissance: new Date(2004, 4, 1) };
+const sup = { ...etu };                   // copie superficielle
+const prof = structuredClone(etu);        // copie profonde
+const json = JSON.parse(JSON.stringify(etu));
+sup.nom = "Nora"; sup.notes.push(18);
+console.log(etu.nom, etu.notes, prof.notes);
+console.log(prof.naissance instanceof Date, typeof json.naissance);
+```
+
+```sortie
+Sara [ 12, 15, 18 ] [ 12, 15 ]
+true string
+```
+
+> [!retenir] `{ ...obj }` et `Object.assign` copient **le premier niveau** seulement : les tableaux et objets internes restent partagés. `structuredClone` copie tout en profondeur (Date comprise). `JSON.parse(JSON.stringify())` perd les dates (devenues chaînes), les fonctions et `undefined`.
+
+```exercice Classe à écrire
+? Écris une classe `Produit` avec un champ privé `#prix`, un constructeur (nom, prix), un getter `prix`, et une méthode `appliquerRemise(p)` qui baisse le prix de p % et lève une RangeError si p n'est pas entre 0 et 100. Que vaut le prix d'un produit à 200 DH après une remise de 15 % ?
+reponse: 170
+= `class Produit {{ #prix; constructor(nom, prix) {{ this.nom = nom; this.#prix = prix; }} get prix() {{ return this.#prix; }} appliquerRemise(p) {{ if (p < 0 || p > 100) throw new RangeError("remise invalide"); this.#prix *= 1 - p / 100; }} }}`. 200 × 0,85 = **170**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les objets reviennent partout à l'examen : les éléments de la todo-list et les réponses de fetch sont des objets. Une question de cours sur la syntaxe d'un membre privé (`#secret`) figure dans l'examen blanc inspiré de 2025.
@@ -306,6 +406,76 @@ Copie profonde :: Recréer chaque objet imbriqué à une nouvelle adresse (const
 - function(), qui ne voit pas l'objet
 + la fléchée, qui n'a pas son propre this
 = Le prof l'appelle un anti-pattern.
+
+? `compte.affiche()` où affiche utilise `this.titulaire` : this vaut…
++ L'objet compte
+- undefined
+- La fonction affiche
+- L'objet global
+= Appelée avec obj.methode(), une méthode reçoit obj comme this.
+
+? Une méthode écrite en fonction fléchée `afficheFleche: () => this.solde` :
+- Voit l'objet comme this
++ Ne voit pas l'objet comme this
+- Provoque une SyntaxError
+- Voit l'objet seulement en mode strict
+= Une fléchée n'a pas son propre this : elle prend celui de l'endroit où l'objet est écrit.
+
+? `const f = compte.affiche; f();` (code en mode strict) :
+- Affiche "Sara : 500 DH"
+- Affiche "undefined : undefined DH"
++ TypeError : this est undefined
+- ReferenceError
+= Détachée de l'objet, la fonction est appelée sans this.
+
+? `new Epargne("Ali", 1000, 0.03)` puis `e.deposer(200).deposer(300)`. Que vaut `e.interets()` ?
+- `30`
+- `1500`
+- `36`
++ `45`
+= Le solde vaut 1500 (deposer renvoie this, donc on peut enchaîner) ; 1500 × 0,03 = 45.
+
+? Dans le constructeur d'une classe dérivée, que se passe-t-il si on écrit `this.taux = taux;` **avant** `super(…)` ?
++ ReferenceError à l'exécution
+- Rien, l'ordre est libre
+- SyntaxError à la lecture du fichier
+- this.taux est ignoré
+= this n'existe pas tant que super() n'a pas été appelé.
+
+? `Object.keys(e)` sur un objet de classe avec un champ `#solde` :
+- Contient "#solde"
++ Ne contient pas #solde
+- Contient "solde"
+- Lève une erreur
+= Un champ privé n'est pas une propriété ordinaire de l'objet.
+
+? Dans un module ou en mode strict, `e.solde = 9999;` sur un objet qui n'a qu'un getter `solde` :
+- Change le solde
+- Crée une nouvelle propriété solde
++ Lève une TypeError
+- Change #solde
+= Sans setter, l'affectation échoue ; hors mode strict elle est ignorée en silence.
+
+? `const sup = { ...etu }; sup.notes.push(18);` Que devient `etu.notes` (au départ [12, 15]) ?
+- `[12, 15]`
+- `[18]`
+- TypeError : etu est const
++ `[12, 15, 18]`
+= La copie superficielle partage le tableau notes.
+
+? Après `JSON.parse(JSON.stringify(etu))`, la date de naissance est devenue :
++ Une chaîne
+- Un objet Date
+- undefined
+- Un nombre de millisecondes
+= JSON n'a pas de type date : stringify écrit une chaîne ISO, parse la laisse en chaîne.
+
+? Que donne `e.#solde` écrit **hors** de la classe ?
+- undefined
++ SyntaxError, avant toute exécution
+- La valeur du solde
+- TypeError à l'exécution
+= L'accès à un nom privé hors de sa classe est refusé par l'analyseur.
 ```
 
 ## Pour viser 18+

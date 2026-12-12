@@ -160,6 +160,99 @@ NaN
 
 > [!attention] Une diapo qualifie le hoisting de « comportement asynchrone ». Le mot est mal choisi : le hoisting vient de la phase de **création** (le moteur lit les déclarations avant d'exécuter). Cela n'a rien à voir avec l'asynchronisme (Event Loop, chapitre 5).
 
+## Niveau examen · truthy, switch, paramètres, fermetures
+
+**1. Les huit valeurs falsy, et pas une de plus.** `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`. Tout le reste est truthy, y compris `"0"`, `" "`, `"false"`, `[]` et `{}`.
+
+```javascript
+const valeurs = [0, "", "0", " ", null, undefined, NaN, [], {}, -1, false, "false"];
+console.log(valeurs.filter((v) => !v).length, "valeurs falsy sur", valeurs.length);
+console.log(valeurs.filter(Boolean));
+```
+
+```sortie
+6 valeurs falsy sur 12
+[ '0', ' ', [], {}, -1, 'false' ]
+```
+
+**2. switch : sans break, on « tombe » dans le cas suivant.**
+
+```javascript
+function note(n) {
+  let r = "";
+  switch (true) {
+    case n >= 16: r += "TB ";
+    case n >= 14: r += "B ";  break;
+    case n >= 10: r += "P ";  break;
+    default:      r += "R ";
+  }
+  return r.trim();
+}
+console.log(note(17), "|", note(15), "|", note(11), "|", note(8));
+```
+
+```sortie
+TB B | B | P | R
+```
+
+Pour 17 : le premier cas est vrai, il n'y a pas de break, on exécute aussi le cas suivant (« B ») jusqu'au break. `switch (true)` avec des conditions dans les case est une astuce utile pour des intervalles.
+
+**3. Paramètres par défaut et paramètres du reste.** La valeur par défaut est recalculée **à chaque appel**, et seulement si l'argument vaut `undefined` (pas `null`).
+
+```javascript
+let compteur = 0;
+function id(x = ++compteur) { return x; }      // évalué à CHAQUE appel sans argument
+console.log(id(), id(), id(10), id(undefined), id(null));
+function somme(...nb) { return nb.reduce((s, v) => s + v, 0); }
+console.log(somme(), somme(1, 2, 3), somme(...[4, 5]));
+```
+
+```sortie
+1 2 10 3 null
+0 6 9
+```
+
+**4. Fermeture : une variable privée sans classe.**
+
+```javascript
+function creerCompteur(depart = 0) {
+  let n = depart;                       // variable privée, gardée par la fermeture
+  return { incr: () => ++n, lire: () => n };
+}
+const c1 = creerCompteur(), c2 = creerCompteur(100);
+c1.incr(); c1.incr(); c2.incr();
+console.log(c1.lire(), c2.lire(), typeof n);
+```
+
+```sortie
+2 101 undefined
+```
+
+> [!retenir] Une fonction garde l'accès aux variables de la fonction qui l'a créée, même après la fin de celle-ci. Chaque appel de `creerCompteur` crée un n différent.
+
+**5. L'erreur qui coûte le plus à l'examen : afficher au lieu de renvoyer.**
+
+```javascript
+function afficheSomme(t) { let s = 0; for (const v of t) s += v; console.log(s); }
+function sommeOK(t)     { let s = 0; for (const v of t) s += v; return s; }
+const a = afficheSomme([1, 2, 3]);
+const b = sommeOK([1, 2, 3]);
+console.log(a, b);
+```
+
+```sortie
+6
+undefined 6
+```
+
+> [!piege] L'énoncé dit « écrire une fonction qui **renvoie** » : il faut `return`. Une fonction sans return renvoie `undefined`, et le correcteur retire les points de la question même si l'affichage est juste.
+
+```exercice Paramètre par défaut
+? `function f(a, b = a * 2) {{ return a + b; }}` Que renvoie `f(3)` ? Et `f(3, null)` ?
+reponse: 9
+= f(3) : b vaut 6, résultat **9**. f(3, null) : null n'est pas undefined, donc b = null, converti en 0 dans l'addition : 3.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice 2 de l'examen 2025 demandait d'**écrire des fonctions sur un tableau**. Les boucles et les fonctions de ce chapitre en sont la base : savoir écrire une fonction qui parcourt, compte, cherche un maximum.
@@ -263,4 +356,67 @@ maFonction vs maFonction() :: Sans () : la fonction elle-même. Avec () : on l'e
 - "object" ; la fonction s'exécute
 - "undefined" ; erreur
 = Sans (), on manipule la fonction comme une valeur.
+
+? Combien de ces valeurs sont falsy : `0, "", "0", " ", null, undefined, NaN, [], {}, -1, false, "false"` ?
++ 6
+- 4
+- 9
+- 8
+= 0, "", null, undefined, NaN et false. "0", " ", "false", [] et {} sont truthy.
+
+? Lequel est **truthy** ?
+- `0`
++ `[]`
+- `""`
+- `NaN`
+= Un tableau, même vide, est un objet : il est truthy.
+
+? Dans le switch(true) du cours, que renvoie `note(17)` ?
+- `"TB"`
+- `"TB B P R"`
++ `"TB B"`
+- `"B"`
+= Sans break après TB, l'exécution continue dans le cas suivant jusqu'au break.
+
+? `let c = 0; function id(x = ++c) { return x; }` : que donnent `id(), id(), id(10), id(undefined), id(null)` ?
+- `1 1 10 1 null`
+- `1 2 10 undefined null`
+- `1 2 10 3 4`
++ `1 2 10 3 null`
+= Le défaut est réévalué à chaque appel, uniquement quand l'argument vaut undefined.
+
+? `function somme(...nb)` appelée par `somme()` : que vaut nb ?
++ Un tableau vide `[]`
+- `undefined`
+- `null`
+- Une erreur
+= Le paramètre du reste est toujours un vrai tableau.
+
+? Après `c1.incr(); c1.incr(); c2.incr();` avec c1 partant de 0 et c2 de 100, que donne `c1.lire(), c2.lire(), typeof n` ?
+- `3 3 number`
++ `2 101 undefined`
+- `2 101 number`
+- `101 101 undefined`
+= Chaque compteur a sa propre variable n, invisible de l'extérieur.
+
+? Une fonction qui fait `console.log(s)` sans `return` : que vaut `const a = f([1, 2, 3]);` ?
+- `6`
+- `"6"`
++ `undefined`
+- `null`
+= Sans return, une fonction renvoie undefined.
+
+? Quelle boucle parcourt les **valeurs** d'un tableau ?
+- `for (const v in t)`
+- `for (v : t)`
+- `foreach (v in t)`
++ `for (const v of t)`
+= for…of parcourt les valeurs ; for…in parcourt les clés (indices sous forme de chaînes).
+
+? `function f(a, b = a * 2) { return a + b; }` : que renvoie `f(3, null)` ?
++ `3`
+- `9`
+- `NaN`
+- `null`
+= null n'est pas undefined : b vaut null, converti en 0.
 ```

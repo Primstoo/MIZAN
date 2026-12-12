@@ -165,6 +165,142 @@ Dans la page, le prof diffuse sur `window` : `window.dispatchEvent(eventAchat)`.
 
 **Cycle de vie** : attends `DOMContentLoaded` avant de chercher des éléments (sinon `querySelector` renvoie `null`). `load` attend en plus les images. `MutationObserver` surveille les changements du DOM sans `setInterval`.
 
+## Niveau examen · phases, délégation, formulaire
+
+Dans la todo-list de l'examen 2025, la question 2 demandait de **barrer une tâche au clic par délégation**. Ce chapitre porte aussi des questions de cours : les trois phases, `target` contre `currentTarget`, `preventDefault` contre `stopPropagation`. Sorties obtenues en exécutant le code sur la page ci-dessous (jsdom).
+
+**1. Les trois phases d'un clic.** Capture (de la racine vers la cible), cible, bouillonnement (de la cible vers la racine).
+
+```html nontest
+<div id="ext">
+  <ul id="todo">
+    <li data-id="1">Réviser <button class="suppr">x</button></li>
+    <li data-id="2">TP</li>
+  </ul>
+</div>
+<form id="f"><input id="champ" value="  Lire  "><button>OK</button></form>
+```
+
+```javascript nontest
+const log = (m) => console.log(m);
+const $ext = document.querySelector("#ext"), $todo = document.querySelector("#todo");
+const $li = document.querySelector("li");
+$ext.addEventListener("click", () => log("ext capture"), true);     // true = phase de capture
+$ext.addEventListener("click", () => log("ext bouillonnement"));
+$todo.addEventListener("click", (e) => log("todo, target=" + e.target.tagName + ", currentTarget=" + e.currentTarget.id));
+$li.addEventListener("click", () => log("li (cible)"));
+$li.click();
+log("--- avec stopPropagation sur le li");
+$li.addEventListener("click", (e) => e.stopPropagation());
+$li.click();
+```
+
+```sortie
+ext capture
+li (cible)
+todo, target=LI, currentTarget=todo
+ext bouillonnement
+--- avec stopPropagation sur le li
+ext capture
+li (cible)
+```
+
+| Propriété | Désigne |
+|---|---|
+| `e.target` | l'élément réellement cliqué (le plus profond) |
+| `e.currentTarget` | l'élément qui porte l'écouteur en cours |
+| `e.stopPropagation()` | arrête la propagation vers les autres éléments |
+| `e.preventDefault()` | annule l'action par défaut (envoi du formulaire, suivi du lien) |
+
+> [!piege] Confondre les deux : `preventDefault` n'arrête **pas** la propagation, et `stopPropagation` n'empêche **pas** l'envoi d'un formulaire. Dans la seconde partie de la trace, la capture sur ext s'exécute encore : elle a lieu **avant** d'atteindre le li.
+
+**2. La délégation : un seul écouteur sur le parent.** Elle marche aussi pour les li ajoutés **après** coup, ce qu'un écouteur par li ne fait pas.
+
+```html nontest
+<div id="ext">
+  <ul id="todo">
+    <li data-id="1">Réviser <button class="suppr">x</button></li>
+    <li data-id="2">TP</li>
+  </ul>
+</div>
+<form id="f"><input id="champ" value="  Lire  "><button>OK</button></form>
+```
+
+```javascript nontest
+const $todo = document.querySelector("#todo");
+$todo.addEventListener("click", (e) => {
+  if (e.target.matches(".suppr")) {                // clic sur le bouton x
+    e.target.closest("li").remove();
+    return;
+  }
+  const $li = e.target.closest("li");
+  if (!$li) return;
+  $li.classList.toggle("barre");
+});
+const $nouveau = document.createElement("li");    // ajouté APRÈS l'écouteur
+$nouveau.textContent = "Projet";
+$todo.append($nouveau);
+$nouveau.click();                                  // fonctionne grâce à la délégation
+document.querySelector(".suppr").click();
+console.log([...$todo.children].map((li) => li.textContent.trim() + (li.classList.contains("barre") ? " (barré)" : "")));
+```
+
+```sortie
+TP,Projet (barré)
+```
+
+```etapes Écrire une délégation correcte
+Un écouteur :: sur le conteneur stable (#todo), pas sur chaque li.
+Trouver la cible :: const $li = e.target.closest("li"); (le clic peut tomber sur un span ou un bouton dedans)
+Filtrer :: if (!$li) return; et e.target.matches(".suppr") pour les boutons.
+Agir :: classList.toggle, remove, ou édition.
+```
+
+**3. Formulaire : preventDefault, trim, once.**
+
+```html nontest
+<div id="ext">
+  <ul id="todo">
+    <li data-id="1">Réviser <button class="suppr">x</button></li>
+    <li data-id="2">TP</li>
+  </ul>
+</div>
+<form id="f"><input id="champ" value="  Lire  "><button>OK</button></form>
+```
+
+```javascript nontest
+const $f = document.querySelector("#f"), $champ = document.querySelector("#champ");
+let envois = 0;
+$f.addEventListener("submit", (e) => {
+  e.preventDefault();                              // sans lui, la page se recharge
+  const texte = $champ.value.trim();
+  if (!texte) return;
+  envois++;
+  console.log("tâche :", "[" + texte + "]", "defaultPrevented =", e.defaultPrevented);
+});
+$f.requestSubmit();
+const $b = document.createElement("button");
+let n = 0;
+$b.addEventListener("click", () => n++, { once: true });
+$b.click(); $b.click(); $b.click();
+console.log(envois, n);
+```
+
+```sortie
+tâche : [Lire] defaultPrevented = true
+1 1
+```
+
+> [!retenir] Dans un gestionnaire submit, **première ligne** : `e.preventDefault();`. Puis `value.trim()` et un test de chaîne vide avant d'ajouter. Ce sont deux points de barème dans la todo-list.
+
+> [!astuce] Pour le double-clic d'édition, écoute `dblclick` sur le même conteneur et remplace le texte par un `input` ; à la touche Entrée (`e.key === "Enter"`), remets un texte. Utiliser la délégation évite de réattacher des écouteurs à chaque modification.
+
+```exercice Ordre des messages
+? Sur la page du cours, sans stopPropagation, combien de messages affiche un clic sur le premier li (capture d'ext, li, todo, bouillonnement d'ext) ?
+reponse: 4
+= Capture sur ext, puis le li (cible), puis todo et ext au bouillonnement : **4** messages.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Dans la todo-list de 2025, chaque clic sur une tâche devait la barrer ou la supprimer. Les correcteurs regardent si tu utilises la **délégation** (un écouteur sur la liste) plutôt qu'un écouteur par li.
@@ -265,6 +401,69 @@ e.isTrusted :: true si l'action vient d'un humain, false si simulée par script.
 + new CustomEvent("x", { detail }) puis dispatchEvent
 - addEventListener("custom", data)
 = Les données passent dans detail.
+
+? Un écouteur ajouté avec `addEventListener("click", f, true)` s'exécute pendant…
++ La phase de capture
+- La phase de bouillonnement
+- La phase cible seulement
+- Le chargement de la page
+= Le troisième argument true (ou {capture: true}) choisit la capture.
+
+? Clic sur un li dans #todo, écouteur sur #todo : que valent `e.target` et `e.currentTarget` ?
+- #todo et le li
++ Le li et #todo
+- Le li et le li
+- #todo et #todo
+= target est l'élément cliqué ; currentTarget celui qui porte l'écouteur.
+
+? `e.stopPropagation()` dans l'écouteur du li : quels écouteurs d'ancêtres s'exécutent encore ?
+- Tous
+- Aucun, même pas la capture
++ Ceux de la phase de capture, déjà passés
+- Seulement celui de document
+= La capture a lieu avant la cible ; stopPropagation empêche seulement la suite (le bouillonnement).
+
+? Quel appel empêche le rechargement de la page à l'envoi d'un formulaire ?
+- `e.stopPropagation()`
+- `return false;` dans addEventListener
+- `e.target.reset()`
++ `e.preventDefault()`
+= preventDefault annule l'action par défaut ; return false ne marche qu'avec onsubmit en attribut.
+
+? Pourquoi la délégation fonctionne-t-elle pour un li ajouté après la pose de l'écouteur ?
++ L'écouteur est sur le parent, qui reçoit le clic par bouillonnement
+- Le navigateur copie les écouteurs sur les nouveaux éléments
+- append réattache les écouteurs
+- Elle ne fonctionne pas pour les nouveaux éléments
+= Tout clic dans un li remonte jusqu'à #todo.
+
+? Pourquoi écrire `e.target.closest("li")` plutôt que `e.target` ?
+- e.target vaut toujours le ul
++ Le clic peut tomber sur un enfant du li (span, bouton)
+- closest est plus rapide
+- e.target n'existe pas dans la délégation
+= closest remonte jusqu'au li qui contient l'élément cliqué.
+
+? Écouteur ajouté avec `{ once: true }`, puis trois clics : combien de fois s'exécute-t-il ?
+- 3
+- 0
++ 1
+- 2
+= once retire l'écouteur après son premier appel.
+
+? Quel événement se déclenche à **chaque frappe** dans un champ texte ?
+- `change`
+- `submit`
+- `keypress` uniquement
++ `input`
+= change ne se déclenche qu'à la validation (perte du focus).
+
+? Comment tester la touche Entrée dans un écouteur keydown ?
++ `e.key === "Enter"`
+- `e.keyCode === "Enter"`
+- `e.target === "Enter"`
+- `e.type === "Enter"`
+= e.key contient le nom de la touche ; keyCode (obsolète) contenait un nombre.
 ```
 
 ## Pour viser 18+

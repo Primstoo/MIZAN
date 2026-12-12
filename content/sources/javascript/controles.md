@@ -10,3 +10,4 @@ date | question | notion | couverte | niveau entraîné | action
 2025 | Ex. 2 · fonctions sur un tableau (inférieurs à 100, pairs, somme, tri décroissant) | tableaux-callbacks | oui | appliquer | examen blanc ex. 2 et section examen (chap. 5)
 2025 | Ex. 3 · todo-list en DOM (ajout, barré au clic, édition au double-clic) | dom, evenements | oui | appliquer | étapes d'ajout (chap. 6), délégation (chap. 7), examen blanc ex. 3
 2025 | Ex. 4 · fetch sur trois serveurs | promesses-fetch | oui | appliquer | étapes Promise.all et durées parallèle / séquence (chap. 9)
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 9) et examen blanc n°2 | toutes | oui | analyser | 91 QCM ajoutés, sorties vérifiées par Node.js 22 et jsdom (DOM, événements, localStorage), faux serveurs pour fetch ; barème officiel toujours inconnu

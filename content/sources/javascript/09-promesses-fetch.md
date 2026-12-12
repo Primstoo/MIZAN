@@ -206,6 +206,105 @@ all a échoué : b en panne
 
 > [!prof] Examen 2025, ex. 4 : trois serveurs identiques, prendre **le plus rapide qui répond**, même si certains sont en panne. C'est `Promise.any` (corrigé complet au chapitre 11).
 
+## Niveau examen · ordre d'exécution, res.ok, et trois serveurs en parallèle
+
+L'exercice 4 de l'examen 2025 (fetch sur **trois serveurs**) se joue sur quatre réflexes : `async/await`, **tester `res.ok`**, **Promise.all** pour paralléliser, **try/catch**. Les exemples ci-dessous remplacent les vrais serveurs par de faux serveurs à délai connu, pour que les sorties soient exactes et reproductibles (Node.js 22).
+
+**1. Où s'arrête une fonction async ?** Elle s'exécute de façon synchrone **jusqu'au premier await**, puis rend la main.
+
+```javascript
+async function f() {
+  console.log("2 début de f");
+  await null;                       // la suite de f devient une microtâche
+  console.log("4 après await");
+  return "6 valeur de f";
+}
+console.log("1 avant");
+f().then(console.log);
+setTimeout(() => console.log("7 timer"), 0);
+Promise.resolve().then(() => console.log("5 then"));
+console.log("3 après l'appel");
+```
+
+```sortie
+1 avant
+2 début de f
+3 après l'appel
+4 après await
+5 then
+6 valeur de f
+7 timer
+```
+
+> [!retenir] Le code avant le premier `await` est synchrone (« 2 » avant « 3 »). Ce qui suit un `await` passe en microtâche, donc avant tout `setTimeout`.
+
+**2. Séquence, parallèle, et les quatre combinateurs.**
+
+```javascript
+// Faux serveurs pour l'exemple : même interface que fetch (ok, status, json())
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const serveurs = { "/a": [200, { prix: 10 }, 300], "/b": [200, { prix: 25 }, 100], "/c": [404, null, 200] };
+async function fetch(url) {
+  const [status, corps, delai] = serveurs[url];
+  await attendre(delai);
+  return { ok: status >= 200 && status < 300, status, json: async () => corps };
+}
+async function prix(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} sur ${url}`);   // fetch ne rejette pas sur 404
+  return (await res.json()).prix;
+}
+async function main() {
+  let t = Date.now();
+  const p1 = await prix("/a"), p2 = await prix("/b");               // l'un après l'autre
+  console.log("séquence :", p1 + p2, "en ~" + Math.round((Date.now() - t) / 100) * 100, "ms");
+  t = Date.now();
+  const [q1, q2] = await Promise.all([prix("/a"), prix("/b")]);      // en parallèle
+  console.log("parallèle :", q1 + q2, "en ~" + Math.round((Date.now() - t) / 100) * 100, "ms");
+  try { await Promise.all(["/a", "/b", "/c"].map(prix)); }
+  catch (e) { console.log("all :", e.message); }
+  const r = await Promise.allSettled(["/a", "/b", "/c"].map(prix));
+  console.log("allSettled :", r.map((x) => x.status === "fulfilled" ? x.value : "échec"));
+  console.log("race :", await Promise.race([prix("/a"), prix("/b")]));
+  console.log("any :", await Promise.any([prix("/c"), prix("/a")]));
+}
+main();
+```
+
+```sortie
+séquence : 35 en ~400 ms
+parallèle : 35 en ~300 ms
+all : HTTP 404 sur /c
+allSettled : [ 10, 25, 'échec' ]
+race : 25
+any : 10
+```
+
+| Combinateur | Résultat | Échoue quand |
+|---|---|---|
+| `Promise.all` | tableau des valeurs, dans l'ordre des promesses | **une** promesse échoue (la première erreur) |
+| `Promise.allSettled` | tableau de {status, value / reason} | jamais |
+| `Promise.race` | la **première terminée** (réussie ou non) | la première terminée échoue |
+| `Promise.any` | la **première réussie** | toutes échouent (AggregateError) |
+
+```etapes Interroger trois serveurs (réponse type de l'examen)
+Fonction async :: async function charger(urls) { try { … } catch (e) { … } }
+Lancer en parallèle :: const reps = await Promise.all(urls.map((u) => fetch(u)));
+Vérifier chaque statut :: for (const r of reps) if (!r.ok) throw new Error("HTTP " + r.status);
+Lire les corps :: const data = await Promise.all(reps.map((r) => r.json()));
+Gérer l'erreur :: dans le catch, afficher un message à l'utilisateur, pas seulement console.log.
+```
+
+> [!piege] Deux erreurs classiques : `await` dans une boucle `for` (les serveurs sont interrogés **l'un après l'autre**, temps = somme des délais) et oublier `res.ok` (un 404 passe pour un succès, puis `res.json()` échoue plus loin ou renvoie une page d'erreur).
+
+> [!astuce] Temps total : séquence = **somme** des délais (300 + 100 = 400 ms ici) ; parallèle = **le plus long** (300 ms). C'est le calcul qu'on te demandera de justifier.
+
+```exercice Temps d'attente
+? Trois serveurs répondent en 200 ms, 500 ms et 300 ms. Combien de millisecondes faut-il, au minimum, pour avoir les trois réponses avec Promise.all ?
+reponse: 500
+= Les trois requêtes partent en même temps : il faut attendre la plus lente, **500 ms**. En séquence, il en faudrait 1000.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice 4 de l'examen 2025 portait sur **fetch vers trois serveurs**. Il faut savoir les interroger **en parallèle** avec Promise.all, vérifier `res.ok`, et gérer l'erreur avec try/catch.
@@ -314,6 +413,69 @@ Codes HTTP 2xx, 4xx, 5xx :: Succès ; erreur du client ; erreur du serveur.
 - then
 + finally
 = finally s'exécute dans tous les cas.
+
+? Dans `async function f() { log("A"); await null; log("B"); }`, que s'affiche-t-il avant que f() ne rende la main ?
++ A seulement
+- A, puis B aussitôt
+- Une SyntaxError : await null est interdit
+- B seulement
+= Le code s'exécute de façon synchrone jusqu'au premier await.
+
+? Que renvoie toujours une fonction déclarée `async` ?
+- La valeur du return
++ Une promesse
+- undefined
+- Une fonction
+= Le return d'une fonction async devient la valeur de la promesse.
+
+? Serveurs à 300 ms et 100 ms : combien de temps pour `await prix("/a"); await prix("/b");` ?
+- Environ 300 ms
+- Environ 100 ms
++ Environ 400 ms
+- Environ 200 ms
+= Deux await successifs attendent l'un après l'autre : la somme.
+
+? Et pour `await Promise.all([prix("/a"), prix("/b")])` ?
+- Environ 400 ms
+- Environ 100 ms
+- Environ 150 ms
++ Environ 300 ms
+= Les deux requêtes partent ensemble : on attend la plus lente.
+
+? Un serveur répond 404. Que fait `fetch` ?
++ Il tient sa promesse avec res.ok à false
+- Il rejette sa promesse avec une erreur 404
+- Il renvoie null au lieu de la réponse
+- Il relance la requête une seconde fois
+= fetch ne rejette que sur une erreur réseau ; le statut HTTP se teste avec res.ok.
+
+? `Promise.all` avec trois promesses dont une échoue :
+- Renvoie les deux valeurs réussies
++ Rejette avec l'erreur de celle qui échoue
+- Attend toujours les trois puis renvoie un tableau de statuts
+- Renvoie undefined pour celle qui échoue
+= all échoue dès la première promesse rejetée ; allSettled donne les statuts.
+
+? Serveurs /a (300 ms, prix 10) et /b (100 ms, prix 25) : `Promise.race([prix("/a"), prix("/b")])` donne :
+- `10`
+- `35`
++ `25`
+- `[10, 25]`
+= race renvoie la première promesse terminée : /b, plus rapide.
+
+? `Promise.any([prix("/c"), prix("/a")])` où /c répond 404 :
+- Une erreur HTTP 404
+- `undefined`
+- `[échec, 10]`
++ `10` (la première réussie)
+= any ignore les échecs tant qu'une promesse réussit.
+
+? Pourquoi `for (const u of urls) { await fetch(u); }` est-il lent ?
++ Chaque requête attend la fin de la précédente
+- fetch est plus lent dans une boucle
+- for…of ne gère pas l'asynchrone
+- Il lance les requêtes deux fois
+= await suspend la boucle à chaque tour ; Promise.all lance tout en même temps.
 ```
 
 ## Pour viser 18+

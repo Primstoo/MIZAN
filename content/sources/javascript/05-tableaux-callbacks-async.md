@@ -179,6 +179,119 @@ B - Nettoyage de la mémoire terminé
 
 > [!attention] Une diapo dit que l'Event Loop est « intégrée au moteur ». Plus précisément, elle est fournie par le **runtime** (navigateur ou Node.js), pas par V8 lui-même, comme les Web APIs.
 
+## Niveau examen · sort, map/filter/reduce, et l'ordre de la boucle d'événements
+
+L'exercice 2 de l'examen 2025 demandait des fonctions sur un tableau : **filter, reduce, tri décroissant**. Trois pièges y coûtent des points : le tri par défaut, la modification du tableau d'origine, et le reduce sans valeur initiale.
+
+**1. sort trie des chaînes et modifie le tableau.**
+
+```javascript
+const t = [10, 9, 1, 25, 100];
+console.log([...t].sort());                    // ordre des CHAÎNES par défaut
+console.log([...t].sort((a, b) => b - a));     // décroissant numérique
+const u = t.toSorted((a, b) => a - b);         // ES2023 : nouvelle copie triée
+console.log(t, u);
+```
+
+```sortie
+[ 1, 10, 100, 25, 9 ]
+[ 100, 25, 10, 9, 1 ]
+[ 10, 9, 1, 25, 100 ] [ 1, 9, 10, 25, 100 ]
+```
+
+> [!piege] `[10, 9, 1, 25, 100].sort()` donne `[1, 10, 100, 25, 9]` : sans comparateur, les nombres sont comparés comme des **chaînes**. Et `sort` trie **sur place** : copie d'abord avec `[...t]` ou utilise `toSorted`.
+
+```etapes Choisir le comparateur
+Croissant :: (a, b) => a - b
+Décroissant :: (a, b) => b - a
+Par propriété :: (x, y) => x.note - y.note
+Par chaîne :: (x, y) => x.nom.localeCompare(y.nom)
+```
+
+**2. Les méthodes de tableau sur un vrai jeu de données.**
+
+```javascript
+const etudiants = [
+  { nom: "Sara", note: 15, filiere: "MI" },
+  { nom: "Ali", note: 8, filiere: "BCG" },
+  { nom: "Nora", note: 12, filiere: "MI" },
+  { nom: "Omar", note: 17, filiere: "BCG" },
+];
+const admis = etudiants.filter((e) => e.note >= 10).map((e) => e.nom);
+const moyenne = etudiants.reduce((s, e) => s + e.note, 0) / etudiants.length;
+const meilleur = etudiants.reduce((m, e) => (e.note > m.note ? e : m));
+const parFiliere = etudiants.reduce((acc, e) => {
+  (acc[e.filiere] ??= []).push(e.nom);
+  return acc;
+}, {});
+console.log(admis, moyenne, meilleur.nom);
+console.log(parFiliere);
+console.log(etudiants.find((e) => e.note > 20), etudiants.findIndex((e) => e.nom === "Nora"));
+console.log(etudiants.some((e) => e.note < 10), etudiants.every((e) => e.note >= 8));
+```
+
+```sortie
+[ 'Sara', 'Nora', 'Omar' ] 13 Omar
+{ MI: [ 'Sara', 'Nora' ], BCG: [ 'Ali', 'Omar' ] }
+undefined 2
+true true
+```
+
+| Méthode | Renvoie | Si rien ne correspond |
+|---|---|---|
+| `filter` | un nouveau tableau | `[]` |
+| `map` | un nouveau tableau de même longueur | — |
+| `find` / `findIndex` | l'élément / son indice | `undefined` / `-1` |
+| `some` / `every` | un booléen | `false` / `true` |
+| `reduce` | une seule valeur (nombre, objet, tableau…) | dépend de la valeur initiale |
+
+**3. reduce : toujours donner la valeur initiale.**
+
+```javascript
+try { [].reduce((s, v) => s + v); } catch (e) { console.log(e.name + " : " + e.message); }
+console.log([].reduce((s, v) => s + v, 0));
+```
+
+```sortie
+TypeError : Reduce of empty array with no initial value
+0
+```
+
+**4. Boucle d'événements : synchrone, puis microtâches, puis macrotâches.**
+
+```javascript
+console.log("1 synchrone");
+setTimeout(() => console.log("5 macrotâche (timer)"), 0);
+Promise.resolve().then(() => console.log("3 microtâche"))
+                 .then(() => console.log("4 microtâche suivante"));
+queueMicrotask(() => console.log("3bis microtâche"));
+console.log("2 synchrone");
+```
+
+```sortie
+1 synchrone
+2 synchrone
+3 microtâche
+3bis microtâche
+4 microtâche suivante
+5 macrotâche (timer)
+```
+
+```etapes Prévoir l'ordre d'affichage
+Code synchrone :: tout le script, de haut en bas.
+Microtâches :: callbacks des promesses (.then, await) et queueMicrotask, toutes, y compris celles ajoutées pendant le vidage.
+Une macrotâche :: le premier timer prêt (setTimeout, setInterval), un événement.
+Recommencer :: microtâches à nouveau, puis la macrotâche suivante.
+```
+
+> [!retenir] Une promesse résolue passe **toujours avant** un `setTimeout(…, 0)`. C'est la question de trace la plus fréquente sur l'asynchrone.
+
+```exercice Fonction sur un tableau
+? Écris une fonction fléchée `meilleures(t, k)` qui renvoie, sans modifier t, les k plus grandes notes dans l'ordre décroissant. Que renvoie `meilleures([12, 7, 19, 15, 3], 2)` ? Réponds sous la forme 19,15.
+reponse: 19,15|19, 15|[19, 15]|[19,15]
+= `const meilleures = (t, k) => [...t].sort((a, b) => b - a).slice(0, k);` Résultat **[19, 15]**. Le [...t] évite de trier le tableau d'origine.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est le cœur de l'exercice 2 de 2025 : **fonctions sur un tableau**. On attend filter, reduce et sort bien choisis (éléments inférieurs à 100, nombres pairs, somme, tri décroissant). L'Event Loop est une question de cours probable.
@@ -282,4 +395,67 @@ Call Stack et Task Queue :: Pile LIFO ; file FIFO.
 + Elle garde le this de la méthode
 - Elle évite la Task Queue
 = Une fonction classique aurait son propre this (global/undefined).
+
+? `[10, 9, 1, 25, 100].sort()` donne :
++ `[1, 10, 100, 25, 9]`
+- `[1, 9, 10, 25, 100]`
+- `[100, 25, 10, 9, 1]`
+- `[10, 9, 1, 25, 100]`
+= Sans comparateur, les éléments sont comparés comme des chaînes.
+
+? Quel comparateur trie des nombres par ordre **décroissant** ?
+- `(a, b) => a - b`
++ `(a, b) => b - a`
+- `(a, b) => a > b`
+- `(a, b) => b > a`
+= Un résultat positif place a après b ; b - a met les grands en premier.
+
+? Après `const u = t.sort((a, b) => a - b);`, que vaut `u === t` ?
+- `false`
+- `undefined`
++ `true`
+- Une erreur
+= sort trie sur place et renvoie le même tableau.
+
+? Notes 15, 8, 12, 17. Que vaut `etudiants.reduce((s, e) => s + e.note, 0) / etudiants.length` ?
+- `52`
+- `12.5`
+- `NaN`
++ `13`
+= 15 + 8 + 12 + 17 = 52 ; 52 / 4 = 13.
+
+? Que renvoie `find` quand aucun élément ne correspond ?
++ `undefined`
+- `-1`
+- `null`
+- `[]`
+= C'est findIndex qui renvoie -1.
+
+? `[].every((e) => e > 100)` vaut :
+- `false`
++ `true`
+- `undefined`
+- Une erreur
+= « Tous les éléments vérifient » est vrai quand il n'y a aucun élément.
+
+? `[].reduce((s, v) => s + v)` sans valeur initiale :
+- Renvoie 0
+- Renvoie undefined
++ Lève une TypeError
+- Renvoie []
+= Sans valeur initiale, reduce prend le premier élément comme accumulateur ; sur un tableau vide, il n'y en a pas.
+
+? Ordre d'affichage : `setTimeout(() => log("T"), 0); Promise.resolve().then(() => log("P")); log("S");`
+- T P S
+- S T P
+- P S T
++ S P T
+= Synchrone d'abord, puis les microtâches (promesses), puis les timers.
+
+? Un `.then` ajouté pendant le traitement d'une microtâche s'exécute :
++ Avant le prochain setTimeout
+- Après le prochain setTimeout
+- Au prochain tour de la boucle seulement
+- Jamais
+= La file des microtâches est vidée entièrement, y compris les nouvelles, avant toute macrotâche.
 ```

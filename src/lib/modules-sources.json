@@ -802,7 +802,7 @@
     "semestre": "S4",
     "etablissement": "FSABM",
     "fichier": "javascript.html",
-    "resume": "Programmation web 2 : syntaxe, objets et tableaux, DOM, événements, stockage local et JSON, promesses et fetch. Séances 1 à 7 + TD/TP corrigés + examen blanc.",
+    "resume": "Programmation web 2 : syntaxe, objets et tableaux, DOM, événements, stockage local et JSON, promesses et fetch. Séances 1 à 7 + TD/TP corrigés + deux examens blancs.",
     "cles": [
       "javascript_scores",
       "javascript_scores_etat",
@@ -810,7 +810,7 @@
     ],
     "cle": "javascript_scores",
     "format": "score10",
-    "chapitres": 11,
+    "chapitres": 12,
     "annexes": []
   },
   {

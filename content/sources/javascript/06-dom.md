@@ -154,6 +154,116 @@ const $ligne = $bouton.closest("tr");      // remonte jusqu'au <tr>, quelle que 
 $ligne.classList.add("en-maintenance");
 ```
 
+## Niveau examen · sélectionner, modifier, créer : les réflexes notés
+
+L'exercice 3 de l'examen 2025 était une **todo-list** : ajouter un `li`, barrer au clic, modifier au double-clic. Le correcteur regarde trois choses : la **bonne méthode de sélection**, **textContent plutôt qu'innerHTML** pour un texte saisi, et la création propre des éléments. Les sorties ci-dessous ont été obtenues en exécutant le code sur la page indiquée (jsdom, qui implémente le DOM du navigateur).
+
+**1. NodeList figée ou HTMLCollection vivante.**
+
+```html nontest
+<ul id="liste">
+  <li class="item">Pain</li>
+  <li class="item urgent">Lait</li>
+</ul>
+<p id="info"></p>
+```
+
+```javascript nontest
+const $liste = document.querySelector("#liste");
+const statique = document.querySelectorAll(".item");        // NodeList figée
+const vivante = document.getElementsByClassName("item");    // HTMLCollection vivante
+const $li = document.createElement("li");
+$li.className = "item";
+$li.textContent = "Œufs";
+$liste.append($li);
+console.log(statique.length, vivante.length);
+console.log($liste.children.length, $liste.childNodes.length);   // éléments / tous les nœuds
+console.log(document.querySelector("#rien"), document.querySelectorAll("#rien").length);
+```
+
+```sortie
+2 3
+3 6
+null 0
+```
+
+`querySelectorAll` prend une **photo** : elle ne voit pas le li ajouté (2). `getElementsByClassName` est **vivante** : elle le voit (3). `childNodes` compte aussi les nœuds texte (les retours à la ligne entre les balises), d'où 6 au lieu de 3 (5 nœuds avant l'ajout : 3 textes et 2 li).
+
+> [!retenir] `querySelector` renvoie **null** si rien ne correspond ; `querySelectorAll` renvoie une liste **vide** (longueur 0). Tester `if ($el)` avant d'utiliser un résultat de querySelector.
+
+**2. textContent ou innerHTML : la question sécurité.**
+
+```html nontest
+<ul id="liste">
+  <li class="item">Pain</li>
+  <li class="item urgent">Lait</li>
+</ul>
+<p id="info"></p>
+```
+
+```javascript nontest
+const $info = document.querySelector("#info");
+const saisie = '<img src=x onerror="alert(1)">';
+$info.textContent = saisie;                       // affiché tel quel, sans danger
+console.log($info.children.length, $info.textContent.length);
+$info.innerHTML = "<b>Total</b> : 3 articles";
+console.log($info.children.length, $info.textContent);
+```
+
+```sortie
+0 30
+1 Total : 3 articles
+```
+
+Avec textContent, la balise saisie reste du texte (0 enfant) : pas d'injection possible. Avec innerHTML, le navigateur **interprète** le texte : un `<img onerror=…>` saisi par un utilisateur exécuterait son code. C'est la faille **XSS** que le Pr Zouina cite.
+
+> [!piege] `$li.innerHTML = input.value;` dans la todo-list. Le correcteur retire les points de sécurité. Écris `$li.textContent = input.value.trim();`.
+
+**3. Modifier les classes, les attributs et la structure.**
+
+```html nontest
+<ul id="liste">
+  <li class="item">Pain</li>
+  <li class="item urgent">Lait</li>
+</ul>
+<p id="info"></p>
+```
+
+```javascript nontest
+const $lait = document.querySelector(".urgent");
+$lait.classList.remove("urgent");
+$lait.classList.add("fait");
+console.log($lait.className, $lait.classList.contains("urgent"), $lait.classList.toggle("fait"));
+$lait.dataset.prix = "8.5";                       // devient data-prix dans le HTML
+$lait.style.color = "green";
+console.log($lait.outerHTML);
+console.log($lait.closest("ul").id, $lait.previousElementSibling.textContent, $lait.parentElement.tagName);
+$lait.remove();
+console.log(document.querySelectorAll("li").length);
+```
+
+```sortie
+item fait false false
+<li class="item" data-prix="8.5" style="color: green;">Lait</li>
+liste Pain UL
+1
+```
+
+```etapes Ajouter un élément à une liste (todo-list)
+Créer :: const $li = document.createElement("li");
+Remplir :: $li.textContent = texte;
+Décorer :: $li.classList.add("tache"); $li.dataset.id = id;
+Insérer :: $liste.append($li); (prepend pour le début)
+```
+
+> [!astuce] `classList.toggle("fait")` renvoie **true** si la classe vient d'être ajoutée, **false** si elle vient d'être retirée. Un seul appel suffit pour « barrer / débarrer ».
+
+```exercice Prédire le DOM
+? Sur la page du cours (2 li de classe item), on exécute : `const a = document.querySelectorAll("li"); const b = document.getElementsByTagName("li"); document.querySelector("li").remove();`. Que vaut `a.length + b.length` ?
+reponse: 3
+= a est figée : 2. b est vivante : 1 après la suppression. Total **3**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice 3 de l'examen 2025 était une **todo-list en DOM** : sélectionner la liste, créer un li, l'insérer, le supprimer ou le barrer au clic. C'est le schéma à savoir écrire de mémoire.
@@ -264,6 +374,69 @@ Convention $ du prof :: Préfixer les variables qui contiennent un élément du 
 - firstElementChild
 - children[0]
 = Les sauts de ligne du HTML sont des nœuds texte.
+
+? Après avoir ajouté un li de classe item, `statique = querySelectorAll(".item")` (obtenue avant) a une longueur de…
++ 2 (la liste est figée)
+- 3 (la liste est mise à jour)
+- 0
+- Une erreur
+= querySelectorAll renvoie une NodeList statique.
+
+? Et `getElementsByClassName("item")` obtenue avant l'ajout ?
+- 2 (la collection est figée)
++ 3 (la collection est vivante)
+- 1
+- undefined
+= Une HTMLCollection reflète l'état actuel du document.
+
+? Que renvoie `document.querySelector("#rien")` si aucun élément ne correspond ?
+- `undefined`
+- Une liste vide
++ `null`
+- Une erreur
+= querySelectorAll, elle, renverrait une liste vide.
+
+? `$p.textContent = '<b>X</b>';` puis `$p.children.length` vaut :
+- `1`
+- `3`
+- `undefined`
++ `0`
+= textContent insère du texte : les chevrons ne créent pas de balise.
+
+? Pourquoi éviter `innerHTML` pour afficher un texte saisi par l'utilisateur ?
++ Il permet d'injecter du code (XSS)
+- Il est plus lent que console.log
+- Il n'accepte pas les accents
+- Il efface tous les écouteurs de la page
+= Le texte est interprété comme du HTML ; un attribut onerror exécuterait du JavaScript.
+
+? `$el.classList.toggle("fait")` quand $el a déjà la classe fait renvoie :
+- `true`
++ `false`
+- `undefined`
+- `"fait"`
+= toggle retire la classe et renvoie false.
+
+? `$el.dataset.prix = "8.5"` ajoute dans le HTML l'attribut :
+- `prix="8.5"`
+- `dataset-prix="8.5"`
++ `data-prix="8.5"`
+- `data="prix:8.5"`
+= dataset correspond aux attributs data-*.
+
+? Quelle méthode remonte vers le plus proche ancêtre `ul` d'un élément ?
+- `$el.parent("ul")`
+- `$el.querySelector("ul")`
+- `$el.parentNode.ul`
++ `$el.closest("ul")`
+= closest teste l'élément lui-même puis ses ancêtres.
+
+? `$liste.childNodes.length` est souvent plus grand que `$liste.children.length` parce que…
++ childNodes compte aussi les nœuds texte
+- children ignore le premier élément
+- childNodes compte les attributs
+- children ne compte que les li visibles
+= Les retours à la ligne entre balises sont des nœuds texte.
 ```
 
 ## Pour viser 18+

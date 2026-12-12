@@ -113,6 +113,63 @@ en parallèle | dès qu'il est téléchargé | ~non | analytique, pubs
 
 **DevTools** (F12 ou Ctrl+Maj+J) : la **console** (`console.log`, la sortie standard), l'onglet **Sources** pour poser des **points d'arrêt** et avancer pas à pas, en lisant la **Call Stack** et le **Scope**.
 
+## Niveau examen · runtime, thread unique et chargement des scripts
+
+La partie « questions de cours » de l'examen 2025 valait près d'un tiers des points. Sur ce chapitre, le Pr Zouina attend trois idées précises : **le moteur n'est pas le runtime**, **JavaScript n'a qu'un fil d'exécution**, et **async/defer changent le moment où le script s'exécute**.
+
+**1. Moteur ou runtime ?** Le moteur (V8, SpiderMonkey) exécute le langage. Le runtime (navigateur ou Node.js) ajoute les objets du « monde » : `window`, `document`, `setTimeout`, `fetch`, `process`. La preuve, exécutée avec Node.js :
+
+```javascript
+// Le même moteur (V8) dans deux runtimes différents : Node.js ici
+console.log(typeof console, typeof setTimeout);   // fournis par le runtime
+console.log(typeof window, typeof document);      // n'existent que dans le navigateur
+console.log(typeof process);                      // n'existe que dans Node.js
+```
+
+```sortie
+object function
+undefined undefined
+object
+```
+
+> [!retenir] `setTimeout`, `fetch`, `document` ne font **pas** partie du langage : ce sont des Web APIs fournies par le runtime. C'est la réponse à « pourquoi document n'existe pas dans Node ? ».
+
+**2. Un seul fil : un calcul long bloque tout.** Un timer de 0 ms ne s'exécute qu'une fois la pile d'appels vide.
+
+```javascript
+console.log("A");
+setTimeout(() => console.log("B (timer 0 ms)"), 0);
+const debut = Date.now();
+while (Date.now() - debut < 100) {}               // 100 ms de calcul bloquant
+console.log("C après la boucle");
+```
+
+```sortie
+A
+C après la boucle
+B (timer 0 ms)
+```
+
+« B » sort en dernier, bien que son délai soit 0 : le délai est un **minimum**, pas une garantie. Dans un navigateur, la page serait figée pendant la boucle (pas de clic, pas d'affichage).
+
+**3. Charger le script : le tableau à savoir par cœur.**
+
+| Balise | Téléchargement | Exécution | Ordre entre scripts |
+|---|---|---|---|
+| `<script src>` dans le head | bloque l'analyse du HTML | tout de suite | ordre du document |
+| `<script defer src>` | en parallèle | après l'analyse du HTML, avant DOMContentLoaded | ordre du document |
+| `<script async src>` | en parallèle | dès qu'il est arrivé | **aucun ordre garanti** |
+| `<script type="module">` | en parallèle | comme defer | ordre du document |
+
+> [!piege] Mettre un script normal dans le head qui fait `document.querySelector("#btn")` : le bouton n'existe pas encore, le résultat vaut **null** et `addEventListener` plante (« Cannot read properties of null »). Solutions : `defer`, le script en bas du body, ou `DOMContentLoaded`.
+
+> [!astuce] Pour une question « quel attribut choisir ? » : **defer** pour un script qui touche au DOM ou dépend d'un autre script ; **async** pour un script indépendant (statistiques, publicité).
+
+```exercice Prévoir l'ordre
+? Trois scripts dans le head : `<script defer src="a.js">`, `<script defer src="b.js">` et `<script async src="c.js">`. a.js est très lourd, c.js arrive en premier. Dans quel ordre a et b s'exécutent-ils, et peut-on prévoir quand c s'exécute ?
+= a puis b, toujours (defer respecte l'ordre du document, même si b arrive avant a), après l'analyse du HTML. c s'exécute dès son arrivée, peut-être avant même la fin de l'analyse : son moment n'est pas prévisible.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'exercice 1 de l'examen 2025 était fait de **questions de cours courtes**. Ce chapitre en fournit deux classiques : à quoi sert JavaScript côté client, et où placer la balise script (avec defer).
@@ -212,4 +269,53 @@ Mono-thread, conséquence :: Une seule Call Stack : une boucle lourde fige toute
 + Dans l'onglet Sources (Call Stack, Scope)
 - Dans la console uniquement
 = L'onglet Sources est le débogueur : points d'arrêt, pas à pas, Call Stack (LIFO) et Scope.
+
+? Dans Node.js, que vaut `typeof document` ?
++ `"undefined"`
+- `"object"`
+- `"function"`
+- Une erreur ReferenceError
+= document est fourni par le navigateur, pas par le moteur ; typeof d'un nom inexistant donne "undefined" sans erreur.
+
+? Lequel de ces éléments fait partie du langage JavaScript lui-même (et non du runtime) ?
+- `setTimeout`
++ `Array.prototype.map`
+- `fetch`
+- `document.querySelector`
+= Les trois autres sont des API fournies par le navigateur (ou Node pour setTimeout et fetch).
+
+? `console.log("A"); setTimeout(() => console.log("B"), 0);` puis une boucle de 100 ms, puis `console.log("C")`. Ordre d'affichage ?
+- A B C
+- B A C
++ A C B
+- A puis C ou B selon la machine
+= Le rappel du timer attend que la pile d'appels soit vide, quel que soit le délai.
+
+? Quel attribut garantit que deux scripts s'exécutent dans l'ordre du document, après l'analyse du HTML ?
+- `async`
+- Aucun : c'est toujours le cas
+- `type="text/javascript"`
++ `defer`
+= async exécute chaque script dès son arrivée ; defer attend la fin de l'analyse et garde l'ordre.
+
+? Un script normal dans le head fait `document.querySelector("#btn").addEventListener(…)`. Que se passe-t-il ?
++ TypeError : querySelector renvoie null
+- Le gestionnaire est ajouté normalement
+- Le navigateur attend que #btn existe
+- Le script est ignoré sans erreur
+= Le body n'est pas encore analysé : #btn n'existe pas encore.
+
+? Que signifie « JIT » pour un moteur comme V8 ?
+- Le code est entièrement interprété ligne par ligne
++ Le code est compilé en code machine pendant l'exécution
+- Le code est compilé avant d'être envoyé au navigateur
+- Le code est traduit en Java
+= Just-In-Time : le moteur compile et optimise les parties souvent exécutées au moment où il les exécute.
+
+? Combien de fils d'exécution le code JavaScript d'une page utilise-t-il (hors Web Workers) ?
+- Un par fonction
+- Un par cœur du processeur
++ Un seul
+- Un par événement
+= L'asynchronisme repose sur la boucle d'événements, pas sur plusieurs fils.
 ```

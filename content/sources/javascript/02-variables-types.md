@@ -166,6 +166,111 @@ false 0
 
 Conventions de nommage vues en cours : `camelCase` (variables, fonctions), `PascalCase` (classes), `SNAKE_CASE` majuscule (constantes, ex. `TAUX_TVA`), `kebab-case` (classes CSS, pas d'identifiant JS car `-` est une soustraction).
 
+## Niveau examen · prévoir ce qu'affiche chaque ligne
+
+Les questions courtes de l'examen 2025 portaient sur let/const/var et les identifiants valides. Le correcteur attend que tu **prévoies** l'affichage, pas que tu récites des définitions. Toutes les sorties ci-dessous viennent de Node.js 22.
+
+**1. Hoisting : ce qui remonte, et avec quelle valeur.**
+
+```javascript
+console.log(a);          // var : déclaration remontée, valeur pas encore
+var a = 5;
+try { console.log(b); } catch (e) { console.log(e.name + " : " + e.message); }
+let b = 7;               // let : remontée aussi, mais en zone morte (TDZ) jusqu'ici
+console.log(f());        // une déclaration de fonction est remontée en entier
+function f() { return "f prête"; }
+try { g(); } catch (e) { console.log(e.name); }
+var g = () => "g";       // seul « var g » remonte : g vaut undefined
+```
+
+```sortie
+undefined
+ReferenceError : Cannot access 'b' before initialization
+f prête
+TypeError
+```
+
+| Déclaration | Remontée ? | Avant la ligne de déclaration |
+|---|---|---|
+| `var x` | oui | `undefined` |
+| `let x`, `const x`, `class` | oui, en zone morte | ReferenceError |
+| `function f() {}` | oui, avec son corps | utilisable |
+| `var g = () => …` | seulement `var g` | `undefined`, donc « g is not a function » |
+
+**2. La question piège de la boucle et du timer.** Avec `var`, il n'y a qu'une variable i pour toute la boucle ; quand les timers s'exécutent, elle vaut 3. Avec `let`, chaque tour a sa propre variable j.
+
+```javascript
+for (var i = 0; i < 3; i++) setTimeout(() => console.log("var", i), 0);
+for (let j = 0; j < 3; j++) setTimeout(() => console.log("let", j), 0);
+```
+
+```sortie
+var 3
+var 3
+var 3
+let 0
+let 1
+let 2
+```
+
+> [!retenir] C'est la raison officielle de « jamais var » : `var` a une portée de **fonction**, `let` et `const` une portée de **bloc**. Une phrase et cet exemple suffisent pour la question de cours.
+
+**3. Coercition : les huit résultats à connaître.**
+
+```javascript
+console.log("5" + 3, "5" - 3, "5" * "2", true + 1);
+console.log([] + [], [1, 2] + [3], 1 + null, 1 + undefined);
+console.log("10" == 10, "10" === 10, null == undefined, null === undefined);
+console.log(0 == "", NaN == NaN, Number.isNaN(NaN), typeof null, typeof NaN);
+console.log(0.1 + 0.2 === 0.3, Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);
+```
+
+```sortie
+53 2 10 2
+ 1,23 1 NaN
+true false true false
+true false true object number
+false true
+```
+
+```etapes Prévoir une opération mixte
+Un + avec une chaîne :: tout devient chaîne, on concatène ("5" + 3 → "53").
+Les autres opérateurs (- * / %) :: tout devient nombre ("5" - 3 → 2).
+== :: convertit avant de comparer (piégeux) ; === compare sans convertir.
+null et undefined :: égaux entre eux avec ==, à rien d'autre.
+NaN :: différent de tout, même de lui-même : tester avec Number.isNaN.
+```
+
+> [!piege] `typeof null` vaut "object" : c'est un bug historique du langage, gardé pour la compatibilité. Pour tester null, écris `x === null`.
+
+**4. Valeur ou référence, et ce que protège const.**
+
+```javascript
+const t = [1, 2];
+const u = t;             // même tableau
+u.push(3);
+let x = 10;
+let y = x;               // copie de la valeur
+y++;
+const o = { n: 1 };
+o.n = 2;                 // permis : const protège la variable, pas l'objet
+console.log(t, x, y, o);
+try { o = {}; } catch (e) { console.log(e.name); }
+```
+
+```sortie
+[ 1, 2, 3 ] 10 11 { n: 2 }
+TypeError
+```
+
+> [!astuce] Phrase-réponse pour const : « const empêche de **réaffecter** la variable, pas de **modifier** l'objet ou le tableau qu'elle désigne ». Pour figer l'objet, `Object.freeze(o)`.
+
+```exercice Prévoir l'affichage
+? Qu'affiche `console.log("3" * "4" + "1")` ?
+reponse: 121
+= "3" * "4" donne le nombre 12 ; 12 + "1" concatène : **121** (une chaîne).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les questions de cours de 2025 portaient sur des points comme let/const/var, typeof et les conversions automatiques. Une question type : « que vaut cette expression ? ».
@@ -267,6 +372,83 @@ let b = obj (objet) copie quoi ? :: Seulement la référence : les deux variable
 + n'est pas appelée (court-circuit)
 - provoque une erreur
 = Le résultat est déjà connu (faux), la suite n'est pas évaluée.
+
+? `console.log(a); var a = 5;` affiche :
++ `undefined`
+- `5`
+- ReferenceError
+- `null`
+= La déclaration var remonte, mais pas l'affectation.
+
+? `console.log(b); let b = 7;` donne :
+- `undefined`
++ ReferenceError
+- `7`
+- `null`
+= let remonte en zone morte temporelle : on ne peut pas y accéder avant la déclaration.
+
+? `g(); var g = () => "g";` donne :
+- `"g"`
+- ReferenceError
++ TypeError
+- `undefined`
+= Seul var g remonte, avec la valeur undefined ; appeler undefined lève une TypeError.
+
+? `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);` affiche :
+- 0 1 2
+- 0 0 0
+- 2 2 2
++ 3 3 3
+= Une seule variable i, qui vaut 3 quand les timers s'exécutent.
+
+? Même boucle avec `let i` :
++ 0 1 2
+- 3 3 3
+- 1 2 3
+- 0 0 0
+= let crée une nouvelle variable à chaque tour : chaque rappel garde la sienne.
+
+? `"5" + 3` et `"5" - 3` valent :
+- `8` et `2`
++ `"53"` et `2`
+- `"53"` et `"2"`
+- `8` et `"53"`
+= + avec une chaîne concatène ; - convertit toujours en nombre.
+
+? `[1, 2] + [3]` vaut :
+- `[1, 2, 3]`
+- `"1,2,3"`
++ `"1,23"`
+- `6`
+= Les tableaux deviennent des chaînes ("1,2" et "3") puis sont concaténés.
+
+? Quelle comparaison vaut `true` ?
+- `NaN == NaN`
+- `null === undefined`
+- `"10" === 10`
++ `null == undefined`
+= == considère null et undefined égaux ; NaN n'est égal à rien.
+
+? `const o = { n: 1 }; o.n = 2;` :
++ Fonctionne : o.n vaut 2
+- TypeError : assignment to constant
+- o.n reste 1 sans erreur
+- SyntaxError
+= const empêche de réaffecter o, pas de modifier ses propriétés.
+
+? `typeof null` vaut :
+- `"null"`
++ `"object"`
+- `"undefined"`
+- `"number"`
+= Bug historique conservé ; on teste null avec === null.
+
+? `0.1 + 0.2 === 0.3` vaut :
+- `true`
+- `NaN`
++ `false`
+- Une erreur d'arrondi levée
+= Les nombres sont des flottants binaires : 0.1 + 0.2 vaut 0.30000000000000004.
 ```
 
 ## Pour viser 18+
