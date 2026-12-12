@@ -135,6 +135,63 @@ print("|g'(r)| =", round(math.exp(-r), 4))
 
 Le rapport des erreurs tend vers $|g'(\alpha)| = \alpha \approx 0.567$ : convergence linéaire.
 
+## Niveau examen · choisir la bonne fonction et compter les itérations
+
+L'annale 2022/23 propose **deux fonctions $g$** et demande laquelle converge ; celle de 2023/24 demande en plus **le nombre d'itérations**. Voici la démarche complète sur l'équation $x^3 + x - 1 = 0$ (racine $r \approx 0.6823$).
+
+Trois réécritures possibles de $f(x) = 0$ en $x = g(x)$ :
+
+| $g$ | $g'(x)$ | $|g'(r)|$ | Verdict |
+|---|---|---|---|
+| $g_1(x) = 1 - x^3$ | $-3x^2$ | $1.397$ | **diverge** près de $r$ |
+| $g_2(x) = (1 - x)^{1/3}$ | $-\frac13(1 - x)^{-2/3}$ | $0.716$ | converge près de $r$, mais $|g_2'| \to \infty$ quand $x \to 1$ |
+| $g_3(x) = \dfrac{1}{1 + x^2}$ | $\dfrac{-2x}{(1 + x^2)^2}$ | $0.40$ | **contraction sur tout $[0, 1]$** |
+
+```etapes Copie modèle : convergence de g3 sur [0, 1]
+Stabilité :: $g_3$ est décroissante sur $[0, 1]$, $g_3(0) = 1$, $g_3(1) = 0.5$, donc $g_3([0, 1]) = [0.5, 1] \subset [0, 1]$.
+Contraction :: $|g_3'(x)| = \frac{2x}{(1 + x^2)^2}$ est maximal en $x = 1/\sqrt3$, où il vaut $\frac{3\sqrt3}{8} \approx 0.6495$. Donc $|g_3'(x)| \le k = 0.65 < 1$ sur $[0, 1]$.
+Théorème :: $g_3$ est contractante de $[0, 1]$ dans lui-même : unique point fixe $r$, et la suite $x_{n+1} = g_3(x_n)$ converge vers $r$ pour tout $x_0 \in [0, 1]$.
+Nombre d'itérations :: $|x_n - r| \le k^n (b - a) = 0.65^n \le 10^{-3}$ ⇔ $n \ge \frac{\ln 10^{-3}}{\ln 0.65} \approx 16.04$, donc $n_0 = 17$.
+```
+
+```python
+import math
+g = lambda x: 1 / (1 + x * x)
+gp = lambda x: 2 * x / (1 + x * x) ** 2
+k = max(gp(i / 10000) for i in range(10001))
+print("k =", round(k, 4), " 3*sqrt(3)/8 =", round(3 * math.sqrt(3) / 8, 4))
+print("n0 >=", round(math.log(1e-3) / math.log(0.65), 2))
+x, r = 0.5, 0.6823278038
+for n in range(1, 18):
+    x = g(x)
+    if n in (1, 2, 3, 12, 17):
+        print(n, round(x, 6), "erreur", f"{abs(x - r):.1e}")
+```
+
+```sortie
+k = 0.6495  3*sqrt(3)/8 = 0.6495
+n0 >= 16.04
+1 0.8 erreur 1.2e-01
+2 0.609756 erreur 7.3e-02
+3 0.728968 erreur 4.7e-02
+12 0.681547 erreur 7.8e-04
+17 0.682409 erreur 8.1e-05
+```
+
+La borne garantit $10^{-3}$ en 17 itérations ; en réalité 12 suffisent. **C'est normal** : la borne est une majoration, et le correcteur attend la borne, pas le vrai nombre.
+
+> [!piege] « $|g_2'(r)| = 0.72 < 1$, donc $g_2$ converge sur $[0, 1]$ » est faux. La condition en $r$ seul donne une convergence **locale** (si $x_0$ est assez proche). Pour conclure sur tout l'intervalle, il faut $|g'| \le k < 1$ **partout** et $g(I) \subset I$. Or $|g_2'(x)| \to \infty$ quand $x \to 1$.
+
+> [!astuce] Les itérés de $g_3$ **oscillent** autour de $r$ ($0.8$, $0.61$, $0.73$...) parce que $g_3' < 0$. Avec $g' > 0$, ils approchent d'un seul côté, en escalier. Cela te permet de vérifier tes trois premiers itérés en un coup d'œil : le signe de $g'$ prédit le dessin.
+
+**Si l'énoncé donne $|x_1 - x_0|$.** Une autre majoration du cours est $|x_n - r| \le \dfrac{k^n}{1 - k}\,|x_1 - x_0|$. Ici $x_0 = 0.5$, $x_1 = 0.8$ : $\frac{0.65^n}{0.35} \times 0.3 \le 10^{-3}$ donne $n \ge 15.7$, donc $16$. Utilise la formule que l'énoncé suggère ; sans indication, $k^n(b - a)$ est la plus rapide à écrire.
+```exercice Le choix de g (style 2022/23)
+? Pour $x = e^{-x}$ sur $[0.5, 0.7]$, on pose $g(x) = e^{-x}$. Donne $k = \max|g'|$ sur l'intervalle à $10^{-2}$ près, puis $n_0$ tel que $k^{n_0} \times 0.2 \le 10^{-4}$.
+indice: Calcule d'abord $g(0.7)$ : est-il dans l'intervalle ?
+reponse: 16
+= $g$ décroissante, $g(0.5) = 0.607$ et $g(0.7) = 0.497$... or $0.497 < 0.5$ : $g([0.5, 0.7]) \not\subset [0.5, 0.7]$ ! Il faut prendre $[0.49, 0.7]$ par exemple. Sur cet intervalle, $k = e^{-0.49} \approx 0.61$, et $0.61^n \times 0.21 \le 10^{-4}$ ⇔ $n \ge 15.5$, donc $n_0 = 16$. Leçon : vérifie toujours la stabilité avant de calculer $k$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le point fixe est dans **les deux annales** : deux fonctions $g_1$, $g_2$ à comparer en 2022/23, et une méthode de point fixe à justifier en 2023/24. C'est la question la plus fréquente sur les équations.
@@ -241,6 +298,69 @@ Pourquoi e^{-x} n'est pas contractante sur [0,1] :: $|g'(0)| = 1$ : aucune const
 - $g'(r) = 1$
 - $g(r) = 0$
 = Le terme d'ordre 1 disparaît : c'est le cas de Newton.
+
+? Pour conclure que $x_{n+1} = g(x_n)$ converge pour **tout** $x_0 \in I$, il faut :
++ $g(I) \subset I$ et $|g'| \le k < 1$ sur $I$
+- $|g'(r)| < 1$ seulement
+- $g$ continue et $g(I) \subset I$ seulement
+- $|g'| < 1$ en $x_0$
+= Stabilité et contraction sur tout l'intervalle. $|g'(r)| < 1$ ne donne qu'une convergence locale.
+
+? $g_1(x) = 1 - x^3$ pour $x^3 + x - 1 = 0$ :
+- converge car $g_1(r) = r$
++ diverge car $|g_1'(r)| \approx 1.4 > 1$
+- converge lentement, $|g_1'(r)| \approx 0.7$
+- diverge car $g_1$ n'est pas continue
+= Tout $g$ construit à partir de $f$ vérifie $g(r) = r$ : ce n'est pas un argument de convergence.
+
+? Max de $\left|\dfrac{-2x}{(1+x^2)^2}\right|$ sur $[0, 1]$ :
+- $\frac12$, en $x = 1$
+- $2$, en $x = 1$
++ $\approx 0.65$, en $x = 1/\sqrt3$
+- $0$, en $x = 0$
+= Ne prends pas la valeur au bord par réflexe : ici le maximum est intérieur. Dérive $\frac{2x}{(1+x^2)^2}$ et annule.
+
+? Avec $k = 0.65$, $b - a = 1$ et $\varepsilon = 10^{-3}$, $n_0$ vaut :
+- $16$
+- $3$
+- $12$
++ $17$
+= $\ln(10^{-3})/\ln(0.65) \approx 16.04$, arrondi au-dessus. $12$ est le nombre réellement nécessaire, que la borne ne donne pas.
+
+? Pourquoi les itérés de $g_3(x) = 1/(1+x^2)$ oscillent-ils autour de $r$ ?
++ Parce que $g_3' < 0$
+- Parce que $|g_3'| > 1$
+- Parce que $x_0$ est mal choisi
+- Parce que $g_3$ est convexe
+= Dérivée négative : chaque pas fait passer de l'autre côté de $r$ (spirale). Dérivée positive : escalier d'un seul côté.
+
+? Plus $k$ est petit, plus le point fixe converge :
+- Lentement
++ Vite
+- Dans une seule direction
+- Vers une autre racine
+= L'erreur est multipliée par environ $|g'(r)|$ à chaque pas. Si $g'(r) = 0$, la convergence est d'ordre au moins 2 (c'est le cas de Newton).
+
+? $g_2(x) = (1-x)^{1/3}$, $|g_2'(r)| \approx 0.72$. Que peut-on affirmer ?
+- Convergence pour tout $x_0 \in [0, 1]$
+- Divergence pour tout $x_0$
++ Convergence si $x_0$ est assez proche de $r$
+- Convergence quadratique
+= Résultat local seulement : $|g_2'|$ explose près de $x = 1$, donc pas de contraction sur tout $[0, 1]$.
+
+? Si la borne donne $n_0 = 17$ mais que 12 itérations suffisent en pratique, la copie doit écrire :
+- $n_0 = 12$, la vraie valeur
+- La borne est fausse
+- $n_0 = 14$, la moyenne des deux
++ $n_0 = 17$, valeur garantie par la majoration
+= La question demande un $n$ **garanti** : c'est la borne. Tu peux ajouter que le calcul montre une convergence plus rapide.
+
+? Première chose à vérifier avant de calculer $k$ :
++ $g(I) \subset I$
+- $g'(r) = 0$
+- $g(a)g(b) < 0$
+- $g$ est un polynôme
+= Sans stabilité, un itéré peut sortir de $I$ et la majoration de $|g'|$ ne sert plus. $g(a)g(b) < 0$ est la condition de la dichotomie, pas du point fixe.
 ```
 
 ## Pour viser 18+

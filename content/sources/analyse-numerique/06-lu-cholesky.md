@@ -156,6 +156,65 @@ Premier exemple (cours) : $l_{33} = \sqrt3$. Second (série 3, ex. 5) : $l_{33} 
 
 > [!retenir] Pour montrer qu'une matrice symétrique est définie positive à l'examen, le plus rapide est le **critère des mineurs principaux** : tous les déterminants $\Delta_1, \Delta_2, \ldots, \Delta_n$ sont $> 0$. (Ou bien : Cholesky aboutit avec des racines de nombres strictement positifs.)
 
+## Niveau examen · LU d'une tridiagonale et Cholesky posé
+
+L'annale 2023/24 commence par « LU d'une matrice tridiagonale, déterminant, inverse ». La méthode se fait en 5 minutes si tu connais la forme du résultat.
+
+**La tridiagonale classique.** $A = \begin{pmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{pmatrix}$.
+
+```etapes Copie modèle
+Forme :: Pour une tridiagonale, $L$ n'a que la sous-diagonale ($l_{i,i-1}$) et $U$ que la diagonale et la sur-diagonale, qui est **celle de $A$**.
+Récurrence :: $u_{11} = a_{11}$ ; puis $l_{i,i-1} = \frac{a_{i,i-1}}{u_{i-1,i-1}}$ et $u_{ii} = a_{ii} - l_{i,i-1}\,a_{i-1,i}$.
+Calcul :: $u_{11} = 2$ ; $l_{21} = -\frac12$, $u_{22} = 2 - \frac12 = \frac32$ ; $l_{32} = -\frac23$, $u_{33} = 2 - \frac23 = \frac43$ ; $l_{43} = -\frac34$, $u_{44} = 2 - \frac34 = \frac54$.
+Déterminant :: $\det A = 2 \times \frac32 \times \frac43 \times \frac54 = 5$ (le produit se télescope).
+Système :: $Ax = b$ avec $b = (1, 0, 0, 1)^T$ : $Ly = b$ donne $y = (1, \frac12, \frac13, \frac54)$, puis $Ux = y$ donne $x = (1, 1, 1, 1)$.
+```
+
+> [!astuce] Pour cette matrice de taille $n$, $u_{ii} = \frac{i+1}{i}$ et $\det A = n + 1$. Si l'énoncé passe en taille $n$, tu as la formule générale, et tu la prouves par récurrence sur $u_{ii}$.
+
+**L'inverse.** On résout $Ax = e_j$ pour $j = 1, \ldots, 4$ avec la même factorisation (on ne refait pas LU !) :
+
+$$A^{-1} = \frac15\begin{pmatrix}4&3&2&1\\3&6&4&2\\2&4&6&3\\1&2&3&4\end{pmatrix}$$
+
+Remarque : $A$ est creuse, mais $A^{-1}$ est **pleine**. C'est pourquoi on ne calcule jamais l'inverse pour résoudre un système.
+
+**Cholesky posé.** $C = \begin{pmatrix}4&2&2\\2&5&3\\2&3&6\end{pmatrix}$.
+
+| Coefficient | Formule | Valeur |
+|---|---|---|
+| $l_{11}$ | $\sqrt{c_{11}}$ | $2$ |
+| $l_{21}$, $l_{31}$ | $c_{i1}/l_{11}$ | $1$, $1$ |
+| $l_{22}$ | $\sqrt{c_{22} - l_{21}^2}$ | $\sqrt{4} = 2$ |
+| $l_{32}$ | $(c_{32} - l_{31}l_{21})/l_{22}$ | $(3 - 1)/2 = 1$ |
+| $l_{33}$ | $\sqrt{c_{33} - l_{31}^2 - l_{32}^2}$ | $\sqrt{4} = 2$ |
+
+$\det C = (l_{11}l_{22}l_{33})^2 = 64$. Justification préalable, **obligatoire** : $C$ est symétrique et ses mineurs principaux valent $4$, $16$, $64 > 0$, donc $C$ est SPD et Cholesky existe.
+
+```python
+import numpy as np
+A = np.diag([2.0] * 4) + np.diag([-1.0] * 3, 1) + np.diag([-1.0] * 3, -1)
+print(round(np.linalg.det(A)), np.linalg.solve(A, [1, 0, 0, 1]))
+print((5 * np.linalg.inv(A)).round().astype(int).tolist())
+C = np.array([[4, 2, 2], [2, 5, 3], [2, 3, 6]], float)
+print(np.linalg.cholesky(C).tolist(), [round(np.linalg.det(C[:k, :k])) for k in (1, 2, 3)])
+```
+
+```sortie
+5 [1. 1. 1. 1.]
+[[4, 3, 2, 1], [3, 6, 4, 2], [2, 4, 6, 3], [1, 2, 3, 4]]
+[[2.0, 0.0, 0.0], [1.0, 2.0, 0.0], [1.0, 1.0, 2.0]] [4, 16, 64]
+```
+
+> [!piege] Appliquer Cholesky sans justifier que la matrice est SPD : le correcteur retire les points de la question même si les calculs sont justes. Et si tu tombes sur la racine d'un nombre négatif, la matrice n'est **pas** définie positive : écris-le, c'est souvent la réponse attendue.
+
+> [!retenir] LU coûte $\frac{2n^3}{3}$ une seule fois ; ensuite chaque nouveau second membre ne coûte que deux remontées en $n^2$. Cholesky coûte deux fois moins que LU et ne stocke que $L$.
+```exercice Tridiagonale 3×3
+? $T = \begin{pmatrix}4&1&0\\1&4&1\\0&1&4\end{pmatrix}$. Calcule $u_{22}$ et $u_{33}$ de la factorisation LU, puis $\det T$.
+indice: $u_{ii} = a_{ii} - l_{i,i-1}\,a_{i-1,i}$.
+reponse: 56
+= $u_{11} = 4$ ; $l_{21} = \frac14$, $u_{22} = 4 - \frac14 = \frac{15}{4}$ ; $l_{32} = \frac{1}{15/4} = \frac{4}{15}$, $u_{33} = 4 - \frac{4}{15} = \frac{56}{15}$. $\det T = 4 \times \frac{15}{4} \times \frac{56}{15} = 56$. Vérification directe : $4(16 - 1) - 1(4 - 0) = 56$.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] LU tombe dans **les deux annales** : matrice $4\times4$ à paramètre en 2022/23, matrice tridiagonale en 2023/24, chaque fois avec $\det A$ et $A^{-1}$. Cholesky sert à justifier qu'une matrice est SPD et revient dans les séries.
@@ -260,6 +319,69 @@ Test rapide SPD :: Symétrique et tous les mineurs principaux $> 0$.
 + tous les mineurs principaux strictement positifs
 - un déterminant non nul et une diagonale positive
 = Critère de Sylvester.
+
+? Dans la LU d'une tridiagonale, la sur-diagonale de $U$ est :
++ celle de $A$
+- nulle
+- celle de $L$
+- la diagonale de $A$
+= $u_{i,i+1} = a_{i,i+1}$ : seules la diagonale de $U$ et la sous-diagonale de $L$ se calculent.
+
+? Pour $A$ tridiagonale $(-1, 2, -1)$ de taille 4, $u_{33}$ vaut :
+- $\frac32$
++ $\frac43$
+- $\frac54$
+- $2$
+= $u_{ii} = \frac{i+1}{i}$ : $u_{33} = \frac43$.
+
+? Le déterminant de la tridiagonale $(-1, 2, -1)$ de taille $n$ vaut :
+- $2^n$
+- $n$
++ $n + 1$
+- $1$
+= Produit télescopique $2 \cdot \frac32 \cdot \frac43 \cdots \frac{n+1}{n} = n + 1$.
+
+? Pour calculer $A^{-1}$ avec une factorisation LU déjà faite :
+- On refait LU pour chaque colonne
+- On inverse $L$ et $U$ terme à terme
+- On transpose $U$
++ On résout $LUx = e_j$ pour chaque colonne $j$
+= La factorisation se fait une fois ; chaque colonne coûte deux remontées.
+
+? Cholesky de $\begin{pmatrix}4&2&2\\2&5&3\\2&3&6\end{pmatrix}$ : $l_{22}$ vaut
++ $2$
+- $\sqrt5$
+- $1$
+- $\sqrt3$
+= $l_{22} = \sqrt{5 - l_{21}^2} = \sqrt{5 - 1} = 2$.
+
+? Avant d'appliquer Cholesky, la copie doit montrer que la matrice est :
+- inversible seulement
++ symétrique définie positive
+- tridiagonale
+- à diagonale dominante
+= Symétrie plus mineurs principaux strictement positifs (critère de Sylvester).
+
+? Si l'on doit calculer $\sqrt{-3}$ en cours de Cholesky, on conclut que :
+- On s'est forcément trompé
+- On prend $\sqrt3$
++ La matrice n'est pas définie positive
+- Il faut permuter deux lignes
+= Cholesky existe ⇔ $A$ est SPD. Un radicande négatif prouve que $A$ ne l'est pas (si tes calculs sont justes).
+
+? Pourquoi ne calcule-t-on pas $A^{-1}$ pour résoudre $Ax = b$ ?
+- $A^{-1}$ n'existe jamais
+- $A^{-1}b$ donne un résultat faux
+- C'est interdit par le cours
++ $A^{-1}$ est plus coûteuse et souvent pleine
+= Résoudre coûte $\frac{2n^3}{3}$ ; inverser coûte environ $2n^3$, et une matrice creuse a un inverse plein.
+
+? $\det C$ à partir de Cholesky $C = LL^T$ :
++ $(\prod l_{ii})^2$
+- $\prod l_{ii}$
+- $\sum l_{ii}^2$
+- $l_{nn}^2$
+= $\det C = \det L \cdot \det L^T = (\prod l_{ii})^2$ ; ici $(2\cdot2\cdot2)^2 = 64$.
 ```
 
 ## Pour viser 18+

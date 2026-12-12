@@ -14,3 +14,4 @@ date | question | notion | couverte | niveau entraîné | action
 2023/24 N | ex. 2 : écrire Jacobi, Gauss-Seidel, relaxation | methodes-iteratives | oui | appliquer | corrigé (chap. 7)
 2023/24 N | ex. 3 : dichotomie, point fixe, n0 pour 10⁻³ | separation-dichotomie, point-fixe | oui | appliquer | corrigé (chap. 2 et 3)
 2023/24 N | ex. 4 : interpolation de Lagrange et de Newton | interpolation | oui | appliquer | corrigé (chap. 8)
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 8) et examen blanc n°2 | toutes | oui | analyser | 79 QCM ajoutés, tous les itérés, matrices, rayons spectraux et différences divisées recalculés en Python (numpy, fractions) ; erreur d'interpolation et condition de Fourier ajoutées hors programme ; barème officiel toujours inconnu

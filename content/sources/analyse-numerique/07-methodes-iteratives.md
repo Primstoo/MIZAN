@@ -178,6 +178,88 @@ omega = 1.0334
 3 [1.9952 1.9983 1.9998]
 ```
 
+## Niveau examen · justifier la convergence, puis itérer proprement
+
+L'exercice « méthodes itératives » (un quart des points) a toujours la même structure : écrire les schémas, justifier la convergence, faire une ou deux itérations, comparer.
+
+**Énoncé type.** $\begin{cases}4x + y + z = 6\\x + 5y + 2z = 8\\x + 2y + 6z = 9\end{cases}$ (solution $(1, 1, 1)$), départ $x^{(0)} = (0, 0, 0)$.
+
+```etapes Copie modèle
+Convergence :: $|4| > |1| + |1|$, $|5| > |1| + |2|$, $|6| > |1| + |2|$ : $A$ est à **diagonale strictement dominante**, donc Jacobi et Gauss-Seidel convergent pour tout $x^{(0)}$. (Autre argument : $A$ est symétrique, de mineurs $4, 19, 97 > 0$, donc SPD, et Gauss-Seidel converge.)
+Jacobi :: $x^{(k+1)} = \frac{6 - y^{(k)} - z^{(k)}}{4}$, $y^{(k+1)} = \frac{8 - x^{(k)} - 2z^{(k)}}{5}$, $z^{(k+1)} = \frac{9 - x^{(k)} - 2y^{(k)}}{6}$.
+Gauss-Seidel :: mêmes formules, mais $y^{(k+1)}$ utilise $x^{(k+1)}$, et $z^{(k+1)}$ utilise $x^{(k+1)}$ et $y^{(k+1)}$.
+Itérations :: voir le tableau.
+Conclusion :: Après deux itérations, l'erreur maximale vaut $0.30$ pour Jacobi et $0.079$ pour Gauss-Seidel.
+```
+
+| | $x$ | $y$ | $z$ | erreur max |
+|---|---|---|---|---|
+| Jacobi $k = 1$ | $1.5$ | $1.6$ | $1.5$ | $0.6$ |
+| Jacobi $k = 2$ | $0.725$ | $0.7$ | $0.7167$ | $0.30$ |
+| Gauss-Seidel $k = 1$ | $1.5$ | $1.3$ | $0.8167$ | $0.5$ |
+| Gauss-Seidel $k = 2$ | $0.9708$ | $1.0792$ | $0.9785$ | $0.079$ |
+
+Détail de Gauss-Seidel, $k = 1$ : $x = \frac64 = 1.5$ ; $y = \frac{8 - \mathbf{1.5} - 0}{5} = 1.3$ ; $z = \frac{9 - \mathbf{1.5} - 2(\mathbf{1.3})}{6} = 0.8167$. Les valeurs en gras sont **déjà nouvelles**.
+
+```python
+import numpy as np
+A = np.array([[4, 1, 1], [1, 5, 2], [1, 2, 6]], float)
+b = np.array([6, 8, 9], float)
+D = np.diag(np.diag(A)); E = -np.tril(A, -1); F = -np.triu(A, 1)
+J = np.linalg.inv(D) @ (E + F)
+G = np.linalg.inv(D - E) @ F
+rho = lambda M: max(abs(np.linalg.eigvals(M)))
+print("rho(J) =", round(rho(J), 4), " rho(GS) =", round(rho(G), 4))
+x = np.zeros(3)
+for k in range(2):
+    x = (b - (A - D) @ x) / np.diag(A)
+    print("J", k + 1, x.round(4), round(max(abs(x - 1)), 3))
+x = np.zeros(3)
+for k in range(2):
+    for i in range(3):
+        x[i] = (b[i] - A[i] @ x + A[i, i] * x[i]) / A[i, i]
+    print("GS", k + 1, x.round(4), round(max(abs(x - 1)), 3))
+```
+
+```sortie
+rho(J) = 0.5359  rho(GS) = 0.1291
+J 1 [1.5 1.6 1.5] 0.6
+J 2 [0.725  0.7    0.7167] 0.3
+GS 1 [1.5    1.3    0.8167] 0.5
+GS 2 [0.9708 1.0792 0.9785] 0.079
+```
+
+**Ce que dit le rayon spectral.** $\rho(J) \approx 0.54$ et $\rho(GS) \approx 0.13$ : à chaque itération, l'erreur est divisée en moyenne par $1/0.54 \approx 1.9$ pour Jacobi et par $1/0.13 \approx 7.7$ pour Gauss-Seidel. Pour gagner un facteur $10^{-6}$, il faut environ $\frac{\ln 10^{-6}}{\ln \rho}$ itérations : 23 pour Jacobi, 7 pour Gauss-Seidel.
+
+> [!piege] « Diagonale dominante » doit être **stricte** et vérifiée **ligne par ligne**, avec des valeurs absolues. Écris les trois inégalités : une phrase « la matrice est à diagonale dominante » sans les inégalités ne rapporte rien.
+
+> [!attention] Aucune règle générale ne dit « Gauss-Seidel converge toujours mieux que Jacobi ». Le chapitre montre une matrice où Jacobi converge et pas Gauss-Seidel, et l'inverse. Les règles sûres : diagonale strictement dominante ⇒ les deux convergent ; SPD ⇒ Gauss-Seidel converge ; **tridiagonale** ⇒ $\rho(GS) = \rho(J)^2$.
+
+**Relaxation optimale sur une tridiagonale.** Pour la matrice $(-1, 2, -1)$ de taille 4 : $\rho(J) = \cos\frac{\pi}{5} \approx 0.809$, donc $\rho(GS) = 0.654$ et
+
+$$\omega_{opt} = \frac{2}{1 + \sqrt{1 - 0.809^2}} \approx 1.260, \qquad \rho(L_{\omega_{opt}}) = \omega_{opt} - 1 \approx 0.260.$$
+
+La relaxation divise le rayon spectral par 2.5 par rapport à Gauss-Seidel, sans coût supplémentaire par itération.
+
+```python
+import numpy as np
+T = np.diag([2.0] * 4) + np.diag([-1.0] * 3, 1) + np.diag([-1.0] * 3, -1)
+J = np.eye(4) - T / 2
+r = max(abs(np.linalg.eigvals(J)))
+w = 2 / (1 + np.sqrt(1 - r * r))
+print(round(r, 4), round(np.cos(np.pi / 5), 4), round(r * r, 4), round(w, 4), round(w - 1, 4))
+```
+
+```sortie
+0.809 0.809 0.6545 1.2596 0.2596
+```
+```exercice Écrire et itérer (style 2023/24)
+? Système $\begin{cases}5x - y = 4\\-x + 5y - z = 3\\-y + 5z = 4\end{cases}$, départ $(0, 0, 0)$. Justifie la convergence de Gauss-Seidel, puis donne $y^{(1)}$.
+indice: $y^{(1)}$ utilise $x^{(1)}$, pas $x^{(0)}$.
+reponse: 0.76
+= Diagonale strictement dominante : $5 > 1$, $5 > 2$, $5 > 1$ ⇒ convergence. $x^{(1)} = \frac45 = 0.8$ ; $y^{(1)} = \frac{3 + 0.8 + 0}{5} = 0.76$ ; $z^{(1)} = \frac{4 + 0.76}{5} = 0.952$. (Solution exacte $(1, 1, 1)$.)
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les méthodes itératives sont dans **les deux annales** : Jacobi et Gauss-Seidel sur $A_\beta$ avec SPD et rayons spectraux en 2022/23, écriture explicite de Jacobi, Gauss-Seidel et relaxation en 2023/24.
@@ -286,6 +368,69 @@ Tridiagonale : lien J / GS :: $\rho(L_1) = \rho(J)^2$.
 - Faux
 - Seulement pour $n = 2$
 = Exemple : $A = \begin{pmatrix}1&2&-2\\1&1&1\\2&2&1\end{pmatrix}$, $\rho(J) = 0$, $\rho(GS) = 2$.
+
+? $\begin{pmatrix}4&1&1\\1&5&2\\1&2&6\end{pmatrix}$ est à diagonale strictement dominante car :
++ $4 > 2$, $5 > 3$, $6 > 3$
+- $4 + 5 + 6 > 1 + 1 + 2$
+- $\det A > 0$
+- la matrice est symétrique
+= On compare, **ligne par ligne**, $|a_{ii}|$ à la somme des autres $|a_{ij}|$.
+
+? Gauss-Seidel $k = 1$ sur cet exemple : $y^{(1)} = \frac{8 - x - 2z}{5}$ avec
+- $x = x^{(0)} = 0$ et $z = z^{(0)} = 0$
++ $x = x^{(1)} = 1.5$ et $z = z^{(0)} = 0$
+- $x = 1.5$ et $z = 1.5$
+- $x = 1$ et $z = 1$
+= Gauss-Seidel utilise les composantes déjà calculées à l'itération en cours. $z^{(1)}$ n'est pas encore connu.
+
+? Jacobi $k = 1$ depuis $(0, 0, 0)$ donne $y^{(1)}$ égal à :
+- $1.3$
+- $1.5$
++ $1.6$
+- $0.7$
+= $y^{(1)} = 8/5 = 1.6$ ; $1.3$ est la valeur de Gauss-Seidel.
+
+? Avec $\rho(J) = 0.54$, combien d'itérations environ pour réduire l'erreur d'un facteur $10^{-6}$ ?
+- $6$
+- $54$
+- $2$
++ $23$
+= $\ln(10^{-6})/\ln(0.54) \approx 22.1$.
+
+? Pour une matrice tridiagonale, la relation entre les rayons spectraux est :
++ $\rho(GS) = \rho(J)^2$
+- $\rho(GS) = \rho(J)/2$
+- $\rho(GS) = \sqrt{\rho(J)}$
+- $\rho(GS) = 1 - \rho(J)$
+= Donc, sur une tridiagonale, Jacobi et Gauss-Seidel convergent ou divergent ensemble, et Gauss-Seidel va deux fois plus vite.
+
+? $\rho(J) = 0.809$ pour une tridiagonale. $\omega_{opt}$ vaut environ :
+- $0.81$
++ $1.26$
+- $1.65$
+- $2$
+= $2/(1 + \sqrt{1 - 0.654}) \approx 1.26$.
+
+? À l'optimum, $\rho(L_{\omega_{opt}})$ vaut :
+- $\omega_{opt}$
+- $\rho(J)^2$
++ $\omega_{opt} - 1$
+- $2 - \omega_{opt}$
+= Proposition 6 du cours ; ici $0.26$.
+
+? Quelle affirmation est **fausse** ?
+- Diagonale strictement dominante ⇒ Jacobi converge
+- $A$ SPD ⇒ Gauss-Seidel converge
+- $\rho(B) < 1$ ⇔ convergence pour tout $x^{(0)}$
++ Gauss-Seidel converge dès que Jacobi converge
+= Le chapitre donne un contre-exemple : $\begin{pmatrix}1&2&-2\\1&1&1\\2&2&1\end{pmatrix}$, où $\rho(J) = 0$ mais $\rho(GS) = 2$.
+
+? Un critère d'arrêt raisonnable sur la copie :
++ $\|x^{(k+1)} - x^{(k)}\| < \varepsilon$
+- $k = 2$ toujours
+- $\det A < \varepsilon$
+- $\|x^{(k)}\| < \varepsilon$
+= On s'arrête quand deux itérés successifs sont proches (ou quand le résidu $\|b - Ax^{(k)}\|$ est petit).
 ```
 
 ## Pour viser 18+

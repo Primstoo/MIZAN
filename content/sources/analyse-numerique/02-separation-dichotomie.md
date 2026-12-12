@@ -128,6 +128,67 @@ print(round(a, 4), round(b, 4))
 
 Donc $\alpha \approx 4.493$ à $10^{-3}$ près (7 itérations).
 
+## Niveau examen · la copie à 20/20 sur « existence, unicité, dichotomie »
+
+C'est la première question de l'exercice « équation » dans les deux annales. Le correcteur attend **trois justifications** distinctes, chacune avec son théorème.
+
+**Énoncé type.** Montre que $x^3 + x - 1 = 0$ a une unique racine $r$ dans $[0, 1]$, puis approche-la par dichotomie.
+
+```etapes Copie modèle
+Continuité :: $f(x) = x^3 + x - 1$ est un polynôme, donc **continue** sur $[0, 1]$.
+Changement de signe :: $f(0) = -1 < 0$ et $f(1) = 1 > 0$, donc $f(0)f(1) < 0$.
+Existence (TVI) :: Par le théorème des valeurs intermédiaires, $f$ s'annule au moins une fois sur $]0, 1[$.
+Unicité :: $f'(x) = 3x^2 + 1 > 0$ : $f$ est **strictement croissante**, donc elle s'annule au plus une fois.
+Conclusion :: $f$ admet une unique racine $r \in\ ]0, 1[$.
+```
+
+Puis les itérations, présentées en tableau (c'est ce que le correcteur lit) :
+
+| $n$ | $a_n$ | $b_n$ | $c_n = \frac{a_n + b_n}{2}$ | signe de $f(c_n)$ |
+|---|---|---|---|---|
+| 0 | $0$ | $1$ | $0.5$ | $f(0.5) = -0.375 < 0$ |
+| 1 | $0.5$ | $1$ | $0.75$ | $f(0.75) = 0.172 > 0$ |
+| 2 | $0.5$ | $0.75$ | $0.625$ | $f(0.625) = -0.131 < 0$ |
+| 3 | $0.625$ | $0.75$ | $0.6875$ | $f(0.6875) = 0.012 > 0$ |
+| 4 | $0.625$ | $0.6875$ | $0.65625$ | $f(0.65625) = -0.061 < 0$ |
+
+Après 5 itérations, $r \in [0.65625, 0.6875]$ (vraie valeur $r = 0.682328$).
+
+```python
+import math
+f = lambda x: x**3 + x - 1
+a, b = 0.0, 1.0
+for n in range(5):
+    c = (a + b) / 2
+    print(n, a, b, c, round(f(c), 3))
+    if f(a) * f(c) < 0: b = c
+    else: a = c
+print("n >=", round(math.log((1 - 0) / 1e-3) / math.log(2), 2))
+```
+
+```sortie
+0 0.0 1.0 0.5 -0.375
+1 0.5 1.0 0.75 0.172
+2 0.5 0.75 0.625 -0.131
+3 0.625 0.75 0.6875 0.012
+4 0.625 0.6875 0.65625 -0.061
+n >= 9.97
+```
+
+**Nombre d'itérations pour $10^{-3}$.** Avec la formule du cours : $n \ge \dfrac{\ln((b-a)/\varepsilon)}{\ln 2} = \dfrac{\ln 1000}{\ln 2} \approx 9.97$, donc $n = 10$. Écris le calcul, puis la conclusion avec un entier : « il faut **au moins 10** itérations ».
+
+> [!piege] Trois erreurs qui coûtent des points : oublier de dire « continue » (le TVI ne s'applique pas sans), prouver l'unicité par « on voit sur le graphe », et arrondir $9.97$ à $9$. On arrondit **toujours au-dessus**.
+
+> [!astuce] Si la dérivée n'a pas un signe évident, étudie la monotonie sur l'intervalle : $f'(x) = 3x^2 + 1$ ici, mais pour $e^x - 3x$ sur $[0, 1]$, $f'(x) = e^x - 3 < 0$ car $e < 3$. Une ligne suffit, à condition qu'elle soit écrite.
+
+**Choisir le bon intervalle de départ.** Si l'énoncé ne le donne pas, tabule $f$ sur des entiers ou des demi-entiers et cherche un changement de signe, puis vérifie la monotonie sur cet intervalle. Pour $\tan x = x$ ou $e^{-x} = x$, réécris d'abord l'équation sous la forme $f(x) = 0$ avec une fonction **continue** sur l'intervalle (attention aux asymptotes de $\tan$).
+```exercice Copie à rédiger
+? Montre que $e^x - 3x = 0$ a une unique racine dans $[0, 1]$, puis donne le nombre d'itérations de dichotomie pour une précision $10^{-4}$.
+indice: $e \approx 2.718 < 3$.
+reponse: 14
+= $f$ continue ; $f(0) = 1 > 0$, $f(1) = e - 3 < 0$ : TVI ⇒ au moins une racine. $f'(x) = e^x - 3 \le e - 3 < 0$ : strictement décroissante ⇒ unique. $n \ge \ln(10^4)/\ln 2 \approx 13.29$, donc $n = 14$ (racine $r \approx 0.6191$).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Annale 2023/24 : l'exercice sur $f(x) = 0$ commence par la **dichotomie** et demande le nombre d'itérations $n_0$ pour une précision de $10^{-3}$. L'annale 2022/23 commence directement par le point fixe, mais il faut toujours justifier l'existence et l'unicité de la racine.
@@ -232,6 +293,69 @@ Deux critères d'arrêt :: $|x_{n+1} - x_n| < \varepsilon$ ou $|f(x_n)| < \varep
 + $(b-a)/2^{n+1}$
 - $(b-a)^n$
 = Théorème du cours : $r$ est dans un intervalle de longueur $(b-a)/2^n$ dont $c_n$ est le milieu.
+
+? Pour justifier l'**existence** d'une racine de $f$ sur $[a, b]$, il faut :
++ $f$ continue et $f(a)f(b) < 0$
+- $f$ dérivable et $f'(a)f'(b) < 0$
+- $f$ monotone et $f(a) > 0$
+- $f(a)f(b) > 0$ et $f$ continue
+= C'est le théorème des valeurs intermédiaires. La monotonie sert à l'unicité, pas à l'existence.
+
+? Pour l'**unicité** de la racine de $x^3 + x - 1$ sur $[0, 1]$, on écrit :
+- $f(0)f(1) < 0$, donc une seule racine
++ $f'(x) = 3x^2 + 1 > 0$, $f$ strictement croissante
+- $f$ est continue sur $[0, 1]$
+- $f''(x) = 6x \ge 0$, $f$ convexe
+= Le changement de signe donne au moins une racine, pas une seule. La convexité ne suffit pas non plus.
+
+? Dichotomie sur $[0, 1]$ pour $x^3 + x - 1$ : après $c_0 = 0.5$ et $c_1 = 0.75$, le point $c_2$ vaut :
+- $0.875$
+- $0.5625$
++ $0.625$
+- $0.6875$
+= $f(0.5) < 0$ donne $[0.5, 1]$ ; $f(0.75) > 0$ donne $[0.5, 0.75]$ ; milieu $0.625$.
+
+? Formule du cours : itérations pour $\varepsilon = 10^{-3}$ sur un intervalle de longueur 1 :
+- $9$
+- $3$
+- $1000$
++ $10$
+= $\ln 1000/\ln 2 \approx 9.97$, arrondi **au-dessus**.
+
+? La formule $|c_n - r| \le (b-a)/2^{n+1}$ donne, pour $10^{-3}$ sur $[0, 1]$ :
++ $n \ge 8.97$, donc $n = 9$
+- $n \ge 9.97$, donc $n = 10$
+- $n \ge 10.97$, donc $n = 11$
+- $n \ge 4.98$, donc $n = 5$
+= $2^{n+1} \ge 1000 \Leftrightarrow n \ge 9.97 - 1$. Une itération de moins que la formule avec $2^n$ : sur ta copie, dis laquelle des deux tu utilises.
+
+? Que perd-on si l'on oublie « $f$ est continue » dans la justification ?
+- L'unicité de la racine
++ Le droit d'appliquer le TVI
+- La vitesse de la dichotomie
+- Rien, c'est implicite
+= Sans continuité, $f$ peut changer de signe en sautant par-dessus 0 (pense à $\tan x$ autour de $\pi/2$).
+
+? La dichotomie converge à quel ordre ?
+- Ordre 2
+- Ordre $1.618$
++ Ordre 1, rapport $1/2$
+- Ordre 1, rapport $1/10$
+= On gagne un bit, soit environ $0.3$ chiffre décimal, par itération.
+
+? Pour $e^x - 3x$ sur $[0, 1]$, l'unicité vient de :
+- $f(0) = 1 > 0$
+- $f''(x) = e^x > 0$
+- $e^x$ est toujours positive
++ $f'(x) = e^x - 3 < 0$ sur $[0, 1]$
+= $e^x \le e < 3$ sur $[0, 1]$ : $f$ est strictement décroissante.
+
+? Sur $[1, 2]$, on cherche une précision de $10^{-6}$ par dichotomie (formule $2^n$). Il faut :
++ $20$ itérations
+- $6$ itérations
+- $19$ itérations
+- $1\,000\,000$ itérations
+= $\ln(10^6)/\ln 2 \approx 19.93$, donc $20$.
 ```
 
 ## Pour viser 18+

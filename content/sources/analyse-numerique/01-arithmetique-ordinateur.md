@@ -207,6 +207,63 @@ inversée u80 = 0.33333301544189453
 
 > [!prof] Le prof insiste : **un algorithme correct en théorie peut être inutilisable en pratique**. Choisis toujours un algorithme stable.
 
+## Niveau examen · expliquer une erreur numérique
+
+Ce chapitre ne fait pas un exercice entier dans les annales, mais il revient en **question de cours** et il explique tous les « pourquoi » des chapitres suivants. Trois questions types, avec la réponse attendue.
+
+**1. Coder un entier en complément à 2.** $-45$ sur 8 bits : $45 = (00101101)_2$, on inverse : $11010010$, on ajoute 1 : $11010011$. Contrôle : $2^8 - 45 = 211 = (11010011)_2$.
+
+**2. Coder un réel en simple précision (IEEE 754).** $-6.75$ : signe $1$ ; $6.75 = (110.11)_2 = (1.1011)_2 \times 2^2$ ; exposant biaisé $2 + 127 = 129 = (10000001)_2$ ; mantisse sans le 1 de tête : $1011\,0\ldots0$.
+
+```python
+import struct
+bits = format(struct.unpack(">I", struct.pack(">f", -6.75))[0], "032b")
+print(bits[0], bits[1:9], bits[9:])
+print(format((-45) & 0xFF, "08b"))
+```
+
+```sortie
+1 10000001 10110000000000000000000
+11010011
+```
+
+> [!attention] Le cours écrit la mantisse normalisée $m = 0.d_1d_2\ldots$ avec $d_1 \neq 0$ (format « théorique »). La norme IEEE 754 utilisée par les machines écrit $1.d_1d_2\ldots$ et ne stocke pas le 1. Sur ta copie, suis l'énoncé : s'il dit « mantisse $0.d_1\ldots$ », l'exposant vaut un de plus ($6.75 = 0.11011 \times 2^3$).
+
+**3. La soustraction de deux nombres voisins (élimination).** C'est l'erreur la plus dangereuse : les chiffres justes s'annulent et il ne reste que les erreurs d'arrondi.
+
+| Calcul | Formule naïve | Formule stable | Valeur exacte |
+|---|---|---|---|
+| $\sqrt{x+1} - \sqrt{x}$, $x = 10^8$ | $5.0000000556\times10^{-5}$ | $\dfrac{1}{\sqrt{x+1} + \sqrt{x}} = 4.99999998750\times10^{-5}$ | $4.99999998750\times10^{-5}$ |
+| petite racine de $x^2 - 10^8x + 1$ | $\dfrac{-b - \sqrt\Delta}{2} = 7.45\times10^{-9}$ | $\dfrac{2c}{-b + \sqrt\Delta} = 10^{-8}$ | $\approx 10^{-8}$ |
+
+```python
+import math
+x = 1e8
+print(math.sqrt(x + 1) - math.sqrt(x), 1 / (math.sqrt(x + 1) + math.sqrt(x)))
+b, c = -1e8, 1.0
+d = math.sqrt(b * b - 4 * c)
+print((-b - d) / 2, 2 * c / (-b + d))
+print(1e16 + 1 - 1e16, 1e16 - 1e16 + 1)
+```
+
+```sortie
+5.000000055588316e-05 4.9999999874999996e-05
+7.450580596923828e-09 1e-08
+0.0 1.0
+```
+
+La petite racine naïve est fausse de **25 %** : $-b$ et $\sqrt\Delta$ valent presque $10^8$, leur différence perd presque tous ses chiffres. La formule stable vient de $x_1 x_2 = c/a$ : on calcule la grande racine sans risque, puis la petite par le produit.
+
+```etapes Rédiger « pourquoi le résultat est faux »
+Nommer le phénomène :: absorption ($a + b$ avec $|b| \ll |a|$), élimination (soustraction de voisins) ou instabilité (erreur amplifiée à chaque pas).
+Le montrer sur l'exemple :: aligner les exposants, ou écrire $\epsilon_n = (-2)^n\epsilon_0$.
+Proposer le remède :: réécrire la formule (conjugué, produit des racines), changer l'ordre des opérations (additionner les petits d'abord), ou inverser la récurrence.
+```
+
+> [!astuce] Réflexe de copie : dès que tu vois $a - b$ avec $a \approx b$, multiplie par la quantité conjuguée. Ça marche pour $\sqrt{\ }$, pour $1 - \cos x$ (écrire $2\sin^2(x/2)$) et pour la formule du second degré.
+
+> [!retenir] L'erreur relative d'une soustraction est amplifiée par le facteur $\dfrac{|a| + |b|}{|a - b|}$ : plus $a$ et $b$ sont proches, plus le résultat est faux. L'addition de deux nombres de même signe, elle, ne l'amplifie jamais.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les annales 2022/23 et 2023/24 n'ont pas d'exercice sur l'arithmétique de l'ordinateur : les quatre exercices portent sur les systèmes, les équations et l'interpolation. Ce chapitre sert à comprendre pourquoi on arrête une méthode itérative à une précision donnée, et il peut revenir en question de cours (série 1).
@@ -308,6 +365,62 @@ Pourquoi $u_{n+1} = 1 - 2u_n$ explose :: L'erreur est multipliée par $-2$ à ch
 + la sensibilité de la solution aux erreurs sur les données
 - le nombre de bits de la mantisse utilisée
 = C'est une propriété du problème, pas de l'algorithme.
+
+? $-45$ codé sur 8 bits en complément à 2 :
++ $11010011$
+- $10101101$
+- $11010010$
+- $00101101$
+= $256 - 45 = 211 = (11010011)_2$. $11010010$ est l'inversion seule, sans le $+1$ ; $10101101$ est le signe-valeur absolue.
+
+? En IEEE 754 simple précision, l'exposant de $-6.75$ est stocké comme :
+- $2$, sans biais
++ $129$, soit $2 + 127$
+- $130$, soit $3 + 127$
+- $-2$, en complément à 2
+= $6.75 = 1.1011 \times 2^2$ : exposant $2$, biais $127$. $130$ correspondrait à l'écriture $0.11011 \times 2^3$ du cours, qui n'est pas celle d'IEEE.
+
+? Pourquoi $\sqrt{10^8 + 1} - \sqrt{10^8}$ est-il mal calculé en double précision ?
+- Le résultat dépasse $x_{max}$
+- $\sqrt{\ }$ n'est pas arrondie
++ Deux nombres voisins se soustraient
+- Il y a absorption de $10^8$
+= Élimination : les deux racines ont les mêmes premiers chiffres. Le remède est $1/(\sqrt{x+1} + \sqrt{x})$.
+
+? Pour la petite racine de $x^2 - 10^8 x + 1 = 0$, la formule fiable est :
+- $x_1 = \dfrac{-b - \sqrt\Delta}{2a}$
+- $x_1 = \dfrac{-b}{2a}$
+- $x_1 = \dfrac{\sqrt\Delta}{2a}$
++ $x_1 = \dfrac{2c}{-b + \sqrt\Delta}$
+= Elle vient de $x_1x_2 = c/a$ et évite de soustraire deux nombres proches. La formule usuelle donne $7.45 \times 10^{-9}$ au lieu de $10^{-8}$.
+
+? En double précision, $(10^{16} + 1) - 10^{16}$ vaut :
++ $0$
+- $1$
+- $2$
+- $10^{-16}$
+= Absorption : près de $10^{16}$, l'écart entre deux flottants vaut $2$, donc $10^{16} + 1$ est arrondi à $10^{16}$. Dans l'ordre $10^{16} - 10^{16} + 1$, on trouve bien $1$.
+
+? Pour sommer beaucoup de termes positifs de tailles différentes, on a intérêt à :
+- Commencer par les plus grands
++ Commencer par les plus petits
+- Les sommer deux par deux au hasard
+- Les arrondir d'abord à l'entier
+= Les petits s'accumulent avant d'être ajoutés au grand total, au lieu d'être absorbés un par un.
+
+? Le facteur d'amplification de l'erreur relative de $a - b$ est :
+- $\dfrac{|a - b|}{|a| + |b|}$
+- $|a| \cdot |b|$
++ $\dfrac{|a| + |b|}{|a - b|}$
+- $\dfrac{1}{|a| + |b|}$
+= Il devient énorme quand $a \approx b$ : c'est l'élimination.
+
+? $1 - \cos x$ pour $x$ petit se calcule sans élimination par :
+- $\cos(1 - x)$
+- $1 - \sqrt{1 - \sin^2 x}$
+- $\sin x - \cos x$
++ $2\sin^2(x/2)$
+= Identité $1 - \cos x = 2\sin^2(x/2)$ : plus de soustraction de voisins. $1 - \sqrt{1 - \sin^2 x}$ en contient toujours une.
 ```
 
 ## Pour viser 18+
