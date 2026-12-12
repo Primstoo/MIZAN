@@ -1536,6 +1536,12 @@
     "t": "Révision express et examen blanc",
     "imp": 3,
     "g": "cours"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · étude de cas, corrigé et barème",
+    "imp": 5,
+    "g": "cours"
    }
   ]
  },

@@ -132,6 +132,31 @@ Je veux un nouveau look :: **Apparence, Thèmes**.
 Je veux un formulaire de contact :: C'est une nouvelle fonction : **Extensions, Ajouter**.
 ```
 
+## Niveau examen · les nuances que le correcteur attend
+
+**1. Article ou page : la réponse complète en quatre critères.** Le cours liste les deux menus. Le correcteur pointilleux attend la **différence argumentée**. Donne-la en tableau :
+
+| Critère | Article | Page |
+|---|---|---|
+| Date | Daté, il apparaît dans le flux chronologique du blog | Pas de place dans le flux, la date compte peu |
+| Classement | Catégories et étiquettes | Ni catégorie ni étiquette ; une page peut avoir une page parente |
+| Exemple | Actualité, billet, compte rendu | À propos, Contact, Mentions légales |
+| Durée de vie | Contenu qui vieillit | Contenu fixe, mis à jour de temps en temps |
+
+> [!retenir] Phrase type pour la copie : « Un article est un contenu daté et classé (catégories, étiquettes) qui alimente le blog ; une page est un contenu statique et hors chronologie, comme “Contact”. »
+
+**2. Catégorie ou étiquette : le test d'un contenu.** Une catégorie répond à « **dans quel rayon** ? » (peu nombreuses, organisées, elles peuvent avoir des sous-catégories). Une étiquette répond à « **de quoi parle-t-il en détail** ? » (nombreuses, libres, sans hiérarchie). Un article a au moins une catégorie : si on n'en choisit aucune, WordPress lui donne la catégorie par défaut, réglée dans **Réglages, Écriture**.
+
+> [!piege] Créer une catégorie pour chaque mot-clé. On obtient des dizaines de catégories d'un seul article chacune : c'est le rôle des étiquettes.
+
+**3. Les statuts d'un contenu.** Brouillon (pas visible), En attente de relecture, Publié, Planifié (publication à une date future), Privé (visible seulement par les comptes autorisés). Ce sont les statuts qu'on change depuis « Tous les articles ».
+
+**4. Permaliens : pourquoi ils comptent.** Le réglage **Titre de la publication** donne des adresses du type `monsite.com/finale-de-la-can/` au lieu de `monsite.com/?p=123`. Une adresse lisible aide le **référencement** et le visiteur. Côté serveur, ces adresses passent par le module de réécriture d'Apache et le fichier `.htaccess` (le même mécanisme que la redirection HTTPS du chapitre 8).
+
+> [!astuce] Si les pages renvoient « Not Found » juste après un changement de permaliens, il suffit souvent de rouvrir **Réglages, Permaliens** et d'enregistrer : WordPress réécrit alors ses règles dans .htaccess.
+
+**5. Pour aller plus loin (hors diapos) : les rôles des comptes.** Quand on crée un compte (Comptes, Ajouter), on choisit un rôle. Du plus au moins puissant : **Administrateur** (tout), **Éditeur** (publie et gère les contenus de tous), **Auteur** (publie ses propres articles), **Contributeur** (écrit, mais ne publie pas), **Abonné** (gère seulement son profil). Principe : donner à chacun **le rôle minimal** dont il a besoin. C'est l'avantage « autorisations d'accès » du chapitre 1, rendu concret.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le tableau de bord donne des questions « Dans quel menu fait-on… ? » et les deux différences classiques : article / page et catégorie / étiquette.
@@ -255,6 +280,62 @@ Réglages, Général :: Titre, description, adresse e-mail, fuseau horaire.
 + Les tailles des images téléversées
 - La modération des commentaires
 = La modération des commentaires se règle dans Réglages, Commentaires.
+
+? Où règle-t-on la catégorie attribuée par défaut aux nouveaux articles ?
+- Réglages, Lecture
++ Réglages, Écriture
+- Réglages, Général
+- Apparence, Thèmes
+= Écriture regroupe les réglages de rédaction, dont la catégorie par défaut.
+
+? Un contenu « Mentions légales » doit-il être un article ou une page ?
+- Un article, classé dans une catégorie
++ Une page, car c'est un contenu fixe
+- Un commentaire épinglé
+- Un média
+= Les mentions légales ne font pas partie du flux daté du blog.
+
+? Quelle différence entre une catégorie et une étiquette est juste ?
++ Les catégories peuvent être hiérarchisées, pas les étiquettes
+- Les étiquettes peuvent être hiérarchisées, pas les catégories
+- Une page porte des catégories, un article des étiquettes
+- Elles sont identiques, seul le nom change
+= Une catégorie peut avoir des sous-catégories ; les étiquettes sont des mots-clés à plat.
+
+? Quel statut publie un article automatiquement à une date future ?
+- Brouillon
+- Privé
++ Planifié
+- En attente de relecture
+= On choisit la date ; WordPress publie à l'heure dite.
+
+? Quel avantage donnent des permaliens de type « titre de la publication » ?
+- Ils chiffrent la connexion
++ Ils rendent les adresses lisibles et aident le référencement
+- Ils accélèrent la base de données
+- Ils empêchent les commentaires indésirables
+= monsite.com/mon-article se lit et se partage mieux que ?p=123.
+
+? Un rédacteur doit écrire des articles sans pouvoir les publier. Quel rôle lui donner ?
+- Administrateur
+- Éditeur
++ Contributeur
+- Auteur
+= Le contributeur écrit ; un éditeur ou un administrateur publie. (Rôles : précision hors diapos.)
+
+? Après un changement de permaliens, les articles affichent « Not Found ». Premier geste ?
++ Réenregistrer Réglages, Permaliens
+- Supprimer et recréer la base de données
+- Désactiver le thème et en activer un autre
+- Changer DB_NAME dans wp-config.php
+= WordPress régénère ses règles de réécriture en enregistrant les permaliens.
+
+? Dans quel menu un article se retrouve-t-il s'il n'a aucune catégorie choisie ?
+- Dans aucune : il reste invisible
++ Dans la catégorie par défaut
+- Dans les étiquettes
+- Dans les pages
+= WordPress range tout article sans catégorie dans la catégorie par défaut.
 ```
 
 ## Pour viser 18+

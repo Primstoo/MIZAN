@@ -105,6 +105,32 @@ Les quatre types de serveur :
 
 En TP, on travaille avec un **serveur local** : XAMPP. C'est le sujet du chapitre suivant.
 
+## Niveau examen · du nom de domaine à la page affichée, et le bon choix pour chaque cas
+
+**1. Le trajet complet, prérequis par prérequis.** Le cours donne trois prérequis (nom de domaine, serveur, hébergeur). Le correcteur pointilleux veut savoir **comment ils s'enchaînent** quand quelqu'un tape l'adresse.
+
+```etapes Ce qui se passe quand on tape monsite.com
+Le nom de domaine est traduit :: Le navigateur demande au DNS l'adresse IP associée à monsite.com. C'est le registraire qui a enregistré ce lien quand on a acheté le domaine.
+La requête part vers le serveur :: Le navigateur contacte la machine qui porte cette adresse IP, chez l'hébergeur.
+Le serveur fait tourner WordPress :: Apache exécute le PHP de WordPress, qui lit la base MySQL.
+La page revient :: Le serveur renvoie le HTML au navigateur.
+```
+
+> [!retenir] Sans **nom de domaine**, personne ne trouve le site (il faudrait taper l'adresse IP). Sans **serveur**, il n'y a rien à afficher. Sans **hébergeur**, il faut posséder et maintenir soi-même une machine allumée en permanence. Chaque prérequis répond à une question : **où ?**, **quoi ?**, **chez qui ?**
+
+**2. WordPress.org ou WordPress.com : répondre par cas.** Un sujet type décrit un client et demande la formule. La règle : plus le client veut de **contrôle** (extensions libres, boutique, thème sur mesure, code), plus on va vers .org ; plus il veut de **simplicité** sans s'occuper du serveur, plus on va vers .com.
+
+| Client | Formule | Raison à écrire |
+|---|---|---|
+| Étudiante qui veut un blog personnel ce soir, sans payer | WordPress.com, offre gratuite | Rien à installer ni à héberger |
+| PME qui veut une boutique WooCommerce et des extensions précises | WordPress.org chez un hébergeur | Liberté totale sur les extensions et le code |
+| Développeur qui teste un thème avant mise en ligne | WordPress.org en local (XAMPP) | Serveur local gratuit, idéal pour tester |
+| Association qui veut un site simple, maintenu par l'éditeur | WordPress.com, offre payante | Sécurité et mises à jour assurées par Automattic |
+
+> [!piege] « WordPress.com n'est pas WordPress. » Si : c'est le même logiciel, mais **hébergé et géré par la société Automattic**. La différence est **qui héberge et qui maintient**, pas le logiciel.
+
+**3. Choisir le type de serveur.** Partagé pour démarrer pas cher ; cloud quand le trafic varie beaucoup (soldes, campagne) ; dédié quand on veut toute la puissance et le contrôle ; local pour tester. Justifie toujours par **le trafic attendu et le budget**.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La comparaison WordPress.org / WordPress.com et les trois prérequis (nom de domaine, serveur, hébergeur) sont des questions de cours classiques de ce module.
@@ -210,6 +236,62 @@ Serveur local : à quoi sert-il ? :: Aux tests, à la formation et au travail en
 + hébergeurs
 - registraires de thèmes
 = Des entreprises qui louent de l'espace pour héberger des sites web.
+
+? Quel service traduit un nom de domaine en adresse IP ?
++ Le DNS
+- L'hébergeur
+- phpMyAdmin
+- WordPress
+= Le DNS associe monsite.com à l'adresse IP du serveur.
+
+? Une PME veut WooCommerce et des extensions précises. Quelle formule conseiller ?
+- WordPress.com, offre gratuite
++ WordPress.org chez un hébergeur
+- Un site HTML statique
+- XAMPP en production
+= Le contrôle des extensions et du code demande la version auto-hébergée.
+
+? Quelle est la vraie différence entre WordPress.org et WordPress.com ?
+- Le langage de programmation
++ Qui héberge et maintient le site
+- La présence d'un tableau de bord
+- La possibilité d'écrire des articles
+= Même logiciel ; .com est hébergé et géré par Automattic.
+
+? Un site attend un pic de visiteurs pendant les soldes. Quel type de serveur est le plus adapté ?
+- Local
+- Partagé
++ Cloud
+- Aucun serveur
+= Le cloud s'adapte à la charge : c'est son avantage d'évolutivité.
+
+? À quoi sert un serveur local comme XAMPP ?
++ À tester un site avant sa mise en ligne
+- À publier un site pour le monde entier
+- À acheter un nom de domaine
+- À remplacer le DNS
+= Le site local n'est visible que sur l'ordinateur qui le fait tourner.
+
+? Auprès de qui achète-t-on un nom de domaine ?
+- Un fournisseur de thèmes
++ Un registraire de domaine
+- Le navigateur
+- La base de données
+= Le registraire enregistre le domaine et le lien vers les serveurs DNS.
+
+? Quel inconvénient le serveur partagé présente-t-il ?
+- Il coûte plus cher qu'un dédié
++ Ses ressources sont partagées avec d'autres sites
+- Il ne peut pas faire tourner WordPress
+- Il est réservé aux tests
+= Un site voisin très chargé peut ralentir le tien.
+
+? Sans nom de domaine, comment joindrait-on un site en ligne ?
+- C'est impossible, même avec l'adresse IP
++ En tapant l'adresse IP du serveur
+- En passant par phpMyAdmin
+- En installant XAMPP chez le visiteur
+= Le domaine n'est qu'un nom facile à retenir pour une adresse IP.
 ```
 
 ## Pour viser 18+

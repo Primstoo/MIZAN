@@ -93,6 +93,26 @@ Qui choisit quoi, d'après le cours :
 
 Pour la formation, le prof tranche : on **opte pour un CMS libre**, et le plus intéressant est **WordPress**.
 
+## Niveau examen · la licence, les coûts cachés et le choix argumenté
+
+**1. Ce que « libre » veut dire exactement.** Un logiciel libre garantit quatre libertés : l'**utiliser** pour tout usage, **étudier** son code, le **modifier**, et **redistribuer** des copies, modifiées ou non. WordPress est distribué sous licence **GPL** : tu peux l'installer sur autant de sites que tu veux sans rien payer à personne.
+
+> [!piege] Libre ne veut pas dire sans coût. Un site WordPress paie quand même son **hébergement**, son **nom de domaine**, souvent un **thème ou des extensions premium**, et surtout le **temps de maintenance** (mises à jour, sauvegardes, sécurité). Sur la copie, écris : « gratuit à l'acquisition, pas forcément gratuit à l'usage ».
+
+**2. Ce que « propriétaire » implique.** L'éditeur garde le code fermé et vend une licence ou un abonnement. En échange, il fournit en général l'assistance, les mises à jour et l'hébergement (pour les services en ligne comme Wix ou Shopify). Le risque principal est la **dépendance à l'éditeur** : s'il augmente ses prix ou ferme, il est difficile de partir avec son site.
+
+| Coût sur 3 ans | CMS libre auto-hébergé | CMS propriétaire en ligne |
+|---|---|---|
+| Logiciel | 0 | inclus dans l'abonnement |
+| Hébergement et domaine | à payer | souvent inclus (domaine parfois en plus) |
+| Thèmes et extensions | gratuits ou payants | marché de l'éditeur, souvent payant |
+| Maintenance et sécurité | à ta charge (ou à un prestataire) | assurée par l'éditeur |
+| Sortir du système | facile : on exporte la base et les fichiers | difficile : export limité |
+
+**3. Rédiger une comparaison qui rapporte tous les points.** Le correcteur attend un **critère par ligne**, avec les deux camps en face, puis une **conclusion** qui dépend du besoin. Exemple de conclusion : « Pour une petite association sans budget mais avec un bénévole technique, un CMS libre comme WordPress. Pour un commerçant seul qui veut une boutique sans gérer de serveur, une solution propriétaire hébergée. » Sans conclusion, la comparaison reste incomplète.
+
+> [!astuce] Retiens le couple **liberté / responsabilité** : le libre donne la liberté (code, hébergeur, extensions) et la responsabilité (sécurité, mises à jour) ; le propriétaire enlève les deux.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le tableau comparatif propriétaire / libre est le cœur du chapitre : il peut tomber en entier (« Comparez… ») ou en classement d'exemples.
@@ -193,6 +213,62 @@ Inconvénient du CMS libre :: Manque de contrôle du code d'origine : des copies
 + Un CMS libre, et plus précisément WordPress
 - Aucun CMS : tout est codé à la main
 = « Opter pour un CMS libre », et « le CMS libre le plus intéressant : WordPress ».
+
+? Laquelle de ces libertés fait partie de la définition du logiciel libre ?
++ Étudier et modifier le code
+- Obtenir une assistance gratuite
+- Être hébergé gratuitement
+- Recevoir des mises à jour automatiques
+= Les quatre libertés : utiliser, étudier, modifier, redistribuer.
+
+? Sous quelle licence WordPress est-il distribué ?
+- Une licence commerciale par site
++ La GPL
+- Une licence d'essai de 30 jours
+- Une licence réservée aux associations
+= La GPL est une licence libre : usage illimité, code ouvert.
+
+? Quel coût un site WordPress auto-hébergé paie-t-il quand même ?
+- La licence de WordPress
++ L'hébergement et le nom de domaine
+- Une redevance à Automattic par visiteur
+- L'accès au tableau de bord
+= Le logiciel est gratuit, pas le serveur ni le domaine.
+
+? Quel est le principal risque d'un CMS propriétaire ?
+- Le code est trop facile à modifier
++ La dépendance à l'éditeur
+- L'absence totale de thèmes
+- L'obligation de coder en PHP
+= On ne contrôle ni le code, ni les prix, ni la possibilité de partir facilement.
+
+? Avec un CMS libre auto-hébergé, qui assure les mises à jour de sécurité ?
+- L'éditeur, automatiquement et sans action
++ Le propriétaire du site ou son prestataire
+- Le fournisseur du nom de domaine
+- Le navigateur du visiteur
+= Liberté signifie aussi responsabilité : la maintenance revient au propriétaire du site.
+
+? Dans une comparaison libre / propriétaire, que manque-t-il le plus souvent aux copies ?
++ Une conclusion adaptée au besoin
+- La date de création de WordPress
+- Le nom des créateurs
+- Le prix exact des licences
+= Le correcteur attend qu'on choisisse selon le cas, pas seulement une liste.
+
+? Une commerçante veut une boutique en ligne sans jamais gérer de serveur. Quel choix argumenter ?
+- Un CMS libre installé sur son ordinateur
++ Une solution propriétaire hébergée
+- Un site statique écrit en HTML
+- XAMPP en production
+= L'hébergement et la maintenance sont inclus : c'est ce qu'elle cherche.
+
+? Pourquoi quitter un CMS libre auto-hébergé est-il plus simple ?
+- Parce qu'il n'a pas de base de données
++ Parce qu'on dispose de la base et des fichiers
+- Parce que l'éditeur rembourse la licence
+- Parce que les thèmes sont interdits
+= On peut tout copier et réinstaller chez un autre hébergeur.
 ```
 
 ## Pour viser 18+

@@ -114,6 +114,35 @@ Les quatre avantages :
 
 > [!astuce] Pourquoi « wp-content » ? C'est le dossier où WordPress range les thèmes, les extensions et les images. Presque toutes les pages d'un site WordPress y font référence. (Explication ajoutée par ToumaiLearn.)
 
+## Niveau examen · WooCommerce dans le détail, et pourquoi reconnaître WordPress compte
+
+**1. Les types de produits (précision hors diapos, très utile à l'écrit).** Quand on ajoute un produit, WooCommerce demande son type :
+
+| Type | Pour quoi | Exemple |
+|---|---|---|
+| **Simple** | Un produit unique, sans option | Un livre |
+| **Variable** | Un produit avec des variations, chacune avec son prix et son stock | Un t-shirt en S, M, L |
+| **Groupé** | Un ensemble de produits simples présentés ensemble | Un lot « kit de rentrée » |
+| **Externe / affilié** | Un produit vendu sur un autre site, le bouton renvoie vers lui | Un lien vers un vendeur partenaire |
+
+> [!retenir] Les « **variations** » du cours (taille, couleur) passent par le produit **variable**. Si on te demande « comment vendre un t-shirt en trois tailles », la réponse est : produit variable, un attribut « taille », une variation par taille.
+
+**2. La vie d'une commande (statuts, précision hors diapos).** Le cours parle de « suivi de l'état de la commande ». Les statuts que WooCommerce affiche :
+
+```flux Parcours normal d'une commande
+En attente de paiement -> En cours -> Terminée
+```
+
+À côté : **En attente** (paiement à confirmer à la main, par exemple un virement), **Annulée**, **Remboursée**, **Échouée** (paiement refusé). Chaque changement peut envoyer un e-mail au client : ce sont les **notifications** du cours.
+
+> [!piege] « En cours » ne veut pas dire « pas encore payée ». Dans WooCommerce, une commande **En cours** est **payée** et attend d'être préparée et expédiée.
+
+**3. Relier WooCommerce au reste du cours.** WooCommerce illustre trois idées vues avant : c'est une **extension** (chapitre 4 : le cœur WordPress n'est pas modifié), ses paiements exigent **HTTPS** (chapitre 8 : on ne saisit pas une carte sur une page non chiffrée), et ses avantages sont ceux du **CMS libre** (chapitre 2 : gratuit, communauté, extensible, mais coûts cachés possibles dans les extensions payantes).
+
+> [!astuce] Une question de synthèse type : « Monter une boutique en ligne avec WordPress : quelles étapes ? » Réponse en chaîne : hébergeur et nom de domaine (ch. 5), installation de WordPress (ch. 6), thème compatible et extension WooCommerce (ch. 4 et 9), certificat SSL (ch. 8), produits, paiements, expédition (ch. 9).
+
+**4. Reconnaître un site WordPress : d'autres indices et pourquoi c'est utile.** Au-delà des trois méthodes du cours, d'autres traces trahissent WordPress : l'adresse **/wp-admin** ou **wp-login.php** qui ouvre la page de connexion, les dossiers **/wp-content/themes/** et **/wp-content/plugins/** dans le code, parfois une balise `meta name="generator"` qui indique la version. En cybersécurité, c'est la première étape d'un audit : connaître la technologie et les extensions permet de vérifier si elles ont des failles connues. D'où le conseil de garder WordPress, les thèmes et les extensions **à jour** (menu Mises à jour, chapitre 7).
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Sur WooCommerce, trois questions : le présenter (extension gratuite de WordPress, 2011, rachetée par Automattic en 2015), citer ses caractéristiques, et dire comment reconnaître un site WordPress.
@@ -217,6 +246,62 @@ Deux outils pour savoir si un site est fait avec WordPress :: BuiltWith (site we
 - un hébergeur spécialisé dans WordPress
 + une extension qui détecte les technologies d'un site
 = BuiltWith fait la même chose depuis un site web.
+
+? Comment vendre un t-shirt en trois tailles avec WooCommerce ?
+- Trois produits simples sans lien entre eux
++ Un produit variable avec une variation par taille
+- Un produit externe vendu sur un autre site
+- Un produit groupé de trois pages
+= Chaque variation a son prix et son stock dans le même produit.
+
+? Que signifie le statut « En cours » d'une commande WooCommerce ?
++ Elle est payée et attend d'être préparée
+- Le client n'a pas encore payé
+- Elle a été livrée
+- Elle a été remboursée
+= Le paiement est reçu ; reste la préparation et l'expédition.
+
+? Quel type de produit renvoie le client vers un autre site pour l'achat ?
+- Simple
+- Variable
+- Groupé
++ Externe ou affilié
+= Le bouton d'achat pointe vers le site du vendeur partenaire.
+
+? Pourquoi une boutique WooCommerce a-t-elle besoin de HTTPS ?
+- Pour afficher les variations
++ Pour protéger les données saisies au paiement
+- Pour activer les rapports de vente
+- Pour calculer les frais de port
+= On ne transmet pas des données de paiement sur une page non chiffrée.
+
+? Quelle adresse ouvre en général la page de connexion d'un site WordPress ?
+- /admin.php
++ /wp-login.php
+- /htdocs
+- /phpmyadmin
+= On y arrive aussi par /wp-admin, qui redirige vers la connexion.
+
+? Pourquoi un auditeur de sécurité cherche-t-il les extensions d'un site WordPress ?
++ Pour vérifier si elles ont des failles connues
+- Pour copier le thème
+- Pour changer le mot de passe de la base
+- Pour mesurer le trafic
+= Une extension non mise à jour est une porte d'entrée fréquente.
+
+? WooCommerce modifie-t-il le cœur de WordPress ?
+- Oui, il remplace des fichiers du cœur
++ Non, c'est une extension qui s'y ajoute
+- Oui, mais seulement à l'installation
+- Non, car il remplace WordPress
+= Le cœur reste intact : c'est tout l'intérêt des extensions.
+
+? Un client paie par virement. Quel statut prend sa commande avant vérification ?
+- Terminée
+- Échouée
++ En attente
+- Remboursée
+= Le marchand confirme la réception du virement, puis passe la commande en cours.
 ```
 
 ## Pour viser 18+

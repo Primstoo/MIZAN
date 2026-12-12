@@ -100,6 +100,29 @@ Conclusion :: Un CMS libre comme WordPress coche les cinq cases : c'est le choix
 
 > [!attention] Le cas de la boutique de tapis est un exemple ajouté par ToumaiLearn pour s'entraîner. Les cinq critères et leur contenu viennent du cours.
 
+## Niveau examen · transformer les cinq critères en une décision chiffrée
+
+« Citez les critères de choix » vaut deux points. « Une association vous demande quel CMS choisir : justifiez » en vaut cinq, et demande une **méthode**. La plus claire est la grille pondérée : on donne un poids à chaque critère selon le besoin du client, on note chaque CMS, on additionne.
+
+**Cas.** Une association de quartier : budget presque nul, un bénévole qui connaît un peu l'informatique, un site d'actualités aujourd'hui et peut-être une boutique de dons plus tard. Les poids traduisent ces besoins : le prix compte beaucoup (3), le fond technique aussi car le site doit évoluer (3), la facilité moyennement (2), l'assistance et le développement un peu (1 chacun).
+
+| Critère (poids) | WordPress | Drupal | Wix |
+|---|---|---|---|
+| Prix (× 3) | 5 → 15 | 5 → 15 | 3 → 9 |
+| Facilité (× 2) | 5 → 10 | 2 → 4 | 5 → 10 |
+| Fond du CMS : extensions, évolutions (× 3) | 4 → 12 | 5 → 15 | 2 → 6 |
+| Assistance, communauté (× 1) | 5 → 5 | 4 → 4 | 4 → 4 |
+| Développement, mises à jour (× 1) | 5 → 5 | 4 → 4 | 2 → 2 |
+| **Total sur 50** | **47** | **42** | **31** |
+
+Conclusion à écrire : « WordPress obtient le meilleur total (47/50) : gratuit, simple pour un bénévole, et extensible (WooCommerce pour la boutique de dons). Drupal est plus puissant mais plus difficile ; Wix est simple mais limite les évolutions et coûte un abonnement. »
+
+> [!retenir] Les notes sont un **jugement**, le correcteur ne les vérifie pas au point près. Ce qu'il note : des poids **justifiés par le besoin**, un calcul juste, et une conclusion qui reprend le besoin. Change le client (une grande entreprise avec un budget et une équipe technique) et Drupal peut passer devant : c'est le signe que ta méthode marche.
+
+> [!astuce] Pas le temps de faire une grille ? Fais au moins la phrase en trois temps : **besoin du client → critère qui compte le plus → CMS qui y répond le mieux**. C'est déjà une justification.
+
+> [!attention] Les notes de 1 à 5 du tableau sont des appréciations d'exemple, pas des chiffres du cours. Sur ta copie, dis-le en une ligne (« notes attribuées selon le besoin décrit »).
+
 ## Ce qui tombe à l'examen
 
 > [!prof] « Citez les critères de choix d'un CMS » est une question de liste typique de ce cours. Le prof attend les cinq, dans son ordre, avec un exemple chacun.
@@ -203,6 +226,62 @@ CMS headless :: Back et front séparés : grande liberté, mais développement n
 + assez flexible pour enrichir et adapter le code
 - limité aux fonctions de base, pour rester simple
 = C'est ce qui permet de se démarquer sur le marché.
+
+? Dans une grille pondérée, à quoi sert le poids d'un critère ?
++ À refléter son importance pour ce client
+- À noter la qualité du CMS
+- À compter le nombre d'extensions
+- À fixer le prix de la licence
+= Le poids vient du besoin ; la note vient du CMS.
+
+? WordPress a 4/5 sur un critère de poids 3. Combien de points rapporte cette ligne ?
+- 7
++ 12
+- 4
+- 3
+= Note × poids = 4 × 3.
+
+? Cinq critères de poids 3, 2, 3, 1 et 1, notés sur 5. Quel est le total maximal ?
+- 25
++ 50
+- 10
+- 15
+= Somme des poids × 5 = 10 × 5.
+
+? Le client change : grand groupe, gros budget, équipe de développeurs. Quel poids baisse logiquement ?
++ Celui du prix
+- Celui du fond technique
+- Celui des évolutions
+- Aucun, les poids sont fixés par le cours
+= Le budget n'est plus une contrainte forte ; la puissance technique compte davantage.
+
+? Qu'attend le correcteur après la grille ?
+- La liste des créateurs de chaque CMS
++ Une conclusion reliée au besoin du client
+- Le code source de chaque CMS
+- Une capture du tableau de bord
+= La décision et sa raison, en une ou deux phrases.
+
+? Le cours conseille de penser aux évolutions futures. Quel exemple les illustre ?
+- Changer la couleur du thème
++ Passer d'un site vitrine à une boutique
+- Supprimer un article
+- Créer un mot de passe
+= Le CMS doit pouvoir grandir avec le projet.
+
+? Pourquoi un essai gratuit est-il utile avant de choisir un CMS premium ?
++ Pour tester la plateforme avant de s'abonner
+- Parce que l'essai donne une licence à vie
+- Pour obtenir le code source
+- Parce que la version d'essai est plus complète
+= C'est l'argument du cours : tester avant de payer.
+
+? Dans quelle situation Drupal peut-il battre WordPress dans une grille ?
+- Quand le client n'a aucun budget
++ Quand le fond technique pèse plus que la facilité
+- Quand le client veut un site en une heure
+- Quand personne ne sait se servir d'un ordinateur
+= Drupal est noté plus fort sur la puissance, plus faible sur la facilité.
 ```
 
 ## Pour viser 18+

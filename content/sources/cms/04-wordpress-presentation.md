@@ -102,6 +102,26 @@ Les versions :: Le premier chiffre suit presque les événements : 0.7, 2.5, 3.0
 Le mot à ne pas oublier :: **Gutenberg** = l'éditeur par blocs arrivé avec la version 5.0.
 ```
 
+## Niveau examen · présenter WordPress en une réponse structurée
+
+La question « Présentez WordPress » attend une réponse en trois blocs, dans cet ordre : **ce que c'est**, **comment il est fait**, **pourquoi il domine**. Voici le plan qui rapporte tous les points, avec ce qu'il faut savoir expliquer derrière chaque mot.
+
+```etapes Plan de réponse « Présentez WordPress »
+Définition :: CMS libre et gratuit (licence GPL), qui permet de créer des sites, des blogs et des boutiques sans coder.
+Technique :: Écrit en PHP, il stocke son contenu dans une base MySQL (ou MariaDB). Il tourne sur un serveur web comme Apache.
+Architecture :: Un cœur (les fichiers de WordPress), des thèmes (l'apparence) et des extensions (les fonctions en plus). On ne modifie jamais le cœur : on ajoute.
+Historique :: Les dates clés du cours (2003, version 0.7 : lancement). Précision hors diapos, utile pour enrichir : WordPress est né d'une reprise du logiciel de blog b2/cafelog par Matt Mullenweg et Mike Little.
+Raisons du succès :: Les six raisons du cours, chacune avec un exemple.
+```
+
+> [!retenir] Pourquoi « ne jamais modifier le cœur » ? Parce qu'une **mise à jour** de WordPress remplace les fichiers du cœur : toute modification serait effacée. C'est pour ça que tout passe par les thèmes et les extensions, qui survivent aux mises à jour. Une phrase comme celle-ci montre au correcteur que tu as compris l'architecture.
+
+**Thème et extension : la différence en une ligne.** Le thème décide **à quoi ressemble** le site ; l'extension décide **ce qu'il sait faire**. Changer de thème garde tous les articles ; désactiver une extension retire sa fonction (le formulaire de contact disparaît, par exemple), sans supprimer le contenu.
+
+> [!piege] Confondre WordPress et WooCommerce, ou WordPress et un hébergeur. WordPress est le logiciel ; WooCommerce est une extension de WordPress ; l'hébergeur fournit le serveur. Trois rôles distincts.
+
+> [!prof] Les parts de marché et les dates des diapos datent. Cite-les telles que le cours les donne, et ajoute « selon le cours » : tu montres que tu sais d'où vient le chiffre.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Trois questions reviennent sur WordPress : pourquoi le choisir (six raisons), comment il est fait (PHP, MySQL, open source, gratuit) et son historique (2003, 2014, 2018).
@@ -204,6 +224,62 @@ Téléchargements de WordPress : 2008, 2010, 2012 :: Presque 5 millions, 10 mill
 - 10 millions
 + 50 millions
 = 5 millions en 2008, 10 millions en 2010, 50 millions en 2012.
+
+? En quel langage WordPress est-il écrit ?
+- Java
++ PHP
+- Python
+- C#
+= PHP s'exécute sur le serveur et produit le HTML envoyé au navigateur.
+
+? Quel type de base de données WordPress utilise-t-il ?
++ MySQL ou MariaDB
+- Oracle Database
+- Un fichier Excel
+- Des fichiers HTML statiques
+= Les articles, les comptes et les réglages sont dans une base MySQL ou MariaDB.
+
+? Pourquoi ne faut-il jamais modifier les fichiers du cœur de WordPress ?
+- Parce que c'est interdit par la GPL
++ Parce qu'une mise à jour les remplace
+- Parce qu'ils sont chiffrés
+- Parce qu'ils sont en lecture seule sur tous les serveurs
+= Les modifications seraient perdues à la mise à jour suivante ; on passe par un thème ou une extension.
+
+? On change de thème. Que deviennent les articles ?
++ Ils restent, seule l'apparence change
+- Ils sont supprimés
+- Ils doivent être réécrits
+- Ils passent en brouillon
+= Contenu et présentation sont séparés.
+
+? On désactive l'extension qui gère le formulaire de contact. Que se passe-t-il ?
+- Le site entier devient inaccessible aux visiteurs
++ Le formulaire disparaît, le reste du site fonctionne
+- Les articles publiés sont effacés de la base
+- Le thème est remplacé par celui par défaut
+= Une extension ajoute une fonction ; la retirer enlève seulement cette fonction.
+
+? De quel logiciel WordPress est-il issu ?
+- Joomla
++ b2/cafelog
+- Drupal
+- PrestaShop
+= WordPress est né en 2003 d'une reprise (un « fork ») de b2/cafelog. C'est une précision hors diapos.
+
+? Quel élément décide de ce que le site sait faire (boutique, formulaire, référencement) ?
+- Le thème
++ Les extensions
+- Le nom de domaine
+- Le certificat SSL
+= Thème = apparence ; extensions = fonctions.
+
+? Quelle phrase est juste ?
+- WooCommerce est un CMS concurrent de WordPress
++ WooCommerce est une extension de WordPress
+- WordPress est une extension de WooCommerce
+- WordPress est un hébergeur
+= WooCommerce ajoute une boutique à un site WordPress.
 ```
 
 ## Pour viser 18+

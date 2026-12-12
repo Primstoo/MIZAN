@@ -25,7 +25,8 @@
       "étapes d'installation avec XAMPP et rôle de wp-config.php",
       "menus du tableau de bord",
       "étapes de sécurisation SSL",
-      "présenter WooCommerce, reconnaître un site WordPress"
+      "présenter WooCommerce, reconnaître un site WordPress",
+      "étude de cas : choisir un CMS pour un client, diagnostiquer une installation, monter une boutique sécurisée"
     ],
     "pieges": [
       "dire qu'un CMS est un site web",
@@ -48,6 +49,7 @@
     "07-tableau-de-bord.md",
     "08-securite-ssl.md",
     "09-woocommerce.md",
-    "10-revision.md"
+    "10-revision.md",
+    "11-examen-blanc-2.md"
   ]
 }

@@ -6,3 +6,4 @@
 
 date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
+2026-12-12 | Le cours suffit-il pour un examen pointilleux ? | tous les chapitres | oui | étude de cas | Sections « Niveau examen » dans les chapitres 1 à 9 (diagnostics, comparaisons argumentées, HTTPS, WooCommerce ; 80 QCM) et examen blanc n°2 en étude de cas, corrigé et barème

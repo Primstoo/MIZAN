@@ -97,6 +97,25 @@ define('DB_HOST', 'localhost');  // Hôte de la base, généralement 'localhost'
 
 Une fois l'installation finie, le site est prêt : tu peux le personnaliser, ajouter des thèmes et des plugins, et créer du contenu.
 
+## Niveau examen · diagnostiquer une installation qui ne marche pas
+
+Un sujet pointilleux ne demande pas seulement les 9 étapes : il donne un **symptôme** et demande la **cause** et la **correction**. Les quatre pannes qui reviennent :
+
+| Symptôme | Cause probable | Correction |
+|---|---|---|
+| `localhost` ne répond pas, ou la page XAMPP n'apparaît pas | Apache n'est pas démarré | Panneau XAMPP : **Start** sur Apache (et MySQL) |
+| Apache refuse de démarrer (« port 80 in use ») | Un autre logiciel occupe le port 80 (IIS, un autre serveur web, certains logiciels de visio) | Fermer ce logiciel, ou changer le port d'Apache (par exemple 8080) et ouvrir `http://localhost:8080/...` |
+| « Erreur lors de la connexion à la base de données » | MySQL arrêté, ou une des valeurs DB_NAME, DB_USER, DB_PASSWORD, DB_HOST ne correspond pas | Démarrer MySQL, puis comparer **lettre par lettre** wp-config.php et phpMyAdmin |
+| `http://localhost/wordpress` affiche « Not Found » | Le dossier n'est pas dans htdocs, ou il porte un autre nom | Vérifier `C:\xampp\htdocs\<nom>` et utiliser ce nom dans l'adresse |
+
+> [!retenir] Méthode de diagnostic à écrire sur la copie : **du bas vers le haut**. Le serveur tourne-t-il (Apache, MySQL) ? Les fichiers sont-ils au bon endroit (htdocs) ? La base existe-t-elle (phpMyAdmin) ? La configuration correspond-elle (wp-config.php) ? On s'arrête au premier « non ».
+
+**wp-config.php, au-delà des quatre constantes.** Le fichier fourni s'appelle **wp-config-sample.php** : on le copie en wp-config.php (ou l'assistant d'installation le crée). Il contient aussi le **préfixe des tables** (`$table_prefix = 'wp_';`) : deux sites WordPress peuvent partager une même base s'ils ont des préfixes différents. Il contient enfin des **clés de sécurité** (des chaînes aléatoires) qui protègent les cookies de connexion.
+
+> [!attention] Précision de ToumaiLearn, hors diapos : en production, on ne garde jamais `root` sans mot de passe. L'hébergeur fournit un utilisateur dédié avec un mot de passe solide, et on change souvent le préfixe `wp_` pour compliquer certaines attaques automatisées.
+
+> [!astuce] Pour réussir la question « rôle de wp-config.php », réponds en une phrase puis liste : « Il relie WordPress à sa base de données : il contient le nom de la base, l'utilisateur, le mot de passe, l'hôte, le préfixe des tables et les clés de sécurité. »
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'installation locale est le chapitre le plus « TP » du cours : à l'écrit, attends-toi à « Donnez les étapes d'installation de WordPress avec XAMPP » et à « Que contient wp-config.php ? ».
@@ -205,6 +224,62 @@ Informations demandées à l'étape 8 :: Titre du site, nom d'utilisateur, mot d
 - L'adresse e-mail
 + Le nom de la base de données
 = Le nom de la base est donné avant, dans wp-config.php. L'étape 8 demande titre, nom d'utilisateur, mot de passe et e-mail.
+
+? Apache refuse de démarrer avec le message « port 80 in use ». Que faire ?
++ Libérer le port 80 ou changer le port d'Apache
+- Réinstaller WordPress dans un autre dossier
+- Supprimer la base de données dans phpMyAdmin
+- Changer DB_NAME dans wp-config.php
+= Un autre logiciel occupe le port 80 ; Apache ne peut pas l'utiliser en même temps.
+
+? Apache écoute désormais sur le port 8080. Quelle adresse ouvre le site ?
+- http://localhost/wordpress
++ http://localhost:8080/wordpress
+- http://8080.localhost/wordpress
+- http://localhost/8080/wordpress
+= Sans port précisé, le navigateur tente le 80.
+
+? WordPress affiche « Erreur lors de la connexion à la base de données ». Quelle vérification en premier ?
+- Que le thème actif est compatible
++ MySQL démarré et wp-config.php conforme à la base
+- Que le certificat SSL est installé
+- Que les extensions sont à jour
+= L'erreur vient de la connexion à MySQL : service arrêté ou constantes fausses.
+
+? Quel fichier WordPress fournit-il comme modèle de configuration ?
+- config.php
++ wp-config-sample.php
+- index.html
+- .htaccess
+= On le copie en wp-config.php, ou l'assistant le crée.
+
+? À quoi sert $table_prefix dans wp-config.php ?
++ À distinguer les tables de plusieurs sites dans une même base
+- À choisir la langue du site
+- À fixer le mot de passe de l'administrateur
+- À choisir le thème
+= Avec des préfixes différents, deux installations cohabitent dans une base.
+
+? Le site affiche « Not Found » à l'adresse localhost/wordpress. Cause probable ?
+- MySQL est arrêté dans le panneau XAMPP
++ Le dossier n'est pas dans htdocs ou porte un autre nom
+- Le certificat SSL du site a expiré
+- Le thème actif a été désactivé
+= Apache cherche le dossier dans htdocs, sous le nom tapé dans l'adresse.
+
+? Dans quel ordre diagnostiquer une installation qui ne marche pas ?
+- De la configuration vers le serveur
++ Du serveur vers la configuration
+- En réinstallant tout d'abord
+- En commençant par le thème
+= Serveur démarré, fichiers en place, base créée, puis configuration.
+
+? Pourquoi garder root sans mot de passe est-il acceptable seulement en local ?
++ Le site n'est pas joignable depuis Internet
+- Parce que root est interdit en ligne
+- Parce que MySQL n'existe pas en ligne
+- Parce que XAMPP chiffre la base
+= En ligne, n'importe qui pourrait tenter de se connecter à la base.
 ```
 
 ## Pour viser 18+

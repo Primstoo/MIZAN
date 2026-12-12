@@ -119,6 +119,36 @@ openssl x509 -req -days 365 -in /path/to/xampp/apache/conf/ssl.csr/server.csr -s
 
 > [!retenir] HTTPS passe par le port **443**. `SSLCertificateFile` pointe vers le **certificat** (.crt), `SSLCertificateKeyFile` vers la **clé privée** (.key).
 
+## Niveau examen · comprendre ce que fait le certificat, et les pannes du passage en HTTPS
+
+**1. Ce que garantit HTTPS : trois propriétés.** Une réponse à 20/20 ne dit pas seulement « le site est sécurisé ». Elle nomme ce qui est protégé :
+
+| Propriété | Ce que ça veut dire | Sans HTTPS |
+|---|---|---|
+| **Confidentialité** | Les échanges sont chiffrés | Un attaquant sur le Wi-Fi lit le mot de passe tapé dans wp-login.php |
+| **Intégrité** | Personne ne modifie la page en route | Un intermédiaire peut injecter une publicité ou un script |
+| **Authentification** | Le site est bien celui qu'il prétend être | Un faux site peut se faire passer pour le vrai |
+
+> [!retenir] Le certificat contient la **clé publique** du site et l'identité du domaine, **signées par une autorité de certification** (Let's Encrypt, DigiCert…). Le navigateur fait confiance à ces autorités : c'est ce qui affiche le cadenas.
+
+**2. Pourquoi l'auto-signé déclenche un avertissement.** Un certificat auto-signé est signé par sa **propre** clé, pas par une autorité connue du navigateur. Le chiffrement fonctionne, mais **l'authentification manque** : le navigateur affiche « Votre connexion n'est pas privée ». D'où la règle du cours : auto-signé **pour le développement seulement**.
+
+> [!piege] Écrire « le certificat auto-signé ne chiffre pas ». Si, il chiffre. Ce qui lui manque, c'est la **confiance** (aucune autorité ne garantit l'identité du site).
+
+**3. Le contenu mixte, expliqué.** Après le passage en HTTPS, une page peut encore charger une image en `http://monsite.com/wp-content/uploads/photo.jpg`, adresse enregistrée dans la base avant la migration. Le navigateur bloque ou signale ces éléments, et le cadenas disparaît ou s'affiche barré. Corrections : remplacer les anciennes adresses `http://` dans la base (un outil de recherche-remplacement), ou laisser **Really Simple SSL** le faire.
+
+**4. Pourquoi 301 et pas 302.** **301** = déplacé **définitivement** : les navigateurs et les moteurs de recherche retiennent la nouvelle adresse et y transfèrent le référencement. **302** = déplacement **temporaire** : on garde l'ancienne adresse comme référence. Pour un passage définitif en HTTPS, c'est 301.
+
+**5. Diagnostic en trois symptômes.**
+
+| Symptôme | Cause probable | Correction |
+|---|---|---|
+| Boucle de redirection (« trop de redirections ») | La règle .htaccess redirige vers HTTPS, mais le serveur ne voit pas la requête comme HTTPS (par exemple derrière un proxy) ou les URL de Réglages, Général sont restées en http | Vérifier les deux URL en https, adapter la condition de la règle |
+| Cadenas barré ou absent | Contenu mixte | Remplacer les adresses http, Really Simple SSL |
+| Avertissement « connexion non privée » | Certificat auto-signé, expiré, ou émis pour un autre nom de domaine | Certificat d'une autorité, renouvellement, bon nom de domaine |
+
+> [!astuce] Hors diapos : les certificats Let's Encrypt sont valables **90 jours**. Les hébergeurs les renouvellent automatiquement ; si ce renouvellement échoue, le site affiche l'avertissement du jour au lendemain.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] « Comment sécuriser un site WordPress avec SSL ? » appelle les quatre étapes du cours, dans l'ordre, avec un outil par étape.
@@ -236,6 +266,62 @@ Que signifie R=301 dans la règle .htaccess ? :: Redirection permanente.
 + La règle s'applique si la requête arrive en HTTP
 - Le certificat SSL du site a expiré
 = C'est la condition : on ne redirige que les requêtes arrivées en HTTP.
+
+? Quelle propriété manque à un certificat auto-signé ?
+- Le chiffrement des échanges entre client et serveur
++ La garantie de l'identité par une autorité reconnue
+- L'utilisation du port 443 par Apache
+- La clé privée qui correspond au certificat
+= Il chiffre, mais aucune autorité connue du navigateur ne garantit l'identité.
+
+? Pourquoi la règle .htaccess utilise-t-elle R=301 ?
++ La redirection vers HTTPS est définitive
+- La redirection est temporaire
+- Le code 301 chiffre la requête
+- Le code 301 bloque le contenu mixte
+= 301 signale un déplacement permanent et transfère le référencement.
+
+? Après la migration, le cadenas est barré sur une page. Cause la plus probable ?
+- Le port 443 est fermé
++ Une image est encore chargée en http
+- MySQL est arrêté
+- Le thème n'est pas compatible
+= C'est le contenu mixte : un élément chargé sans chiffrement.
+
+? Que contient un certificat SSL ?
+- Le mot de passe de l'administrateur
++ La clé publique et l'identité du domaine, signées
+- La clé privée du site
+- La base de données chiffrée
+= La clé privée reste sur le serveur ; le certificat porte la clé publique.
+
+? Le navigateur indique « trop de redirections » après l'ajout de la règle .htaccess. Que vérifier ?
+- La taille des images de la médiathèque
++ Les URL de Réglages, Général et la condition de la règle
+- Le nombre d'extensions installées et actives
+- Le préfixe des tables dans wp-config.php
+= La requête est renvoyée sans fin entre http et https.
+
+? Quelle propriété de HTTPS empêche un intermédiaire d'insérer un script dans la page ?
+- La confidentialité
++ L'intégrité
+- L'authentification
+- La disponibilité
+= L'intégrité garantit que la page n'a pas été modifiée en route.
+
+? Sur quelle machine reste la clé privée du site ?
++ Sur le serveur
+- Dans le navigateur du visiteur
+- Chez Let's Encrypt
+- Dans phpMyAdmin
+= Seul le serveur la détient ; elle ne doit jamais circuler.
+
+? Quelle est la durée de validité d'un certificat Let's Encrypt (précision hors diapos) ?
+- 1 an
+- 10 ans
++ 90 jours
+- 7 jours
+= D'où l'intérêt du renouvellement automatique.
 ```
 
 ## Pour viser 18+

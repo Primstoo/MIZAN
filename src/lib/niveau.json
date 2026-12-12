@@ -722,6 +722,18 @@
    "e": "Les étiquettes, elles, sont des mots-clés qui décrivent les articles en détail."
   },
   {
+   "n": "examen-blanc-2",
+   "q": "Dans une étude de cas, qu'est-ce qui distingue une réponse à 18 d'une réponse à 12 ?",
+   "o": [
+    "La justification de chaque choix par l'énoncé",
+    "La longueur de la copie",
+    "Le nombre de CMS cités",
+    "L'écriture en majuscules des mots clés"
+   ],
+   "a": 0,
+   "e": "Le correcteur note le raisonnement, pas la récitation."
+  },
+  {
    "n": "choisir-cms",
    "q": "Combien de critères le cours donne-t-il pour bien choisir un CMS ?",
    "o": [
@@ -731,17 +743,6 @@
    ],
    "a": 1,
    "e": "Prix, facilité, fond, assistance, développement de fonctionnalités."
-  },
-  {
-   "n": "securite-ssl",
-   "q": "Que signifie SSL ?",
-   "o": [
-    "Secure Site Login",
-    "Secure Sockets Layer",
-    "Server Side Language"
-   ],
-   "a": 1,
-   "e": "Le certificat SSL permet de servir le site en HTTPS."
   }
  ],
  "java-poo": [
