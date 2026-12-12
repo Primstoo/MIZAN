@@ -454,6 +454,18 @@
    "e": "Merge : n entrées, 1 sortie, sans attente."
   },
   {
+   "n": "examen2",
+   "q": "Dans l'énoncé, quelle relation lie Formation et Session ?",
+   "o": [
+    "Une agrégation",
+    "Une composition",
+    "Un héritage",
+    "Une dépendance"
+   ],
+   "a": 1,
+   "e": "« Une session n'existe pas sans sa formation » : composition, losange plein côté Formation."
+  },
+  {
    "n": "ch1",
    "q": "UML est…",
    "o": [

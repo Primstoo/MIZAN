@@ -36,7 +36,8 @@
       "diagramme d'objets conforme au diagramme de classes",
       "diagramme de séquence d'un scénario avec alt, opt, loop, création et destruction",
       "diagramme de collaboration déduit de la séquence",
-      "diagramme d'activités avec décisions, parallélisme et couloirs"
+      "diagramme d'activités avec décisions, parallélisme et couloirs",
+      "étude de cas complète : un énoncé, tous les diagrammes, cohérence entre eux"
     ],
     "pieges": [
       "dire que UML est une méthode",
@@ -97,6 +98,12 @@
       "t": "Questions de cours (rédaction)",
       "imp": 3,
       "chapitre": "qcours"
+    },
+    {
+      "id": "examen2",
+      "t": "Examen blanc n°2 · étude de cas complète",
+      "imp": 4,
+      "chapitre": "examen-blanc-2"
     }
   ],
   "chapitres": [
@@ -114,6 +121,7 @@
     "12-tp2.md",
     "13-methode.md",
     "14-examen.md",
-    "15-qcours.md"
+    "15-qcours.md",
+    "16-examen-blanc-2.md"
   ]
 }

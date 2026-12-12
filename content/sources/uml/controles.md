@@ -6,3 +6,4 @@
 
 date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
+2026-12-12 | Le cours suffit-il pour un examen pointilleux ? | ch1 à ch7, examen2 | oui | étude de cas | Sections « Niveau examen » dans les chapitres 1 à 7 (décisions difficiles, conformité, cohérence entre diagrammes, blocages ; 48 QCM) et examen blanc n°2 sur un énoncé unique, corrigé et barème

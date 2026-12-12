@@ -1231,6 +1231,10 @@
    {
     "id": "qcours",
     "t": "Questions de cours (rédaction)"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · étude de cas complète, corrigé et barème"
    }
   ],
   "items": [
@@ -1281,6 +1285,12 @@
     "t": "Questions de cours (rédaction)",
     "imp": 3,
     "g": "qcours"
+   },
+   {
+    "id": "examen2",
+    "t": "Examen blanc n°2 · étude de cas complète",
+    "imp": 4,
+    "g": "examen-blanc-2"
    }
   ]
  },
