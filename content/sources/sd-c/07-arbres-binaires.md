@@ -160,6 +160,94 @@ Enfiler la racine -> Défiler un nœud -> Le traiter -> Enfiler son fils gauche 
 
 Niveau par niveau, de gauche à droite : 1 2 3 4 5 6 7 8. Pas de récursion : c'est une **file** qui retient les nœuds à visiter (le DFS itératif, lui, utilise une **pile**).
 
+## Niveau examen · les parcours à la main, sans hésiter
+
+**1. Les trois parcours sur un même arbre.** Méthode sûre : fais le tour de l'arbre en longeant les branches, et écris un nœud quand tu passes **à sa gauche** (préfixe), **en dessous** (infixe) ou **à sa droite** (postfixe).
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct N { int v; struct N *g, *d; } N;
+
+N *nv(int v, N *g, N *d) { N *n = malloc(sizeof(N)); n->v = v; n->g = g; n->d = d; return n; }
+void pre(N *r) { if (r) { printf("%d ", r->v); pre(r->g); pre(r->d); } }
+void inf(N *r) { if (r) { inf(r->g); printf("%d ", r->v); inf(r->d); } }
+void post(N *r) { if (r) { post(r->g); post(r->d); printf("%d ", r->v); } }
+int taille(N *r) { return r ? 1 + taille(r->g) + taille(r->d) : 0; }
+int feuilles(N *r) { if (!r) return 0; if (!r->g && !r->d) return 1; return feuilles(r->g) + feuilles(r->d); }
+int hauteur(N *r) { if (!r) return -1; int a = hauteur(r->g), b = hauteur(r->d); return 1 + (a > b ? a : b); }
+
+int main(void) {
+    /*        1
+            /   \
+           2     3
+          / \     \
+         4   5     6
+            /
+           7          */
+    N *r = nv(1, nv(2, nv(4, NULL, NULL), nv(5, nv(7, NULL, NULL), NULL)), nv(3, NULL, nv(6, NULL, NULL)));
+    pre(r); printf("| "); inf(r); printf("| "); post(r); printf("\n");
+    printf("taille %d, feuilles %d, hauteur %d\n", taille(r), feuilles(r), hauteur(r));
+    return 0;
+}
+```
+
+```sortie
+1 2 4 5 7 3 6 | 4 2 7 5 1 3 6 | 4 7 5 2 6 3 1 
+taille 7, feuilles 3, hauteur 3
+```
+
+> [!astuce] Deux contrôles rapides : le préfixe **commence** par la racine (1), le postfixe **finit** par la racine. En infixe, la racine sépare le sous-arbre gauche (4 2 7 5) du droit (3 6).
+
+**2. Les conventions de hauteur.** Le cours compte les **liens** (arbre vide = −1, une feuille = 0) : ici 3, le chemin 1 → 2 → 5 → 7. Le TD3 compte les **niveaux** (arbre vide = 0) : il donnerait 4. Sur la copie, **écris la convention** que tu utilises dans un commentaire.
+
+**3. Lire une fonction récursive inconnue.** Question fréquente : « que calcule `mystere` ? ». On regarde le cas de base, puis la condition qui ajoute 1.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct N { int v; struct N *g, *d; } N;
+
+N *nv(int v, N *g, N *d) { N *n = malloc(sizeof(N)); n->v = v; n->g = g; n->d = d; return n; }
+void pre(N *r) { if (r) { printf("%d ", r->v); pre(r->g); pre(r->d); } }
+void inf(N *r) { if (r) { inf(r->g); printf("%d ", r->v); inf(r->d); } }
+void post(N *r) { if (r) { post(r->g); post(r->d); printf("%d ", r->v); } }
+int taille(N *r) { return r ? 1 + taille(r->g) + taille(r->d) : 0; }
+int feuilles(N *r) { if (!r) return 0; if (!r->g && !r->d) return 1; return feuilles(r->g) + feuilles(r->d); }
+int hauteur(N *r) { if (!r) return -1; int a = hauteur(r->g), b = hauteur(r->d); return 1 + (a > b ? a : b); }
+
+int mystere(N *r) {
+    if (r == NULL) return 0;
+    if ((r->g == NULL) != (r->d == NULL)) return 1 + mystere(r->g) + mystere(r->d);
+    return mystere(r->g) + mystere(r->d);
+}
+
+int main(void) {
+    /*        1
+            /   \
+           2     3
+          / \     \
+         4   5     6
+            /
+           7          */
+    N *r = nv(1, nv(2, nv(4, NULL, NULL), nv(5, nv(7, NULL, NULL), NULL)), nv(3, NULL, nv(6, NULL, NULL)));
+    printf("%d\n", mystere(r));
+    return 0;
+}
+```
+
+```sortie
+2
+```
+
+La condition `(r->g == NULL) != (r->d == NULL)` est vraie quand **exactement un** des fils manque : `mystere` compte les nœuds qui n'ont qu'un seul fils. Ici 3 (qui n'a que 6) et 5 (qui n'a que 7) : 2.
+
+**4. Reconstruire un arbre à partir de deux parcours.** Le préfixe donne la racine (premier élément) ; dans l'infixe, elle sépare le gauche du droit ; on recommence sur chaque morceau. Avec préfixe 1 2 4 5 7 3 6 et infixe 4 2 7 5 1 3 6, on retrouve exactement l'arbre ci-dessus.
+
+> [!retenir] Taille, nombre de feuilles, hauteur, somme, maximum : toutes ces fonctions ont la même forme. Cas de base sur NULL, puis combinaison des deux appels récursifs. Ne commence jamais par tester `r->g->v` : `r->g` peut être NULL.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les parcours ont été utilisés à l'examen 2024-2025 dans l'exercice ABR (« affiche l'arbre » = parcours infixe). Les questions classiques : donner les trois parcours d'un arbre dessiné, écrire `hauteur`, compter les nœuds ou les feuilles.
@@ -264,6 +352,62 @@ Quel parcours pour libérer un arbre ? :: Postfixe : les fils avant le père.
 - un nœud de valeur 0
 - un nœud sans fils
 = Convention du cours.
+
+? Sur l'arbre 1(2(4, 5(7, ·)), 3(·, 6)), quel est le parcours **préfixe** ?
++ `1 2 4 5 7 3 6`
+- `4 2 7 5 1 3 6`
+- `4 7 5 2 6 3 1`
+- `1 2 3 4 5 6 7`
+= Racine, puis sous-arbre gauche, puis sous-arbre droit.
+
+? Sur le même arbre, quel est le parcours **infixe** ?
+- `1 2 4 5 7 3 6`
++ `4 2 7 5 1 3 6`
+- `4 2 5 7 1 3 6`
+- `4 7 5 2 6 3 1`
+= Gauche, racine, droite : 7 est le fils gauche de 5, il vient avant 5.
+
+? Sur le même arbre, quel est le parcours **postfixe** ?
+- `1 2 4 5 7 3 6`
+- `4 7 5 2 3 6 1`
++ `4 7 5 2 6 3 1`
+- `7 4 5 2 6 3 1`
+= Gauche, droite, racine : 6 sort avant 3, qui sort avant 1.
+
+? Quelle est la hauteur de cet arbre avec la convention du cours (arbre vide = −1) ?
+- 4
+- 2
+- 7
++ 3
+= Le plus long chemin 1 → 2 → 5 → 7 compte 3 liens.
+
+? Combien de feuilles a cet arbre ?
++ 3
+- 4
+- 2
+- 7
+= 4, 7 et 6 n'ont aucun fils.
+
+? Que renvoie `mystere(r)` sur cet arbre (nœuds à un seul fils) ?
+- `3`
++ `2`
+- `1`
+- `0`
+= Les nœuds 3 et 5 ont exactement un fils.
+
+? Préfixe 1 2 4 5 7 3 6 et infixe 4 2 7 5 1 3 6 : quels nœuds forment le sous-arbre gauche de la racine ?
+- 2 et 3
+- 4 et 2
++ 4, 2, 7 et 5
+- 3 et 6
+= La racine 1 sépare l'infixe : tout ce qui est à sa gauche est dans le sous-arbre gauche.
+
+? Pourquoi ne pas écrire `if (r->g->v > 0)` au début d'une fonction récursive sur un arbre ?
+- La comparaison est interdite sur un champ
+- Il faut écrire `r.g.v`
+- Le compilateur refuse les double ->
++ `r` ou `r->g` peut valoir NULL
+= Il faut d'abord traiter le cas de base r == NULL, puis tester l'existence du fils.
 ```
 
 ## Pour viser 18+

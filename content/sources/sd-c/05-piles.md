@@ -155,6 +155,126 @@ vide ? 1
 
 > [!attention] Diapo `push` : en cas d'échec de `malloc`, elle fait `return ;` dans une fonction qui retourne `Noeud*`. On retourne plutôt `pile` inchangée. La diapo écrit aussi `Nœud**` (avec œ) dans `pop` : ce n'est pas un identifiant C valide, c'est `Noeud`.
 
+## Niveau examen · simuler une pile sans se tromper d'ordre
+
+**1. Une trace d'opérations.** C'est la question la plus rentable : on dessine la pile **verticalement**, sommet en haut, et on barre ce qui sort.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 50
+typedef struct { int t[MAX]; int top; } Pile;      /* top = -1 : pile vide */
+
+void init(Pile *p) { p->top = -1; }
+int vide(Pile *p) { return p->top == -1; }
+void push(Pile *p, int x) { if (p->top < MAX - 1) p->t[++p->top] = x; }
+int pop(Pile *p) { return p->t[p->top--]; }
+int sommet(Pile *p) { return p->t[p->top]; }
+
+int main(void) {
+    Pile p; init(&p);
+    push(&p, 4); push(&p, 7);
+    printf("%d ", pop(&p));
+    push(&p, 1); push(&p, 9);
+    printf("%d ", pop(&p));
+    printf("%d ", pop(&p));
+    push(&p, 5);
+    while (!vide(&p)) printf("%d ", pop(&p));
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+7 9 1 5 4 
+```
+
+Lecture : après 4, 7 la pile vaut [4 7], pop rend 7 ; on empile 1 et 9 : [4 1 9] ; pop rend 9 puis 1 ; on empile 5 : [4 5] ; on vide : 5 puis 4.
+
+**2. Évaluer une expression postfixée.** On empile les nombres ; à chaque opérateur, on dépile **d'abord le second opérande**, puis le premier. L'ordre compte pour `-` et `/`.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 50
+typedef struct { int t[MAX]; int top; } Pile;      /* top = -1 : pile vide */
+
+void init(Pile *p) { p->top = -1; }
+int vide(Pile *p) { return p->top == -1; }
+void push(Pile *p, int x) { if (p->top < MAX - 1) p->t[++p->top] = x; }
+int pop(Pile *p) { return p->t[p->top--]; }
+int sommet(Pile *p) { return p->t[p->top]; }
+
+int evaluer(const char *s) {          /* chiffres d'un caractère, opérateurs + - * */
+    Pile p; init(&p);
+    for (int i = 0; s[i]; i++) {
+        char c = s[i];
+        if (c >= '0' && c <= '9') push(&p, c - '0');
+        else if (c != ' ') {
+            int b = pop(&p), a = pop(&p);       /* b d'abord : c'est le second opérande */
+            push(&p, c == '+' ? a + b : c == '-' ? a - b : a * b);
+        }
+    }
+    return pop(&p);
+}
+
+int main(void) {
+    printf("%d %d %d\n", evaluer("2 3 4 * +"), evaluer("2 3 + 4 *"), evaluer("9 5 -"));
+    return 0;
+}
+```
+
+```sortie
+14 20 4
+```
+
+> [!piege] Écrire `int a = pop(&p), b = pop(&p);` puis `a - b` : pour « 9 5 - » on calcule 5 − 9 = −4 au lieu de 4. Le premier dépilé est **le second** opérande.
+
+**3. Vérifier un parenthésage.** Ouvrante : on empile ; fermante : la pile ne doit pas être vide et le sommet doit être l'ouvrante correspondante ; à la fin, la pile doit être **vide**.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 50
+typedef struct { int t[MAX]; int top; } Pile;      /* top = -1 : pile vide */
+
+void init(Pile *p) { p->top = -1; }
+int vide(Pile *p) { return p->top == -1; }
+void push(Pile *p, int x) { if (p->top < MAX - 1) p->t[++p->top] = x; }
+int pop(Pile *p) { return p->t[p->top--]; }
+int sommet(Pile *p) { return p->t[p->top]; }
+
+int equilibre(const char *s) {
+    Pile p; init(&p);
+    for (int i = 0; s[i]; i++) {
+        char c = s[i];
+        if (c == '(' || c == '[') push(&p, c);
+        else if (c == ')' || c == ']') {
+            if (vide(&p)) return 0;
+            char o = pop(&p);
+            if ((c == ')' && o != '(') || (c == ']' && o != '[')) return 0;
+        }
+    }
+    return vide(&p);
+}
+
+int main(void) {
+    printf("%d %d %d %d\n", equilibre("([()])"), equilibre("([)]"), equilibre("(()"), equilibre("())("));
+    return 0;
+}
+```
+
+```sortie
+1 0 0 0
+```
+
+Les trois échecs correspondent aux trois tests : mauvaise paire (`([)]`), ouvrante non fermée (`(()`), fermante sans ouvrante (`())(`).
+
+> [!retenir] Convention du cours : pile vide quand `top == -1`, pile pleine quand `top == MAX - 1`. `push` fait `t[++top] = x` (on monte puis on écrit), `pop` fait `return t[top--]` (on lit puis on descend). Inverser les deux donne un décalage d'une case.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La pile a été travaillée en TD2 et TP2 (pile chaînée complète). Elle n'était pas dans l'examen 2024-2025, mais c'est la structure la plus probable pour un troisième exercice : elle se code en peu de lignes et se vérifie bien.
@@ -261,6 +381,62 @@ viderPile :: Dépiler jusqu'à ce que la pile soit vide (libère chaque nœud).
 + une erreur (valeur de retour indéfinie)
 - obligatoire quand la pile est vide
 = Il faut retourner une valeur d'erreur, par exemple -1.
+
+? Pile vide. push 4, push 7, pop, push 1, push 9, pop, pop, push 5, puis on vide la pile. Quelle suite de valeurs est affichée ?
++ `7 9 1 5 4`
+- `7 1 9 5 4`
+- `7 9 1 4 5`
+- `4 7 1 9 5`
+= Dernier entré, premier sorti : 7, puis 9 et 1, puis 5 et 4.
+
+? Que vaut l'expression postfixée `2 3 4 * +` ?
+- `20`
++ `14`
+- `24`
+- `9`
+= 3 × 4 = 12, puis 2 + 12.
+
+? Que vaut l'expression postfixée `2 3 + 4 *` ?
+- `14`
+- `24`
++ `20`
+- `9`
+= 2 + 3 = 5, puis 5 × 4.
+
+? En évaluant `9 5 -`, on écrit `a = pop(); b = pop(); push(a - b);`. Quel résultat obtient-on ?
+- 4
+- 14
+- -14
++ -4
+= a reçoit 5 (le sommet) et b reçoit 9 : 5 − 9. Le premier dépilé est le second opérande.
+
+? `equilibre` renvoie 1 si le parenthésage est correct. Que renvoie-t-elle pour `([()])`, `([)]`, `(()` et `())(` ?
++ `1 0 0 0`
+- `1 1 0 0`
+- `1 0 1 0`
+- `0 0 0 0`
+= Seule la première chaîne est correcte : mauvaise paire, ouvrante restante, fermante sans ouvrante.
+
+? Avec la convention du cours, quand la pile tableau est-elle pleine ?
+- `top == MAX`
++ `top == MAX - 1`
+- `top == 0`
+- `top == -1`
+= Les indices valides vont de 0 à MAX − 1.
+
+? Pourquoi une pile chaînée empile-t-elle en tête de liste ?
+- Parce que la queue n'existe pas
+- Pour garder les valeurs triées
++ Pour que push et pop coûtent O(1)
+- Pour économiser un pointeur next
+= La tête est accessible directement : pas de parcours.
+
+? Quelle structure inverse l'ordre d'une suite lue une fois ?
+- Une file
+- Une liste tableau triée
+- Un ABR
++ Une pile
+= On empile tout, puis on dépile : l'ordre est inversé.
 ```
 
 ## Pour viser 18+

@@ -191,6 +191,160 @@ NULL
 
 > [!attention] La fonction `supprimerFin` de la diapo plante si la liste n'a **qu'un seul nœud** : `precedent` reste `NULL` et `precedent->next = NULL` déréférence `NULL`. La version ci-dessus traite ce cas à part (et remet la tête à `NULL`).
 
+## Niveau examen · les cas que le correcteur teste
+
+Le sujet 2024-2025 demande la liste simple en entier (moitié des points). Le Pr Farchane vérifie surtout trois choses : **la tête est-elle vraiment modifiée**, **les cas limites sont-ils traités** (liste vide, élément en tête, élément absent), **la mémoire est-elle bien libérée**. Toutes les sorties ci-dessous viennent de l'exécution (gcc -std=c11).
+
+**1. Le bug n°1 des copies : la tête passée par valeur.** La fonction reçoit une **copie** du pointeur ; changer cette copie ne change rien chez l'appelant.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node { int data; struct node *next; } node;
+
+void insererTeteFaux(node *l, int x) {     /* tête passée par valeur */
+    node *n = malloc(sizeof(node));
+    n->data = x; n->next = l;
+    l = n;                                  /* ne modifie que la copie locale */
+}
+int main(void) {
+    node *liste = NULL;
+    insererTeteFaux(liste, 5);
+    insererTeteFaux(liste, 8);
+    printf("%s\n", liste == NULL ? "liste toujours vide" : "liste modifiée");
+    return 0;
+}
+```
+
+```sortie
+liste toujours vide
+```
+
+Deux corrections acceptées : `void insererTete(node **l, int x)` avec `*l = n;`, ou `node *insererTete(node *l, int x)` qui **retourne** la nouvelle tête, appelée par `l = insererTete(l, x);`.
+
+**2. Supprimer la première occurrence : quatre cas en une seule boucle.** On avance avec deux pointeurs, `prec` et `p`. À la sortie de la boucle, `p == NULL` couvre à la fois la liste vide et l'élément absent ; `prec == NULL` signale l'élément en tête.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node { int data; struct node *next; } node;
+
+void insererTete(node **l, int x) {
+    node *n = malloc(sizeof(node));
+    n->data = x; n->next = *l; *l = n;
+}
+void insererQueue(node **l, int x) {
+    node *n = malloc(sizeof(node)), *p;
+    n->data = x; n->next = NULL;
+    if (*l == NULL) { *l = n; return; }
+    for (p = *l; p->next != NULL; p = p->next);
+    p->next = n;
+}
+void afficher(node *l) {
+    for (node *p = l; p != NULL; p = p->next) printf("%d ", p->data);
+    printf("\n");
+}
+void liberer(node **l) {
+    while (*l != NULL) { node *s = (*l)->next; free(*l); *l = s; }
+}
+
+int supprimer(node **l, int x) {           /* première occurrence ; 1 si trouvée */
+    node *p = *l, *prec = NULL;
+    while (p != NULL && p->data != x) { prec = p; p = p->next; }
+    if (p == NULL) return 0;                /* liste vide ou x absent */
+    if (prec == NULL) *l = p->next;         /* x est en tête */
+    else prec->next = p->next;              /* x au milieu ou en queue */
+    free(p);
+    return 1;
+}
+
+int main(void) {
+    node *l = NULL;
+    int t[] = {4, 7, 4, 9};
+    for (int i = 0; i < 4; i++) insererQueue(&l, t[i]);
+    printf("%d ", supprimer(&l, 4)); afficher(l);
+    printf("%d ", supprimer(&l, 9)); afficher(l);
+    printf("%d ", supprimer(&l, 5)); afficher(l);
+    liberer(&l);
+    printf("%s\n", l == NULL ? "vide" : "non vide");
+    return 0;
+}
+```
+
+```sortie
+1 7 4 9 
+1 7 4 
+0 7 4 
+vide
+```
+
+```etapes Écrire une suppression sans oublier de cas
+Parcours :: avancer prec et p tant que p != NULL et p->data != x.
+Absent ou vide :: si p == NULL, retourner 0 (rien à libérer).
+En tête :: si prec == NULL, la tête devient p->next.
+Ailleurs :: sinon prec->next = p->next (on « saute » p).
+Libérer :: free(p) en dernier, puis retourner 1.
+```
+
+**3. Libérer : sauver le suivant avant `free`.** Après `free(p)`, lire `p->next` est un comportement indéfini : ça « marche » parfois en TP et plante le jour J. La boucle de `liberer` ci-dessus garde le suivant dans `s` avant de libérer, et remet la tête à `NULL`.
+
+**4. Le classique « pour viser 18+ » : inverser la liste en place.** Trois pointeurs, aucune allocation.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node { int data; struct node *next; } node;
+
+void insererTete(node **l, int x) {
+    node *n = malloc(sizeof(node));
+    n->data = x; n->next = *l; *l = n;
+}
+void insererQueue(node **l, int x) {
+    node *n = malloc(sizeof(node)), *p;
+    n->data = x; n->next = NULL;
+    if (*l == NULL) { *l = n; return; }
+    for (p = *l; p->next != NULL; p = p->next);
+    p->next = n;
+}
+void afficher(node *l) {
+    for (node *p = l; p != NULL; p = p->next) printf("%d ", p->data);
+    printf("\n");
+}
+void liberer(node **l) {
+    while (*l != NULL) { node *s = (*l)->next; free(*l); *l = s; }
+}
+
+void inverser(node **l) {
+    node *prec = NULL, *p = *l, *suiv;
+    while (p != NULL) {
+        suiv = p->next;     /* 1. sauver la suite */
+        p->next = prec;     /* 2. retourner la flèche */
+        prec = p;           /* 3. avancer les deux pointeurs */
+        p = suiv;
+    }
+    *l = prec;
+}
+
+int main(void) {
+    node *l = NULL;
+    for (int i = 1; i <= 4; i++) insererQueue(&l, i * 10);
+    inverser(&l);
+    afficher(l);
+    return 0;
+}
+```
+
+```sortie
+40 30 20 10 
+```
+
+> [!retenir] Ordre des insertions : **insérer en tête 1, 2, 3 donne 3 2 1** (la dernière insérée est devant) ; insérer en queue garde l'ordre d'arrivée. C'est la question piège la plus fréquente sur une trace.
+
+> [!astuce] Sur ta copie, dessine 3 cases et des flèches pour **chaque** cas limite avant d'écrire le code. Un schéma avec `prec`, `p` et la flèche modifiée convainc le correcteur que tu as compris, même si une ligne de code est imparfaite.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen 2024-2025 a consacré **un exercice entier** à la liste simplement chaînée : définir le nœud, créer une liste vide, insérer, supprimer, rechercher, afficher, libérer. C'est le chapitre le plus rentable du module avec les ABR.
@@ -297,6 +451,69 @@ Libérer une liste :: Sauver `next`, `free` du nœud courant, passer au suivant 
 + ne pas appeler `free` sur les nœuds
 - utiliser `->` au lieu de `.`
 = Chaque `malloc` doit avoir son `free`.
+
+? On insère en tête 1, puis 2, puis 3, puis on insère 9 en queue. Qu'affiche `afficher(l)` ?
++ `3 2 1 9`
+- `1 2 3 9`
+- `9 3 2 1`
+- `3 2 1`
+= Chaque insertion en tête passe devant : 3 2 1, puis 9 va au bout.
+
+? Après `insererTeteFaux(liste, 5)` (tête passée par valeur, `liste` vaut NULL au départ), que vaut `liste` chez l'appelant ?
+- Un nœud contenant 5
++ Toujours NULL
+- Une adresse invalide
+- Le programme ne compile pas
+= La fonction n'a modifié que sa copie locale du pointeur.
+
+? Liste 4 7 4 9. Que donne `supprimer(&l, 4)` suivi de `afficher(l)` ?
+- `1 7 9`
+- `1 4 7 9`
++ `1 7 4 9`
+- `2 7 9`
+= Seule la première occurrence (en tête) est supprimée ; la fonction renvoie 1.
+
+? Dans `supprimer`, la boucle s'arrête avec `p == NULL`. Qu'est-ce que cela signifie ?
+- x est en tête de liste
+- x est le dernier élément
+- La liste a un seul élément
++ La liste est vide ou x est absent
+= La boucle a parcouru toute la liste sans trouver x (ou il n'y avait rien à parcourir).
+
+? Dans `supprimer`, à quoi sert le test `prec == NULL` ?
++ À savoir si x est en tête
+- À savoir si la liste est vide
+- À savoir si x est absent
+- À éviter un double free
+= Si prec n'a jamais avancé, p est la tête : il faut modifier *l.
+
+? Quelle boucle de libération est correcte ?
+- `while (p) { free(p); p = p->next; }`
++ `while (p) { s = p->next; free(p); p = s; }`
+- `free(l);` suffit pour toute la liste
+- `for (p = l; p; p = p->next) free(p);`
+= Il faut sauver le suivant avant free : lire p->next après free est indéfini.
+
+? Après `inverser(&l)` sur la liste 10 20 30 40, qu'affiche `afficher(l)` ?
+- `10 20 30 40`
+- `40 10 20 30`
++ `40 30 20 10`
+- `40`
+= Chaque flèche est retournée ; la tête devient l'ancien dernier.
+
+? `mystere(l, 5)` renvoie le nombre d'éléments strictement supérieurs à s. Sur la liste 3 8 5 12 6, que renvoie-t-il ?
+- `4`
+- `2`
+- `5`
++ `3`
+= 8, 12 et 6 sont > 5 ; 5 n'est pas strictement supérieur.
+
+? Quel est le coût d'une insertion en queue **sans** pointeur de queue, dans une liste de n éléments ?
++ O(n)
+- O(1)
+- O(log n)
+- O(n²)
+= Il faut parcourir toute la liste pour trouver le dernier nœud.
 ```
 
 ## Pour viser 18+

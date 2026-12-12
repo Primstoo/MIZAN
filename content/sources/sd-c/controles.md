@@ -9,3 +9,4 @@ date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
 2024-2025 N | ex. 1 : nœud, liste vide, insertion et suppression en tête, recherche, affichage, libération | liste-simple | oui | appliquer | corrigé (chap. 10, examen blanc)
 2024-2025 N | ex. 2 : nœud d'ABR, insertion, recherche, infixe, hauteur, suppression, libération | abr, arbres-binaires | oui | appliquer | corrigé (chap. 10, examen blanc)
+2026-12-12 (approfondissement) | traces d'exécution : suppression de liste en 4 cas, inversion, liste double et circulaire, décalages, pile postfixée et parenthèses, file circulaire, parcours, suppressions d'ABR en chaîne | liste-simple, abr, piles, files, arbres-binaires | oui | appliquer | sections « Niveau examen » des chap. 2 à 8, sorties exécutées avec gcc -std=c11

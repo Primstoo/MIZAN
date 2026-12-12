@@ -114,6 +114,91 @@ Liste : 4 7 8
 
 > [!prof] Le TP1 demande la même liste avec un **tableau alloué dynamiquement** : `int *data = malloc(capacite * sizeof(int));` au lieu de `int data[MAX]`, et `free(data)` à la fin.
 
+## Niveau examen · le sens du décalage et les bornes
+
+**1. Insérer décale vers la droite en partant de la fin ; supprimer décale vers la gauche en partant de la position.** Si on part du mauvais côté, on recopie la même valeur partout.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 10
+typedef struct { int t[MAX]; int n; } Liste;
+
+void afficher(Liste *L) { for (int i = 0; i < L->n; i++) printf("%d ", L->t[i]); printf("\n"); }
+int inserer(Liste *L, int pos, int x) {
+    if (L->n == MAX || pos < 0 || pos > L->n) return 0;
+    for (int i = L->n; i > pos; i--) L->t[i] = L->t[i - 1];   /* de la droite vers la gauche */
+    L->t[pos] = x; L->n++;
+    return 1;
+}
+int supprimer(Liste *L, int pos) {
+    if (pos < 0 || pos >= L->n) return 0;
+    for (int i = pos; i < L->n - 1; i++) L->t[i] = L->t[i + 1];  /* de la gauche vers la droite */
+    L->n--;
+    return 1;
+}
+
+int main(void) {
+    Liste L = {{10, 20, 30, 40}, 4};
+    inserer(&L, 1, 15); afficher(&L);
+    supprimer(&L, 3); afficher(&L);
+    printf("%d %d\n", inserer(&L, 7, 99), supprimer(&L, 4));
+    return 0;
+}
+```
+
+```sortie
+10 15 20 30 40 
+10 15 20 40 
+0 0
+```
+
+La dernière ligne montre les contrôles : insérer en position 7 alors que n = 4 est refusé (0), supprimer en position 4 alors que n = 4 aussi (les positions valides vont de 0 à n − 1).
+
+**2. Le décalage dans le mauvais sens, exécuté.** Voilà ce que produit une boucle d'insertion qui part de `pos` :
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 10
+typedef struct { int t[MAX]; int n; } Liste;
+
+void afficher(Liste *L) { for (int i = 0; i < L->n; i++) printf("%d ", L->t[i]); printf("\n"); }
+int inserer(Liste *L, int pos, int x) {
+    if (L->n == MAX || pos < 0 || pos > L->n) return 0;
+    for (int i = L->n; i > pos; i--) L->t[i] = L->t[i - 1];   /* de la droite vers la gauche */
+    L->t[pos] = x; L->n++;
+    return 1;
+}
+int supprimer(Liste *L, int pos) {
+    if (pos < 0 || pos >= L->n) return 0;
+    for (int i = pos; i < L->n - 1; i++) L->t[i] = L->t[i + 1];  /* de la gauche vers la droite */
+    L->n--;
+    return 1;
+}
+
+int main(void) {
+    Liste L = {{10, 20, 30, 40}, 4};
+    int pos = 1;
+    for (int i = pos; i < L.n; i++) L.t[i + 1] = L.t[i];   /* décalage dans le mauvais sens */
+    L.t[pos] = 15; L.n++;
+    afficher(&L);
+    return 0;
+}
+```
+
+```sortie
+10 15 20 20 20 
+```
+
+Chaque case reçoit la valeur que la précédente vient de recevoir : 20 est recopié jusqu'au bout.
+
+> [!retenir] Bornes à écrire sur la copie : insertion valide pour **0 ≤ pos ≤ n** (on peut insérer juste après le dernier) et si n < MAX ; suppression valide pour **0 ≤ pos < n**. Coût : jusqu'à n décalages, donc O(n), contre O(1) pour l'accès `t[i]`.
+
+> [!astuce] Pour vérifier un décalage à la main, prends le tableau 10 20 30 40 et déroule seulement **les deux premiers tours** de la boucle : si la même valeur apparaît deux fois de suite, la boucle part du mauvais côté.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La liste en tableau n'est pas tombée à l'examen 2024-2025. Elle sert surtout de point de comparaison : on peut te demander pourquoi une insertion au début coûte O(n) dans un tableau et O(1) dans une liste chaînée.
@@ -215,6 +300,55 @@ Coût d'une insertion au milieu :: O(n) à cause du décalage.
 + une accolade non fermée après le test « liste vide »
 - un type de retour `int` au lieu de `void`
 = Il faut fermer le `if` juste après `return;`.
+
+? Liste tableau 10 20 30 40. Après `inserer(&L, 1, 15)`, que contient-elle ?
++ `10 15 20 30 40 `
+- `15 10 20 30 40`
+- `10 15 30 40`
+- `10 20 15 30 40`
+= On décale 20, 30, 40 d'une case à droite, puis on écrit 15 en position 1.
+
+? Puis on fait `supprimer(&L, 3)`. Que contient la liste ?
+- `10 15 20 40`
++ `10 15 20 40 `
+- `10 15 30 40`
+- `10 20 30 40`
+= La position 3 contient 30 ; 40 est décalé d'une case à gauche.
+
+? Dans `inserer`, dans quel sens doit aller la boucle de décalage ?
+- De pos vers n, en croissant
+- Dans n'importe quel sens
++ De n vers pos, en décroissant
+- De 0 vers n
+= Sinon chaque case écrase la suivante avant qu'elle soit recopiée.
+
+? Une boucle d'insertion part de pos = 1 en croissant sur 10 20 30 40, puis écrit 15 en position 1. Qu'obtient-on ?
+- `10 15 20 30 40`
+- `15 20 30 40 40`
+- `10 15 30 40 40`
++ `10 15 20 20 20 `
+= 20 est recopié de case en case jusqu'au bout.
+
+? Pour une liste tableau de n éléments, quelles positions sont valides pour une **insertion** ?
++ De 0 à n inclus
+- De 0 à n − 1
+- De 1 à n
+- De 0 à MAX
+= On peut insérer juste après le dernier élément, en position n.
+
+? Quel est le coût de l'accès au i-ème élément d'une liste tableau ?
+- O(n)
++ O(1)
+- O(i²)
+- O(log n)
+= C'est un accès direct t[i], contrairement à la liste chaînée.
+
+? Que renvoie `supprimer(&L, 4)` quand n = 4 ?
+- 1, le dernier élément est supprimé
+- 1, rien n'est supprimé
++ 0, la position n'existe pas
+- Le programme plante
+= Les positions valides pour une suppression vont de 0 à n − 1.
 ```
 
 ## Pour viser 18+

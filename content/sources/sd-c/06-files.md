@@ -123,6 +123,89 @@ Le problème :: pleine si `fin == MAX - 1`. Après 1 enfilement de plus, la file
 
 La file sert aussi au **parcours en largeur** d'un arbre (chapitre 7).
 
+## Niveau examen · la file circulaire et le cas « la file se vide »
+
+**1. File en tableau circulaire : tout se joue avec le modulo.** On garde l'indice du premier (`debut`) et le nombre d'éléments (`nb`). La case où l'on écrit est `(debut + nb) % N`, et `debut` avance de 1 modulo N à chaque retrait. Avec un compteur `nb`, plus d'ambiguïté entre file vide et file pleine.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define N 4
+typedef struct { int t[N]; int debut, nb; } File;     /* file circulaire */
+
+void init(File *f) { f->debut = 0; f->nb = 0; }
+int enfiler(File *f, int x) {
+    if (f->nb == N) return 0;
+    f->t[(f->debut + f->nb) % N] = x; f->nb++;
+    return 1;
+}
+int defiler(File *f) {
+    int x = f->t[f->debut];
+    f->debut = (f->debut + 1) % N; f->nb--;
+    return x;
+}
+
+int main(void) {
+    File f; init(&f);
+    for (int i = 1; i <= 4; i++) enfiler(&f, i * 10);
+    printf("%d ", enfiler(&f, 50));
+    printf("%d %d ", defiler(&f), defiler(&f));
+    enfiler(&f, 60); enfiler(&f, 70);
+    printf("| debut=%d, case de 70 = %d | ", f.debut, (f.debut + f.nb - 1) % N);
+    while (f.nb) printf("%d ", defiler(&f));
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+0 20 10 | debut=2, case de 70 = 1 | 30 40 60 70 
+```
+
+Lecture : la file est pleine après 4 ajouts (50 est refusé, 0). On retire 10 et 20, debut passe à 2. 60 va en case (2 + 2) % 4 = 0 et 70 en case 1 : les cases libérées au début du tableau sont réutilisées. L'ordre de sortie reste 30 40 60 70.
+
+> [!attention] Dans `printf("%d %d ", defiler(&f), defiler(&f));`, l'ordre d'évaluation des arguments n'est **pas garanti** en C : gcc l'évalue ici de droite à gauche, d'où « 20 10 ». Sur une copie, appelle `defiler` dans des instructions séparées.
+
+**2. File chaînée : remettre la queue à NULL quand la file se vide.** Sinon la queue pointe sur un nœud libéré, et le prochain `enfiler` écrit dans la mémoire rendue.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct el { int v; struct el *next; } el;
+typedef struct { el *tete, *queue; } File;
+
+void enfiler(File *f, int x) {
+    el *n = malloc(sizeof(el)); n->v = x; n->next = NULL;
+    if (f->queue == NULL) f->tete = n; else f->queue->next = n;
+    f->queue = n;
+}
+int defiler(File *f) {
+    el *p = f->tete; int x = p->v;
+    f->tete = p->next;
+    if (f->tete == NULL) f->queue = NULL;   /* la file vient de se vider */
+    free(p);
+    return x;
+}
+
+int main(void) {
+    File f = {NULL, NULL};
+    enfiler(&f, 3); printf("%d ", defiler(&f));
+    enfiler(&f, 8); enfiler(&f, 5);
+    printf("%d %d\n", defiler(&f), defiler(&f));
+    printf("%s\n", f.queue == NULL ? "queue remise à NULL" : "queue pendante");
+    return 0;
+}
+```
+
+```sortie
+3 5 8
+queue remise à NULL
+```
+
+> [!retenir] Chaînée : on **enfile en queue** et on **défile en tête**, les deux en O(1). C'est le seul choix qui donne O(1) des deux côtés avec une liste simple : défiler en queue demanderait de retrouver l'avant-dernier.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La file n'est pas tombée à l'examen 2024-2025. Si elle tombe, la question type est d'écrire `enfiler` et `defiler` en version chaînée, avec les deux pointeurs `tete` et `queue`.
@@ -222,6 +305,55 @@ Défaut de la file tableau du cours :: Les cases libérées au début ne sont pa
 + « File pleine ! » car fin == MAX - 1
 - 4 remplace 3
 = La case 0 libérée n'est pas réutilisée.
+
+? File circulaire de taille 4 contenant 10 20 30 40. Que renvoie `enfiler(&f, 50)` ?
++ 0, la file est pleine
+- 1, 50 écrase 10
+- 1, la file s'agrandit
+- 0, la file est vide
+= nb vaut N : l'ajout est refusé.
+
+? Après deux retraits (10 puis 20), debut vaut 2. Dans quelle case est écrit le prochain élément ?
+- Case 4
++ Case 0
+- Case 2
+- Case 3
+= (debut + nb) % N = (2 + 2) % 4 = 0.
+
+? Dans quel ordre sortent ensuite 30, 40, 60 et 70 ?
+- 60 70 30 40
+- 70 60 40 30
++ 30 40 60 70
+- 30 60 40 70
+= Une file garde l'ordre d'arrivée, même si 60 et 70 sont rangés au début du tableau.
+
+? Pourquoi éviter `printf("%d %d", defiler(&f), defiler(&f));` ?
+- defiler ne peut pas être appelé dans printf
+- Le second appel renvoie toujours 0
+- Cela provoque une erreur de compilation
++ L'ordre d'évaluation des arguments n'est pas garanti
+= gcc peut évaluer le second argument en premier : les valeurs apparaissent inversées.
+
+? Dans une file chaînée, que faut-il faire quand `defiler` retire le dernier élément ?
++ Remettre aussi `queue` à NULL
+- Remettre `tete` à l'ancien premier
+- Ne rien faire de plus
+- Libérer la structure File elle-même
+= Sinon queue pointe sur un nœud libéré et le prochain enfiler écrit dedans.
+
+? Avec une liste simple et deux pointeurs tete et queue, où enfile-t-on et où défile-t-on ?
+- On enfile en tête, on défile en queue
++ On enfile en queue, on défile en tête
+- On enfile et on défile en tête
+- On enfile et on défile en queue
+= Défiler en queue demanderait de retrouver l'avant-dernier nœud : O(n).
+
+? Quelle formule fait avancer `debut` dans une file circulaire de taille N ?
+- `debut = debut + 1`
+- `debut = (debut - 1) % N`
++ `debut = (debut + 1) % N`
+- `debut = N - debut`
+= Le modulo ramène l'indice à 0 après la dernière case.
 ```
 
 ## Pour viser 18+

@@ -193,6 +193,128 @@ Le tour de 7 pas montre bien la boucle : après 3, on revient à 1.
 
 > [!retenir] Insertion en début et en fin d'une circulaire : **le même code**. Seule la valeur retournée change (`n` = nouvelle tête, ou `head`).
 
+## Niveau examen · relier les deux sens, boucler sans tourner à l'infini
+
+**1. Liste double : chaque modification touche deux flèches.** Pour supprimer un nœud `p`, on raccorde le précédent **et** le suivant, avec deux cas limites (p en tête, p en queue). Le test décisif : afficher dans les deux sens. Si les deux affichages ne sont pas l'inverse l'un de l'autre, une flèche `prev` est fausse.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct nd { int v; struct nd *prev, *next; } nd;
+
+void insererQueue(nd **tete, nd **queue, int x) {
+    nd *n = malloc(sizeof(nd));
+    n->v = x; n->next = NULL; n->prev = *queue;
+    if (*queue == NULL) *tete = n;       /* liste vide : n est aussi la tête */
+    else (*queue)->next = n;
+    *queue = n;
+}
+void supprimer(nd **tete, nd **queue, nd *p) {
+    if (p->prev) p->prev->next = p->next; else *tete = p->next;
+    if (p->next) p->next->prev = p->prev; else *queue = p->prev;
+    free(p);
+}
+
+int main(void) {
+    nd *t = NULL, *q = NULL;
+    for (int i = 1; i <= 4; i++) insererQueue(&t, &q, i);
+    supprimer(&t, &q, t->next);            /* supprime 2 */
+    supprimer(&t, &q, q);                  /* supprime 4 */
+    for (nd *p = t; p; p = p->next) printf("%d ", p->v);
+    printf("| ");
+    for (nd *p = q; p; p = p->prev) printf("%d ", p->v);
+    printf("\n");
+    return 0;
+}
+```
+
+```sortie
+1 3 | 3 1 
+```
+
+> [!piege] Écrire `p->prev->next = p->next;` sans tester `p->prev` : si p est la tête, `p->prev` vaut NULL et le programme plante. Chaque `->` sur `prev` ou `next` doit être protégé par un test, ou justifié par un cas déjà traité.
+
+**2. Liste circulaire : garder la queue, pas la tête.** Avec un pointeur sur la **queue**, la tête est `queue->next` : on insère en tête et en queue en O(1). Le parcours utilise un `do … while`, parce qu'on part de la tête et qu'on doit s'arrêter **en revenant** sur elle.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct nc { int v; struct nc *next; } nc;
+
+/* on garde un pointeur sur la QUEUE : la tête est queue->next */
+void insererQueue(nc **queue, int x) {
+    nc *n = malloc(sizeof(nc)); n->v = x;
+    if (*queue == NULL) n->next = n;      /* un seul nœud : il pointe sur lui-même */
+    else { n->next = (*queue)->next; (*queue)->next = n; }
+    *queue = n;
+}
+void afficher(nc *queue) {
+    if (queue == NULL) { printf("vide\n"); return; }
+    nc *p = queue->next;
+    do { printf("%d ", p->v); p = p->next; } while (p != queue->next);
+    printf("\n");
+}
+
+int main(void) {
+    nc *q = NULL;
+    afficher(q);
+    for (int i = 5; i <= 8; i++) insererQueue(&q, i);
+    afficher(q);
+    printf("tête %d, queue %d, après la queue %d\n", q->next->v, q->v, q->next->v);
+    return 0;
+}
+```
+
+```sortie
+vide
+5 6 7 8 
+tête 5, queue 8, après la queue 5
+```
+
+> [!piege] `while (p != tete)` avec `p = tete` au départ ne fait **aucun** tour. Et oublier le cas de la liste vide avant le `do` déréférence NULL.
+
+**3. Question type : « où arrive-t-on après k pas ? ».** Dans une liste circulaire de n nœuds, avancer de k pas depuis la tête revient à avancer de **k mod n** pas.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct nc { int v; struct nc *next; } nc;
+
+/* on garde un pointeur sur la QUEUE : la tête est queue->next */
+void insererQueue(nc **queue, int x) {
+    nc *n = malloc(sizeof(nc)); n->v = x;
+    if (*queue == NULL) n->next = n;      /* un seul nœud : il pointe sur lui-même */
+    else { n->next = (*queue)->next; (*queue)->next = n; }
+    *queue = n;
+}
+void afficher(nc *queue) {
+    if (queue == NULL) { printf("vide\n"); return; }
+    nc *p = queue->next;
+    do { printf("%d ", p->v); p = p->next; } while (p != queue->next);
+    printf("\n");
+}
+
+int main(void) {
+    nc *q = NULL;
+    for (int i = 1; i <= 5; i++) insererQueue(&q, i);
+    nc *p = q->next;
+    for (int k = 0; k < 12; k++) p = p->next;
+    printf("%d\n", p->v);
+    return 0;
+}
+```
+
+```sortie
+3
+```
+
+Ici n = 5 et k = 12 : 12 mod 5 = 2, on part de 1 et on avance de 2 : on arrive sur 3.
+
+> [!retenir] Liste double : deux flèches par opération, tester les deux sens à l'affichage. Liste circulaire : pointeur sur la queue, `do … while`, cas vide d'abord, et le seul nœud d'une liste à un élément pointe **sur lui-même**.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen 2024-2025 n'a pas posé d'exercice sur la liste double ni sur la liste circulaire. Le cours les présente et elles peuvent revenir sous forme de question courte : savoir écrire l'insertion et la suppression, et le parcours circulaire avec `do … while`.
@@ -292,6 +414,62 @@ Insérer en début vs en fin d'une circulaire :: Même chaînage ; on retourne l
 + O(n)
 - O(log n)
 = On avance jusqu'à `t->next == head`.
+
+? Liste double 1 2 3 4. On supprime 2 puis la queue. Qu'affichent le parcours avant puis le parcours arrière (séparés par |) ?
++ `1 3 | 3 1 `
+- `1 3 | 1 3`
+- `1 3 4 | 4 3 1`
+- `1 3 | 3`
+= Après les suppressions il reste 1 et 3 ; l'arrière part de la nouvelle queue (3).
+
+? Pour supprimer le nœud p d'une liste double, si `p->prev == NULL`, que faut-il faire ?
+- Rien, p n'est pas dans la liste
++ La tête devient `p->next`
+- La queue devient `p->prev`
+- Mettre `p->next->next` à NULL
+= p est la tête : on ne peut pas raccorder un précédent qui n'existe pas.
+
+? Dans une liste circulaire à un seul nœud n, que vaut `n->next` ?
+- NULL
+- La tête de la liste vide
++ n lui-même
+- Une adresse indéfinie
+= Le dernier pointe sur le premier, qui est le même nœud.
+
+? Pourquoi parcourir une liste circulaire avec `do … while` ?
+- Parce que while est interdit en C sur les listes
+- Pour éviter de tester la liste vide
+- Pour parcourir la liste à l'envers
++ On part de la tête et on s'arrête en y revenant
+= Avec while (p != tete) et p = tete au départ, la boucle ne s'exécute jamais.
+
+? On garde un pointeur sur la **queue** d'une liste circulaire. Comment obtient-on la tête ?
++ `queue->next`
+- `queue->prev`
+- `*queue`
+- Il faut parcourir la liste
+= Le dernier nœud pointe sur le premier.
+
+? Liste circulaire 1 2 3 4 5. On part de la tête et on avance de 12 pas. Sur quelle valeur arrive-t-on ?
+- `2`
++ `3`
+- `5`
+- `4`
+= 12 mod 5 = 2 pas depuis 1 : on arrive sur 3.
+
+? Avec un pointeur sur la queue d'une liste circulaire, quel est le coût d'une insertion en tête ?
+- O(n)
+- O(log n)
++ O(1)
+- O(n²)
+= On insère après la queue sans déplacer `queue` : le nouveau nœud devient queue->next, donc la tête.
+
+? Quel affichage révèle une flèche `prev` fausse dans une liste double ?
+- Le parcours avant, depuis la tête
+- Le calcul de la longueur avec next
+- L'affichage du premier élément
++ Le parcours arrière, depuis la queue
+= Le parcours avant n'utilise que next : seul le parcours arrière lit les prev.
 ```
 
 ## Pour viser 18+

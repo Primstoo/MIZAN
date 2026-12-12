@@ -151,6 +151,183 @@ ABR ? 0
 
 > [!attention] Les fonctions `minABR`/`maxABR` du TD3 ne testent pas `r == NULL` : sur un arbre vide elles plantent. Les versions du cours (`minimum`, `maximum`) retournent `NULL` dans ce cas. Autre écart : la `hauteur` du TD3 retourne 0 pour un arbre vide (elle compte les niveaux), celle du cours retourne -1 (elle compte les liens). Sur l'arbre initial ci-dessus : 3 avec le TD3, 2 avec le cours.
 
+## Niveau examen · une suite de suppressions, cas par cas
+
+L'exercice 2 de 2024-2025 demande la suppression. Le correcteur attend les **trois cas** et la méthode du cours (successeur = minimum du sous-arbre droit). Voici une série complète, exécutée, sur l'ABR obtenu en insérant 50 30 70 20 40 60 80 35 45 65. On affiche le **préfixe** après chaque étape, parce qu'il suffit à redessiner l'arbre.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct N { int v; struct N *g, *d; } N;
+
+N *inserer(N *r, int v) {
+    if (r == NULL) { r = malloc(sizeof(N)); r->v = v; r->g = r->d = NULL; return r; }
+    if (v < r->v) r->g = inserer(r->g, v);
+    else if (v > r->v) r->d = inserer(r->d, v);
+    return r;                              /* doublon : ignoré */
+}
+N *minimum(N *r) { while (r && r->g) r = r->g; return r; }
+N *supprimer(N *r, int v) {
+    if (r == NULL) return NULL;
+    if (v < r->v) r->g = supprimer(r->g, v);
+    else if (v > r->v) r->d = supprimer(r->d, v);
+    else {
+        if (r->g == NULL || r->d == NULL) {          /* 0 ou 1 fils */
+            N *f = r->g ? r->g : r->d; free(r); return f;
+        }
+        N *s = minimum(r->d);                        /* 2 fils : successeur */
+        r->v = s->v;
+        r->d = supprimer(r->d, s->v);
+    }
+    return r;
+}
+void inf(N *r) { if (r) { inf(r->g); printf("%d ", r->v); inf(r->d); } }
+void pre(N *r) { if (r) { printf("%d ", r->v); pre(r->g); pre(r->d); } }
+int hauteur(N *r) { if (!r) return -1; int a = hauteur(r->g), b = hauteur(r->d); return 1 + (a > b ? a : b); }
+int compter(N *r, int a, int b) {           /* nombre de clés dans [a, b] */
+    if (!r) return 0;
+    if (r->v < a) return compter(r->d, a, b);
+    if (r->v > b) return compter(r->g, a, b);
+    return 1 + compter(r->g, a, b) + compter(r->d, a, b);
+}
+
+int main(void) {
+    int t[] = {50, 30, 70, 20, 40, 60, 80, 35, 45, 65};
+    N *r = NULL;
+    for (int i = 0; i < 10; i++) r = inserer(r, t[i]);
+    pre(r); printf("| h=%d\n", hauteur(r));
+    r = supprimer(r, 20); pre(r); printf("\n");
+    r = supprimer(r, 70); pre(r); printf("\n");
+    r = supprimer(r, 30); pre(r); printf("\n");
+    r = supprimer(r, 50); pre(r); printf("| infixe : "); inf(r); printf("\n");
+    return 0;
+}
+```
+
+```sortie
+50 30 20 40 35 45 70 60 65 80 | h=3
+50 30 40 35 45 70 60 65 80 
+50 30 40 35 45 80 60 65 
+50 40 35 45 80 60 65 
+60 40 35 45 80 65 | infixe : 35 40 45 60 65 80 
+```
+
+Lecture ligne par ligne :
+
+- **Supprimer 20** : feuille, on la retire simplement.
+- **Supprimer 70** : deux fils (60 et 80). Successeur = minimum de son sous-arbre droit = 80. On copie 80 à la place de 70, puis on supprime l'ancien 80 (une feuille). Le préfixe montre 80 au-dessus de 60.
+- **Supprimer 30** : il n'a plus qu'un fils (40), qui remonte à sa place.
+- **Supprimer 50**, la racine : deux fils. Successeur = minimum du sous-arbre droit = 60. On copie 60 à la racine, puis on supprime l'ancien 60, qui n'avait qu'un fils (65) : 65 remonte.
+- L'infixe final est **trié** : l'arbre est toujours un ABR.
+
+> [!piege] Prendre comme successeur « le fils droit » au lieu du **minimum** du sous-arbre droit. Pour supprimer 50 ci-dessus, mettre 80 à la racine laisserait 60 et 65 dans le sous-arbre **droit** d'une racine plus grande qu'eux : ce n'est plus un ABR. Le minimum du sous-arbre droit est le seul à rester plus grand que tout le sous-arbre gauche et plus petit que tout le reste du droit.
+
+**Le cas dégénéré.** Insérer des valeurs déjà triées donne un « peigne » : chaque nœud n'a qu'un fils droit, et la recherche devient O(n).
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct N { int v; struct N *g, *d; } N;
+
+N *inserer(N *r, int v) {
+    if (r == NULL) { r = malloc(sizeof(N)); r->v = v; r->g = r->d = NULL; return r; }
+    if (v < r->v) r->g = inserer(r->g, v);
+    else if (v > r->v) r->d = inserer(r->d, v);
+    return r;                              /* doublon : ignoré */
+}
+N *minimum(N *r) { while (r && r->g) r = r->g; return r; }
+N *supprimer(N *r, int v) {
+    if (r == NULL) return NULL;
+    if (v < r->v) r->g = supprimer(r->g, v);
+    else if (v > r->v) r->d = supprimer(r->d, v);
+    else {
+        if (r->g == NULL || r->d == NULL) {          /* 0 ou 1 fils */
+            N *f = r->g ? r->g : r->d; free(r); return f;
+        }
+        N *s = minimum(r->d);                        /* 2 fils : successeur */
+        r->v = s->v;
+        r->d = supprimer(r->d, s->v);
+    }
+    return r;
+}
+void inf(N *r) { if (r) { inf(r->g); printf("%d ", r->v); inf(r->d); } }
+void pre(N *r) { if (r) { printf("%d ", r->v); pre(r->g); pre(r->d); } }
+int hauteur(N *r) { if (!r) return -1; int a = hauteur(r->g), b = hauteur(r->d); return 1 + (a > b ? a : b); }
+int compter(N *r, int a, int b) {           /* nombre de clés dans [a, b] */
+    if (!r) return 0;
+    if (r->v < a) return compter(r->d, a, b);
+    if (r->v > b) return compter(r->g, a, b);
+    return 1 + compter(r->g, a, b) + compter(r->d, a, b);
+}
+
+int main(void) {
+    N *r = NULL;
+    for (int i = 1; i <= 6; i++) r = inserer(r, i * 10);
+    printf("hauteur %d\n", hauteur(r));
+    return 0;
+}
+```
+
+```sortie
+hauteur 5
+```
+
+**Compter les clés d'un intervalle sans tout parcourir.** On utilise l'ordre : si la clé est trop petite, seul le sous-arbre droit peut contenir des clés de l'intervalle. Sur l'arbre initial, les clés dans [33, 62] sont 35, 40, 45, 50 et 60.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct N { int v; struct N *g, *d; } N;
+
+N *inserer(N *r, int v) {
+    if (r == NULL) { r = malloc(sizeof(N)); r->v = v; r->g = r->d = NULL; return r; }
+    if (v < r->v) r->g = inserer(r->g, v);
+    else if (v > r->v) r->d = inserer(r->d, v);
+    return r;                              /* doublon : ignoré */
+}
+N *minimum(N *r) { while (r && r->g) r = r->g; return r; }
+N *supprimer(N *r, int v) {
+    if (r == NULL) return NULL;
+    if (v < r->v) r->g = supprimer(r->g, v);
+    else if (v > r->v) r->d = supprimer(r->d, v);
+    else {
+        if (r->g == NULL || r->d == NULL) {          /* 0 ou 1 fils */
+            N *f = r->g ? r->g : r->d; free(r); return f;
+        }
+        N *s = minimum(r->d);                        /* 2 fils : successeur */
+        r->v = s->v;
+        r->d = supprimer(r->d, s->v);
+    }
+    return r;
+}
+void inf(N *r) { if (r) { inf(r->g); printf("%d ", r->v); inf(r->d); } }
+void pre(N *r) { if (r) { printf("%d ", r->v); pre(r->g); pre(r->d); } }
+int hauteur(N *r) { if (!r) return -1; int a = hauteur(r->g), b = hauteur(r->d); return 1 + (a > b ? a : b); }
+int compter(N *r, int a, int b) {           /* nombre de clés dans [a, b] */
+    if (!r) return 0;
+    if (r->v < a) return compter(r->d, a, b);
+    if (r->v > b) return compter(r->g, a, b);
+    return 1 + compter(r->g, a, b) + compter(r->d, a, b);
+}
+
+int main(void) {
+    int t[] = {50, 30, 70, 20, 40, 60, 80, 35, 45, 65};
+    N *r = NULL;
+    for (int i = 0; i < 10; i++) r = inserer(r, t[i]);
+    printf("%d\n", compter(r, 33, 62));
+    return 0;
+}
+```
+
+```sortie
+5
+```
+
+> [!retenir] Les trois cas de suppression : **feuille** → on la retire ; **un fils** → il remonte ; **deux fils** → on copie le minimum du sous-arbre droit, puis on supprime ce minimum dans le sous-arbre droit. Et toujours `r->g = supprimer(r->g, v);` : on récupère le retour.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen 2024-2025 a consacré **le deuxième exercice entier** à l'ABR : structure du nœud, arbre vide, insertion, recherche, affichage, hauteur, suppression, libération. Avec la liste simple, c'est la moitié du sujet.
@@ -263,6 +440,69 @@ Hauteur avec vide = -1 :: Une feuille a hauteur 0 ; on compte les liens.
 + 2
 - 3
 = Deux liens de la racine aux feuilles.
+
+? On insère 50 30 70 20 40 60 80 35 45 65 dans un ABR vide. Quel est son parcours préfixe ?
++ `50 30 20 40 35 45 70 60 65 80`
+- `50 30 70 20 40 60 80 35 45 65`
+- `20 30 35 40 45 50 60 65 70 80`
+- `50 30 20 40 35 45 70 80 60 65`
+= Racine 50 ; 35 et 45 sont les fils de 40 ; 65 est le fils droit de 60.
+
+? Quelle est la hauteur de cet ABR (convention du cours, arbre vide = −1) ?
+- 4
++ 3
+- 2
+- 10
+= Par exemple 50 → 30 → 40 → 35 : 3 liens.
+
+? On supprime 70, qui a deux fils. Quelle valeur prend sa place avec la méthode du cours ?
+- 60
+- 65
++ 80
+- 40
+= Le successeur est le minimum du sous-arbre droit de 70, c'est-à-dire 80.
+
+? Après suppression de 20, 70, puis 30, quel est le préfixe ?
+- `50 35 40 45 80 60 65`
+- `50 40 35 45 60 65 80`
+- `50 45 35 40 80 60 65`
++ `50 40 35 45 80 60 65 `
+= 30 n'a plus qu'un fils (40) : 40 remonte, avec 35 et 45 en dessous.
+
+? On supprime enfin la racine 50. Quelle valeur devient la racine ?
++ 60
+- 45
+- 80
+- 65
+= Minimum du sous-arbre droit (80, 60, 65) : 60.
+
+? On insère 10, 20, 30, 40, 50, 60 dans cet ordre. Quelle est la hauteur obtenue (vide = −1) ?
+- 2
++ hauteur 5
+- 3
+- 6
+= Valeurs triées : chaque nœud n'a qu'un fils droit, l'arbre est une liste de 6 nœuds.
+
+? Combien de clés de l'ABR initial sont dans l'intervalle [33, 62] ?
+- 4
+- 6
++ 5
+- 3
+= 35, 40, 45, 50 et 60.
+
+? Quelle erreur laisse un père pointer sur un nœud libéré ?
+- Libérer le nœud avec free
+- Tester r == NULL en premier
+- Utiliser le minimum du sous-arbre droit
++ Écrire `supprimer(r->g, v);` sans récupérer le retour
+= Le nouveau sous-arbre renvoyé doit être raccroché au père : `r->g = supprimer(r->g, v);`.
+
+? Pourquoi le parcours infixe d'un ABR est-il un bon contrôle après une suppression ?
++ Il doit rester trié en ordre croissant
+- Il doit avoir la même longueur qu'avant
+- Il commence toujours par la racine
+- Il affiche les feuilles en premier
+= Si l'infixe n'est plus trié, la propriété d'ABR est cassée.
 ```
 
 ## Pour viser 18+
