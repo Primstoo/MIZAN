@@ -11,3 +11,4 @@
 | TD 6 | Q20 tri par sélection décroissant | TD corrigé · gestion de produits | oui | TD corrigé | aucune |
 | TD 6 | Q22-Q23 somme itérative et récursive | Récursivité | oui | exercices de comptage d'appels | aucune |
 | TD 6 | Q24 coût de la dichotomie | TD corrigé · gestion de produits | oui | exercice chiffré | aucune |
+| 12-12 | Examen blanc n°2 : bibliothèque (Q17-Q24), coût de la recherche séquentielle, 20 QCM | Tous les chapitres | oui | sujet complet corrigé, code exécuté | aucune |

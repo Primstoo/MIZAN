@@ -144,6 +144,189 @@ Ajoute 1 à la bonne clé :: `compte[x] = compte.get(x, 0) + 1` (get évite la K
 Résultat :: pour `L = ["a", "b", "a"]`, `compte = {'a': 2, 'b': 1}`
 ```
 
+## Niveau examen · choisir la bonne collection et éviter les erreurs d'exécution
+
+**1. Le motif « compter » (le plus demandé).**
+
+```python
+texte = "le chat et le chien et le rat"
+compte = {}
+for mot in texte.split():
+    compte[mot] = compte.get(mot, 0) + 1
+print(compte)
+
+plus_frequent = max(compte, key=compte.get)
+print(plus_frequent, compte[plus_frequent])
+print(sorted(compte.items(), key=lambda kv: kv[1], reverse=True)[:2])
+```
+
+```sortie
+{'le': 3, 'chat': 1, 'et': 2, 'chien': 1, 'rat': 1}
+le 3
+[('le', 3), ('et', 2)]
+```
+
+> [!retenir] `d.get(cle, 0) + 1` évite la KeyError au premier passage. `max(d, key=d.get)` donne la clé de plus grande valeur. Depuis Python 3.7, un dictionnaire garde **l'ordre d'insertion**.
+
+**2. Lire, ajouter, retirer : qui lève une erreur ?**
+
+```python
+d = {"a": 1}
+try:
+    print(d["z"])
+except KeyError as e:
+    print("KeyError :", e)
+print(d.get("z"), d.get("z", 0))
+print(d.setdefault("b", 5), d)
+print(d.pop("a"), d)
+d["x"] = 1; d["y"] = 2
+print(d.popitem(), d)
+```
+
+```sortie
+KeyError : 'z'
+None 0
+5 {'a': 1, 'b': 5}
+1 {'b': 5}
+('y', 2) {'b': 5, 'x': 1}
+```
+
+| Opération | Clé absente |
+|---|---|
+| `d[k]` | KeyError |
+| `d.get(k)` / `d.get(k, v)` | None / v |
+| `d.setdefault(k, v)` | ajoute k: v et renvoie v |
+| `d.pop(k)` | KeyError |
+| `d.popitem()` | retire la **dernière** paire insérée (KeyError si vide) |
+
+**3. Ensembles : pas de doublons, pas d'ordre, opérations ensemblistes.**
+
+```python
+A = {1, 2, 3, 4}
+B = {3, 4, 5}
+print(A | B, A & B, A - B, A ^ B)
+vide = {}
+print(type(vide).__name__, type(set()).__name__)
+print(set([3, 1, 3, 2, 1]))
+print(len({"a", "A", "a"}))
+```
+
+```sortie
+{1, 2, 3, 4, 5} {3, 4} {1, 2} {1, 2, 5}
+dict set
+{1, 2, 3}
+2
+```
+
+> [!piege] `{}` est un **dictionnaire** vide. L'ensemble vide s'écrit `set()`. Et `remove` lève une KeyError sur un élément absent, `discard` non.
+
+**4. Tuples, dépaquetage et clés hachables.**
+
+```python
+t = (5)
+u = (5,)
+print(type(t).__name__, type(u).__name__)
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+premier, *reste = [10, 20, 30, 40]
+print(premier, reste)
+try:
+    d = {[1, 2]: "liste"}
+except TypeError:
+    print("une liste ne peut pas etre une cle")
+d = {(1, 2): "tuple"}
+print(d[(1, 2)])
+```
+
+```sortie
+int tuple
+2 1
+10 [20, 30, 40]
+une liste ne peut pas etre une cle
+tuple
+```
+
+> [!piege] `(5)` est l'entier 5 entre parenthèses ; le tuple à un élément s'écrit `(5,)`. Une clé de dictionnaire (ou un élément d'ensemble) doit être **non modifiable** : int, str, tuple oui ; list, dict, set non.
+
+**5. Compréhensions et modification pendant le parcours.**
+
+```python
+notes = {"Ali": 12, "Sara": 15, "Omar": 8}
+admis = {nom: n for nom, n in notes.items() if n >= 10}
+print(admis)
+carres = {x * x for x in range(-3, 4)}
+print(sorted(carres))
+try:
+    for nom in notes:
+        if notes[nom] < 10:
+            del notes[nom]
+except RuntimeError as e:
+    print("RuntimeError :", e)
+```
+
+```sortie
+{'Ali': 12, 'Sara': 15}
+[0, 1, 4, 9]
+RuntimeError : dictionary changed size during iteration
+```
+
+> [!astuce] Pour supprimer des entrées, parcours une **copie** des clés (`for nom in list(notes):`) ou reconstruis le dictionnaire par compréhension.
+
+**6. Le coût : `in` sur une liste contre un ensemble.** Chercher dans une liste parcourt les éléments un par un (coût proportionnel à n) ; un ensemble ou un dictionnaire utilise une table de hachage (coût constant en moyenne).
+
+```python
+import time
+L = list(range(1000000))
+S = set(L)
+t0 = time.perf_counter(); r1 = 999999 in L; t1 = time.perf_counter()
+r2 = 999999 in S; t2 = time.perf_counter()
+print(r1, r2)
+print("liste plus lente que l'ensemble :", (t1 - t0) > (t2 - t1))
+```
+
+```sortie
+True True
+liste plus lente que l'ensemble : True
+```
+
+| Besoin | Collection |
+|---|---|
+| ordre et doublons, accès par position | liste |
+| associer une clé à une valeur, compter | dictionnaire |
+| tester l'appartenance vite, supprimer les doublons | ensemble |
+| valeur fixe, clé composée, retour multiple | tuple |
+
+```exercice Compter
+? Combien de clés contient le dictionnaire `compte` construit sur la phrase « le chat et le chien et le rat » ?
+reponse: 5
+= Les mots distincts sont le, chat, et, chien, rat : 5 clés (le apparaît 3 fois, et 2 fois).
+```
+
+```exercice Ensembles
+? Avec A = {1, 2, 3, 4} et B = {3, 4, 5}, combien d'éléments contient la différence symétrique `A ^ B` ?
+reponse: 3
+= A ^ B contient les éléments d'un seul des deux ensembles : {1, 2, 5}, soit 3 éléments.
+```
+
+```exercice Vrai ou faux sur les collections
+? Vrai ou faux : `{}` crée un ensemble vide.
+reponse: faux
+= **Faux.** C'est un dictionnaire vide ; l'ensemble vide est `set()`.
+
+? Vrai ou faux : `d.get('z')` lève une KeyError si 'z' n'est pas une clé.
+reponse: faux
+= **Faux.** `get` renvoie None (ou la valeur par défaut donnée).
+
+? Vrai ou faux : un tuple peut servir de clé de dictionnaire.
+reponse: vrai
+= **Vrai.** Il est non modifiable, donc hachable (s'il ne contient que des éléments hachables).
+
+? Vrai ou faux : supprimer des clés d'un dictionnaire pendant qu'on le parcourt lève une RuntimeError.
+reponse: vrai
+= **Vrai.** La taille change pendant l'itération ; on parcourt `list(d)` à la place.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Les QCM sur les méthodes (`remove` et `discard`, `pop` et `popitem`, `get`) sont des points faciles si tu connais le comportement exact de chacune.
@@ -259,6 +442,69 @@ Ensemble vide :: `set()` (car `{}` est un dictionnaire vide).
 - (10, 20)
 - 20
 = C'est le déballage d'un tuple.
+
+? Que vaut `compte` après avoir compté les mots de « a b a » avec `compte[m] = compte.get(m, 0) + 1` ?
++ {'a': 2, 'b': 1}
+- {'a': 1, 'b': 1}, sans doublons
+- {'b': 1, 'a': 2}, trié par valeur
+- une KeyError au premier mot
+= `get(m, 0)` donne 0 au premier passage ; l'ordre d'insertion est conservé.
+
+? Quel est le type de `{}` ?
+- set, l'ensemble vide
++ dict
+- tuple, entre accolades
+- list, la collection vide
+= Les accolades vides créent un dictionnaire ; l'ensemble vide s'écrit `set()`.
+
+? Que vaut `len({'a', 'A', 'a'})` ?
+- 3, un par élément écrit
+- 1, sans tenir compte de la casse
++ 2
+- une erreur, les doublons sont interdits
+= 'a' et 'A' sont différents ; le doublon 'a' est éliminé.
+
+? Quel est le type de `(5)` ?
+- tuple à un élément
+- list à un élément
+- une erreur de syntaxe
++ int
+= Les parenthèses seules ne créent pas de tuple : il faut la virgule, `(5,)`.
+
+? Pourquoi `d = {[1, 2]: 'x'}` lève-t-il une TypeError ?
++ une liste est modifiable, donc non hachable
+- une clé doit être une chaîne de caractères
+- un dictionnaire n'accepte que des entiers
+- la valeur 'x' est trop courte
+= Les clés doivent être hachables : un tuple `(1, 2)` conviendrait.
+
+? Que vaut `{1, 2, 3, 4} & {3, 4, 5}` ?
+- {1, 2, 3, 4, 5}
++ {3, 4}
+- {1, 2}
+- {1, 2, 5}
+= `&` est l'intersection ; `|` l'union, `-` la différence, `^` la différence symétrique.
+
+? Après `premier, *reste = [10, 20, 30]`, que vaut reste ?
+- (20, 30), un tuple
+- 20, le deuxième élément
++ [20, 30]
+- 30, le dernier élément
+= L'étoile ramasse le reste des éléments dans une liste.
+
+? Pourquoi `x in S` est-il plus rapide sur un ensemble que sur une liste de même taille ?
+- l'ensemble est toujours trié
+- la liste est copiée à chaque test
+- l'ensemble contient moins d'éléments
++ l'ensemble utilise une table de hachage
+= Le hachage donne un accès en temps constant en moyenne ; la liste est parcourue élément par élément.
+
+? Que renvoie `d.popitem()` sur `d = {'x': 1, 'y': 2}` ?
++ ('y', 2)
+- ('x', 1)
+- 2, la dernière valeur
+- {'y': 2}
+= `popitem` retire et renvoie la dernière paire insérée, sous forme de tuple.
 ```
 
 ## Pour viser 18+

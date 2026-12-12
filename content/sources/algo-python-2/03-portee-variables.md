@@ -96,6 +96,169 @@ modifiée par interne
 
 > [!retenir] `global` vise le script. `nonlocal` vise la fonction englobante **la plus proche**. `nonlocal` ne marche pas pour une variable globale (SyntaxError).
 
+## Niveau examen · trouver quelle variable est utilisée
+
+> [!retenir] **Règle LEGB.** Pour lire un nom, Python cherche dans cet ordre : **L**ocal (la fonction en cours), **E**nglobant (la fonction qui contient celle-ci), **G**lobal (le module), **B**uilt-in (`print`, `len`...). Il prend le premier trouvé.
+
+> [!retenir] **Règle de l'affectation.** Si une fonction **affecte** un nom quelque part dans son corps (`x = ...`, `x += ...`), ce nom est **local dans toute la fonction**, même avant la ligne d'affectation, sauf déclaration `global x` ou `nonlocal x`.
+
+```python
+x = 10
+
+def lire():
+    print("lire :", x)
+
+def ecrire():
+    x = 20
+    print("ecrire :", x)
+
+def modifier():
+    global x
+    x = 30
+
+lire(); ecrire(); print("dehors :", x)
+modifier(); print("dehors :", x)
+```
+
+```sortie
+lire : 10
+ecrire : 20
+dehors : 10
+dehors : 30
+```
+
+**Le piège qui tombe : `UnboundLocalError`.** La fonction lit `compteur` puis l'affecte : `compteur` est donc local partout, et sa lecture a lieu avant qu'il ait une valeur.
+
+```python
+compteur = 0
+
+def incrementer():
+    try:
+        compteur = compteur + 1
+    except UnboundLocalError as e:
+        print("Erreur :", type(e).__name__)
+
+incrementer()
+```
+
+```sortie
+Erreur : UnboundLocalError
+```
+
+> [!piege] Beaucoup d'étudiants répondent « affiche 1 » ou « la globale passe à 1 ». Non : l'affectation rend le nom local, la lecture échoue. La correction est `global compteur` en première ligne de la fonction.
+
+**Modifier un objet n'est pas affecter le nom.** `L.append(3)` ne crée pas de variable locale : pas besoin de `global` pour modifier une liste globale.
+
+```python
+L = [1, 2]
+
+def ajoute():
+    L.append(3)
+
+ajoute()
+print(L)
+```
+
+```sortie
+[1, 2, 3]
+```
+
+**`nonlocal` : la variable de la fonction englobante.**
+
+```python
+def externe():
+    z = 1
+    def interne():
+        nonlocal z
+        z = z + 1
+    interne(); interne()
+    return z
+
+print(externe())
+```
+
+```sortie
+3
+```
+
+Une fonction interne qui garde sa variable englobante s'appelle une **fermeture** (closure). Chaque appel de `fabrique_compteur` crée un compteur indépendant :
+
+```python
+def fabrique_compteur():
+    n = 0
+    def suivant():
+        nonlocal n
+        n += 1
+        return n
+    return suivant
+
+c1 = fabrique_compteur()
+c2 = fabrique_compteur()
+print(c1(), c1(), c1(), c2())
+```
+
+```sortie
+1 2 3 1
+```
+
+**Ce qui survit et ce qui disparaît.** La variable d'une boucle `for` existe encore après la boucle (Python n'a pas de portée de bloc), mais une variable locale disparaît à la fin de la fonction :
+
+```python
+for i in range(3):
+    pass
+print("i apres la boucle :", i)
+
+def f():
+    y = 5
+f()
+try:
+    print(y)
+except NameError:
+    print("y n'existe pas hors de f")
+```
+
+```sortie
+i apres la boucle : 2
+y n'existe pas hors de f
+```
+
+| Mot-clé | Quand l'écrire | Effet |
+|---|---|---|
+| aucun | on ne fait que **lire** une globale, ou modifier l'objet (`append`) | lecture de la globale |
+| `global x` | on **réaffecte** une variable du module | l'affectation touche la globale |
+| `nonlocal x` | on **réaffecte** une variable de la fonction englobante | l'affectation touche la variable englobante |
+
+```etapes Prédire la sortie d'un exercice de portée
+1. Pour chaque fonction, liste les noms **affectés** dans son corps : ils sont locaux (sauf `global` / `nonlocal`).
+2. Pour chaque lecture, applique LEGB.
+3. Une lecture d'un nom local avant son affectation : `UnboundLocalError`.
+4. Note la valeur des globales après chaque appel, dans l'ordre des appels.
+```
+
+```exercice Vrai ou faux sur la portée
+? Vrai ou faux : pour faire `L.append(4)` sur une liste globale L, il faut écrire `global L`.
+reponse: faux
+= **Faux.** On modifie l'objet sans réaffecter le nom : aucune déclaration n'est nécessaire.
+
+? Vrai ou faux : une variable affectée dans une fonction sans `global` est locale à cette fonction.
+reponse: vrai
+= **Vrai.** C'est la règle de l'affectation ; la globale du même nom n'est pas touchée.
+
+? Vrai ou faux : après `for i in range(3): pass`, la variable i vaut 2.
+reponse: vrai
+= **Vrai.** La variable de boucle survit et garde la dernière valeur prise.
+
+? Vrai ou faux : `nonlocal x` permet de réaffecter une variable globale depuis une fonction.
+reponse: faux
+= **Faux.** `nonlocal` vise la fonction englobante ; pour le module, c'est `global`.
+```
+
+```exercice Prédire après plusieurs appels
+? Avec `n = 1`, `def a(): global n; n = n * 3` et `def b(): n = 100`, que vaut n après `a(); b(); a()` ?
+reponse: 9
+= a multiplie la globale par 3 (1 → 3), b crée une locale n = 100 sans toucher la globale, puis a multiplie encore (3 → 9).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. La portée tombe en QCM et en « prédire l'affichage » : `global`, `nonlocal` et la variable locale qui masque une globale.
@@ -197,6 +360,69 @@ Affectation sans global :: Crée une locale du même nom ; la globale ne change 
 + la globale x vaut 5
 - une erreur
 = La globale est modifiée.
+
+? Avec `x = 10` et `def f(): x = 20`, que vaut x (dehors) après `f()` ?
++ 10
+- 20, car f modifie x
+- None, car x a été effacée
+- une erreur, car x existe déjà
+= `x = 20` dans f crée une variable locale ; la globale reste 10.
+
+? Avec `c = 0` et `def f(): c = c + 1`, que produit l'appel `f()` ?
+- c passe à 1 dans le module
++ une UnboundLocalError
+- c passe à 1, mais localement
+- rien, l'instruction est ignorée
+= L'affectation rend c locale dans toute la fonction ; sa lecture à droite du `=` arrive avant toute valeur.
+
+? Comment corriger `def f(): c = c + 1` pour qu'il incrémente la globale c ?
+- ajouter `nonlocal c` en première ligne de f
+- écrire `c == c + 1` à la place
++ ajouter `global c` en première ligne de f
+- renommer la globale en `C` majuscule
+= `global c` indique que c désigne la variable du module.
+
+? Avec `L = []` et `def f(): L.append(1)`, que vaut L après deux appels de `f()` ?
+- [], car L n'est pas déclarée globale
+- [1], car la liste est recréée
+- une UnboundLocalError à cause de L
++ [1, 1]
+= `append` modifie l'objet ; le nom L n'est pas réaffecté, donc pas besoin de `global`.
+
+? Quel mot-clé permet à une fonction interne de réaffecter une variable de la fonction qui la contient ?
++ `nonlocal`
+- `global`, comme pour le module
+- `local`, pour la portée locale
+- `extern`, comme en langage C
+= `nonlocal` vise la portée englobante (le E de LEGB).
+
+? Dans quel ordre Python cherche-t-il un nom qu'il lit ?
+- global, local, englobant, natif
++ local, englobant, global, natif (LEGB)
+- natif, global, englobant, local
+- local, global, natif, englobant
+= C'est la règle LEGB : du plus proche au plus lointain.
+
+? Que vaut i après `for i in range(5): pass` ?
+- 5, la borne du range
+- 0, la valeur de départ
++ 4
+- une NameError, i n'existe plus
+= Python n'a pas de portée de bloc : i garde la dernière valeur prise, 4.
+
+? Que vaut `externe()` si `externe` pose `z = 1`, définit `interne` avec `nonlocal z` et `z = z + 1`, appelle `interne()` deux fois puis renvoie z ?
+- 1, car interne a sa propre copie
+- 2, car un seul appel compte
+- une erreur, car z n'est pas globale
++ 3
+= Grâce à `nonlocal`, chaque appel augmente la même variable z : 1 → 2 → 3.
+
+? Deux compteurs `c1 = fabrique_compteur()` et `c2 = fabrique_compteur()` sont créés. Que donnent `c1(), c1(), c2()` ?
++ 1, 2, 1
+- 1, 2, 3, car ils partagent n
+- 1, 1, 1, car n repart de 0
+- 0, 1, 0, car on renvoie avant d'augmenter
+= Chaque appel de la fabrique crée sa propre variable n, gardée par la fermeture.
 ```
 
 ## Pour viser 18+

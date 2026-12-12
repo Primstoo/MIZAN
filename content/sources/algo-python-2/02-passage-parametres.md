@@ -121,6 +121,164 @@ print(L, nom)
 
 > [!retenir] **Mutable + modifié sur place = visible dehors.** Tout le reste est invisible dehors.
 
+## Niveau examen · ce que voit l'appelant après l'appel
+
+> [!retenir] En Python, un paramètre reçoit **une référence vers le même objet** que l'argument (on parle de passage « par affectation »). Deux questions suffisent pour tout prédire : **l'objet est-il modifiable** (liste, dictionnaire, ensemble, objet de dataclass) ? Et la fonction **modifie-t-elle l'objet** ou **réaffecte-t-elle le nom** ?
+
+| Dans la fonction | Exemple | Effet visible dehors ? |
+|---|---|---|
+| on modifie l'objet (mutable) | `L.append(x)`, `L[0] = x`, `d[k] = v`, `L.sort()` | **oui** |
+| on réaffecte le paramètre | `L = [0, 0]`, `n = n + 1` | **non** |
+| objet non modifiable (int, float, str, tuple) | `s = s + "!"` | **non**, jamais |
+
+```python
+def ajoute(L):
+    L.append(99)
+
+def remplace(L):
+    L = [0, 0]
+
+T = [1, 2]
+ajoute(T)
+print(T)
+remplace(T)
+print(T)
+```
+
+```sortie
+[1, 2, 99]
+[1, 2, 99]
+```
+
+**Le piège `+=`.** Sur une liste, `L += [3]` modifie l'objet sur place (comme `extend`), alors que `L = L + [3]` fabrique une nouvelle liste et réaffecte le nom :
+
+```python
+def f(L):
+    L += [3]
+
+def g(L):
+    L = L + [3]
+
+A = [1]; f(A); print(A)
+B = [1]; g(B); print(B)
+```
+
+```sortie
+[1, 3]
+[1]
+```
+
+> [!piege] Un entier ne peut pas être modifié par une fonction. Pour récupérer le nouveau nombre, il faut le **renvoyer et réaffecter** :
+
+```python
+def inc(n):
+    n = n + 1
+    return n
+
+x = 5
+inc(x)
+print(x)
+x = inc(x)
+print(x)
+```
+
+```sortie
+5
+6
+```
+
+**Le piège du paramètre par défaut modifiable.** La valeur par défaut est créée **une seule fois**, à la définition de la fonction, et réutilisée à chaque appel :
+
+```python
+def ajouter(e, panier=[]):
+    panier.append(e)
+    return panier
+
+print(ajouter("pain"))
+print(ajouter("lait"))
+
+def ajouter_ok(e, panier=None):
+    if panier is None:
+        panier = []
+    panier.append(e)
+    return panier
+
+print(ajouter_ok("pain"))
+print(ajouter_ok("lait"))
+```
+
+```sortie
+['pain']
+['pain', 'lait']
+['pain']
+['lait']
+```
+
+> [!astuce] Règle sûre : ne mets **jamais** une liste ou un dictionnaire comme valeur par défaut. Écris `=None` puis `if param is None: param = []`.
+
+**Copier une liste : alias, copie superficielle, copie profonde.**
+
+```python
+import copy
+M = [[1, 2], [3, 4]]
+alias = M
+superficielle = M[:]
+profonde = copy.deepcopy(M)
+M[0][0] = 100
+M.append([5])
+print(alias)
+print(superficielle)
+print(profonde)
+```
+
+```sortie
+[[100, 2], [3, 4], [5]]
+[[100, 2], [3, 4]]
+[[1, 2], [3, 4]]
+```
+
+| Écriture | Nouvelle liste extérieure ? | Sous-listes partagées ? |
+|---|---|---|
+| `B = A` | non (même objet) | oui |
+| `B = A[:]`, `list(A)`, `A.copy()` | oui | **oui** |
+| `B = copy.deepcopy(A)` | oui | non |
+
+**La matrice piégée.** `[[0] * 3] * 2` répète **la même** sous-liste :
+
+```python
+T = [0] * 3
+G = [[0] * 3] * 2
+G[0][0] = 7
+print(G)
+H = [[0] * 3 for _ in range(2)]
+H[0][0] = 7
+print(H)
+```
+
+```sortie
+[[7, 0, 0], [7, 0, 0]]
+[[7, 0, 0], [0, 0, 0]]
+```
+
+```etapes Répondre à « que contient la liste après l'appel ? »
+1. Dessine les noms à gauche et les objets à droite, avec une flèche du nom vers l'objet.
+2. À l'appel, le paramètre reçoit une nouvelle flèche vers **le même** objet.
+3. `L.append`, `L[i] =`, `L +=` : modifie l'objet au bout de la flèche (visible par tous).
+4. `L = ...` : déplace seulement la flèche du paramètre (rien ne change dehors).
+```
+
+```exercice Prédire le contenu d'une liste
+? Avec `def f(L): L.append(1); L = [5]; L.append(2)`, que vaut `len(T)` après `T = [0]; f(T)` ?
+reponse: 2
+= T vaut [0, 1] : `append(1)` modifie l'objet partagé, puis `L = [5]` fait pointer L ailleurs, et `append(2)` modifie la nouvelle liste [5], invisible dehors. Longueur 2.
+```
+
+```exercice Paramètre par défaut
+? Avec `def ajouter(e, panier=[]): panier.append(e); return panier`, combien d'éléments contient la liste renvoyée par le troisième appel `ajouter('x')` ?
+reponse: 3
+= 3 : les trois appels partagent la même liste par défaut, créée une seule fois à la définition.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr Biniz (TD 6) a la forme : 16 QCM (A à D) sur une feuille de réponses, puis Q17 à Q20 sur 1 point (dataclass, saisie, affichage, tri) et Q21 à Q24 sur 2 points (programme principal, somme itérative, somme récursive, coût d'un algorithme). Tout s'écrit sur papier, sans ordinateur. Les QCM de type « que vaut L après l'appel ? » viennent presque tous de ce chapitre.
@@ -226,6 +384,69 @@ Risque du passage par adresse :: Effets de bord : modifier les données par erre
 + `-> None`
 - `-> int`
 = Sans `return`, la fonction renvoie `None` : c'est une procédure.
+
+? Avec `def f(L): L.append(4)` et `T = [1]`, que vaut T après `f(T)` ?
++ [1, 4]
+- [1], car T est copiée à l'appel
+- [4], car L remplace T
+- une erreur, car f ne renvoie rien
+= L et T désignent la même liste ; `append` modifie cet objet partagé.
+
+? Avec `def f(L): L = [0]` et `T = [1, 2]`, que vaut T après `f(T)` ?
+- [0], car L et T sont la même liste
++ [1, 2]
+- [0, 1, 2], car on ajoute 0 au début
+- [], car la liste est vidée
+= `L = [0]` réaffecte seulement le nom local L ; l'objet désigné par T n'est pas touché.
+
+? Avec `def g(L): L += [3]` et `A = [1]`, que vaut A après `g(A)` ?
+- [1], car `+=` crée une nouvelle liste
+- [3], car L est réaffectée
++ [1, 3]
+- une erreur, car on ne peut pas ajouter une liste
+= Sur une liste, `+=` modifie l'objet sur place (comme `extend`), contrairement à `L = L + [3]`.
+
+? Avec `def inc(n): n = n + 1` et `x = 5`, que vaut x après `inc(x)` ?
+- 6, car n et x désignent le même entier
+- None, car inc ne renvoie rien
+- une erreur, car n est local
++ 5
+= Un entier n'est pas modifiable : `n = n + 1` crée un nouvel entier pour le nom local n. Il faut écrire `x = inc(x)` avec un `return n`.
+
+? Que renvoie le deuxième appel de `ajouter('lait')`, si `def ajouter(e, panier=[]): panier.append(e); return panier` et que le premier appel était `ajouter('pain')` ?
++ ['pain', 'lait']
+- ['lait'], car le panier repart vide
+- ['lait', 'pain'], ajout au début
+- une erreur, car panier est déjà rempli
+= La liste par défaut est créée une fois, à la définition de la fonction, puis partagée par tous les appels.
+
+? Après `M = [[1, 2], [3, 4]]`, `C = M[:]` puis `M[0][0] = 100`, que vaut `C[0][0]` ?
+- 1, car C est une copie indépendante
++ 100
+- None, car la case a été déplacée
+- une erreur, car C est un alias de M
+= `M[:]` copie la liste extérieure, mais les sous-listes restent partagées (copie superficielle). Seul `copy.deepcopy` les duplique.
+
+? Que vaut G après `G = [[0] * 3] * 2` puis `G[0][0] = 7` ?
+- [[7, 0, 0], [0, 0, 0]]
+- [[7, 7, 7], [0, 0, 0]]
++ [[7, 0, 0], [7, 0, 0]]
+- [[7, 0, 0, 0, 0, 0]]
+= `* 2` répète deux références vers la même sous-liste. Pour une vraie matrice : `[[0] * 3 for _ in range(2)]`.
+
+? Quels types peuvent être modifiés par une fonction qui les reçoit en paramètre ?
+- int, float et str, comme tout objet
+- tuple et str, car ils sont des séquences
+- aucun type, Python copie tout à l'appel
++ list, dict, set et les objets de dataclass
+= Les types modifiables (mutables) peuvent l'être ; int, float, str et tuple ne le sont pas.
+
+? Quelle est la bonne façon d'éviter le piège du paramètre par défaut modifiable ?
++ mettre `=None` puis créer la liste dans la fonction
+- mettre `=[]` mais vider la liste à chaque appel
+- mettre `=list` sans parenthèses
+- déclarer la liste en `global` dans la fonction
+= `if panier is None: panier = []` crée une liste neuve à chaque appel.
 ```
 
 ## Pour viser 18+
