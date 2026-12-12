@@ -171,6 +171,141 @@ membre centre -> corps de cercle -> ... -> ~cercle -> ~point
 
 > [!retenir] Les objets membres sont **construits avant** le corps du constructeur englobant et **détruits après** son destructeur. La liste d'initialisation sert aussi pour les membres simples : `point(int abs=0, int ord=0) : x(abs), y(ord) {}`.
 
+## Niveau examen · compter les recopies sans se tromper
+
+Le correcteur pose deux types de questions sur ce chapitre : **écrire la recopie profonde** d'une classe à pointeur, et **tracer** un programme où constructeur, recopie, affectation et destructeur affichent chacun une lettre. Voici la trace complète, compilée en C++17.
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+    int x;
+public:
+    point(int a = 0) : x(a) { cout << "C" << x << " "; }
+    point(const point &p) : x(p.x) { cout << "R" << x << " "; }
+    point &operator=(const point &p) { x = p.x; cout << "=" << x << " "; return *this; }
+    ~point() { cout << "D" << x << " "; }
+};
+void parValeur(point p) { cout << "f "; }
+void parRef(const point &p) { cout << "g "; }
+point fabrique() { return point(9); }
+int main() {
+    point a(1);            cout << "| ";
+    point b = a;           cout << "| ";
+    point c;               cout << "| ";
+    c = a;                 cout << "| ";
+    parValeur(a);          cout << "| ";
+    parRef(a);             cout << "| ";
+    point d = fabrique();  cout << "| ";
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+C1 | R1 | C0 | =1 | R1 f D1 | g | C9 | 
+D9 D1 D1 D1 
+```
+
+Ligne par ligne :
+
+| Instruction | Appel | Pourquoi |
+|---|---|---|
+| `point a(1);` | C1 | constructeur |
+| `point b = a;` | R1 | le signe = dans une **déclaration** est une initialisation : recopie |
+| `point c;` puis `c = a;` | C0 puis =1 | c existe déjà : c'est operator= |
+| `parValeur(a)` | R1 f D1 | copie à l'entrée, détruite à la sortie |
+| `parRef(a)` | g | aucune copie |
+| `point d = fabrique();` | C9 | retour d'un temporaire : la copie est **supprimée** (garantie en C++17) |
+
+Puis, à la fin de main, les destructions dans l'ordre inverse : d, c, b, a, soit D9 D1 D1 D1.
+
+> [!attention] Avant C++17, `fabrique()` pouvait afficher C9 R9 D9 R9 D9 selon le compilateur (option -fno-elide-constructors). Si le sujet ne précise pas, écris la version « optimisée » et ajoute une phrase : « le compilateur peut supprimer la recopie du retour ». Ça montre que tu connais les deux.
+
+**2. Objets membres : l'ordre de déclaration commande.** Les membres sont construits **dans l'ordre où ils sont déclarés dans la classe**, quel que soit l'ordre de la liste d'initialisation, puis le corps du constructeur s'exécute. Destruction dans l'ordre inverse.
+
+```cpp
+#include <iostream>
+using namespace std;
+class A { public: A(int v) { cout << "A" << v << " "; } ~A() { cout << "~A "; } };
+class B { public: B(int v) { cout << "B" << v << " "; } ~B() { cout << "~B "; } };
+class C {
+    B b;        // déclaré en premier
+    A a;        // déclaré en second
+public:
+    C() : a(1), b(2) { cout << "C "; }   // l'ordre de la liste ne compte pas
+    ~C() { cout << "~C "; }
+};
+int main() { C c; cout << "| "; return 0; }
+```
+
+```sortie
+B2 A1 C | ~C ~A ~B 
+```
+
+> [!piege] Répondre « A1 B2 C » parce que la liste écrit `a(1), b(2)`. g++ -Wall avertit d'ailleurs : « will be initialized after ». Sur ta copie, écris la liste dans l'ordre de déclaration.
+
+**3. Membres const et références : liste d'initialisation obligatoire.** Une affectation dans le corps arrive trop tard : `k(int v) { m = v; }` avec `const int m;` ne compile pas (« uninitialized const member »).
+
+```cpp
+#include <iostream>
+using namespace std;
+class compteur {
+    const int max;          // membre constant
+    int &cible;             // membre référence
+public:
+    compteur(int m, int &v) : max(m), cible(v) {}   // seule façon de les initialiser
+    void incr() { if (cible < max) cible++; }
+};
+int main() {
+    int n = 0;
+    compteur c(3, n);
+    for (int i = 0; i < 5; i++) c.incr();
+    cout << n << endl;
+    return 0;
+}
+```
+
+```sortie
+3
+```
+
+**4. La recopie profonde en entier.** Chaque objet doit posséder sa propre zone.
+
+```cpp
+#include <iostream>
+using namespace std;
+class vect {
+    int nb; int *adr;
+public:
+    vect(int n) : nb(n), adr(new int[n]) { for (int i = 0; i < nb; i++) adr[i] = i; }
+    vect(const vect &v) : nb(v.nb), adr(new int[v.nb]) {           // recopie PROFONDE
+        for (int i = 0; i < nb; i++) adr[i] = v.adr[i];
+    }
+    ~vect() { delete[] adr; }
+    int &operator[](int i) { return adr[i]; }
+};
+int main() {
+    vect a(3);
+    vect b = a;            // b a sa propre zone
+    b[0] = 99;
+    cout << a[0] << " " << b[0] << endl;
+    return 0;
+}
+```
+
+```sortie
+0 99
+```
+
+> [!retenir] Règle des trois : une classe qui a besoin d'un **destructeur** (parce qu'elle fait new) a aussi besoin d'un **constructeur de recopie** et d'un **operator=**. Le prof l'exige dans presque tous les sujets avec char* ou tableau dynamique.
+
+```exercice Combien de recopies ?
+? Avec la classe point instrumentée ci-dessus : `point a(2); point b(a); parValeur(b); parRef(a); point c = b;`. Combien de fois le constructeur de recopie est-il appelé ?
+reponse: 3
+= `b(a)` : 1. `parValeur(b)` : 1. `parRef(a)` : 0. `c = b` dans une déclaration : 1. Total **3**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] C'est **le thème qui revient le plus** dans les sujets de 2016 à 2023 : une classe avec un **pointeur** (char* nom, tableau dynamique vectd, Tuple de Polynome, rationnel à pointeurs) exige destructeur, constructeur de recopie et operator=. Les questions « quels résultats fournira ce programme ? » comptent les appels au constructeur de recopie.
@@ -274,6 +409,76 @@ Ordre : objet membre ou objet englobant ? :: Membre construit d'abord, détruit 
 + Parce qu'il supprime la copie inutile (élision de copie)
 - Parce que les objets locaux ne sont jamais copiés en C++
 = C++17 autorise, et parfois impose, cette optimisation.
+
+? Trace du programme instrumenté : qu'affiche la ligne `point b = a;` (a vaut 1) ?
++ `R1`
+- `=1`
+- `C1`
+- `R1 =1`
+= Dans une déclaration, = est une initialisation : constructeur de recopie.
+
+? `point c; c = a;` appelle :
+- Le constructeur de recopie
++ Le constructeur par défaut puis operator=
+- Deux fois le constructeur de recopie
+- operator= seulement
+= c est construit d'abord ; l'affectation d'un objet existant passe par operator=.
+
+? `void f(point p)` appelée par `f(a)` : quels appels pour p ?
+- Aucun
+- operator= à l'entrée
++ Recopie à l'entrée, destructeur à la sortie
+- Recopie à l'entrée, aucun destructeur
+= Le paramètre est une copie locale qui meurt à la fin de f.
+
+? En C++17, `point d = fabrique();` où fabrique fait `return point(9);` :
+- Appelle deux fois la recopie
+- Appelle operator=
+- Ne compile pas sans recopie publique
++ Construit directement d (aucune recopie)
+= La copie d'un temporaire retourné est supprimée de façon garantie depuis C++17.
+
+? Classe C avec membres déclarés `B b; A a;` et constructeur `C() : a(1), b(2)`. Qu'affiche `C c;` ?
++ `B2 A1 C`
+- `A1 B2 C`
+- `C A1 B2`
+- `C B2 A1`
+= Les membres naissent dans l'ordre de déclaration, puis le corps du constructeur.
+
+? Dans quel ordre la classe C (membres `B b; A a;`) est-elle détruite ?
+- ~B, ~A, ~C
++ ~C, puis ~A, puis ~B
+- ~A, ~B, ~C
+- ~C, ~B, ~A
+= Corps du destructeur d'abord, puis membres dans l'ordre inverse de déclaration.
+
+? Comment initialiser un membre `const int max;` ?
+- Dans le corps du constructeur : `max = m;`
+- Avec une méthode setMax
++ Dans la liste d'initialisation : `: max(m)`
+- On ne peut pas avoir de membre const
+= Une constante doit recevoir sa valeur à la construction, avant le corps.
+
+? Classe vect avec recopie profonde : `vect a(3); vect b = a; b[0] = 99;` puis `cout << a[0] << " " << b[0];`
+- `99 99`
+- `0 0`
+- `Plantage`
++ `0 99`
+= Chaque objet a sa zone : modifier b ne touche pas a.
+
+? Sans constructeur de recopie, que se passe-t-il à la fin de main avec `vect b = a;` (classe vect avec delete[] dans le destructeur) ?
++ La même zone est libérée deux fois
+- Rien de particulier
+- Fuite mémoire seulement
+- Erreur de compilation
+= La recopie par défaut copie le pointeur : deux destructeurs, un seul tableau.
+
+? La « règle des trois » dit qu'une classe avec un destructeur qui libère de la mémoire doit aussi définir :
+- Un constructeur par défaut et operator==
++ Un constructeur de recopie et operator=
+- Une fonction amie operator<<
+- Un destructeur virtuel
+= Sinon la recopie et l'affectation par défaut partagent le pointeur.
 ```
 
 ## Pour viser 18+

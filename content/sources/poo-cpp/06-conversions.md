@@ -155,6 +155,137 @@ int main() {
 
 > [!piege] Ne définis pas **les deux** (cast dans A et constructeur dans B) pour la même conversion : le compilateur ne saura pas lequel choisir (ambiguïté).
 
+## Niveau examen · quatre mécanismes, une seule question : qui est appelé ?
+
+Le sujet 2016-2017 demandait déjà le cast `point` ↔ `pointcol`, et les sujets suivants reviennent sur complexe ↔ point. Il faut savoir **dans quelle classe** écrire chaque conversion et **prévoir les ambiguïtés**.
+
+| Conversion | Outil | S'écrit dans |
+|---|---|---|
+| type de base → classe | constructeur à un argument | la classe cible |
+| classe → type de base | `operator type() const` | la classe source |
+| classe A → classe B | constructeur `B(const A &)` | la classe B |
+| classe A → classe B | `operator B() const` | la classe A |
+
+**1. Le constructeur à un argument est une conversion implicite.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+    int x, y;
+public:
+    point(int a = 0, int b = 0) : x(a), y(b) { cout << "C(" << a << "," << b << ") "; }
+    friend void affiche(const point &p) { cout << "[" << p.x << "," << p.y << "] "; }
+};
+void f(point p) { affiche(p); }
+int main() {
+    point p = 3;       // int -> point par le constructeur
+    p = 7;             // un temporaire point(7) est construit puis affecté
+    f(5);              // conversion implicite à l'appel
+    affiche(p);
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+C(3,0) C(7,0) C(5,0) [5,0] [7,0] 
+```
+
+`p = 7;` construit un **temporaire** point(7, 0), puis l'affecte à p : on voit C(7,0). Pour interdire ces conversions silencieuses, on écrit `explicit point(int a = 0, int b = 0)` : alors `point p = 3;` et `f(5);` ne compilent plus (« conversion from ‘int’ to non-scalar type ‘point’ requested »), mais `point p(3);` reste permis.
+
+**2. L'opérateur de cast : la classe devient un nombre.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class duree {
+    int h, m;
+public:
+    duree(int hh, int mm) : h(hh), m(mm) {}
+    operator int() const { return 60 * h + m; }     // duree -> int (minutes)
+};
+int main() {
+    duree d(2, 15);
+    int t = d;            // appel implicite de operator int
+    double r = d / 60.0;  // d -> int -> double
+    cout << t << " " << r << " " << d + 5 << endl;
+    return 0;
+}
+```
+
+```sortie
+135 2.25 140
+```
+
+> [!retenir] `operator int() const` n'a **pas de type de retour écrit** : le type est dans le nom. Oublier `const` empêche d'utiliser la conversion sur un objet const.
+
+**3. Le piège : deux chemins pour la même expression.** Si la classe a à la fois un constructeur `frac(int)` et un `operator double()`, l'expression `a + 1` peut se lire « frac + frac » ou « double + int ». g++ refuse : « ambiguous overload for ‘operator+’ ». On lève l'ambiguïté en écrivant la conversion voulue :
+
+```cpp
+#include <iostream>
+using namespace std;
+class frac {
+    int n, d;
+public:
+    frac(int a, int b = 1) : n(a), d(b) {}            // int  -> frac
+    operator double() const { return double(n) / d; } // frac -> double
+    friend frac operator+(const frac &a, const frac &b) { return frac(a.n * b.d + b.n * a.d, a.d * b.d); }
+};
+int main() {
+    frac a(1, 2);
+    double x = a + frac(1);   // on choisit : frac + frac
+    double y = double(a) + 1; // ou : double + int
+    cout << x << " " << y << endl;
+    return 0;
+}
+```
+
+```sortie
+1.5 1.5
+```
+
+> [!piege] Ajouter un opérateur de cast « pour faire plaisir » à une classe qui a déjà des opérateurs arithmétiques amis : toutes les expressions mixtes deviennent ambiguës. Sur ta copie, si tu fais les deux, montre que tu le sais.
+
+**4. Entre deux classes.** Le constructeur va dans la classe **cible**, l'opérateur de cast dans la classe **source**. Ne fais pas les deux pour le même sens : `point → complexe` à la fois par `complexe(const point &)` et `point::operator complexe()` rend la conversion ambiguë.
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+public:
+    int x, y;
+    point(int a = 0, int b = 0) : x(a), y(b) {}
+};
+class complexe {
+    double re, im;
+public:
+    complexe(double r = 0, double i = 0) : re(r), im(i) {}
+    complexe(const point &p) : re(p.x), im(p.y) { cout << "point->complexe "; }   // dans la classe CIBLE
+    operator point() const { cout << "complexe->point "; return point(int(re), int(im)); }
+    void affiche() const { cout << re << "+" << im << "i "; }
+};
+int main() {
+    point p(3, 4);
+    complexe z = p;           // constructeur de complexe
+    z.affiche();
+    point q = complexe(2.7, -1.2);   // opérateur de cast de complexe
+    cout << q.x << " " << q.y << endl;
+    return 0;
+}
+```
+
+```sortie
+point->complexe 3+4i complexe->point 2 -1
+```
+
+La partie décimale est tronquée par `int(re)` : 2.7 donne 2 et -1.2 donne -1.
+
+```exercice Conversion à écrire
+? On veut que `heure h(1, 30); int m = h;` donne 90, et que `heure k = 125;` donne 2 h 05. Écris les deux membres de la classe heure (membres int h, mn) qui le permettent.
+= `operator int() const {{ return 60 * h + mn; }}` pour heure → int, et `heure(int minutes) : h(minutes / 60), mn(minutes % 60) {{}}` pour int → heure. Attention : avec ces deux conversions, une expression comme `h + 5` devient ambiguë dès qu'on surdéfinit `operator+(heure, heure)`.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le sujet 2016-2017 (normale) pose une question de cast entre point et pointcol, et le rattrapage 2016-2017 une conversion complexe ↔ point. On attend de savoir **quelle fonction** réalise la conversion.
@@ -251,4 +382,67 @@ Classe A → classe B, deux solutions :: `operator B()` dans A, ou constructeur 
 - Un appel du constructeur de recopie
 - Une erreur
 = Notation fonctionnelle du cast, comme `(int) a`.
+
+? Classe point avec constructeur `point(int a = 0, int b = 0)` qui affiche C(a,b). Qu'affiche `point p = 3; p = 7;` ?
++ `C(3,0) C(7,0)`
+- `C(3,0)`
+- `C(3,0) C(0,0)`
+- `C(7,0)`
+= p = 7 construit un temporaire point(7,0) puis l'affecte à p.
+
+? Que change le mot-clé `explicit` devant le constructeur `point(int)` ?
+- `point p(3);` ne compile plus
++ `point p = 3;` et `f(5)` ne compilent plus
+- Le constructeur ne peut plus avoir de valeurs par défaut
+- Rien, c'est un commentaire
+= explicit interdit seulement les conversions implicites ; l'appel direct reste permis.
+
+? `duree d(2, 15);` avec `operator int() const { return 60 * h + m; }`. Qu'affiche `cout << t << " " << r << " " << d + 5;` (t = d, r = d / 60.0) ?
+- `2 2 7`
+- `135 2 140`
++ `135 2.25 140`
+- `135 2.25 135`
+= d vaut 135 minutes ; 135/60.0 = 2.25 ; 135 + 5 = 140.
+
+? Quelle est la bonne déclaration d'un opérateur de cast vers double ?
+- `double operator() const;`
+- `double operator double() const;`
+- `operator(double) const;`
++ `operator double() const;`
+= Le type de retour est le nom de l'opérateur ; on ne l'écrit pas devant.
+
+? frac a un constructeur `frac(int)` et un `operator double()`, et un `operator+(frac, frac)` ami. Que donne `a + 1` ?
++ Erreur : surcharge ambiguë
+- frac + frac
+- double + int
+- Erreur : pas d'opérateur +
+= Deux suites de conversions de même rang sont possibles.
+
+? Pour convertir un point en complexe par un constructeur, on écrit ce constructeur :
+- Dans la classe point
++ Dans la classe complexe
+- Dans les deux classes
+- Hors des deux classes
+= Le constructeur appartient toujours à la classe qu'il construit.
+
+? `point q = complexe(2.7, -1.2);` avec `operator point() const { ... return point(int(re), int(im)); }`. Que valent q.x et q.y ?
+- `complexe->point 3 -2`
+- `2.7 -1.2`
++ `complexe->point 2 -1`
+- `complexe->point 3 -1`
+= La conversion en int tronque vers zéro : 2 et -1.
+
+? Une conversion point → complexe écrite **à la fois** par `complexe(const point &)` et par `point::operator complexe()` :
+- Est choisie par le constructeur, prioritaire
+- Est choisie par le cast, prioritaire
+- Est obligatoire pour la conversion
++ Rend `complexe z = p;` ambigu
+= Deux conversions définies par l'utilisateur au même niveau : le compilateur refuse.
+
+? Combien de conversions définies par l'utilisateur le compilateur enchaîne-t-il au maximum pour un argument ?
++ Une seule
+- Deux
+- Autant que nécessaire
+- Zéro : il faut toujours un cast
+= Il peut ajouter des conversions standard autour, mais une seule conversion utilisateur.
 ```

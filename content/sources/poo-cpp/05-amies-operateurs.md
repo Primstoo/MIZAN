@@ -228,6 +228,170 @@ copie de 4 elements
 
 > [!attention] Les diapos libèrent avec `delete adr;` une zone allouée par `new int[...]` : la forme correcte est `delete[] adr;`.
 
+## Niveau examen · choisir membre ou amie, et ne rien oublier
+
+Les sujets demandent presque toujours de surdéfinir les opérateurs d'un **complexe, rationnel ou polynôme** (+, -, *, ==, ++, <<, >>). Deux décisions comptent : **membre ou amie**, et **ce que l'opérateur retourne**.
+
+| Opérateur | Forme conseillée | Retour |
+|---|---|---|
+| `+ - * /` | amie (ou membre const) | un **nouvel objet**, par valeur |
+| `== < !=` | membre const ou amie | bool |
+| `= += -=` | **membre obligatoire** pour = | `*this` par référence |
+| `++` préfixé | membre | `*this` par référence |
+| `++` postfixé `(int)` | membre | l'ancienne valeur, par valeur |
+| `[]` | **membre obligatoire** | référence (version const en plus) |
+| `<< >>` | **amie obligatoire** (le flux est à gauche) | le flux par référence |
+
+**1. Un complexe complet, et la question de la conversion.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class complexe {
+    double re, im;
+public:
+    complexe(double r = 0, double i = 0) : re(r), im(i) {}
+    complexe operator+(const complexe &z) const { return complexe(re + z.re, im + z.im); }
+    friend complexe operator*(const complexe &a, const complexe &b);
+    friend ostream &operator<<(ostream &os, const complexe &z);
+    friend istream &operator>>(istream &is, complexe &z);
+    bool operator==(const complexe &z) const { return re == z.re && im == z.im; }
+};
+complexe operator*(const complexe &a, const complexe &b) {
+    return complexe(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+}
+ostream &operator<<(ostream &os, const complexe &z) {
+    return os << z.re << (z.im < 0 ? "-" : "+") << (z.im < 0 ? -z.im : z.im) << "i";
+}
+istream &operator>>(istream &is, complexe &z) { return is >> z.re >> z.im; }
+#include <sstream>
+int main() {
+    complexe a(1, 2), b(3, -1), c;
+    istringstream in("0.5 4");
+    in >> c;
+    cout << a + b << " " << a * b << " " << c << endl;
+    cout << 2 * a << " " << (a + 1 == complexe(2, 2)) << endl;   // 2 et 1 convertis en complexe
+    return 0;
+}
+```
+
+```sortie
+4+1i 5+5i 0.5+4i
+2+4i 1
+```
+
+`2 * a` marche parce que `operator*` est **amie** : 2 est converti en complexe(2, 0) par le constructeur. Avec `operator+` **membre**, `a + 1` marche mais `1 + a` ne compile pas (« no match for operator+ ») : on ne convertit jamais l'objet à gauche d'une méthode.
+
+> [!retenir] Pour qu'un opérateur binaire accepte un nombre **des deux côtés**, écris-le en fonction amie. C'est la réponse attendue à « pourquoi amie ? ».
+
+**2. ++ préfixé et postfixé : la trace qui piège.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class compteur {
+    int v;
+public:
+    compteur(int x = 0) : v(x) {}
+    compteur &operator++() { ++v; return *this; }               // ++c : renvoie l'objet modifié
+    compteur operator++(int) { compteur avant = *this; ++v; return avant; }  // c++ : renvoie l'ancien
+    int val() const { return v; }
+};
+int main() {
+    compteur c(5);
+    compteur a = c++;
+    compteur b = ++c;
+    cout << a.val() << " " << b.val() << " " << c.val() << endl;
+    ++++c;                    // possible car ++ préfixé renvoie une référence
+    cout << c.val() << endl;
+    return 0;
+}
+```
+
+```sortie
+5 7 7
+9
+```
+
+`a = c++` reçoit l'ancienne valeur 5 ; `b = ++c` reçoit la nouvelle 7. Le paramètre `int` du postfixé ne sert qu'à distinguer les deux versions.
+
+**3. operator[] : deux versions.** La version const est indispensable dès qu'un objet est passé en `const &`, comme dans `somme`.
+
+```cpp
+#include <iostream>
+using namespace std;
+class tab {
+    int n; int *t;
+public:
+    tab(int k) : n(k), t(new int[k]()) {}
+    ~tab() { delete[] t; }
+    tab(const tab &) = delete;               // pour cet exemple : pas de copie
+    int &operator[](int i) { return t[i]; }                // écriture
+    const int &operator[](int i) const { return t[i]; }    // lecture sur objet const
+};
+int somme(const tab &x, int n) { int s = 0; for (int i = 0; i < n; i++) s += x[i]; return s; }
+int main() {
+    tab a(4);
+    for (int i = 0; i < 4; i++) a[i] = 10 * i;
+    cout << somme(a, 4) << endl;
+    return 0;
+}
+```
+
+```sortie
+60
+```
+
+**4. operator= : les cinq lignes du barème.**
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <cstring>
+class chaine {
+    char *s;
+public:
+    chaine(const char *c = "") { s = new char[strlen(c) + 1]; strcpy(s, c); }
+    chaine(const chaine &x) { s = new char[strlen(x.s) + 1]; strcpy(s, x.s); }
+    ~chaine() { delete[] s; }
+    chaine &operator=(const chaine &x) {
+        if (this != &x) {                    // 1. auto-affectation
+            delete[] s;                      // 2. libérer l'ancienne zone
+            s = new char[strlen(x.s) + 1];   // 3. nouvelle zone
+            strcpy(s, x.s);                  // 4. copier
+        }
+        return *this;                        // 5. pour a = b = c
+    }
+    friend ostream &operator<<(ostream &os, const chaine &c) { return os << c.s; }
+};
+int main() {
+    chaine a("Bonjour"), b, c("x");
+    c = b = a;
+    a = a;
+    cout << a << " " << b << " " << c << endl;
+    return 0;
+}
+```
+
+```sortie
+Bonjour Bonjour Bonjour
+```
+
+```etapes operator= d'une classe à pointeur
+Auto-affectation :: if (this != &x), sinon delete[] détruit la source avant de la copier.
+Libérer :: delete[] de l'ancienne zone.
+Allouer :: une zone à la taille de la source.
+Copier :: le contenu (strcpy, boucle).
+Retourner :: return *this; avec un type de retour chaine &, pour c = b = a.
+```
+
+> [!piege] Oublier le test `this != &x` : `a = a;` libère la zone de a puis la recopie… depuis la zone libérée. Le programme semble marcher en TP et donne n'importe quoi à l'examen.
+
+```exercice Rationnel
+? Pour une classe rationnel (num, den), écris l'en-tête de `operator+` pour que `r + 1` **et** `1 + r` compilent, et dis ce qu'il faut dans la classe pour que 1 devienne un rationnel.
+= `friend rationnel operator+(const rationnel &a, const rationnel &b);` déclarée dans la classe, et un constructeur `rationnel(int n = 0, int d = 1)` utilisable comme conversion int → rationnel. Le résultat se calcule par `rationnel(a.num * b.den + b.num * a.den, a.den * b.den)`, puis on simplifie par le pgcd.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] La surdéfinition d'opérateurs tombe dans environ la moitié des sujets : complexe (2016-2017, 2017-2018), rationnel (2017-2018, 2019-2020), Polynome (2020-2021), operator= dans presque tous. Le TD2 demande quand `6 + b` compile.
@@ -335,4 +499,74 @@ Test au début de operator= :: `if (this != &v)` pour gérer l'auto-affectation.
 + Refusé : point& ne prend pas le temporaire
 - Correct, mais 6 est ignoré dans la somme
 = Il faut const point& pour accepter un temporaire.
+
+? Avec la classe complexe (operator+ membre, operator* amie, << amie), qu'affiche `cout << a + b << " " << a * b;` pour a(1, 2) et b(3, -1) ?
++ `4+1i 5+5i`
+- `4+1i 3-2i`
+- `4+1i 1+5i`
+- `4-1i 5+5i`
+= (1+2i)(3−i) = 3 − i + 6i − 2i² = 5 + 5i.
+
+? operator+ est **membre** de complexe. Que donne `1 + a` ?
+- Le complexe 1 + a
++ Erreur de compilation
+- Le complexe a + 1, par commutativité
+- Une conversion de a en double
+= Une méthode ne s'applique qu'à un objet à gauche ; 1 n'est pas converti.
+
+? Pourquoi `operator<<` doit-il être une fonction amie (ou externe) ?
+- Parce qu'il est const
+- Parce qu'il retourne une référence
++ Parce que son opérande gauche est le flux ostream, pas notre objet
+- Parce que les méthodes ne peuvent pas afficher
+= Une méthode aurait notre objet à gauche : on devrait écrire z << cout.
+
+? `compteur c(5); compteur a = c++; compteur b = ++c;` puis `cout << a.val() << " " << b.val() << " " << c.val();`
+- `6 7 7`
+- `5 6 7`
+- `6 6 7`
++ `5 7 7`
+= c++ renvoie l'ancienne valeur ; ++c renvoie la nouvelle.
+
+? Le paramètre `int` de `compteur operator++(int)` sert à :
++ Distinguer la version postfixée de la préfixée
+- Indiquer le pas d'incrémentation
+- Recevoir la valeur avant incrémentation
+- Rendre l'opérateur const
+= C'est un paramètre muet, jamais utilisé.
+
+? Pourquoi définir aussi `const int &operator[](int) const` ?
+- Pour pouvoir modifier un objet const
++ Pour pouvoir lire un élément d'un objet const
+- Pour accélérer l'accès
+- C'est inutile si l'autre version existe
+= Un objet passé en const & n'accepte que des méthodes const.
+
+? Avec operator= correct (test d'auto-affectation, retour *this) : `chaine a("Bonjour"), b, c("x"); c = b = a; a = a;` puis `cout << a << " " << b << " " << c;`
+- `Bonjour  x`
+- `x Bonjour Bonjour`
++ `Bonjour Bonjour Bonjour`
+- `Bonjour Bonjour`
+= b = a puis c = b : les trois valent Bonjour ; a = a ne change rien grâce au test.
+
+? Que risque `operator=` sans le test `this != &x` lors de `a = a;` ?
+- Une boucle infinie
+- Une fuite mémoire seulement
+- Rien, c'est seulement plus lent
++ Copier depuis une zone déjà libérée
+= delete[] s détruit aussi x.s, qui est la même zone.
+
+? Quel type de retour permet d'écrire `c = b = a;` ?
++ `chaine &`
+- `void`
+- `bool`
+- `const chaine *`
+= b = a doit produire b lui-même pour qu'on puisse l'affecter à c.
+
+? Lequel de ces opérateurs **ne peut pas** être une fonction amie ?
+- `operator+`
++ `operator[]`
+- `operator==`
+- `operator<<`
+= =, [], () et -> doivent être des fonctions membres.
 ```

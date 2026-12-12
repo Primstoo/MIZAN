@@ -144,6 +144,104 @@ Exemple d'ambiguïté du cours : avec `essai(int, double)` et `essai(double, int
 
 Une fonction **en ligne** (`inline`) demande au compilateur de recopier son corps à l'endroit de l'appel : plus rapide pour les fonctions courtes.
 
+## Niveau examen · surdéfinition, arguments par défaut, entrées
+
+Dans les sujets du Pr Farchane, ce chapitre sort rarement seul, mais ses règles servent partout : une question « quelle fonction est appelée ? » ou « ce programme compile-t-il ? » rapporte des points faciles à qui connaît **l'ordre de résolution**. Toutes les sorties ci-dessous viennent de l'exécution (g++ -std=c++17).
+
+**1. Comment le compilateur choisit entre plusieurs f.** Il cherche dans cet ordre, et s'arrête au premier niveau où **un seul** candidat convient :
+
+```etapes Résoudre un appel de fonction surdéfinie
+Correspondance exacte :: même type (ou tableau → pointeur, ajout de const).
+Promotion :: char, short, bool → int ; float → double.
+Conversion standard :: int → double, double → int, unsigned → int…
+Conversion définie par l'utilisateur :: constructeur à un argument, opérateur de cast (chapitre 6).
+Ambiguïté :: deux candidats au même niveau : erreur de compilation.
+```
+
+```cpp
+#include <iostream>
+using namespace std;
+void f(int n)    { cout << "f(int) "; }
+void f(double x) { cout << "f(double) "; }
+void f(char *s)  { cout << "f(char*) "; }
+
+int main() {
+    char c = 'a'; float r = 2.5f; short k = 3;
+    f(c);        // char  -> int    : promotion
+    f(r);        // float -> double : promotion
+    f(k);        // short -> int    : promotion
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+f(int) f(double) f(int) 
+```
+
+Avec l'appel `f(7u)` en plus, le programme **ne compile pas** : unsigned → int et unsigned → double sont deux conversions standard, au même niveau. g++ écrit « call of overloaded ‘f(unsigned int)’ is ambiguous ».
+
+> [!piege] Croire que `f(7u)` va « au plus proche ». Il n'y a pas de plus proche entre deux conversions standard : c'est une erreur. Seules les **promotions** (char, short, float) gagnent contre les conversions.
+
+**2. Arguments par défaut : toujours à droite.** Les valeurs par défaut se donnent dans la **déclaration** (le prototype), une seule fois, et uniquement pour les derniers paramètres.
+
+```cpp
+#include <iostream>
+using namespace std;
+void trace(int a, int b = 2, int c = 3) {
+    cout << a << " " << b << " " << c << endl;
+}
+int main() {
+    trace(1);
+    trace(1, 5);
+    trace(1, 5, 9);
+    return 0;
+}
+```
+
+```sortie
+1 2 3
+1 5 3
+1 5 9
+```
+
+`void trace(int a = 1, int b, int c)` est refusé : après un paramètre par défaut, tous les suivants doivent en avoir un.
+
+> [!attention] Surdéfinition + argument par défaut peut créer une ambiguïté. Avec `void g(int)` et `void g(int, int = 0)`, l'appel `g(3)` convient aux deux : erreur « call of overloaded ‘g(int)’ is ambiguous ».
+
+**3. Le piège de getline après >>.** `>>` laisse le retour à la ligne dans le flux ; le `getline` suivant lit donc une ligne vide.
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <sstream>
+#include <string>
+int main() {
+    istringstream in("Ali Ben 19\nRue des Roses\n");
+    string prenom, nom, adresse; int age;
+    in >> prenom >> nom >> age;   // >> s'arrête aux espaces
+    getline(in, adresse);         // lit la fin de la ligne 1 : vide !
+    cout << "[" << adresse << "]" << endl;
+    getline(in, adresse);         // ligne suivante
+    cout << "[" << adresse << "]" << endl;
+    return 0;
+}
+```
+
+```sortie
+[]
+[Rue des Roses]
+```
+
+Correction : `in.ignore(1000, '\n');` (ou `cin.ignore(…)`) entre le `>>` et le `getline`.
+
+> [!retenir] En C++, `const int N = 10;` peut dimensionner un tableau, une fonction doit être déclarée avant son appel, et `main` s'écrit `int main()`. Le correcteur relève `main()` sans type, même si les diapos l'écrivent ainsi.
+
+```exercice Quelle fonction est appelée ?
+? On a `void h(int)`, `void h(double)` et `void h(const char*)`. Pour chacun des appels `h('x')`, `h(3.5f)`, `h("ok")` et `h(2L)`, donne la fonction appelée ou l'erreur.
+= `h('x')` → h(int) par promotion. `h(3.5f)` → h(double) par promotion. `h("ok")` → h(const char*), correspondance exacte. `h(2L)` : long → int et long → double sont deux conversions standard, donc **ambiguïté**, le programme ne compile pas.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les sujets de 2016 à 2023 ne posent pas de question isolée sur ce chapitre, mais ils l'utilisent partout : valeurs par défaut dans les constructeurs (Commande, Individu), surdéfinition, cout. Une erreur ici coûte des points dans chaque exercice.
@@ -245,6 +343,62 @@ truc(int) et truc(const int) :: Même signature : erreur de compilation.
 + `void chose(int&);` et `void chose(const int&);`
 - `int g(int);` et `double g(int);`
 = Le const sur une valeur copiée ne change pas la signature, le type de retour non plus ; const sur une référence, si.
+
+? Avec `void f(int)` et `void f(double)`, que fait `f('a'); f(2.5f);` (chaque f affiche son type) ?
++ `int double`
+- `double double`
+- `int int`
+- `Erreur : ambiguïté`
+= char → int et float → double sont des promotions : elles passent avant toute conversion.
+
+? Avec seulement `void f(int)` et `void f(double)`, que se passe-t-il pour `f(7u)` (unsigned) ?
+- f(int) est appelée
++ Erreur de compilation : appel ambigu
+- f(double) est appelée
+- Le compilateur choisit au hasard
+= unsigned → int et unsigned → double sont deux conversions standard du même niveau.
+
+? `void trace(int a, int b = 2, int c = 3)` affiche a b c. Qu'affiche `trace(1, 5);` ?
+- `1 2 5`
+- `1 5 5`
++ `1 5 3`
+- `5 2 3`
+= Les arguments remplissent les paramètres de gauche à droite ; c garde sa valeur par défaut.
+
+? Quel prototype est **refusé** ?
+- `void p(int a, int b = 0);`
+- `void p(int a = 0, int b = 1);`
+- `void p(int a, int b);`
++ `void p(int a = 0, int b);`
+= Un paramètre sans valeur par défaut ne peut pas suivre un paramètre qui en a une.
+
+? On a `void g(int)` et `void g(int, int = 0)`. Que donne `g(3)` ?
++ Erreur : appel ambigu
+- g(int) est appelée
+- g(int, int) est appelée avec 0
+- Erreur : redéfinition de g
+= Les deux déclarations sont légales, mais l'appel g(3) convient aux deux.
+
+? Après `cin >> age;` suivi de `getline(cin, adresse);`, que contient souvent `adresse` ?
+- La ligne suivante
++ Une chaîne vide
+- L'âge sous forme de texte
+- Le programme attend sans fin
+= >> laisse le retour à la ligne dans le flux : getline lit la fin de la ligne courante, vide.
+
+? Où écrire les valeurs par défaut d'une fonction déclarée dans un .h et définie dans un .cpp ?
+- Dans la définition seulement
+- Dans les deux
++ Dans le prototype seulement
+- Nulle part : c'est interdit avec un .h
+= Les répéter dans la définition provoque une erreur de redéfinition des arguments par défaut.
+
+? Deux fonctions qui ne diffèrent **que** par le type de retour (`int f(int)` et `double f(int)`) :
+- Sont une surdéfinition légale
+- Sont choisies selon la variable qui reçoit le résultat
+- Sont une redéfinition
++ Ne peuvent pas coexister
+= La signature qui distingue les surdéfinitions ne comprend pas le type de retour.
 ```
 
 ## Pour viser 18+

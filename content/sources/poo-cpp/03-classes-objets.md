@@ -195,6 +195,167 @@ Remarque la « dissymétrie » de `coincide` : `pt.x` est le x de l'argument, `x
 
 > [!attention] Les diapos écrivent `void affiche(char *message)` puis appellent `affiche("Point b - ")`. En C++ moderne, une chaîne littérale est constante : écris `const char *message`, sinon g++ signale l'erreur (ou un avertissement).
 
+## Niveau examen · la vie des objets, ligne par ligne
+
+« Quels résultats fournira ce programme ? » tombe presque chaque année. Le prof y mélange des objets **globaux, locaux, statiques, dans un bloc et dynamiques**. Une seule méthode : pour chaque objet, noter **quand il naît** et **quand il meurt**.
+
+| Objet | Construit | Détruit |
+|---|---|---|
+| global | avant main | après la fin de main |
+| local | à sa déclaration | à l'accolade fermante de son bloc, dans l'ordre inverse |
+| static local | au premier appel seulement | après la fin de main |
+| new | au new | au delete (jamais s'il n'y a pas de delete) |
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+    int x; char nom;
+public:
+    point(char n, int a = 0) : x(a), nom(n) { cout << "+" << nom << " "; }
+    ~point() { cout << "-" << nom << " "; }
+};
+point g('G');                       // global : construit avant main
+void f() { static point s('S'); point l('L'); }
+int main() {
+    cout << "| debut ";
+    point a('A');
+    { point b('B'); }               // bloc : b meurt à l'accolade
+    f(); f();                       // s une seule fois, l à chaque appel
+    point *p = new point('P');
+    delete p;
+    point *q = new point('Q');      // jamais libéré
+    cout << "| fin ";
+    return 0;
+}
+```
+
+```sortie
++G | debut +A +B -B +S +L -L +L -L +P -P +Q | fin -A -S -G 
+```
+
+Lecture : G avant le début. B naît et meurt dans son bloc. Au premier appel de f, S puis L ; L meurt, S reste ; au second appel, seul L. P est détruit par delete ; Q n'est **jamais** détruit (fuite). À la fin de main, A meurt, puis les objets statiques et globaux, dans l'ordre inverse de leur construction : S puis G.
+
+> [!piege] Oublier le destructeur des objets **globaux et statiques** (après « fin ») ou détruire l'objet créé par new sans delete. Ce sont les deux erreurs qui coûtent des points sur cette question.
+
+**2. Le compteur d'objets et la recopie oubliée.** Un membre `static` compte les objets. Mais si la classe n'a pas de constructeur de recopie, la copie passée à f n'est pas comptée… et son destructeur décrémente quand même.
+
+```cpp
+#include <iostream>
+using namespace std;
+class compte {
+    static int nb;                       // un seul exemplaire
+public:
+    compte()  { nb++; }
+    ~compte() { nb--; }
+    static int combien() { return nb; }
+};
+int compte::nb = 0;                      // définition obligatoire hors de la classe
+void f(compte c) { cout << compte::combien() << " "; }
+int main() {
+    compte a, b;
+    cout << compte::combien() << " ";
+    f(a);                                // copie : recopie par défaut, nb++ oublié
+    cout << compte::combien() << endl;
+    return 0;
+}
+```
+
+```sortie
+2 2 1
+```
+
+Le compteur tombe à 1 alors que a et b existent encore. Avec un constructeur de recopie qui fait aussi `nb++` :
+
+```cpp
+#include <iostream>
+using namespace std;
+class compte {
+    static int nb;                       // un seul exemplaire
+public:
+    compte()  { nb++; }
+    compte(const compte &) { nb++; }     // la recopie compte aussi
+    ~compte() { nb--; }
+    static int combien() { return nb; }
+};
+int compte::nb = 0;                      // définition obligatoire hors de la classe
+void f(compte c) { cout << compte::combien() << " "; }
+int main() {
+    compte a, b;
+    cout << compte::combien() << " ";
+    f(a);                                // copie : recopie par défaut, nb++ par notre recopie
+    cout << compte::combien() << endl;
+    return 0;
+}
+```
+
+```sortie
+2 3 2
+```
+
+> [!retenir] Un compteur d'instances exige trois incrémentations/décrémentations cohérentes : **tous** les constructeurs (y compris la recopie) font `nb++`, le destructeur fait `nb--`. Et `int compte::nb = 0;` s'écrit **hors** de la classe (sinon erreur d'édition de liens « undefined reference »).
+
+**3. Méthode const : ce que le correcteur vérifie.** Un objet `const` n'accepte que les méthodes `const`.
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+    int x, y;
+public:
+    point(int a = 0, int b = 0) : x(a), y(b) {}
+    void deplace(int dx, int dy) { x += dx; y += dy; }
+    void affiche() const { cout << "(" << x << "," << y << ")"; }
+};
+int main() {
+    const point o(1, 2);
+    o.affiche();             // OK : affiche est const
+    // o.deplace(1, 1);      // erreur : deplace n'est pas const
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+(1,2)
+```
+
+Décommenter `o.deplace(1, 1)` donne l'erreur « passing ‘const point’ as ‘this’ argument discards qualifiers ». Toute méthode d'affichage ou d'accès (`getX`) doit donc être `const` : c'est un point de barème.
+
+**4. this : renvoyer l'objet pour chaîner.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+    int x, y;
+public:
+    point(int a = 0, int b = 0) : x(a), y(b) {}
+    point &deplace(int dx, int dy) { x += dx; y += dy; return *this; }
+    bool coincide(const point &p) const { return this == &p || (x == p.x && y == p.y); }
+    void affiche() const { cout << "(" << x << "," << y << ")" << endl; }
+};
+int main() {
+    point a(1, 1), b(4, 6);
+    a.deplace(1, 2).deplace(2, 3).affiche();   // chaînage grâce à point &
+    cout << a.coincide(b) << " " << a.coincide(a) << endl;
+    return 0;
+}
+```
+
+```sortie
+(4,6)
+1 1
+```
+
+> [!astuce] Retourner `point &` (et non `point`) : sinon le deuxième `deplace` modifie une **copie** et a ne bouge que d'un pas. C'est le même principe que `operator=` qui retourne `*this` par référence.
+
+```exercice Compter les constructions
+? Avec la classe point du programme « vie des objets » : combien de fois le constructeur est-il appelé en tout pendant l'exécution (G, A, B, S, L, L, P, Q) ?
+reponse: 8
+= G, A, B, S, L (1er appel), L (2e appel), P, Q : **8** constructions. Destructions : 7, car Q n'est jamais libéré.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Chaque sujet de 2016 à 2023 commence par **écrire une classe complète** : attributs privés, constructeur (souvent avec valeurs par défaut), accesseurs et mutateurs, une méthode d'affichage **const**. Les membres **static** (compteur d'objets) reviennent dans le TD1 et le sujet vectd de 2016-2017.
@@ -295,6 +456,76 @@ this :: Pointeur sur l'objet qui a appelé la méthode.
 + Recopie x et y de a dans b
 - Fait de b une référence à a
 = L'affectation par défaut recopie tous les membres, même privés.
+
+? Dans le programme « vie des objets », pourquoi `+G` apparaît-il avant `| debut` ?
++ Un objet global est construit avant l'entrée dans main
+- cout est mis en mémoire tampon
+- Le compilateur range les objets par ordre alphabétique
+- Le constructeur de G est static
+= Les objets globaux et statiques de portée fichier sont initialisés avant main.
+
+? Une variable `static point s('S');` dans une fonction appelée deux fois :
+- Est construite à chaque appel
++ Construite au 1er appel, détruite après main
+- Est construite avant main
+- N'est jamais détruite
+= Une variable locale statique vit jusqu'à la fin du programme.
+
+? `point *q = new point('Q');` sans delete : quand le destructeur de Q est-il appelé ?
+- À la fin de main
+- À l'accolade qui ferme le bloc
++ Jamais
+- Quand q sort de portée
+= Seul delete appelle le destructeur d'un objet dynamique ; c'est une fuite mémoire.
+
+? Classe compte avec `static int nb`, constructeur `nb++`, destructeur `nb--`, **sans** constructeur de recopie. Qu'affiche le programme ?
+- `2 2 2`
+- `2 3 2`
+- `2 3 3`
++ `2 2 1`
+= La copie passée à f n'incrémente pas nb, mais son destructeur le décrémente.
+
+? Même programme, mais avec `compte(const compte &) { nb++; }`. Qu'affiche-t-il ?
++ `2 3 2`
+- `2 2 1`
+- `2 3 1`
+- `3 3 2`
+= La copie est maintenant comptée : 3 pendant f, puis 2 après sa destruction.
+
+? Où écrire `int compte::nb = 0;` ?
+- Dans le constructeur
++ Une fois, hors de la classe (dans le .cpp)
+- Dans la déclaration de la classe, à la place de static int nb;
+- Dans main
+= Le membre statique doit être défini une fois au niveau fichier ; sinon l'édition de liens échoue.
+
+? `const point o(1, 2); o.deplace(1, 1);` avec deplace non const :
+- Le point est déplacé
+- Le point n'est pas déplacé, sans erreur
++ Erreur de compilation
+- Erreur à l'exécution
+= Un objet const n'accepte que des méthodes const.
+
+? `point &deplace(int dx, int dy) { x += dx; y += dy; return *this; }` sur a(1, 1) : `a.deplace(1, 2).deplace(2, 3).affiche();` affiche…
+- `(2,3)`
+- `(1,1)`
+- `(3,4)`
++ `(4,6)`
+= Le retour par référence fait porter le second deplace sur a lui-même.
+
+? Si `deplace` retournait `point` (par valeur) au lieu de `point &`, que vaudrait a après `a.deplace(1, 2).deplace(2, 3);` (a = (1, 1)) ?
++ (2,3)
+- (4,6)
+- (1,1)
+- Erreur de compilation
+= Le second appel modifie une copie temporaire ; a n'a bougé qu'une fois.
+
+? Une méthode `static` peut-elle utiliser `this` ?
+- Oui, this désigne le premier objet créé
++ Non, elle n'est liée à aucun objet
+- Oui, si la classe a un constructeur
+- Seulement si elle est const
+= Une méthode statique s'appelle par la classe (compte::combien()) ; il n'y a pas d'objet courant.
 ```
 
 ## Pour viser 18+

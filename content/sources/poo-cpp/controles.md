@@ -17,3 +17,4 @@ date | question | notion | couverte | niveau entraîné | action
 2020-2021 | Polynome ; Employe, Responsable, Commercial, Personnel | amies-operateurs, multiple-polymorphisme | oui | appliquer | corrigé (chap. 13)
 2021-2022 | Individu, Etudiant, Enseignant, Departement | heritage-simple, multiple-polymorphisme | oui | appliquer | corrigé et exercices (chap. 12)
 2022-2023 | Client, Article, LigneCommande, Commande | classes-objets, recopie-objets-membres | oui | appliquer | corrigé et exercices (chap. 12)
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 9) et examen blanc n°2 | toutes | oui | analyser | 93 QCM ajoutés, traces compilées avec g++ -std=c++17 ; ordre de destruction des paramètres signalé comme dépendant du compilateur

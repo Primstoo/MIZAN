@@ -7,7 +7,7 @@
   "cle": "poo-cpp_scores",
   "resume": "Du C au C++, classes, recopie, opérateurs, héritage simple et multiple, polymorphisme, patrons et exceptions, avec les TD1–4 et le TP1 corrigés.",
   "conventions": "Cours du Pr A. Farchane, licence MI S4 à la FSABM (Béni Mellal). C++ compilé avec g++ -std=c++17. Garder les noms de classes du prof (point, pointcol, vect, vecteur3d, Graphic, Personne/Etudiant/Employe) et sa terminologie : surdéfinition (surcharge), redéfinition, fonction amie, patron (template), constructeur de recopie, dérivation publique/privée/protégée. Écrire int main() et delete[] pour les tableaux, même si les diapos écrivent main() et delete. Aucune annale de C++ n'est disponible : ne pas inventer de barème.",
-  "intro": "Ce module suit le **cours du Pr A. Farchane** (parties I à V : syntaxe C++, classes, héritage et polymorphisme, patrons, exceptions) et corrige les **TD1 à TD4** et le **TP1**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre en entier, puis recopie et compile les exemples (g++ ou un compilateur en ligne).\n2. Pour chaque programme, essaie de **prévoir l'affichage** avant de regarder la sortie : c'est l'exercice favori des TD.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n4. Termine par l'examen blanc du dernier chapitre.\n\n**Ce qui est sûr** : tout le contenu suit les diapositives et les fiches de TD/TP ; chaque exemple de code a été compilé et exécuté, et les sorties affichées sont les sorties réelles.\n**À vérifier** : la partie VI (STL) annoncée dans le plan n'est pas développée dans les diapositives fournies, et aucune annale de C++ n'a été fournie. Demande au prof le format de l'examen.",
+  "intro": "Ce module suit le **cours du Pr A. Farchane** (parties I à V : syntaxe C++, classes, héritage et polymorphisme, patrons, exceptions) et corrige les **TD1 à TD4** et le **TP1**.\n\n**Comment l'utiliser**\n\n1. Lis un chapitre en entier, puis recopie et compile les exemples (g++ ou un compilateur en ligne).\n2. Pour chaque programme, essaie de **prévoir l'affichage** avant de regarder la sortie : c'est l'exercice favori des TD.\n3. Fais le QCM du chapitre. **8/10 = chapitre maîtrisé.**\n4. Termine par l'examen blanc du dernier chapitre.\n\n**Ce qui est sûr** : tout le contenu suit les diapositives et les fiches de TD/TP ; chaque exemple de code a été compilé et exécuté, et les sorties affichées sont les sorties réelles.\n**À vérifier** : la partie VI (STL) annoncée dans le plan n'est pas développée dans les diapositives fournies, et les barèmes officiels des annales (chapitres 12 à 15) ne sont pas connus. Deux examens blancs corrigés (chapitres 11 et 16) te mettent en conditions réelles.",
   "examen": {
     "source": "10 sujets corrigés de 2016-2017 à 2022-2023 (sessions normale et rattrapage), TD 1 à 4 ; barème non connu",
     "duree": "1 h à 2 h (1 h 30 le plus souvent)",
@@ -52,6 +52,7 @@
     "12-annales-2022-2023-2021-2022.md",
     "13-annale-2020-2021.md",
     "14-annales-2016-2018.md",
-    "15-annales-2018-2020.md"
+    "15-annales-2018-2020.md",
+    "16-examen-blanc-2.md"
   ]
 }

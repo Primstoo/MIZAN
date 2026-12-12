@@ -161,6 +161,136 @@ Valeur: 100
 
 > [!retenir] Chaque `new` a son `delete`, chaque `new[]` a son `delete[]`. Un oubli = **fuite de mémoire**. Par défaut, un new qui échoue lève `std::bad_alloc` ; `new(nothrow)` renvoie `nullptr`.
 
+## Niveau examen · trois transmissions, une seule règle
+
+Le sujet type ne demande pas « qu'est-ce qu'une référence ? » mais **une trace** où valeurs, pointeurs et références se mélangent. Il suffit de savoir, à chaque ligne, quelle case mémoire est modifiée.
+
+**1. La trace classique des trois échanges.**
+
+```cpp
+#include <iostream>
+using namespace std;
+void echV(int a, int b)   { int t = a; a = b; b = t; }
+void echP(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+void echR(int &a, int &b) { int t = a; a = b; b = t; }
+int main() {
+    int x = 1, y = 2;
+    echV(x, y);   cout << x << y << " ";
+    echP(&x, &y); cout << x << y << " ";
+    echR(x, y);   cout << x << y << endl;
+    return 0;
+}
+```
+
+```sortie
+12 21 12
+```
+
+Par valeur, la fonction échange ses copies : rien ne change (12). Par pointeur et par référence, elle travaille sur les variables de main : 21, puis à nouveau 12.
+
+**2. Une référence ne change jamais de cible.** `r = b;` copie la **valeur** de b dans a ; ce n'est pas « r désigne maintenant b ».
+
+```cpp
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 3;
+    int &r = a;     // r est un autre nom de a
+    r++;
+    int *p = &r;    // adresse de r = adresse de a
+    *p *= 2;
+    int b = 10;
+    r = b;          // n'est PAS un changement de cible : a reçoit 10
+    b++;
+    cout << a << " " << r << " " << b << " " << (&r == &a) << endl;
+    return 0;
+}
+```
+
+```sortie
+10 10 11 1
+```
+
+> [!piege] Après `r = b;` puis `b++`, beaucoup d'étudiants écrivent que r vaut 11. Non : r est a pour toujours, et a vaut 10.
+
+**3. Retourner une référence : la fonction devient une « variable ».** C'est ce qui permet `operator[]` au chapitre 5.
+
+```cpp
+#include <iostream>
+using namespace std;
+int t[5] = {1, 2, 3, 4, 5};
+int &elem(int i) { return t[i]; }       // référence vers une case qui survit
+int main() {
+    elem(2) = 30;                        // un appel de fonction à gauche du =
+    elem(0) += elem(4);
+    for (int i = 0; i < 5; i++) cout << t[i] << " ";
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+6 2 30 4 5 
+```
+
+> [!attention] Ne jamais retourner une référence vers une **variable locale** : elle est détruite à la fin de la fonction, la référence pend dans le vide. g++ avertit (« reference to local variable returned ») et le comportement est indéfini.
+
+**4. const & : la bonne façon de passer un objet en lecture.** Une référence non const ne peut pas se lier à un temporaire : `int &r = 5;` ne compile pas (« cannot bind non-const lvalue reference »). Avec `const`, c'est permis, et on évite la copie.
+
+```cpp
+#include <iostream>
+using namespace std;
+double moyenne(const int &a, const int &b) { return (a + b) / 2.0; }
+int main() {
+    cout << moyenne(3, 4) << endl;   // 3 et 4 sont des temporaires : OK avec const
+    return 0;
+}
+```
+
+```sortie
+3.5
+```
+
+**5. new et delete : une paire par allocation.**
+
+```cpp
+#include <iostream>
+using namespace std;
+int main() {
+    int *a = new int(5);      // UN entier qui vaut 5
+    int *b = new int[5];      // CINQ entiers
+    for (int i = 0; i < 5; i++) b[i] = i * i;
+    cout << *a << " " << b[4] << endl;
+    delete a;                 // objet seul : delete
+    delete[] b;               // tableau : delete[]
+    int **m = new int*[3];    // matrice 3 x 4
+    for (int i = 0; i < 3; i++) m[i] = new int[4];
+    m[2][3] = 7; cout << m[2][3] << endl;
+    for (int i = 0; i < 3; i++) delete[] m[i];
+    delete[] m;
+    return 0;
+}
+```
+
+```sortie
+5 16
+7
+```
+
+```etapes Libérer une matrice allouée ligne par ligne
+Lignes d'abord :: delete[] m[i] pour chaque i.
+Tableau de pointeurs ensuite :: delete[] m.
+Jamais l'inverse :: après delete[] m, on ne peut plus lire m[i].
+```
+
+> [!retenir] `new int(5)` = un entier initialisé à 5 ; `new int[5]` = un tableau de 5. Le premier se libère avec `delete`, le second avec `delete[]`. Les mélanger est un comportement indéfini, et le correcteur retire des points même si le programme « marche ».
+
+```exercice Trace avec références
+? int a = 4, b = 7; int &r = a; int *p = &b; r = *p; *p = r + 1; r++; Que valent a et b à la fin ? Réponds sous la forme a b.
+reponse: 8 8
+= r est a. `r = *p` : a = 7. `*p = r + 1` : b = 8. `r++` : a = 8. Résultat **8 8**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les références sont partout dans les sujets : paramètres `const Client&`, retour `Client&` de operator=, `operator[]` qui renvoie une référence. Le rattrapage 2018-2019 piège aussi un passage **par valeur** qui ne modifie que la copie (Crediter un Compte).
@@ -263,4 +393,60 @@ Après delete p, bonne pratique :: `p = nullptr;`
 + `x + y`
 - `*p` (p int*)
 = x + y est un résultat temporaire sans adresse identifiable.
+
+? Qu'affiche le programme des trois échanges (`echV`, puis `echP`, puis `echR` sur x = 1, y = 2) ?
++ `12 21 12`
+- `21 12 21`
+- `12 12 12`
+- `21 21 21`
+= Par valeur rien ne change ; par pointeur on échange (21) ; par référence on échange à nouveau (12).
+
+? `int a = 3; int &r = a; r++; int *p = &r; *p *= 2; int b = 10; r = b; b++;` Qu'affiche `cout << a << " " << r << " " << b << " " << (&r == &a);` ?
+- `8 8 11 1`
++ `10 10 11 1`
+- `10 11 11 0`
+- `8 10 11 1`
+= r = b copie 10 dans a ; r reste un autre nom de a.
+
+? Que fait `int &r = 5;` ?
+- r désigne une case qui vaut 5
+- r vaut 5 et peut être modifiée
++ Erreur de compilation
+- Avertissement seulement
+= Une référence non const ne peut pas se lier à une valeur temporaire ; `const int &r = 5;` est accepté.
+
+? `int t[5] = {1,2,3,4,5}; int &elem(int i) { return t[i]; }` puis `elem(2) = 30; elem(0) += elem(4);`. Que contient t ?
+- `1 2 30 4 5`
+- `1 2 3 4 5`
+- `6 2 3 4 5`
++ `6 2 30 4 5`
+= elem(i) est un autre nom de t[i] : on peut l'affecter.
+
+? Pourquoi passer un gros objet par `const T &` plutôt que par valeur ?
++ Pour éviter une copie tout en interdisant la modification
+- Pour pouvoir le modifier
+- Parce que le passage par valeur est interdit pour les objets
+- Pour que la fonction soit plus rapide à compiler
+= La référence évite l'appel au constructeur de recopie ; const garantit la lecture seule.
+
+? Quelle libération correspond à `int *b = new int[5];` ?
+- `delete b;`
++ `delete[] b;`
+- `free(b);`
+- `delete b[5];`
+= Un tableau alloué par new[] se libère par delete[].
+
+? Que se passe-t-il si une fonction retourne une référence vers une de ses variables locales ?
+- La variable est prolongée jusqu'à la fin du programme
+- Le compilateur fait une copie automatiquement
++ Comportement indéfini : la variable n'existe plus
+- Erreur de compilation
+= g++ donne seulement un avertissement ; l'utilisation de la référence est indéfinie.
+
+? `int *a = new int(5);` réserve :
+- Cinq entiers
+- Cinq entiers initialisés à 0
+- Un tableau de 5 pointeurs
++ Un entier initialisé à 5
+= Les parenthèses initialisent ; les crochets donnent la taille.
 ```

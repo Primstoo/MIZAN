@@ -233,6 +233,188 @@ surface : 3.14
 
 > [!retenir] Tableau de pointeurs vers la base + méthode virtuelle = **polymorphisme** : la même boucle traite des objets de classes différentes. C'est l'exercice type du TD4 (Personne, Etudiant, Employe).
 
+## Niveau examen · virtual, ce qu'il change et ce qu'il ne change pas
+
+Le prof aime les traces qui mélangent méthodes **virtuelles et non virtuelles**, appels **par pointeur, par référence et par valeur**. Une règle les résout toutes : **un appel virtuel suit le type réel de l'objet, mais seulement à travers un pointeur ou une référence**.
+
+```cpp
+#include <iostream>
+using namespace std;
+class A {
+public:
+    A() { cout << "A() "; qui(); }                 // appel virtuel DANS le constructeur
+    virtual void qui() const { cout << "[A] "; }
+    void nonv() const { cout << "nonv-A "; }
+    virtual ~A() {}
+};
+class B : public A {
+public:
+    B() { cout << "B() "; qui(); }
+    void qui() const override { cout << "[B] "; }
+    void nonv() const { cout << "nonv-B "; }
+};
+void parRef(const A &a)  { a.qui(); }
+void parVal(A a)         { a.qui(); }
+int main() {
+    B b;                   cout << "| ";
+    A *p = &b;
+    p->qui(); p->nonv();   cout << "| ";
+    parRef(b); parVal(b);  cout << endl;
+    return 0;
+}
+```
+
+```sortie
+A() [A] B() [B] | [B] nonv-A | [B] [A] 
+```
+
+Ligne par ligne :
+
+| Appel | Résultat | Raison |
+|---|---|---|
+| construction de b | A() [A] B() [B] | pendant le constructeur de A, l'objet n'est encore qu'un A |
+| `p->qui()` | [B] | virtuelle, objet réel B |
+| `p->nonv()` | nonv-A | non virtuelle : type du pointeur |
+| `parRef(b)` | [B] | référence : polymorphisme |
+| `parVal(b)` | [A] | copie tronquée : il ne reste qu'un A |
+
+> [!piege] Le constructeur de A qui appelle `qui()` affiche [A], pas [B]. C'est voulu : la partie B n'existe pas encore. Même chose dans un destructeur. C'est la question « pour viser 18+ » préférée des correcteurs.
+
+**2. Classe abstraite et tableau de pointeurs : le cœur des exercices d'héritage.**
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <cmath>
+class forme {
+public:
+    virtual double aire() const = 0;               // virtuelle pure : classe abstraite
+    virtual void affiche() const { cout << "aire " << aire() << endl; }
+    virtual ~forme() { cout << "~forme "; }
+};
+class rect : public forme {
+    double l, h;
+public:
+    rect(double a, double b) : l(a), h(b) {}
+    double aire() const override { return l * h; }
+    ~rect() { cout << "~rect "; }
+};
+class cercle : public forme {
+    double r;
+public:
+    cercle(double x) : r(x) {}
+    double aire() const override { return 3.14 * r * r; }
+    void affiche() const override { cout << "cercle, "; forme::affiche(); }
+    ~cercle() { cout << "~cercle "; }
+};
+int main() {
+    forme *t[3] = { new rect(2, 3), new cercle(1), new rect(1, 5) };
+    double tot = 0;
+    for (int i = 0; i < 3; i++) { t[i]->affiche(); tot += t[i]->aire(); }
+    cout << "total " << tot << endl;
+    for (int i = 0; i < 3; i++) delete t[i];
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+aire 6
+cercle, aire 3.14
+aire 5
+total 14.14
+~rect ~forme ~cercle ~forme ~rect ~forme 
+```
+
+`forme f;` ne compile pas (« cannot declare variable ‘f’ to be of abstract type ‘forme’ »). Le destructeur virtuel garantit que `delete t[i]` appelle d'abord ~rect ou ~cercle, puis ~forme.
+
+> [!retenir] Dès qu'une classe a une méthode virtuelle et qu'on fait `delete` à travers un pointeur de base, son destructeur **doit** être virtuel. Sans lui, seul ~forme est appelé, et c'est un comportement indéfini (la partie dérivée n'est pas libérée).
+
+**3. Le losange : l'héritage virtuel et qui construit la base commune.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class personne {
+public:
+    personne(string n) { cout << "P(" << n << ") "; }
+};
+class etudiant : virtual public personne {
+public:
+    etudiant(string n) : personne("via etudiant") { cout << "Et "; }
+};
+class employe : virtual public personne {
+public:
+    employe(string n) : personne("via employe") { cout << "Em "; }
+};
+class etudEmp : public etudiant, public employe {
+public:
+    etudEmp(string n) : personne(n), etudiant(n), employe(n) { cout << "EE "; }
+};
+int main() { etudEmp x("Ali"); cout << endl; return 0; }
+```
+
+```sortie
+P(Ali) Et Em EE 
+```
+
+Avec l'héritage **virtuel**, la base commune existe **une seule fois** et c'est la classe la plus dérivée (etudEmp) qui l'initialise : les appels `personne("via …")` d'etudiant et d'employe sont ignorés. Sans `virtual`, il y a deux sous-objets personne :
+
+```cpp
+#include <iostream>
+using namespace std;
+class personne {
+public:
+    personne(string n) { cout << "P(" << n << ") "; }
+};
+class etudiant : public personne {
+public:
+    etudiant(string n) : personne("via etudiant") { cout << "Et "; }
+};
+class employe : public personne {
+public:
+    employe(string n) : personne("via employe") { cout << "Em "; }
+};
+class etudEmp : public etudiant, public employe {
+public:
+    etudEmp(string n) : etudiant(n), employe(n) { cout << "EE "; }
+};
+int main() { etudEmp x("Ali"); cout << endl; return 0; }
+```
+
+```sortie
+P(via etudiant) Et P(via employe) Em EE 
+```
+
+et l'accès à un membre de personne depuis un etudEmp devient ambigu (il faut écrire `x.etudiant::nom`).
+
+**4. Pour viser 18+ : les arguments par défaut ne sont pas virtuels.**
+
+```cpp
+#include <iostream>
+using namespace std;
+class A { public: virtual void f(int n = 1) const { cout << "A" << n << " "; } virtual ~A() {} };
+class B : public A { public: void f(int n = 2) const override { cout << "B" << n << " "; } };
+int main() {
+    B b; A *p = &b;
+    p->f(); b.f();
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+B1 B2 
+```
+
+`p->f()` exécute bien B::f (virtuelle) mais avec la valeur par défaut **de A**, choisie à la compilation d'après le type du pointeur.
+
+```exercice Combien de personne ?
+? Dans le losange etudEmp, combien de fois le constructeur de personne est-il appelé quand l'héritage est virtuel ?
+reponse: 1
+= Avec virtual : **une** fois, par etudEmp. Sans virtual : **deux** fois, une par etudiant et une par employe.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Dans les sujets à hiérarchie (2017-2018, 2018-2019, 2020-2021, 2021-2022), on range des objets dérivés dans un **tableau de pointeurs vers la base** et on les affiche dans une boucle. Sans `virtual`, c'est l'affichage de la base qui s'exécute : le correcteur le vérifie toujours.
@@ -338,6 +520,76 @@ Peut-on déclarer un constructeur virtuel ? :: Non (ni une méthode statique).
 - Devient non virtuelle
 - Provoque une erreur
 = Le caractère virtuel se transmet.
+
+? Dans le constructeur de A, l'appel virtuel `qui()` pendant la construction d'un B affiche :
++ [A]
+- [B]
+- Rien : erreur à l'exécution
+- [A] puis [B]
+= Pendant le constructeur de A, l'objet n'est encore qu'un A.
+
+? `A *p = &b;` (b est un B). `qui` est virtuelle, `nonv` ne l'est pas. Que donnent `p->qui(); p->nonv();` ?
+- `[A] nonv-A`
++ `[B] nonv-A`
+- `[B] nonv-B`
+- `[A] nonv-B`
+= Virtuelle : type réel ; non virtuelle : type du pointeur.
+
+? `void parVal(A a) { a.qui(); }` appelée avec un B affiche :
+- [B]
+- Erreur de compilation
++ [A]
+- [A] puis [B]
+= Le passage par valeur copie seulement la partie A : l'objet n'est plus un B.
+
+? Tableau de formes {rect(2,3), cercle(1), rect(1,5)} avec aire virtuelle (cercle : 3.14 r²) : quelle est la ligne « total » ?
+- `total 11`
+- `total 6`
+- `total 0`
++ `total 14.14`
+= 6 + 3.14 + 5 = 14.14 : chaque appel aire() suit le type réel de l'objet.
+
+? `forme f;` quand forme a `virtual double aire() const = 0;` :
++ Ne compile pas
+- Crée une forme d'aire 0
+- Compile mais plante à l'appel de aire
+- Compile si forme a un constructeur
+= On ne peut pas instancier une classe abstraite ; seulement des pointeurs ou références.
+
+? Sans destructeur virtuel dans forme, `delete t[i]` sur un rect :
+- Appelle ~rect puis ~forme
++ N'appelle que ~forme
+- N'appelle que ~rect
+- Ne compile pas
+= Liaison statique : seul ~forme est appelé, et c'est un comportement indéfini.
+
+? Dans le losange avec héritage **virtuel**, qui appelle le constructeur de personne ?
+- etudiant, car il est cité en premier
+- employe, car il est cité en dernier
++ La classe la plus dérivée, etudEmp
+- etudiant et employe, chacun une fois
+= La base virtuelle est construite une seule fois, par la classe finale.
+
+? Sans `virtual` dans le losange, que donne l'accès à un membre `nom` de personne depuis un etudEmp ?
+- Le nom de la partie etudiant
+- Le nom de la partie employe
+- Le nom de la première personne construite
++ Une erreur : accès ambigu
+= Il y a deux sous-objets personne ; il faut préciser x.etudiant::nom.
+
+? A::f(int n = 1) et B::f(int n = 2) virtuelles affichent leur classe et n. `A *p = &b; p->f(); b.f();` affiche…
++ `B1 B2`
+- `B2 B2`
+- `A1 B2`
+- `B1 B1`
+= La méthode est choisie à l'exécution, la valeur par défaut à la compilation (type du pointeur).
+
+? Que garantit le mot-clé `override` ?
+- La méthode devient virtuelle pure
++ Qu'elle redéfinit bien une virtuelle de la base
+- La méthode ne peut plus être redéfinie
+- La méthode masque toutes les surdéfinitions
+= Une faute de signature (const oublié, int au lieu de double) devient une erreur au lieu d'une nouvelle méthode.
 ```
 
 ## Pour viser 18+

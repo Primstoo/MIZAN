@@ -152,6 +152,186 @@ L'inverse (`b = a;`, `adpc = adp;`) est refusé : un point n'a pas de couleur.
 
 Recopie et affectation : si la dérivée **ne définit pas** son constructeur de recopie (ou son =), la version par défaut appelle celle de la base pour la partie héritée. Si elle **en définit un**, c'est à elle de traiter la partie base : `pointcol(const pointcol &p) : point(p) {...}`.
 
+## Niveau examen · construire, recopier, affecter une classe dérivée
+
+L'héritage pèse environ un tiers des points dans les sujets (Personne / Employé, Individu / Étudiant, point / pointcol). Le correcteur regarde surtout **la liste d'initialisation du constructeur dérivé**, la **recopie** et l'**affectation**.
+
+**1. Ordre de construction : base, membres, corps.** Destruction dans l'ordre exactement inverse.
+
+```cpp
+#include <iostream>
+using namespace std;
+class membre { public: membre() { cout << "M "; } ~membre() { cout << "~M "; } };
+class base {
+public:
+    base(int v) { cout << "B" << v << " "; }
+    ~base() { cout << "~B "; }
+};
+class derivee : public base {
+    membre m;
+public:
+    derivee(int v) : base(v * 10) { cout << "D" << v << " "; }
+    ~derivee() { cout << "~D "; }
+};
+int main() { derivee d(2); cout << "| "; return 0; }
+```
+
+```sortie
+B20 M D2 | ~D ~M ~B 
+```
+
+```etapes Ordre de construction d'un objet dérivé
+Classe de base :: son constructeur, appelé par la liste : base(v * 10).
+Membres de la dérivée :: dans l'ordre de déclaration (ici m).
+Corps du constructeur dérivé :: D2.
+À la destruction :: ~D, puis ~M, puis ~B.
+```
+
+**2. La recopie d'une classe dérivée : ne pas oublier la base.** Si le constructeur de recopie dérivé ne cite pas la base, c'est le constructeur **par défaut** de la base qui est appelé : les coordonnées sont perdues.
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+protected:
+    int x, y;
+public:
+    point(int a = 0, int b = 0) : x(a), y(b) {}
+    point(const point &p) : x(p.x), y(p.y) {}
+};
+class pointcol : public point {
+    int coul;
+public:
+    pointcol(int a, int b, int c) : point(a, b), coul(c) {}
+    pointcol(const pointcol &p) : coul(p.coul) {}          // OUBLI de : point(p)
+    void affiche() const { cout << "(" << x << "," << y << ") couleur " << coul << endl; }
+};
+int main() {
+    pointcol a(3, 4, 7);
+    pointcol b = a;
+    b.affiche();
+    return 0;
+}
+```
+
+```sortie
+(0,0) couleur 7
+```
+
+La correction tient en deux mots : `: point(p)`. Une référence à un pointcol se convertit en référence à un point, donc on passe p directement.
+
+```cpp
+#include <iostream>
+using namespace std;
+class point {
+protected:
+    int x, y;
+public:
+    point(int a = 0, int b = 0) : x(a), y(b) {}
+    point(const point &p) : x(p.x), y(p.y) {}
+};
+class pointcol : public point {
+    int coul;
+public:
+    pointcol(int a, int b, int c) : point(a, b), coul(c) {}
+    pointcol(const pointcol &p) : point(p), coul(p.coul) {}  // point(p) : p est aussi un point
+    void affiche() const { cout << "(" << x << "," << y << ") couleur " << coul << endl; }
+};
+int main() {
+    pointcol a(3, 4, 7);
+    pointcol b = a;
+    b.affiche();
+    return 0;
+}
+```
+
+```sortie
+(3,4) couleur 7
+```
+
+> [!retenir] Si tu n'écris **pas** de constructeur de recopie dans la dérivée, celui par défaut fait bien la chose : il recopie la base puis chaque membre. Le piège n'existe que si tu en écris un — ce qui est obligatoire dès que la dérivée a un pointeur.
+
+**3. Affectation : appeler celle de la base.** Même logique pour operator= : `personne::operator=(e);` puis les membres propres.
+
+```cpp
+#include <iostream>
+using namespace std;
+class personne {
+protected:
+    string nom;
+public:
+    personne(string n = "") : nom(n) {}
+    personne &operator=(const personne &p) { nom = p.nom; return *this; }
+};
+class etudiant : public personne {
+    double moy;
+public:
+    etudiant(string n = "", double m = 0) : personne(n), moy(m) {}
+    etudiant &operator=(const etudiant &e) {
+        if (this != &e) {
+            personne::operator=(e);   // la partie personne
+            moy = e.moy;              // puis la partie propre
+        }
+        return *this;
+    }
+    void affiche() const { cout << nom << " " << moy << endl; }
+};
+int main() {
+    etudiant a("Sara", 15.5), b;
+    b = a;
+    b.affiche();
+    return 0;
+}
+```
+
+```sortie
+Sara 15.5
+```
+
+**4. Redéfinir masque toutes les surdéfinitions.** Une méthode f de la dérivée cache **toutes** les f de la base, même avec d'autres paramètres.
+
+```cpp
+#include <iostream>
+using namespace std;
+class base {
+public:
+    void f(int n)    { cout << "base::f(int) "; }
+    void f(double x) { cout << "base::f(double) "; }
+};
+class derivee : public base {
+public:
+    void f(int n) { cout << "derivee::f(int " << n << ") "; }   // masque LES DEUX f de base
+};
+int main() {
+    derivee d;
+    d.f(2.5);          // 2.5 converti en int !
+    d.base::f(2.5);    // on force la version de base
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
+derivee::f(int 2) base::f(double) 
+```
+
+> [!piege] Croire que `d.f(2.5)` appellera `base::f(double)`. La recherche s'arrête dans la première classe qui contient un f ; 2.5 est alors converti en 2. Pour garder les versions de la base, on ajoute `using base::f;` dans la dérivée.
+
+**5. Modes de dérivation : la règle du « minimum ».** L'accès dans la dérivée est le plus restrictif entre l'accès dans la base et le mode de dérivation ; les membres private de la base restent inaccessibles dans tous les cas.
+
+| Dans la base | dérivation public | protected | private |
+|---|---|---|---|
+| public | public | protected | private |
+| protected | protected | protected | private |
+| private | inaccessible | inaccessible | inaccessible |
+
+Avec `class B : protected A`, `b.pu = 1;` dans main ne compile pas (« pu is inaccessible within this context »).
+
+```exercice Constructeur d'une dérivée
+? personne(string nom, int age) existe. Écris le constructeur `employe(string nom, int age, double salaire)` de `class employe : public personne`, puis le constructeur de recopie si employe contient en plus `char *service`.
+= `employe(string n, int a, double s) : personne(n, a), salaire(s) {{}}`. Recopie : `employe(const employe &e) : personne(e), salaire(e.salaire) {{ service = new char[strlen(e.service) + 1]; strcpy(service, e.service); }}`. Les deux points notés : l'appel `personne(e)` et la nouvelle zone pour service.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'héritage est dans la moitié des sujets : Personne et Employé (2018-2019), Personnel et Patron (2017-2018), Employe, Responsable et Commercial (2020-2021), Individu, Etudiant et Enseignant (2021-2022). Toujours le même schéma : constructeur dérivé, redéfinition de l'affichage, attributs protected.
@@ -251,6 +431,76 @@ Ce qui n'est pas hérité :: Constructeurs, destructeur, opérateur =.
 - L'opérateur = de la classe de base
 + Les fonctions membres ordinaires
 = Constructeurs, destructeur et = ne sont pas hérités.
+
+? `derivee(int v) : base(v * 10)` avec un membre `membre m;`. Qu'affiche `derivee d(2);` (constructions seulement) ?
++ `B20 M D2`
+- `M B20 D2`
+- `D2 B20 M`
+- `B2 M D2`
+= Base d'abord, puis les membres, puis le corps du constructeur dérivé.
+
+? Dans quel ordre l'objet `derivee d(2)` est-il détruit ?
+- `~B ~M ~D`
++ `~D ~M ~B`
+- `~M ~D ~B`
+- `~D ~B ~M`
+= Exactement l'inverse de la construction.
+
+? Recopie de pointcol écrite `pointcol(const pointcol &p) : coul(p.coul) {}` (sans `point(p)`). Qu'affiche `b.affiche()` après `pointcol b = a;` avec a(3, 4, 7) ?
+- `(3,4) couleur 7`
+- `Erreur de compilation`
++ `(0,0) couleur 7`
+- `(3,4) couleur 0`
+= Sans point(p), c'est le constructeur par défaut de point qui est appelé.
+
+? Comment appeler la recopie de la base dans `pointcol(const pointcol &p)` ?
+- `: point(p.x, p.y)` uniquement
+- `point::point(p);` dans le corps
+- C'est automatique
++ `: point(p)`
+= p est aussi un point : la conversion pointcol& → point& est implicite.
+
+? `base` a `f(int)` et `f(double)` ; `derivee` redéfinit seulement `f(int)`. Qu'affiche `d.f(2.5);` ?
++ `derivee::f(int 2)`
+- `base::f(double)`
+- `Erreur : appel ambigu`
+- `derivee::f(int 2.5)`
+= La f de derivee masque toutes les f de base ; 2.5 est converti en int.
+
+? Quelle ligne, dans la dérivée, rend à nouveau visibles les f de la base ?
+- `virtual void f(double);`
++ `using base::f;`
+- `friend class base;`
+- `base::f;` dans le constructeur
+= La déclaration using réintroduit les surdéfinitions de la base dans la portée de la dérivée.
+
+? operator= de etudiant appelle `personne::operator=(e);` puis copie moy. Qu'affiche `b = a; b.affiche();` avec a("Sara", 15.5) ?
+- ` 15.5`
+- `Sara 0`
++ `Sara 15.5`
+- ` 0`
+= Les deux parties (nom hérité, moyenne propre) sont copiées.
+
+? `class B : protected A` et pu est public dans A. Dans main, `b.pu = 1;` :
+- Compile
+- Compile avec un avertissement
+- Compile si pu est static
++ Ne compile pas
+= pu devient protected dans B : inaccessible depuis l'extérieur.
+
+? Un membre **private** de la base, dans une dérivée publique :
++ Existe dans l'objet mais n'est pas accessible
+- N'existe pas dans l'objet
+- Devient protected
+- Est accessible en lecture seule
+= Il occupe de la place mais seules les méthodes de la base y accèdent.
+
+? Pourquoi déclarer x et y `protected` plutôt que `private` dans point ?
+- Pour que main puisse les lire
++ Pour que pointcol y accède
+- Pour que la recopie fonctionne
+- Pour les rendre constants
+= protected : accessible aux dérivées, caché au reste du programme.
 ```
 
 ## Pour viser 18+

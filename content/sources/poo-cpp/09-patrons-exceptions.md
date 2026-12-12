@@ -212,6 +212,169 @@ runtime_error | erreur détectée à l'exécution
 overflow_error | dépassement arithmétique
 ```
 
+## Niveau examen · résolution des patrons, déroulement des exceptions
+
+Ces deux parties arrivent en fin de cours ; elles tombent sous forme de petites questions (« quelle fonction est appelée ? », « qu'affiche ce programme ? ») ou d'une classe générique à écrire (pile, tableau, point&lt;T&gt;).
+
+**1. Patron ou fonction ordinaire ?**
+
+```etapes Choisir entre patron et fonction ordinaire
+Ordinaire exacte :: si une fonction ordinaire convient sans conversion, elle gagne.
+Patron exact :: sinon, un patron dont T se déduit sans conversion.
+Ordinaire avec conversion :: sinon, une fonction ordinaire avec promotion ou conversion.
+Sinon :: erreur.
+```
+
+```cpp
+#include <iostream>
+using namespace std;
+template <class T> T maxi(T a, T b) { cout << "patron "; return a > b ? a : b; }
+int maxi(int a, int b) { cout << "ordinaire "; return a > b ? a : b; }
+int main() {
+    cout << maxi(3, 7) << endl;           // ordinaire exacte : priorité
+    cout << maxi(2.5, 1.5) << endl;       // patron avec T = double
+    cout << maxi<int>(3, 7) << endl;      // on force le patron
+    cout << maxi<double>(4, 2.5) << endl; // T imposé : 4 converti en double
+    cout << maxi('a', 'b') << endl;       // patron exact (T = char) avant ordinaire avec promotion
+    return 0;
+}
+```
+
+```sortie
+ordinaire 7
+patron 2.5
+patron 7
+patron 4
+patron b
+```
+
+`maxi('a', 'b')` choisit le patron avec T = char : il est exact, alors que la fonction ordinaire demanderait une promotion char → int. Sans la fonction ordinaire, `maxi(4, 2.5)` ne compile pas : T serait à la fois int et double (« deduced conflicting types »). On écrit `maxi<double>(4, 2.5)`.
+
+**2. Patron de classe avec paramètre expression.**
+
+```cpp
+#include <iostream>
+using namespace std;
+template <class T, int N> class tableau {
+    T t[N];
+    int n = 0;
+public:
+    void ajoute(const T &x) { if (n < N) t[n++] = x; }
+    T somme() const { T s = T(); for (int i = 0; i < n; i++) s = s + t[i]; return s; }
+    int capacite() const { return N; }
+};
+int main() {
+    tableau<int, 3> a;
+    for (int i = 1; i <= 5; i++) a.ajoute(i);       // 4 et 5 ignorés
+    tableau<string, 4> b;
+    b.ajoute("C"); b.ajoute("++");
+    cout << a.somme() << " " << a.capacite() << " " << b.somme() << endl;
+    return 0;
+}
+```
+
+```sortie
+6 3 C++
+```
+
+> [!retenir] Le patron impose ses conditions au type : `somme` exige que T ait un `+` et un constructeur par défaut `T()`. `tableau<point, 3>` ne compile que si point les fournit. C'est la phrase à écrire quand le sujet demande « quelles conditions sur T ? ».
+
+**3. Une exception remonte en détruisant les objets locaux.** C'est la trace d'examen la plus fréquente sur cette partie.
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <stdexcept>
+class trace {
+    char c;
+public:
+    trace(char x) : c(x) { cout << "+" << c << " "; }
+    ~trace() { cout << "-" << c << " "; }
+};
+void niveau2(int v) {
+    trace b('b');
+    if (v < 0) throw invalid_argument("negatif");
+    if (v == 0) throw 0;
+    cout << "ok ";
+}
+void niveau1(int v) { trace a('a'); niveau2(v); cout << "fin1 "; }
+int main() {
+    int tests[3] = {5, -1, 0};
+    for (int v : tests) {
+        try { niveau1(v); }
+        catch (const logic_error &e) { cout << "[logic: " << e.what() << "] "; }
+        catch (...)                  { cout << "[autre] "; }
+        cout << endl;
+    }
+    return 0;
+}
+```
+
+```sortie
++a +b ok -b fin1 -a 
++a +b -b -a [logic: negatif] 
++a +b -b -a [autre] 
+```
+
+Pour -1 : b et a sont détruits **avant** d'entrer dans le catch (« déroulement de la pile »), et « fin1 » n'est jamais affiché. `invalid_argument` dérive de `logic_error`, donc le premier catch l'attrape. Pour 0, l'entier lancé ne correspond qu'à `catch (...)`.
+
+**4. L'ordre des catch : du plus précis au plus général.**
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <stdexcept>
+int main() {
+    try { throw out_of_range("indice 9"); }
+    catch (const exception &e)    { cout << "exception: " << e.what() << endl; }
+    catch (const out_of_range &e) { cout << "out_of_range" << endl; }   // jamais atteint
+    return 0;
+}
+```
+
+```sortie
+exception: indice 9
+```
+
+Le premier catch compatible gagne : `exception` attrape tout, le second n'est jamais atteint (g++ avertit « will be caught by earlier handler »). Attrape toujours **par référence const**, sinon la copie tronque l'exception dérivée.
+
+**5. Exception dans un constructeur.** L'objet n'existe pas : son destructeur n'est **pas** appelé. Les membres déjà construits, eux, sont détruits.
+
+```cpp
+#include <iostream>
+using namespace std;
+#include <stdexcept>
+class membre { public: membre() { cout << "+m "; } ~membre() { cout << "-m "; } };
+class objet {
+    membre m;
+    int *t;
+public:
+    objet(int n) : t(new int[3]) {
+        cout << "+objet ";
+        if (n < 0) { delete[] t; throw length_error("taille"); }  // on nettoie avant de lancer
+    }
+    ~objet() { delete[] t; cout << "-objet "; }
+};
+int main() {
+    try { objet o(-1); cout << "jamais "; }
+    catch (const exception &e) { cout << "[" << e.what() << "] "; }
+    cout << endl;
+    return 0;
+}
+```
+
+```sortie
++m +objet -m [taille] 
+```
+
+> [!piege] Compter sur le destructeur pour libérer ce que le constructeur a alloué avant le throw : il ne sera pas appelé. Ici, on fait `delete[] t` avant le throw ; la solution moderne est de confier la mémoire à un membre qui se libère seul (vector, unique_ptr).
+
+```exercice Trace d'exception
+? Avec le programme de la partie 3, combien d'objets trace sont détruits en tout pendant l'exécution des trois tests (v = 5, -1, 0) ?
+reponse: 6
+= Chaque test construit a puis b, et les deux sont détruits, que l'exception soit lancée ou non : 2 × 3 = **6**.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Les patrons et les exceptions apparaissent surtout en questions de cours et dans le TD. Une question type : « écris un patron de fonction minimum » ou « que se passe-t-il après un throw ? ».
@@ -311,4 +474,74 @@ Exception non attrapée :: La fonction terminate est appelée.
 - Non, il faut catch(out_of_range)
 - Seulement avec catch(...)
 = catch(T) attrape T et ses dérivées.
+
+? `template <class T> T maxi(T, T)` et `int maxi(int, int)` (chacune affiche son nom). Que donne `maxi(3, 7)` ?
++ `ordinaire 7`
+- `patron 7`
+- `Erreur : ambiguïté`
+- `ordinaire 3`
+= Une fonction ordinaire exacte passe avant le patron.
+
+? Mêmes fonctions. Que donne `maxi('a', 'b')` ?
+- `ordinaire 98`
++ `patron b`
+- `ordinaire b`
+- `Erreur : ambiguïté`
+= Le patron avec T = char est exact ; l'ordinaire demanderait une promotion.
+
+? Sans fonction ordinaire, `maxi(4, 2.5)` avec `template <class T> T maxi(T, T)` :
+- Renvoie 4
+- Renvoie 4.0
++ Ne compile pas
+- Choisit T = double automatiquement
+= La déduction donne T = int et T = double : conflit. On écrit maxi<double>(4, 2.5).
+
+? `tableau<int, 3> a;` où ajoute ignore les éléments au-delà de N ; on ajoute 1 à 5. Puis `tableau<string, 4> b` avec "C" et "++". Qu'affiche `cout << a.somme() << " " << a.capacite() << " " << b.somme();` ?
+- `15 3 C++`
+- `6 5 C++`
+- `6 3 C ++`
++ `6 3 C++`
+= Seuls 1, 2, 3 sont rangés ; la somme de chaînes concatène.
+
+? Quelles conditions la méthode `somme` impose-t-elle au type T ?
++ Un opérateur + et un constructeur par défaut
+- Un opérateur << et un destructeur virtuel
+- Seulement un constructeur de recopie
+- Que T soit un type numérique de base
+= T() initialise s et s + t[i] doit exister.
+
+? Dans le programme de la partie 3, test v = -1 : qu'est-ce qui s'affiche ?
+- `+a +b [logic: negatif] -b -a`
++ `+a +b -b -a [logic: negatif]`
+- `+a +b -b -a fin1 [logic: negatif]`
+- `+a +b [autre]`
+= Les objets locaux sont détruits avant l'entrée dans le catch, et fin1 n'est jamais atteint.
+
+? `throw 0;` avec `catch (const logic_error &)` puis `catch (...)` :
+- Est attrapé par logic_error
+- Termine le programme
++ Est attrapé par `catch (...)`
+- Ne compile pas
+= Un int n'est pas une logic_error ; catch(...) attrape tout.
+
+? `throw out_of_range("indice 9");` avec d'abord `catch (const exception &e)` puis `catch (const out_of_range &)`. Qu'affiche le programme ?
+- `out_of_range`
+- `exception: out_of_range`
+- `Rien : erreur de compilation`
++ `exception: indice 9`
+= Le premier catch compatible gagne ; out_of_range dérive de exception.
+
+? Pourquoi attraper par `const exception &` plutôt que par `exception` ?
++ Pour éviter la copie qui tronque l'exception dérivée
+- Parce que les exceptions sont const
+- Pour pouvoir relancer avec throw;
+- C'est obligatoire, sinon erreur de compilation
+= Par valeur, un out_of_range copié en exception perd sa partie dérivée.
+
+? Le constructeur de objet lance une exception après avoir construit le membre m. Qu'affiche le programme ?
+- `+m +objet -objet -m [taille]`
++ `+m +objet -m [taille]`
+- `+m +objet -objet [taille]`
+- `+objet [taille]`
+= Le destructeur de l'objet n'est pas appelé, mais le membre m déjà construit est détruit.
 ```
