@@ -23,4 +23,4 @@ date | question | notion | couverte | niveau entraîné | action
 2017-2018 ord. | densité 2/a(1 - x/a), Poisson conditionnelle, fonction génératrice | momentsc, poisson, mgf | oui | comprendre | section examen (chap. Poisson)
 2016-2017 ratt. | min et max, couple continu, trois pièces | minmax, couplec, couple | oui | appliquer | exercices 18+ (chap. Min et max)
 2016-2017 ord. | taux de hasard, densité 2/a(1 - x/a), Normale et table | uniexpo, momentsc, normale | oui | appliquer | problème inverse et quantiles (chap. Normale)
-| 2026-12-12 | Approfondissement « niveau examen » des 21 chapitres de cours et examen blanc n°2 (min/max de deux dés, densité 3x², U²+V²) | toutes | oui | examen (annales 2016-2024) | 133 QCM ajoutés, tous les nombres vérifiés en Python (fractions, scipy) |
+2026-12-12 | Approfondissement « niveau examen » des 21 chapitres de cours et examen blanc n°2 (min/max de deux dés, densité 3x², U²+V²) | toutes | oui | examen (annales 2016-2024) | 133 QCM ajoutés, tous les nombres vérifiés en Python (fractions, scipy)

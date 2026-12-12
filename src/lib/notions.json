@@ -576,6 +576,10 @@
    {
     "id": "examen-blanc-zouina",
     "t": "Examen blanc corrigé · format Pr Zouina"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 corrigé · format Pr Zouina"
    }
   ],
   "items": [
@@ -734,6 +738,12 @@
     "t": "Sauts, boucles, pile, INT 21h",
     "imp": 4,
     "g": "L14"
+   },
+   {
+    "id": "n27",
+    "t": "Examen blanc n°2",
+    "imp": 4,
+    "g": "examen-blanc-2"
    }
   ]
  },

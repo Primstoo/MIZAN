@@ -14,3 +14,4 @@ TD | TD 2 ex. 1 à 7 : Boole, formes canoniques, NAND, Karnaugh | n9, n10, n11, 
 TD | TD 3 ex. 2 et 3 : MUX et DEMUX | n15 | oui | appliquer | méthode et exercices (chap. 9)
 TD | TD 3 ex. 5 à 7, TD 4 ex. 1 et 2 : CO, RI, bus, adresse physique | n19, n20, n21, n22 | oui | appliquer | exercices (chap. 11 et 12)
 TD | TD 4 ex. 4 à 6, TD 5, TP 2 à 5 : variables, registres, décalages, boucles | n23, n24, n25, n26 | oui | appliquer | exercices (chap. 13 et 14)
+2026-12-12 | Approfondissement « niveau examen » des chapitres 1 à 14 et examen blanc n°2 (conversions, Ca2, IEEE 754, Karnaugh, drapeaux, trace et comptage de bits) | n1 à n27 | oui | appliquer | 82 QCM ajoutés ; calculs, drapeaux et traces vérifiés par programme
