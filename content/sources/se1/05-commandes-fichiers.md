@@ -159,6 +159,86 @@ Exemple (question 29 de l'examen) : `tar -czf logs.tar.gz /var/log`.
 
 > [!piege] `gzip repertoire/` ne marche pas : gzip compresse **un seul fichier**. Pour un répertoire, on passe par tar (`-z`).
 
+## Niveau examen · utilisateurs, recherche et archives, à la lettre près
+
+**1. Utilisateurs et groupes (exercice 2 de l'examen blanc).** Ces commandes demandent les droits root, d'où le `sudo`.
+
+```bash nontest
+sudo groupadd developpeurs
+sudo useradd -m -s /bin/bash -g users -G developpeurs alice   # -m crée /home/alice
+sudo passwd alice
+sudo usermod -aG developpeurs bob     # AJOUTE bob au groupe sans retirer les autres
+groups bob
+sudo userdel -r charlie               # -r supprime aussi /home/charlie
+```
+
+| Option | Rôle | Piège |
+|---|---|---|
+| `useradd -m` | crée le répertoire personnel | sans `-m`, pas de `/home/alice` sur beaucoup de distributions |
+| `-g` | groupe **principal** (un seul) | |
+| `-G` | groupes **secondaires** (liste) | |
+| `usermod -aG` | **ajoute** aux groupes secondaires | `usermod -G` **sans** `-a` **remplace** tous les groupes secondaires |
+| `userdel -r` | supprime aussi le répertoire personnel | |
+
+Les informations sont dans `/etc/passwd` (comptes), `/etc/shadow` (mots de passe chiffrés) et `/etc/group` (groupes).
+
+**2. find : chercher par nom, type et taille.**
+
+```bash
+mkdir -p projet/src projet/doc
+echo 'int main(){}' > projet/src/a.c; echo x > projet/src/b.h
+head -c 2000 /dev/zero > projet/doc/gros.txt; echo y > projet/doc/petit.txt
+find projet -name '*.c'
+find projet -type d | sort
+find projet -type f -size +1k
+find projet -name '*.txt' | wc -l
+```
+
+```text
+projet/src/a.c
+projet
+projet/doc
+projet/src
+projet/doc/gros.txt
+2
+```
+
+> [!piege] `find projet -name *.c` sans apostrophes : si un fichier `.c` existe dans le répertoire courant, le shell remplace `*.c` avant find, et la recherche se fait sur ce seul nom. Mets toujours le motif entre apostrophes.
+
+**3. tar : créer, lister, extraire.**
+
+```bash
+mkdir -p projet; echo a > projet/a.txt; echo b > projet/b.txt
+tar -czf sauvegarde.tar.gz projet
+tar -tzf sauvegarde.tar.gz | sort
+mkdir restauration
+tar -xzf sauvegarde.tar.gz -C restauration
+ls restauration/projet
+```
+
+```text
+projet/
+projet/a.txt
+projet/b.txt
+a.txt
+b.txt
+```
+
+```etapes Lire une commande tar
+Action :: `c` créer, `t` lister, `x` extraire (une seule par commande)
+Compression :: `z` gzip (.tar.gz), `j` bzip2 (.tar.bz2), `J` xz (.tar.xz)
+Fichier :: `f` suivi **immédiatement** du nom de l'archive
+Destination :: `-C repertoire` pour extraire ailleurs
+```
+
+> [!retenir] Moyen mnémotechnique : **c**rée **z**ippé dans le **f**ichier : `tar -czf`. Pour regarder sans extraire : `tar -tzf`. Le `f` vient toujours **en dernier** dans le groupe d'options, car le mot qui suit est le nom de l'archive.
+
+```exercice Compter avec find
+? Dans l'exemple find ci-dessus (a.c, b.h, gros.txt de 2000 octets, petit.txt), combien de lignes affiche find projet -type f ?
+reponse: 4
+= find -type f ne liste que les fichiers ordinaires : a.c, b.h, gros.txt et petit.txt, soit 4. Les répertoires projet, src et doc ne sont pas comptés.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. C'est l'exercice 2 de l'examen blanc (utilisateurs et fichiers) et une partie de l'exercice 3 (archives) : on attend la commande exacte, options comprises.
@@ -275,6 +355,69 @@ Lister une archive sans l'extraire :: tar -tzf archive.tar.gz (zip : unzip -l)
 + `find . -mtime -7`
 - `ls -t 7`
 = `-mtime -7` : modifié il y a moins de 7 jours.
+
+? Ajouter bob au groupe developpeurs sans lui retirer ses autres groupes :
++ usermod -aG developpeurs bob
+- usermod -G developpeurs bob
+- useradd -G developpeurs bob
+- groupadd bob developpeurs
+= Sans -a, -G remplace la liste des groupes secondaires.
+
+? L'option de useradd qui crée le répertoire personnel :
+- -d
++ -m
+- -h
+- -c
+= -d donne le chemin du répertoire personnel, mais seul -m le crée.
+
+? Les mots de passe chiffrés des utilisateurs sont dans :
+- /etc/passwd
+- /etc/group
++ /etc/shadow
+- /home/.passwd
+= /etc/passwd est lisible par tous ; les empreintes sont donc dans /etc/shadow.
+
+? Supprimer charlie et son répertoire personnel :
+- userdel charlie
+- rm -r /home/charlie
+- usermod -d charlie
++ userdel -r charlie
+= Sans -r, le répertoire personnel reste.
+
+? Lister le contenu de sauv.tar.gz sans l'extraire :
++ tar -tzf sauv.tar.gz
+- tar -xzf sauv.tar.gz
+- tar -czf sauv.tar.gz
+- tar -lzf sauv.tar.gz
+= t pour lister.
+
+? Extraire sauv.tar.gz dans le répertoire /tmp/rest :
+- tar -xzf /tmp/rest sauv.tar.gz
++ tar -xzf sauv.tar.gz -C /tmp/rest
+- tar -czf sauv.tar.gz /tmp/rest
+- tar -xf -C sauv.tar.gz /tmp/rest
+= -C change de répertoire avant d'extraire.
+
+? tar -cf archive.tar dossier produit :
+- une archive gzip
+- une erreur
++ une archive non compressée
+- une archive bzip2
+= Sans z (ni j, ni J), il n'y a pas de compression.
+
+? Trouver les fichiers ordinaires de plus de 1 Ko sous projet :
+- find projet -size 1k
+- find projet -type d -size +1k
+- ls -s projet +1k
++ find projet -type f -size +1k
+= -type f pour les fichiers, +1k pour « plus de 1 kio ».
+
+? Dans tar -czf, pourquoi f est-il en dernier ?
++ le mot suivant est le nom de l'archive
+- f veut dire fin
+- c'est une convention sans effet
+- f active la compression
+= tar -cfz archive dossier prendrait « z » pour le nom de l'archive.
 ```
 
 ## Pour viser 18+

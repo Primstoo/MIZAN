@@ -2002,16 +2002,16 @@
    "e": "Unix (1969). GM-NAA I/O est le premier SE batch."
   },
   {
-   "n": "role-se",
-   "q": "Quelle est la définition principale d'un système d'exploitation ?",
+   "n": "examen-blanc-2",
+   "q": "Le rôle principal d'un système d'exploitation est :",
    "o": [
-    "Un logiciel qui remplace le processeur pour accélérer les calculs des programmes lancés par l'utilisateur",
-    "Un ensemble de programmes qui gère les ressources matérielles, fournit une interface et permet l'exécution des programmes",
-    "Un pilote qui contrôle directement les périphériques sans intermédiaire",
-    "Un outil de développement réservé aux programmeurs système pour écrire et compiler leurs programmes"
+    "gérer les ressources matérielles",
+    "compiler les programmes",
+    "protéger contre les virus",
+    "afficher le bureau"
    ],
-   "a": 1,
-   "e": "C'est la définition du cours, reprise mot pour mot à la question 1 de l'examen blanc."
+   "a": 0,
+   "e": "Gestion du processeur, de la mémoire, des fichiers et des E/S."
   }
  ],
  "thermodynamique": [

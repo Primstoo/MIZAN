@@ -147,6 +147,59 @@ Le **système de fichiers** organise les données en fichiers et dossiers (arbre
 
 Caractéristiques d'un SE moderne : **multitâche préemptif** (le SE reprend la main de force ; le coopératif, où chaque programme rend la main, c'était Windows 3.x), **multi-utilisateur**, **temps partagé**, **portable** (grâce à une couche d'abstraction matérielle, HAL).
 
+## Niveau examen · les QCU de cours sans hésiter, et un calcul de pagination
+
+Les 20 QCU valent 8 points sur 20. Elles portent surtout sur des **mots proches** qu'il faut distinguer en une seconde.
+
+| Terme | Ce qui le définit | Le mot-clé à repérer |
+|---|---|---|
+| Traitement par lots (batch) | les travaux passent l'un après l'autre, **sans interaction** | « file de travaux », « pas d'utilisateur devant l'écran » |
+| Multiprogrammation | plusieurs programmes **en mémoire** ; le CPU passe à un autre quand l'un attend une E/S | « ne pas laisser le CPU inactif » |
+| Temps partagé | le CPU tourne entre les utilisateurs par petites tranches (**quantum**) | « interactif », « plusieurs terminaux » |
+| Multitraitement (multiprocesseur) | **plusieurs processeurs** travaillent en même temps | « parallélisme réel » |
+| Temps réel | le résultat doit arriver **avant une échéance** | « délai garanti », airbag, pilote automatique |
+
+**Mode noyau et mode utilisateur.** Un programme ordinaire tourne en mode utilisateur : il ne peut pas toucher directement au matériel. Pour lire un fichier, il fait un **appel système** (`read`, `write`, `fork`…) : le processeur passe en mode noyau, le SE fait le travail, puis rend la main. C'est ce qui protège le système d'un programme bogué.
+
+**Les transitions d'état d'un processus.**
+
+| Transition | Quand |
+|---|---|
+| Prêt → Élu | l'ordonnanceur lui donne le CPU |
+| Élu → Prêt | fin du quantum (préemption) |
+| Élu → Bloqué | il demande une E/S et doit attendre |
+| Bloqué → Prêt | l'E/S est terminée |
+| Élu → Terminé | il a fini (exit) |
+
+> [!piege] Il n'existe **pas** de transition Bloqué → Élu : un processus qui sort d'une attente repasse par la file des prêts. Et Prêt → Bloqué est impossible : on ne se bloque qu'en exécutant une demande d'E/S.
+
+**Calcul de pagination.** Avec des pages de taille T, une adresse logique A se découpe en **numéro de page = A div T** et **déplacement = A mod T**. L'adresse physique vaut **numéro de cadre × T + déplacement**.
+
+```python
+T = 4096
+for a in (10000, 4096, 20479):
+    print(f"adresse {a} : page {a // T}, déplacement {a % T}")
+print("physique =", 5 * T + 10000 % T)
+```
+
+```sortie
+adresse 10000 : page 2, déplacement 1808
+adresse 4096 : page 1, déplacement 0
+adresse 20479 : page 4, déplacement 4095
+physique = 22288
+```
+
+Si la table des pages dit « page 2 → cadre 5 », l'adresse 10000 devient 5 × 4096 + 1808 = 22288. L'adresse 4096 est la **première** de la page 1 (déplacement 0), pas la dernière de la page 0.
+
+```exercice Traduire une adresse
+? Pages de 4 Ko (4096 octets). La table des pages indique page 2 → cadre 5. Quelle adresse physique correspond à l'adresse logique 10000 ?
+indice: Commence par le numéro de page et le déplacement.
+reponse: 22288
+= 10000 div 4096 = 2 (page 2), 10000 mod 4096 = 1808. Cadre 5 : 5 × 4096 + 1808 = 22288.
+```
+
+> [!astuce] Avec des tailles en puissance de 2, le découpage se lit aussi en binaire : pour des pages de 4096 = 2^12 octets, les 12 bits de poids faible forment le déplacement, le reste est le numéro de page.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Ce chapitre se joue dans les QCU : la définition du SE est la question 1 de l'examen blanc, et les fonctions (processus, mémoire, fichiers, entrées/sorties) reviennent en questions de cours.
@@ -262,6 +315,69 @@ SE temps réel :: SE qui garantit une réponse dans un délai fixé (aéronautiq
 + Ken Thompson et Dennis Ritchie, aux Bell Labs
 - Bill Gates et Paul Allen, chez Microsoft
 = Unix est né en 1969 aux Bell Labs (AT&T). Torvalds a créé le noyau Linux en 1991.
+
+? Plusieurs programmes sont chargés en mémoire, et le CPU passe à un autre dès que l'un attend une E/S. C'est :
++ la multiprogrammation
+- le traitement par lots
+- le multitraitement
+- le temps réel
+= Le but est de ne jamais laisser le processeur inactif pendant une E/S.
+
+? Un SE qui découpe le temps CPU en quanta pour servir plusieurs utilisateurs interactifs est :
+- par lots
++ à temps partagé
+- temps réel
+- monotâche
+= Le quantum donne l'impression que chacun a la machine pour lui.
+
+? Plusieurs processeurs qui exécutent réellement en parallèle, c'est :
+- la multiprogrammation
+- le temps partagé
++ le multitraitement
+- le spooling
+= La multiprogrammation n'utilise qu'un processeur et alterne.
+
+? Un programme utilisateur qui veut lire un fichier passe par :
+- un accès direct au disque
+- une interruption logicielle du BIOS
+- le pilote en mode utilisateur
++ un appel système
+= L'appel système fait passer le processeur en mode noyau de façon contrôlée.
+
+? Quelle transition d'état est impossible ?
++ Bloqué → Élu
+- Élu → Bloqué
+- Bloqué → Prêt
+- Élu → Prêt
+= À la fin d'une attente, le processus redevient prêt et attend le CPU.
+
+? Élu → Prêt se produit quand :
+- il demande une lecture disque
++ le quantum du processus est écoulé
+- il se termine
+- sa lecture disque est finie
+= C'est la préemption par l'ordonnanceur.
+
+? Pages de 4096 octets : l'adresse logique 4096 est dans :
+- la page 0, déplacement 4096
+- la page 0, déplacement 4095
++ la page 1, déplacement 0
+- la page 1, déplacement 1
+= 4096 div 4096 = 1 et 4096 mod 4096 = 0.
+
+? Une faute de page se produit quand :
+- l'adresse est négative
+- deux processus partagent une page
+- la table des pages est pleine
++ la page demandée n'est pas en mémoire physique
+= Le SE va chercher la page sur le disque (swap) puis relance l'instruction.
+
+? Le thrashing désigne :
++ un excès d'échanges de pages
+- une page perdue sur le disque
+- un processus bloqué pour toujours
+- une erreur du pilote
+= Trop de fautes de page : le CPU attend le disque en permanence.
 ```
 
 ## Pour viser 18+

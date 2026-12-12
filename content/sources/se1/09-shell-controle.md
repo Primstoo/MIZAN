@@ -161,6 +161,114 @@ Exemple du cours avec `i=0 ; j=0` : dans `modif`, `i=5` et `local j=8`. Après l
 
 Exemple chiffré : somme = 12 + 15 + 8 + 17 + 14 + 9 = 75, moyenne entière `$((75 / 6))` = **12**. Après `unset notes[2]`, les indices sont 0 1 3 4 5 : il y a un trou. `notes=("${notes[@]}")` renumérote de 0 à 4.
 
+## Niveau examen · tests, boucles et fonctions, sans faute de syntaxe
+
+**1. Comparer des nombres ou des chaînes : deux familles d'opérateurs.**
+
+```bash
+a=10; b=9
+[ $a -gt $b ] && echo "nombres : 10 > 9"
+[[ $a > $b ]] || echo "chaînes : '10' vient avant '9'"
+[ "$a" = "10" ] && echo "chaînes égales"
+vide=""
+[ $vide = "x" ]
+[ "$vide" = "x" ] || echo "avec guillemets : simplement faux"
+```
+
+```text
+nombres : 10 > 9
+chaînes : '10' vient avant '9'
+chaînes égales
+bash: [: =: unary operator expected
+avec guillemets : simplement faux
+```
+
+| Nombres | Chaînes | Fichiers |
+|---|---|---|
+| `-eq -ne -lt -le -gt -ge` | `= != -z (vide) -n (non vide)` | `-f fichier, -d répertoire, -e existe, -r -w -x` |
+
+> [!piege] `[ $a -gt $b ]` compare des **nombres** ; `>` dans `[[ ]]` compare des **chaînes** dans l'ordre du dictionnaire, où « 10 » vient avant « 9 ». Et une variable vide non protégée disparaît : `[ = x ]` provoque une erreur. Mets **toujours** les variables entre guillemets dans un test.
+
+> [!attention] Les crochets sont une **commande** : il faut un espace après `[` et avant `]`. `[$a -gt $b]` échoue avec « command not found ».
+
+**2. case : le menu de l'examen.**
+
+```bash
+for rep in o NON peut-etre; do
+  case $rep in
+    o|O|oui) echo "$rep -> accepté" ;;
+    n*|N*)   echo "$rep -> refusé" ;;
+    *)       echo "$rep -> inconnu" ;;
+  esac
+done
+```
+
+```text
+o -> accepté
+NON -> refusé
+peut-etre -> inconnu
+```
+
+**3. Lire un fichier ligne par ligne : la forme sûre.**
+
+```bash
+n=0
+while IFS= read -r ligne; do
+  n=$((n + 1))
+  echo "$n: $ligne"
+done < notes.txt
+echo "total : $n"
+```
+
+```text
+1: Amal 15
+2: Badr 9
+3: Chama 12
+total : 3
+```
+
+> [!astuce] `while read ... done < fichier` garde les lignes entières, espaces compris. `for ligne in $(cat fichier)` découpe aux espaces (ici 6 tours au lieu de 3), sauf si tu changes `IFS`.
+
+**4. Fonctions : return n'est pas echo.**
+
+```bash
+carre() { echo $(( $1 * $1 )); }
+est_pair() { [ $(( $1 % 2 )) -eq 0 ]; }
+x=$(carre 7); echo "carré : $x"
+if est_pair 10; then echo "10 est pair"; fi
+est_pair 7; echo "code pour 7 : $?"
+```
+
+```text
+carré : 49
+10 est pair
+code pour 7 : 1
+```
+
+- Pour **renvoyer une valeur**, la fonction l'affiche avec `echo`, et on la récupère avec `$(…)`.
+- `return n` (ou le code de la dernière commande) donne un **code de retour** entre 0 et 255, utilisé par `if`. 0 veut dire vrai.
+
+**5. Tableaux.**
+
+```bash
+t=(alice bob charlie)
+echo ${t[1]} ${#t[@]}
+t+=(david)
+echo "${t[@]}"
+```
+
+```text
+bob 3
+alice bob charlie david
+```
+
+```exercice Boucle
+? Combien de lignes affiche : for i in $(seq 2 3 11); do echo $i; done ?
+indice: seq DÉBUT PAS FIN.
+reponse: 4
+= seq 2 3 11 produit 2, 5, 8, 11 (départ 2, pas 3, fin 11) : 4 lignes.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Le script final (question 35, 4 points) se note sur les structures de ce chapitre : contrôle des arguments avec `if`, tests sur fichiers, boucle, et sortie avec un code d'erreur.
@@ -271,6 +379,69 @@ Indices d'un tableau :: ${!tab[@]}
 - Sort de la boucle et passe à la commande qui suit le done
 + Passe directement à l'itération suivante
 = `break` sort, `exit` arrête le script.
+
+? Pour comparer deux nombres a et b dans [ ], on écrit :
++ [ "$a" -lt "$b" ]
+- [ "$a" < "$b" ]
+- [ "$a" -lt "$b"]
+- ["$a" -lt "$b" ]
+= -lt pour les nombres, et des espaces autour des crochets.
+
+? Avec a=10 et b=9, [[ $a > $b ]] est :
+- vrai
++ faux
+- une erreur
+- toujours vrai dans [[ ]]
+= > compare des chaînes : « 10 » vient avant « 9 ».
+
+? vide="" ; [ $vide = x ] provoque :
+- faux
+- vrai
++ une erreur de syntaxe du test
+- une boucle infinie
+= La variable vide disparaît : il reste [ = x ].
+
+? Le test qui vérifie qu'un fichier ordinaire existe :
+- [ -d "$f" ]
+- [ -z "$f" ]
+- [ -n "$f" ]
++ [ -f "$f" ]
+= -d teste un répertoire, -z une chaîne vide.
+
+? Dans case, le motif n*|N* accepte :
++ toute réponse qui commence par n ou N
+- seulement n et N
+- toute réponse contenant n
+- seulement non
+= Ce sont des motifs du shell : * vaut n'importe quelle suite.
+
+? La forme sûre pour lire un fichier ligne par ligne :
+- for ligne in $(cat f)
++ while read -r l; do …; done < f
+- for ligne in f
+- read f | while ligne
+= for découpe aux espaces, read garde la ligne entière.
+
+? Comment une fonction renvoie-t-elle un résultat numérique quelconque, comme 49 ?
+- avec return 49 seulement
+- avec export
++ elle l'affiche avec echo
+- avec exit 49
+= return ne donne qu'un code 0-255 ; on récupère l'affichage avec $(…).
+
+? t=(alice bob charlie) ; echo ${t[1]} affiche :
+- alice
+- charlie
+- alice bob charlie
++ bob
+= Les indices commencent à 0.
+
+? ${#t[@]} donne :
++ le nombre d'éléments
+- le dernier élément
+- la longueur du premier élément
+- tous les éléments
+= # devant le nom demande une longueur.
 ```
 
 ## Pour viser 18+

@@ -180,6 +180,81 @@ Exemple : `rm fichier.txt`, puis `cat lien_dur` affiche toujours le texte (le co
 
 Pourquoi pas de lien physique sur un répertoire ? Pour éviter des **boucles** dans l'arbre, qui casseraient `find`, `du` ou `rm -r`. Diagnostic d'un lien cassé : `file lien` répond « broken symbolic link » ; `readlink lien` affiche la cible.
 
+## Niveau examen · chemins et liens, vérifiés sur un vrai système
+
+**1. Chemins relatifs : la méthode qui ne rate pas.** Pars du répertoire courant, et pour chaque `..` remonte d'un cran. Exemple : tu es dans `/home/alice/cours/se`, tu veux `/home/bob/td`.
+
+```etapes Écrire un chemin relatif
+Trouver l'ancêtre commun :: `/home`
+Compter les remontées :: `se` → `cours` → `alice` → `home` : 3 fois `..`
+Redescendre :: `bob/td`
+Résultat :: `../../../bob/td`
+```
+
+```bash
+mkdir -p home/alice/cours/se home/bob/td
+cd home/alice/cours/se
+cd ../../../bob/td && pwd | sed 's|.*/home/|/home/|'
+```
+
+```text
+/home/bob/td
+```
+
+**2. Lien physique ou symbolique : ce qui se passe vraiment.**
+
+```bash
+echo "bonjour" > fiche
+ln fiche copie_dure
+ln -s fiche raccourci
+[ fiche -ef copie_dure ] && echo "fiche et copie_dure : meme inode"
+stat -c '%h liens  %F  %n' fiche copie_dure raccourci
+rm fiche
+cat copie_dure
+cat raccourci
+```
+
+```text
+fiche et copie_dure : meme inode
+2 liens  regular file  fiche
+2 liens  regular file  copie_dure
+1 liens  symbolic link  raccourci
+bonjour
+cat: raccourci: No such file or directory
+```
+
+- `fiche` et `copie_dure` ont **le même inode** et un compteur de liens à **2** : ce sont deux noms pour les mêmes données.
+- Après `rm fiche`, les données existent encore (le compteur passe à 1) : `copie_dure` se lit toujours.
+- Le lien symbolique contient seulement le **chemin** `fiche` : il devient un lien **cassé**.
+
+| Question | Lien physique (`ln`) | Lien symbolique (`ln -s`) |
+|---|---|---|
+| inode | le même que la cible | un inode à lui |
+| sur un répertoire | **interdit** | autorisé |
+| vers une autre partition | **interdit** | autorisé |
+| la cible est supprimée | les données restent | le lien est cassé |
+| `ls -l` affiche | `-` en premier caractère | `l` et `raccourci -> fiche` |
+
+> [!piege] L'ordre des arguments : `ln -s CIBLE NOM_DU_LIEN`, comme `cp SOURCE DESTINATION`. Écrire `ln -s raccourci fiche` crée un lien qui s'appelle « fiche ».
+
+> [!attention] Un lien symbolique relatif est résolu **depuis le répertoire du lien**, pas depuis le répertoire où tu tapes la commande. `ln -s fiche rep/lien` crée un lien qui pointe vers `rep/fiche`.
+
+```bash
+mkdir rep; echo x > fiche
+ln -s fiche rep/lien
+cat rep/lien
+```
+
+```text
+cat: rep/lien: No such file or directory
+```
+
+```exercice Compteur de liens
+? On fait : echo a > f ; ln f g ; ln g h ; rm f. Quel est maintenant le nombre de liens (colonne 2 de ls -l) de h ?
+reponse: 2
+= f, g et h partagent le même inode (compteur 3). rm f retire un nom : le compteur passe à 2.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. C'est l'exercice 1 de l'examen blanc (2 points) : chemins absolus et relatifs, lien physique ou symbolique, avec la commande exacte.
@@ -293,6 +368,69 @@ Unix et Linux :: Linux est Unix-like (non certifié) ; macOS est certifié UNIX�
 - contient les répertoires personnels des utilisateurs
 - contient le noyau et les fichiers de démarrage
 = Les répertoires personnels sont dans /home, le noyau dans /boot.
+
+? Depuis /home/alice/cours/se, le chemin relatif vers /home/bob/td est :
++ ../../../bob/td
+- ../../bob/td
+- ../../../../bob/td
+- /bob/td
+= Trois remontées (se, cours, alice) pour arriver dans /home.
+
+? Après ln fiche copie puis rm fiche, cat copie :
+- échoue : fichier introuvable
++ affiche le contenu
+- affiche le chemin fiche
+- affiche un contenu vide
+= Les données restent tant qu'un nom (lien physique) les désigne.
+
+? Après ln -s fiche lien puis rm fiche, cat lien :
+- affiche le contenu
+- affiche le texte fiche
++ échoue : lien cassé
+- recrée fiche
+= Le lien symbolique ne contient qu'un chemin vers un fichier qui n'existe plus.
+
+? Un lien physique vers un répertoire :
+- est autorisé avec -r
+- est autorisé pour root seulement
+- crée un lien symbolique
++ est interdit
+= Il créerait des boucles dans l'arborescence ; ln refuse.
+
+? Deux liens physiques vers le même fichier ont :
++ le même numéro d'inode
+- deux inodes différents
+- des droits différents
+- des tailles différentes
+= Ce sont deux noms pour le même inode.
+
+? Pour créer un lien symbolique nommé raccourci vers fiche :
+- ln -s raccourci fiche
++ ln -s fiche raccourci
+- ln fiche raccourci
+- ln -p fiche raccourci
+= Cible d'abord, nom du lien ensuite.
+
+? ls -l affiche lrwxrwxrwx en début de ligne : c'est
+- un lien physique
+- un répertoire
++ un lien symbolique
+- un fichier exécutable
+= Le premier caractère l signale un lien symbolique.
+
+? Le compteur de liens d'un fichier ordinaire tout juste créé vaut :
+- 0
+- 2
+- 3
++ 1
+= Un seul nom pointe vers l'inode.
+
+? ln -s fiche rep/lien, tapé depuis le répertoire parent, pointe vers :
++ rep/fiche
+- ./fiche
+- /fiche
+- rep/lien
+= Le chemin relatif d'un lien symbolique se lit depuis le répertoire qui contient le lien.
 ```
 
 ## Pour viser 18+

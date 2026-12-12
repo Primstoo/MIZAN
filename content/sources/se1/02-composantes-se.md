@@ -84,6 +84,44 @@ Le cours cite aussi les gestionnaires internes : de **processus**, de **mémoire
 - macOS : depuis Mac OS X (2001), basé sur Darwin. XNU = « X is Not Unix ».
 - Linux : noyau de Linus Torvalds (1991), base de milliers de distributions (Ubuntu, Fedora…).
 
+## Niveau examen · noyau, interfaces et familles de SE
+
+| Architecture du noyau | Principe | Exemple | Avantage / défaut |
+|---|---|---|---|
+| Monolithique | tous les services (fichiers, réseau, pilotes) dans le noyau | Linux (avec modules chargeables) | rapide ; un pilote bogué peut tout planter |
+| Micro-noyau | le noyau ne garde que le minimum (mémoire, ordonnancement, communication) ; le reste tourne en espace utilisateur | Minix, QNX | robuste ; plus lent (messages) |
+| Hybride | compromis entre les deux | Windows NT, noyau XNU de macOS | |
+
+> [!retenir] **Linux est un noyau**, pas un système complet. Une distribution (Ubuntu, Debian, Fedora) = noyau Linux + outils GNU + gestionnaire de paquets + bureau. C'est pourquoi on parle parfois de GNU/Linux.
+
+**Trois façons de parler au SE.**
+
+| Interface | Ce que tu fais | Exemple |
+|---|---|---|
+| Ligne de commande (CLI) | tu tapes des commandes interprétées par un **shell** | bash, zsh, PowerShell |
+| Interface graphique (GUI) | tu cliques sur des fenêtres et des icônes | GNOME, KDE, bureau Windows |
+| Appels système (API) | un programme demande un service au noyau | `open`, `read`, `fork` |
+
+Le shell est **un programme ordinaire** qui lit ta commande, la découpe, puis demande au noyau de l'exécuter. On peut en changer (`bash`, `sh`, `zsh`) sans changer de noyau.
+
+```bash
+echo "$0"
+type cd
+type ls
+```
+
+```text
+bash
+cd is a shell builtin
+ls is /usr/bin/ls
+```
+
+`cd` est une commande **interne** du shell (builtin) : elle doit changer le répertoire du shell lui-même, ce qu'un programme séparé ne pourrait pas faire. `ls` est un **programme externe** stocké dans `/usr/bin`.
+
+**Démons (services).** Un démon est un processus qui tourne en arrière-plan sans terminal : `sshd` (connexions SSH), `cron` (tâches planifiées), `cupsd` (impression). Le nom finit souvent par **d**.
+
+> [!piege] « Le shell fait partie du noyau » est faux. Le noyau ne sait rien des commandes tapées ; il ne reçoit que des appels système.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les composantes tombent en QCU : rôle du noyau, différence entre interface graphique et ligne de commande, démons, et l'histoire de Windows, macOS et Linux.
@@ -192,4 +230,60 @@ SE certifié UNIX® :: macOS, AIX, HP-UX. Linux et FreeBSD sont Unix-like.
 + en mode noyau
 - sur un autre ordinateur
 = Il a besoin d'un accès direct au matériel ; d'où le risque : un pilote bogué peut planter le système.
+
+? Linux, au sens strict, est :
++ un noyau
+- une distribution complète
+- un shell
+- une interface graphique
+= Ubuntu ou Fedora sont des distributions bâties autour de ce noyau.
+
+? Dans un micro-noyau, les pilotes tournent en général :
+- dans le noyau
++ en espace utilisateur
+- dans le BIOS
+- dans le shell
+= Le noyau ne garde que le minimum ; un pilote qui plante ne fait pas tomber tout le système.
+
+? Le noyau de Linux est de type :
+- micro-noyau
+- exonoyau
++ monolithique avec modules
+- hybride comme Windows NT
+= Tout est dans le noyau, mais des modules peuvent être chargés et retirés à chaud.
+
+? Le shell bash est :
+- une partie du noyau
+- un pilote de terminal
+- un démon système
++ un interpréteur de commandes
+= On peut le remplacer par zsh ou sh sans toucher au noyau.
+
+? Pourquoi cd est-elle une commande interne du shell ?
++ elle doit changer le répertoire du shell lui-même
+- elle est plus rapide
+- elle n'existe pas sur le disque par hasard
+- elle demande les droits root
+= Un programme séparé changerait seulement son propre répertoire, puis disparaîtrait.
+
+? sshd et cron sont des exemples de :
+- pilotes
++ démons
+- shells
+- noyaux
+= Des processus de service en arrière-plan, sans terminal.
+
+? Le noyau de macOS s'appelle :
+- NT
+- Darwin Shell
++ XNU
+- Mach seul
+= XNU est hybride (Mach + parties BSD) ; Darwin est le système libre qui l'entoure.
+
+? Une distribution Linux ajoute au noyau :
+- un second noyau
+- un BIOS
+- un micro-noyau
++ outils, paquets et bureau
+= C'est l'ensemble qui forme un système utilisable.
 ```

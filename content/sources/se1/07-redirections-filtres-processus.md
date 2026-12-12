@@ -118,6 +118,105 @@ kill %1              # SIGTERM au job 1
 
 > [!retenir] Essaie toujours `kill` (SIGTERM) avant `kill -9` : SIGKILL ne laisse pas le processus fermer proprement ses fichiers et connexions.
 
+## Niveau examen · redirections et pipes, ligne par ligne
+
+**1. L'ordre de 2>&1 change tout.** Le shell lit les redirections **de gauche à droite** : `2>&1` veut dire « envoie les erreurs là où va la sortie **en ce moment** ».
+
+```bash
+ls existe.txt absent.txt > tout.txt 2>&1
+echo "--- tout.txt :"; cat tout.txt
+ls existe.txt absent.txt 2>&1 > sortie.txt
+echo "--- sortie.txt :"; cat sortie.txt
+```
+
+```text
+--- tout.txt :
+ls: cannot access 'absent.txt': No such file or directory
+existe.txt
+ls: cannot access 'absent.txt': No such file or directory
+--- sortie.txt :
+existe.txt
+```
+
+- Premier cas : la sortie va dans `tout.txt`, puis les erreurs suivent : tout est dans le fichier.
+- Second cas : les erreurs sont envoyées vers l'écran (où va la sortie à ce moment), **puis** la sortie part dans le fichier. Le message d'erreur s'affiche à l'écran.
+
+**2. Les chaînes de filtres qui tombent.** Sur `noms.txt` (alice, bob, alice, charlie, bob, alice) :
+
+```bash
+uniq noms.txt | wc -l
+sort noms.txt | uniq | wc -l
+sort noms.txt | uniq -c | sort -rn | head -1
+cut -d: -f1,7 comptes.txt
+grep -c ':1001:' comptes.txt
+cut -d: -f4 comptes.txt | sort | uniq -c
+```
+
+```text
+6
+3
+      3 alice
+alice:/bin/bash
+bob:/bin/sh
+charlie:/bin/bash
+2
+      2 1001
+      1 1002
+```
+
+- `uniq` sans `sort` laisse 6 lignes (aucun doublon voisin) ; avec `sort`, il en reste 3.
+- `sort | uniq -c | sort -rn | head -1` donne le nom le plus fréquent avec son nombre.
+- `cut -d: -f1,7` découpe sur les deux-points et garde les champs 1 et 7 (identifiant et shell).
+
+> [!piege] `grep -c ':1001:'` compte aussi charlie, dont le **groupe** vaut 1001 (champ 4). Pour tester un champ précis, découpe d'abord avec `cut` ou utilise `awk -F: '$3 == 1001'`.
+
+**3. tee : enregistrer et afficher.**
+
+```bash
+sort noms.txt | uniq | tee liste.txt | wc -l
+cat liste.txt
+```
+
+```text
+3
+alice
+bob
+charlie
+```
+
+**4. Processus et signaux.**
+
+| Besoin | Commande |
+|---|---|
+| lancer en arrière-plan | `commande &` (le shell affiche le numéro de tâche et le PID) |
+| voir les tâches du shell | `jobs` |
+| suspendre le programme au premier plan | Ctrl+Z (signal SIGTSTP) |
+| reprendre en arrière-plan / au premier plan | `bg %1` / `fg %1` |
+| interrompre le programme au premier plan | Ctrl+C (SIGINT, 2) |
+| demander l'arrêt | `kill PID` (SIGTERM, 15 par défaut) |
+| forcer l'arrêt | `kill -9 PID` (SIGKILL, ne peut pas être intercepté) |
+| PID du dernier processus lancé en arrière-plan | `$!` |
+
+```bash
+sleep 30 &
+jobs
+kill %1
+wait $!; echo "code de retour : $?"
+```
+
+```text
+[1]+  Running                 sleep 30 &
+code de retour : 143
+```
+
+Un processus tué par un signal renvoie 128 + numéro du signal : 128 + 15 = 143 pour SIGTERM.
+
+```exercice Compter avec un pipe
+? Sur noms.txt (alice, bob, alice, charlie, bob, alice), que affiche sort noms.txt | uniq -c | sort -rn | head -1 | awk '{print $1}' ?
+reponse: 3
+= alice apparaît 3 fois, bob 2 fois, charlie 1 fois. Le premier de la liste triée en ordre décroissant est 3 alice ; awk garde le nombre.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les redirections tombent dans l'exercice 3 et les processus dans l'exercice 4 de l'examen blanc : écrire une composition de commandes, ou dire ce qu'affiche un pipe.
@@ -232,6 +331,69 @@ Plage des valeurs nice :: De −20 (priorité max) à +19 (priorité min), défa
 + les noms d'utilisateurs
 - les shells
 = Champ 1 avec le séparateur `:`. Le shell est le champ 7.
+
+? ls existe.txt absent.txt > f 2>&1 : où s'affiche le message d'erreur ?
++ dans le fichier f
+- à l'écran
+- dans les deux
+- nulle part
+= La sortie va dans f, puis les erreurs suivent la sortie.
+
+? ls existe.txt absent.txt 2>&1 > f : où s'affiche le message d'erreur ?
+- dans le fichier f
++ à l'écran
+- dans les deux
+- nulle part
+= Au moment de 2>&1, la sortie va encore à l'écran.
+
+? uniq noms.txt | wc -l sur alice, bob, alice, charlie, bob, alice :
+- 3
+- 4
++ 6
+- 1
+= Aucun doublon n'est voisin : uniq ne retire rien.
+
+? Le nom le plus fréquent d'un fichier s'obtient avec :
+- uniq -c f | head -1
+- sort -rn f | head -1
+- sort f | head -1 | uniq -c
++ sort f | uniq -c | sort -rn | head -1
+= Trier, compter les doublons voisins, trier les comptes décroissants.
+
+? cut -d: -f1 /etc/passwd affiche :
++ les noms des comptes
+- les mots de passe
+- les répertoires personnels
+- les shells
+= Le champ 1 de /etc/passwd est l'identifiant.
+
+? tee fichier :
+- remplace >
++ copie le flux dans le fichier
+- lit le fichier
+- efface le fichier
+= Utile pour enregistrer un résultat intermédiaire.
+
+? kill PID sans option envoie le signal :
+- SIGKILL (9)
+- SIGINT (2)
++ SIGTERM (15)
+- SIGSTOP (19)
+= kill -9 envoie SIGKILL, qu'un programme ne peut pas intercepter.
+
+? Ctrl+Z dans un terminal :
+- le tue
+- le passe en arrière-plan en continuant
+- ferme le terminal
++ suspend le programme au premier plan
+= Il faut ensuite bg pour le faire continuer en arrière-plan.
+
+? Le code de retour d'un processus tué par SIGTERM est :
++ 143
+- 15
+- 0
+- 1
+= 128 + 15.
 ```
 
 ## Pour viser 18+

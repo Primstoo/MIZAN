@@ -12,3 +12,4 @@ examen blanc | Ex 2 : utilisateurs et fichiers | commandes-fichiers | oui | appl
 examen blanc | Ex 3 : archives, droits, redirections | commandes-fichiers, droits-acces, redirections | oui | appliquer | exercices umask, chmod, sort et uniq
 examen blanc | Ex 4 : processus | redirections-filtres-processus | oui | appliquer | commandes ps, kill, jobs et code de retour
 examen blanc | Q35 : script analyse.sh | shell-variables, shell-controle | oui | appliquer | script corrigé (IFS) et exercices sur boucles, tests et fonctions
+2026-12-12 | Approfondissement niveau examen (chapitres 1 à 9) et examen blanc n°2 au format du TD 6 (20 QCU, 4 exercices, script) | toutes | oui | analyser | 80 QCM ajoutés (111 → 191), toutes les commandes du corrigé exécutées sous bash (liens, grep, umask, 2>&1, "$@", tests, script bilan.sh) ; barème des exercices proposé

@@ -730,7 +730,7 @@
     "semestre": "S3",
     "etablissement": "FSABM",
     "fichier": "se1.html",
-    "resume": "Rôle d'un système d'exploitation, Unix (fichiers, inodes, liens, regex), commandes de base, droits, redirections, processus et programmation shell Bash. Chapitres I à IV + TD/TP corrigés + examen blanc.",
+    "resume": "Rôle d'un système d'exploitation, Unix (fichiers, inodes, liens, regex), commandes de base, droits, redirections, processus et programmation shell Bash. Chapitres I à IV + TD/TP corrigés + deux examens blancs.",
     "cles": [
       "se1_scores",
       "se1_scores_etat",
@@ -738,7 +738,7 @@
     ],
     "cle": "se1_scores",
     "format": "score10",
-    "chapitres": 11,
+    "chapitres": 12,
     "annexes": []
   },
   {

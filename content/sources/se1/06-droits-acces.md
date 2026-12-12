@@ -87,6 +87,74 @@ Exemple chiffré avec umask 022 : fichier 666 − 022 = **644** (rw-r--r--), ré
 
 > [!attention] Le cours présente le calcul comme une soustraction. Ça marche pour 022 et 007, mais le vrai calcul retire des **bits** : droits = base ET (NON umask). Avec umask 033, la soustraction donnerait 666 − 033 = 633, alors que bash crée réellement des fichiers en **644** (vérifié). Méthode sûre : pour chaque chiffre, enlève les droits présents dans le umask, sans jamais descendre « sous » zéro bit.
 
+## Niveau examen · convertir des droits et prévoir umask, vérifié
+
+**1. Conversion symbolique ↔ octal.** Chaque triplet se lit r = 4, w = 2, x = 1, et on additionne.
+
+| Symbolique | Calcul | Octal |
+|---|---|---|
+| `rwxr-xr-x` | 4+2+1, 4+0+1, 4+0+1 | 755 |
+| `rw-r-----` | 4+2+0, 4+0+0, 0 | 640 |
+| `rwx--x--x` | 7, 1, 1 | 711 |
+| `r--r--r--` | 4, 4, 4 | 444 |
+
+```bash
+touch fiche
+chmod 640 fiche;          stat -c '%a %A' fiche
+chmod u+x,g-r,o+r fiche;  stat -c '%a %A' fiche
+chmod a=rx fiche;         stat -c '%a %A' fiche
+chmod go-x fiche;         stat -c '%a %A' fiche
+```
+
+```text
+640 -rw-r-----
+704 -rwx---r--
+555 -r-xr-xr-x
+544 -r-xr--r--
+```
+
+> [!piege] `chmod 640` **remplace** tous les droits, alors que `chmod u+x` **modifie** seulement ce qui est cité. Une consigne « ajoute le droit d'exécution au propriétaire » attend `chmod u+x`, pas `chmod 744` (qui changerait aussi le groupe et les autres si leurs droits étaient différents).
+
+**2. umask : retirer, pas soustraire.** Les droits de départ sont **666** pour un fichier et **777** pour un répertoire ; umask indique les droits à **enlever**.
+
+```bash
+umask 022; touch f1; mkdir d1
+umask 027; touch f2; mkdir d2
+umask 077; touch f3; mkdir d3
+stat -c '%a %n' f1 d1 f2 d2 f3 d3
+```
+
+```text
+644 f1
+755 d1
+640 f2
+750 d2
+600 f3
+700 d3
+```
+
+> [!astuce] Avec umask 027, un calcul « 666 − 027 » donnerait 639, ce qui n'a pas de sens (6 − 7 négatif). La bonne lecture est **bit à bit** : on retire w au groupe et rwx aux autres, ce qui donne 640. Fais le calcul triplet par triplet en symbolique.
+
+**3. Ce que veulent dire r, w, x sur un répertoire** (question classique).
+
+| Droit sur un répertoire | Permet de |
+|---|---|
+| `r` | lister les noms (`ls`) |
+| `w` | créer, supprimer, renommer des fichiers **dedans** (avec `x`) |
+| `x` | entrer dedans (`cd`) et atteindre les fichiers qu'il contient |
+
+> [!retenir] Supprimer un fichier dépend des droits sur le **répertoire**, pas sur le fichier : avec `w` et `x` sur le répertoire, on peut supprimer un fichier en lecture seule (`rm` demande seulement une confirmation).
+
+> [!attention] Ces règles ne s'appliquent pas à **root**, qui passe outre les droits r et w. C'est pour cela qu'on teste les droits avec un compte ordinaire.
+
+**4. chown et chgrp.** `chown alice:developpeurs fiche` change propriétaire et groupe d'un coup ; `chgrp developpeurs fiche` ne change que le groupe ; `-R` agit sur tout un répertoire. Seul root peut donner un fichier à un autre utilisateur.
+
+```exercice umask
+? Avec umask 027, quels droits octaux reçoit un nouveau répertoire ?
+reponse: 750
+= On part de 777 (rwxrwxrwx) et on retire 027 : rien au propriétaire, w au groupe, rwx aux autres. Reste rwxr-x--- = 750.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les droits tombent dans l'exercice 3 de l'examen blanc et dans plusieurs QCU : passer du symbolique à l'octal, écrire le `chmod` demandé, calculer l'effet d'un `umask`.
@@ -198,6 +266,69 @@ Base de calcul umask :: 666 pour un fichier, 777 pour un répertoire.
 + 700
 - 755
 = 777 sans les bits de 077 : rwx------.
+
+? rw-r----- en octal :
++ 640
+- 644
+- 604
+- 740
+= rw- = 6, r-- = 4, --- = 0.
+
+? Après chmod 640 fiche puis chmod u+x,g-r,o+r fiche, les droits sont :
+- 744
++ 704
+- 640
+- 705
+= Propriétaire rwx (7), groupe --- (0), autres r-- (4) : vérifié avec stat.
+
+? Avec umask 022, un nouveau fichier reçoit :
+- 755
+- 666
++ 644
+- 622
+= 666 moins w pour le groupe et les autres.
+
+? Avec umask 027, un nouveau fichier reçoit :
+- 639
+- 750
+- 620
++ 640
+= Le calcul se fait triplet par triplet, pas par soustraction décimale.
+
+? Sur un répertoire, le droit x permet de :
++ y entrer et atteindre ses fichiers
+- exécuter tous ses fichiers
+- lister ses fichiers
+- le supprimer
+= Lister demande r ; entrer et traverser demande x.
+
+? Supprimer un fichier en lecture seule est possible si l'on a :
+- w sur le fichier
++ w et x sur le répertoire
+- r sur le fichier
+- x sur le fichier
+= La suppression modifie le répertoire, pas le fichier.
+
+? Donner fiche à alice et au groupe developpeurs en une commande :
+- chgrp alice:developpeurs fiche
+- chmod alice:developpeurs fiche
++ chown alice:developpeurs fiche
+- chown developpeurs:alice fiche
+= Propriétaire d'abord, groupe après les deux-points.
+
+? chmod 744 fiche, comparé à chmod u+x fiche sur un fichier 640 :
+- fait exactement la même chose
+- ne change que le propriétaire
+- échoue
++ change aussi groupe et autres
+= 744 donne r au groupe et aux autres ; u+x ne touche qu'au propriétaire.
+
+? Les droits par défaut, avant umask, d'un répertoire sont :
++ 777
+- 666
+- 755
+- 644
+= 666 pour un fichier, 777 pour un répertoire.
 ```
 
 ## Pour viser 18+

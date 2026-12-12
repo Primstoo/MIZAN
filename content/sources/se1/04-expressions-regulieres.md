@@ -121,6 +121,91 @@ Exemple du TD 1. Fichiers : rapport_2020.txt, rapport_2021.txt, rapport_2022.bak
 
 > [!attention] La correction du TD 1 range `rapport_2022.txt` dans le résultat de `ls rapport_*.txt`. Ce fichier n'existe pas : c'est `rapport_2022.bak`, qui ne se termine pas par `.txt`. Le bon résultat compte **4** fichiers, pas 5.
 
+## Niveau examen · prédire ce que grep affiche
+
+Tous les exemples portent sur ce fichier `journal.txt` (7 lignes, dont une vide) :
+
+```text
+Erreur 404 page absente
+erreur disque 2
+Avertissement memoire
+Erreur reseau
+ok
+
+Erreur critique 7
+```
+
+```bash
+grep -c '^Erreur' journal.txt
+grep -ic '^erreur' journal.txt
+grep -c '[0-9]$' journal.txt
+grep -c '^$' journal.txt
+grep -vc '^$' journal.txt
+```
+
+```text
+3
+4
+2
+1
+6
+```
+
+- `^Erreur` : sensible à la casse, donc 3 (la ligne « erreur disque 2 » est exclue).
+- `-i` ignore la casse : 4.
+- `[0-9]$` : la ligne se termine par un chiffre : « erreur disque 2 » et « Erreur critique 7 ».
+- `^$` : ligne vide ; `-v` inverse.
+
+```bash
+grep -E 'Erreur [0-9]{3}' journal.txt
+grep 'Erreur [0-9]\{3\}' journal.txt
+grep -E '^(ok|Avert)' journal.txt
+grep -o '[0-9][0-9]*' journal.txt | tr '\n' ' '; echo
+```
+
+```text
+Erreur 404 page absente
+Erreur 404 page absente
+Avertissement memoire
+ok
+404 2 7 
+```
+
+| Besoin | BRE (`grep`) | ERE (`grep -E`) |
+|---|---|---|
+| exactement 3 chiffres | `[0-9]\{3\}` | `[0-9]{3}` |
+| une ou plusieurs fois | `[0-9][0-9]*` (ou `\+` en GNU) | `[0-9]+` |
+| alternative | `ok\|Avert` (GNU) | `ok|Avert` |
+| groupe | `\(ab\)` | `(ab)` |
+
+> [!piege] Expression régulière et motif du shell ne se lisent pas pareil. Dans `ls *.txt`, l'étoile veut dire « n'importe quelle suite » ; dans `grep 'a*'`, elle veut dire « zéro ou plusieurs a ». De même, `?` vaut « un caractère » pour le shell et « zéro ou une fois » en ERE.
+
+```bash
+touch a1.txt a22.txt b1.txt notes.md
+ls a?.txt
+ls [ab]1.txt
+ls *.[tm][xd]*
+```
+
+```text
+a1.txt
+a1.txt
+b1.txt
+a1.txt
+a22.txt
+b1.txt
+notes.md
+```
+
+> [!astuce] Mets toujours le motif de grep entre **apostrophes** : `grep '^E.*[0-9]$' f`. Sans elles, le shell peut développer `*` ou `$` avant que grep ne voie le motif.
+
+```exercice Compter avec grep
+? Sur journal.txt ci-dessus, combien de lignes affiche grep -v '^Erreur' journal.txt ?
+indice: Attention à la casse et à la ligne vide.
+reponse: 4
+= Les lignes qui ne commencent pas par « Erreur » (avec la majuscule) : « erreur disque 2 », « Avertissement memoire », « ok » et la ligne vide, soit 4.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les expressions régulières tombent dans l'exercice 1 de l'examen blanc et dans les QCU : écrire le motif `grep` qui sélectionne des lignes, ou dire quels fichiers un motif du shell désigne.
@@ -229,6 +314,69 @@ Classe POSIX des chiffres :: [[:digit:]]
 - Parce que `$` doit toujours être précédé de `\`
 - Il n'y a aucune différence
 = `.log$` trouverait aussi « catalog ».
+
+? grep -c '^Erreur' journal.txt (7 lignes de l'exemple) affiche :
++ 3
+- 4
+- 7
+- 2
+= La ligne en minuscule « erreur disque 2 » n'est pas comptée sans -i.
+
+? Le motif '^$' désigne :
+- une ligne qui contient $
++ une ligne vide
+- n'importe quelle ligne
+- la dernière ligne
+= Le début est immédiatement suivi de la fin.
+
+? En ERE, exactement trois chiffres s'écrit :
+- `[0-9]\{3\}`
+- `[0-9]*3`
++ `[0-9]{3}`
+- `[0-9]?3`
+= En BRE, il faut protéger les accolades : `[0-9]\{3\}`.
+
+? grep -v sert à :
+- afficher le numéro des lignes
+- ignorer la casse
+- compter les lignes
++ afficher les lignes qui ne correspondent pas
+= -n numérote, -i ignore la casse, -c compte.
+
+? Dans ls a?.txt, le ? désigne :
++ exactement un caractère
+- zéro ou un caractère
+- un chiffre
+- n'importe quelle suite
+= C'est un motif du shell, pas une expression régulière.
+
+? Dans l'expression régulière 'ab*', l'étoile porte sur :
+- ab
++ le b seulement
+- tout ce qui suit
+- le a seulement
+= Un quantificateur s'applique à l'élément juste avant lui.
+
+? Pourquoi mettre le motif de grep entre apostrophes ?
+- pour ignorer la casse
+- pour activer les ERE
++ pour que le shell ne le développe pas
+- c'est obligatoire pour grep -c
+= Sinon * ou $ peuvent être interprétés par le shell avant grep.
+
+? ls [ab]1.txt parmi a1.txt, a22.txt, b1.txt :
+- a1.txt seulement
+- a1.txt, a22.txt et b1.txt
+- b1.txt seulement
++ a1.txt et b1.txt
+= [ab] vaut un seul caractère, a ou b, puis 1.txt.
+
+? grep -E '^(ok|Avert)' affiche les lignes qui :
++ commencent par ok ou par Avert
+- contiennent ok et Avert
+- finissent par ok
+- ne contiennent ni ok ni Avert
+= Le groupe et l'alternative sont ancrés au début par ^.
 ```
 
 ## Pour viser 18+

@@ -127,6 +127,104 @@ Lancement :: `./prog_debut` si le répertoire courant n'est pas dans PATH (cas l
 
 Exemple : `./test un deux … onze douze` avec `echo $10` affiche « un0 » à la place de « dix » : le shell lit `$1` suivi de « 0 ». Il faut `${10}`.
 
+## Niveau examen · quotes, calcul et paramètres, vérifiés
+
+**1. Trois quotes, trois comportements.**
+
+```bash
+touch cours.txt td.txt tp.txt
+mois=decembre
+echo 'Nous sommes en $mois'
+echo "Nous sommes en $mois"
+echo "Fichiers : $(ls | wc -l)"
+echo Nous   sommes   en   $mois
+echo "Nous   sommes   en   $mois"
+```
+
+```text
+Nous sommes en $mois
+Nous sommes en decembre
+Fichiers : 3
+Nous sommes en decembre
+Nous   sommes   en   decembre
+```
+
+- Apostrophes : **rien** n'est interprété.
+- Guillemets : `$variable` et `$(commande)` sont remplacés, les espaces sont gardés.
+- Sans quotes : le shell découpe en mots, les espaces multiples disparaissent.
+
+**2. Calcul entier : trois écritures.**
+
+```bash
+a=7; b=2
+echo $((a / b)) $((a % b)) $((a ** b))
+expr $a \* $b
+let c=a+b; echo $c
+echo "$a + $b"
+```
+
+```text
+3 1 49
+14
+9
+7 + 2
+```
+
+> [!piege] La division est **entière** : `7 / 2` donne 3. Avec `expr`, il faut **des espaces** autour de l'opérateur et **protéger** l'étoile (`\*`), sinon le shell la remplace par les noms de fichiers. Et `echo "$a + $b"` affiche le texte, il ne calcule rien.
+
+**3. Les paramètres d'un script.**
+
+```bash
+cat > args.sh <<'F'
+#!/bin/bash
+echo "nombre : $#"
+echo "premier : $1"
+for a in "$@"; do echo "[$a]"; done
+for a in "$*"; do echo "<$a>"; done
+shift
+echo "après shift : $1, il en reste $#"
+F
+bash args.sh un "deux mots" trois
+```
+
+```text
+nombre : 3
+premier : un
+[un]
+[deux mots]
+[trois]
+<un deux mots trois>
+après shift : deux mots, il en reste 2
+```
+
+| Variable | Contenu |
+|---|---|
+| `$0` | nom du script |
+| `$1` … `$9`, `${10}` | les arguments |
+| `$#` | nombre d'arguments |
+| `"$@"` | les arguments, **chacun gardé intact** |
+| `"$*"` | tous les arguments en **une seule chaîne** |
+| `$?` | code de retour de la dernière commande (0 = succès) |
+| `$$` | PID du shell courant |
+
+> [!piege] Une affectation ne prend **pas d'espace** : `mois=decembre`. Avec `mois = decembre`, le shell cherche une commande nommée `mois`.
+
+```bash
+mois = decembre
+grep -q x /dev/null; echo "code : $?"
+```
+
+```text
+bash: mois: command not found
+code : 1
+```
+
+```exercice Nombre d'arguments
+? On lance bash args.sh un "deux mots" trois. Combien vaut $# juste après shift ?
+reponse: 2
+= Au départ, 3 arguments (les guillemets gardent « deux mots » ensemble). shift retire le premier : il en reste 2.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] L'examen blanc du Pr El Amrani (TD 6, 1 h 30) sert de modèle : 20 QCU à 0,4 point (8 points), quatre exercices courts à 2 points, puis un script à 4 points. Aucun sujet officiel d'une autre année n'a été fourni : vérifie le barème final auprès du prof. Les variables et le calcul préparent le script final (4 points). Dans les QCU, on te demande ce qu'affiche un `echo` avec des quotes, ou la valeur d'un calcul `$(( ))`.
@@ -239,6 +337,69 @@ $* et $@ entre guillemets :: "$*" = un seul mot ; "$@" = un mot par argument.
 - 1
 - 255
 = Toute valeur différente de 0 indique une erreur.
+
+? mois=decembre ; echo 'en $mois' affiche :
++ en $mois
+- en decembre
+- en
+- une erreur
+= Entre apostrophes, rien n'est remplacé.
+
+? echo $((7 / 2)) affiche :
+- 3.5
++ 3
+- 4
+- 7/2
+= L'arithmétique du shell est entière.
+
+? La bonne écriture avec expr pour multiplier a par b :
+- `expr $a*$b`
+- `expr $a * $b`
++ `expr $a \* $b`
+- `expr ($a * $b)`
+= Espaces autour de l'opérateur et étoile protégée.
+
+? bash args.sh un "deux mots" trois : $# vaut
+- 4
+- 2
+- 5
++ 3
+= Les guillemets font de « deux mots » un seul argument.
+
+? Dans ce même script, for a in "$@" fait combien de tours ?
++ 3
+- 1
+- 4
+- 2
+= "$@" garde chaque argument intact.
+
+? Et for a in "$*" fait combien de tours ?
+- 3
++ 1
+- 4
+- 0
+= "$*" colle tous les arguments en une seule chaîne.
+
+? mois = decembre (avec des espaces) :
+- affecte decembre à mois
+- affecte une chaîne vide
++ provoque « mois: command not found »
+- affiche decembre
+= Le shell prend mois pour une commande.
+
+? $? vaut 0 quand :
+- le script n'a pas d'argument
+- la dernière commande a échoué
+- la variable est vide
++ la dernière commande a réussi
+= Tout code différent de 0 signale un échec.
+
+? Le 10e argument d'un script s'écrit :
++ ${10}
+- $10
+- $(10)
+- $[10]
+= $10 est lu comme $1 suivi du caractère 0.
 ```
 
 ## Pour viser 18+
