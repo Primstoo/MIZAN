@@ -45,6 +45,47 @@ L'addition **modulo 2** : 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0. C'est le « ou exclus
 <ul><li>Un LFSR seul est <b>prévisible</b>, donc ce n'est pas un GPACS. Connaissant m bits consécutifs et les coefficients, on calcule tous les suivants. Connaissant <b>2m bits</b> consécutifs sans les coefficients, on les retrouve avec l'algorithme de <b>Berlekamp-Massey</b> (ou en résolvant un système linéaire).</li><li>Parades : combiner plusieurs LFSR avec une fonction non linéaire ; filtrer un LFSR par une fonction non linéaire ; utiliser une horloge irrégulière commandée par un autre LFSR.</li><li><b>A5/1 (GSM)</b> : 3 LFSR de degrés 19, 22 et 23. Chaque registre a un bit de déclenchement (positions 8, 10, 10). À chaque top, un registre n'avance que si son bit de déclenchement est égal à la <b>majorité</b> des trois : Maj(s1, s2, s3) = (s1∧s2) ⊕ (s1∧s3) ⊕ (s2∧s3).</li></ul>
 ```
 
+## Niveau examen · période, polynôme et attaque d'un LFSR
+
+**1. Dérouler un LFSR de degré 4 jusqu'à la période.** Sujet type : « P(x) = x⁴ + x + 1, état initial s₃ s₂ s₁ s₀ = 1 0 0 0. Donne la suite produite et sa période. » La rétroaction est s(i+4) = s(i+1) ⊕ s(i) : le nouveau bit est s₁ ⊕ s₀.
+
+| Top | s₃ s₂ s₁ s₀ | Sort (s₀) | Entre (s₁ ⊕ s₀) |
+|---|---|---|---|
+| 0 | 1 0 0 0 | 0 | 0 |
+| 1 | 0 1 0 0 | 0 | 0 |
+| 2 | 0 0 1 0 | 0 | 1 |
+| 3 | 1 0 0 1 | 1 | 1 |
+| 4 | 1 1 0 0 | 0 | 0 |
+| 5 | 0 1 1 0 | 0 | 1 |
+| 6 | 1 0 1 1 | 1 | 0 |
+| 7 | 0 1 0 1 | 1 | 1 |
+| 8 | 1 0 1 0 | 0 | 1 |
+| 9 | 1 1 0 1 | 1 | 1 |
+| 10 | 1 1 1 0 | 0 | 1 |
+| 11 | 1 1 1 1 | 1 | 0 |
+| 12 | 0 1 1 1 | 1 | 0 |
+| 13 | 0 0 1 1 | 1 | 0 |
+| 14 | 0 0 0 1 | 1 | 1 |
+| 15 | 1 0 0 0 | 0 | 0 |
+
+Au top 15, on retrouve l'état de départ 1 0 0 0 : la suite `000100110101111` se répète, **période 15 = 2⁴ − 1**, le maximum pour m = 4. On dit que x⁴ + x + 1 est **primitif**.
+
+> [!retenir] Période maximale 2ᵐ − 1 seulement si le polynôme est primitif, et pour n'importe quel état de départ non nul. Avec un polynôme non primitif, la période **dépend de l'état de départ** : pour x⁴ + x² + 1, on obtient une période de 6 en partant de 0 0 0 1, mais de 3 en partant de 0 1 1 0.
+
+**2. Retrouver les coefficients à partir de 2m bits (attaque à clair connu).** Sujet : « Un LFSR de degré 3 a produit 0 0 1 0 1 1. Retrouve sa rétroaction. » On écrit s(i+3) = p₂·s(i+2) ⊕ p₁·s(i+1) ⊕ p₀·s(i) pour i = 0, 1, 2 :
+
+| Équation | Avec les bits | Résultat |
+|---|---|---|
+| s₃ = p₂s₂ ⊕ p₁s₁ ⊕ p₀s₀ | 0 = p₂·1 ⊕ p₁·0 ⊕ p₀·0 | **p₂ = 0** |
+| s₄ = p₂s₃ ⊕ p₁s₂ ⊕ p₀s₁ | 1 = p₂·0 ⊕ p₁·1 ⊕ p₀·0 | **p₁ = 1** |
+| s₅ = p₂s₄ ⊕ p₁s₃ ⊕ p₀s₂ | 1 = p₂·1 ⊕ p₁·0 ⊕ p₀·1 = 0 ⊕ 0 ⊕ p₀ | **p₀ = 1** |
+
+Rétroaction s(i+3) = s(i+1) ⊕ s(i), polynôme x³ + x + 1 : c'est exactement le LFSR du cours. Avec 6 bits, on prédit désormais **toute** la suite.
+
+> [!piege] Dans un chiffrement par flot, le clair connu **donne directement** la suite chiffrante : zᵢ = mᵢ ⊕ cᵢ. C'est pour ça qu'il suffit de connaître 2m bits de clair pour casser un LFSR seul. Écris cette ligne avant le système : c'est elle qui justifie l'attaque.
+
+> [!attention] Réutiliser la même suite chiffrante pour deux messages est fatal même sans connaître la clé : c₁ ⊕ c₂ = m₁ ⊕ m₂, le masque disparaît.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** faire tourner un LFSR à la main (polynôme ou coefficients donnés, germe donné), écrire la suite chiffrante, trouver la **période**, puis chiffrer un message par XOR. Le TD 2 (exercices 1 et 2) en est le modèle exact.
@@ -181,6 +222,76 @@ reponse: 3
 - 2ᵐ − 1
 - m²
 = Berlekamp-Massey : 2m bits donnent les m coefficients.
+
+? LFSR s(i+3) = s(i+2) ⊕ s(i), état s₂ s₁ s₀ = 0 1 1. Quels sont les 7 premiers bits produits ?
++ `1101001`
+- `0110100`
+- `1011001`
+- `1100101`
+= On sort s₀ à chaque top, puis le nouveau bit s₂ ⊕ s₀ entre à gauche. Sortie : 1 1 0 1 0 0 1.
+
+? Quelle est la période de ce LFSR (s(i+3) = s(i+2) ⊕ s(i), départ 0 1 1) ?
+- 8
+- 3
++ 7
+- 6
+= x³ + x² + 1 est primitif : période 2³ − 1 = 7.
+
+? Période maximale d'un LFSR de degré 5 ?
+- 32
+- 25
+- 16
++ 31
+= 2ᵐ − 1 : on exclut l'état tout à 0, qui reste bloqué.
+
+? LFSR x⁴ + x² + 1, départ s₃ s₂ s₁ s₀ = 0 0 0 1. Période ?
+- 15
+- 3
++ 6
+- 4
+= x⁴ + x² + 1 = (x² + x + 1)² n'est pas primitif : la période est plus courte que 15 et dépend du départ.
+
+? Combien de bits consécutifs faut-il pour retrouver les coefficients d'un LFSR de degré 10 ?
+- 10
+- 1023
+- 100
++ 20
+= 2m bits donnent m équations linéaires en les m coefficients (Berlekamp-Massey ou système).
+
+? Clair 1011, chiffré 0110. Que vaut la suite chiffrante ?
+- `0010`
+- `1111`
+- `0100`
++ `1101`
+= z = m ⊕ c = 1011 ⊕ 0110 = 1101.
+
+? Deux messages chiffrés avec la même suite chiffrante : c₁ ⊕ c₂ est égal à :
+- La suite chiffrante
++ m₁ ⊕ m₂
+- 0
+- m₁ ⊕ z
+= (m₁ ⊕ z) ⊕ (m₂ ⊕ z) = m₁ ⊕ m₂ : le masque disparaît.
+
+? Pourquoi exclut-on l'état 000…0 d'un LFSR ?
+- Il produit une période de 2ᵐ
+- Il n'est pas autorisé par le XOR
+- Il change de polynôme
++ Il produit des 0 sans fin
+= Le XOR de cases nulles vaut 0 : l'état ne change plus.
+
+? Quel polynôme correspond à la rétroaction s(i+4) = s(i+3) ⊕ s(i) ?
+- x⁴ + x + 1
+- x³ + 1
+- x⁴ + x³ + x + 1
++ x⁴ + x³ + 1
+= Coefficients (p₃, p₂, p₁, p₀) = (1, 0, 0, 1) : P(x) = x⁴ + p₃x³ + p₂x² + p₁x + p₀.
+
+? Dans A5/1, un registre avance si :
++ Son bit de déclenchement vaut la majorité des trois
+- Son bit de sortie vaut 1
+- Son voisin de gauche vient d'avancer
+- Le message contient un 1
+= Maj(s1, s2, s3) : au moins deux registres avancent à chaque top.
 ```
 
 ## Pour viser 18+

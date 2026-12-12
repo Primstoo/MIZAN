@@ -66,6 +66,44 @@ Le chiffre de César du chapitre précédent : décaler une lettre de k position
 <div class="tip"><b>Le résumé en 3 lignes :</b> César = 1 roue, cassé par les fréquences. Vigenère = L roues qui tournent : on trouve L avec l'IC, puis on casse chaque roue comme un César. Vernam = une roue différente pour chaque lettre, jamais réutilisée : rien à casser.</div>
 ```
 
+## Niveau examen · casser un Vigenère avec Kasiski et l'indice de coïncidence
+
+**Sujet type :** « Le texte suivant a été chiffré par Vigenère. Détermine la longueur de la clé, puis la clé. » Voici un chiffré de 191 lettres :
+
+```
+YYKAVZNKRX MOVAMGRLMT RNMVBHABQY ZXPIUFRCVV NMATOFMIRH LTANBKBCAL VYKERMRNFK CTHRBKNPIN KXMUNVJTTY MMQYSTFCAD VKCBBHBFBH BKRKCXYYAK RJMMVNQHAM LNGYFMRWPB SZZXEYTXIY VMYUTHAACX HLLXYUKERY BIRLUXGNMG GXMERWILFY Z
+```
+
+**Étape 1 · Kasiski : chercher les répétitions.** On repère des séquences de 3 lettres ou plus qui reviennent. Ici : KER aux positions 63 et 167 (distance **104**), BHB aux positions 105 et 109 (distance **4**). Une répétition vient presque toujours d'un même morceau de clair chiffré avec le même morceau de clé : la longueur de la clé **divise** chaque distance. pgcd(104, 4) = **4**.
+
+**Étape 2 · Confirmer avec l'indice de coïncidence.** IC = Σ nᵢ(nᵢ − 1) / (N(N − 1)) : la probabilité que deux lettres tirées au hasard soient identiques. Un texte français donne environ **0,078** (entre 0,07 et 0,08 selon le texte), un texte aléatoire 1/26 ≈ **0,038**. On découpe le chiffré en L colonnes (une lettre sur L) et on fait la moyenne des IC :
+
+| L | IC moyen des colonnes |
+|---|---|
+| 1 | 0,047 |
+| 2 | 0,055 |
+| 3 | 0,046 |
+| 4 | 0,076 |
+| 5 | 0,046 |
+| 6 | 0,052 |
+
+L'IC saute vers la valeur du français pour **L = 4** : chaque colonne est alors un simple César. (À L = 8 il remonterait aussi : un multiple de la bonne longueur marche toujours, on garde le plus petit.)
+
+**Étape 3 · Un César par colonne.** Dans chaque colonne, la lettre la plus fréquente est probablement l'image de E :
+
+| Colonne | Lettre la plus fréquente | Lettre de clé |
+|---|---|---|
+| 1 | R (12 fois) | R − E = N |
+| 2 | Y (11 fois) | Y − E = U |
+| 3 | M (10 fois) | M − E = I |
+| 4 | X (7 fois) | X − E = T |
+
+Clé : **NUIT**. Le déchiffrement donne « le chiffre de Vigenère a été considéré comme incassable… » : la clé est confirmée.
+
+> [!piege] Sur une colonne courte, E n'est pas toujours en tête. Si le déchiffrement d'une colonne donne des lettres absurdes, essaie l'hypothèse « la plus fréquente est A » (ou S) pour **cette colonne seulement**. Un bon réflexe : la lettre E et la lettre A sont à 4 rangs d'écart ; si les deux plus fréquentes d'une colonne sont à 4 rangs, tu as trouvé ton couple.
+
+> [!astuce] Une répétition très courte (distance 4) peut être un hasard. Pour rédiger, écris « les distances 104 et 4 ont pour pgcd 4, ce que confirme l'IC » : deux méthodes qui concordent valent tous les points.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** chiffrer ou déchiffrer un mot avec une clé-mot (2 à 4 points), et une question de cours sur la cryptanalyse : « Pourquoi Vigenère résiste-t-il à l'analyse de fréquences simple ? Comment le casse-t-on ? ». Le TP 1 te l'a fait coder : une question sur les espaces qui ne consomment pas la clé est possible.
@@ -200,6 +238,76 @@ reponse: 0.038 ~0.003
 - un texte aléatoire
 - un masque jetable
 = IC proche de 0,07-0,08 : profil du français. Un Vigenère à clé longue tend vers 0,038.
+
+? Chiffre RABAT avec Vigenère et la clé MER.
+- `DEMSX`
+- `FESMZ`
+- `FISOZ`
++ `DESMX`
+= R + M = 17 + 12 = 29 ≡ 3 → D ; A + E = 4 → E ; B + R = 18 → S ; A + M = 12 → M ; T + E = 23 → X.
+
+? Déchiffre QXUH avec la clé DOS.
++ `NJCE`
+- `TLMK`
+- `NJCK`
+- `NMUK`
+= Q − D = 16 − 3 = 13 → N ; X − O = 23 − 14 = 9 → J ; U − S = 2 → C ; H − D = 4 → E.
+
+? Deux répétitions sont séparées de 60 et de 84 lettres. Quelle longueur de clé est la plus probable ?
+- 6
+- 24
++ 12
+- 144
+= pgcd(60, 84) = 12. Les diviseurs 2, 3, 4, 6 restent possibles : l'IC tranche.
+
+? Un chiffré a un IC global de 0,072. Que peut-on en conclure ?
+- Un Vigenère avec une clé très longue
+- Un masque jetable de Vernam bien utilisé
++ Une substitution à un seul alphabet, ou une transposition
+- Un texte écrit dans une langue inconnue
+= 0,072 est proche de l'IC du français (environ 0,078) et loin de 0,038 : les fréquences n'ont pas été aplaties, donc un seul alphabet (ou aucune substitution).
+
+? Que vaut l'IC du mot ABRACADABRA (11 lettres) ?
+- 0,455
+- 0,038
++ 0,218
+- 0,500
+= A = 5, B = 2, R = 2, C = 1, D = 1 : (20 + 2 + 2) / 110 = 24 / 110 ≈ 0,218.
+
+? La clé est OUI. Quelle position du clair est chiffrée avec la même lettre de clé que la position 1 ?
+- La position 3
+- La position 2
++ La position 4
+- La position 6
+= La clé se répète tous les 3 caractères : positions 1, 4, 7, 10… utilisent O.
+
+? Une clé de Vigenère aussi longue que le message, aléatoire et jamais réutilisée, donne :
++ Un masque jetable, sûr en théorie
+- Un César
+- Un chiffrement cassable par Kasiski
+- Un affine
+= Sans répétition de clé, Kasiski et l'IC n'ont plus rien à mesurer : c'est le chiffre de Vernam.
+
+? Dans une colonne, les deux lettres les plus fréquentes sont W et S. Quelle lettre de clé est la plus probable ?
+- W
+- O
++ S
+- E
+= W et S sont à 4 rangs : W ← E et S ← A. Clé = W − E = 22 − 4 = 18 → S.
+
+? Pourquoi une transposition garde-t-elle l'IC du français ?
++ Elle déplace les lettres sans les changer
+- Elle chiffre toutes les lettres avec la même clé
+- Elle supprime les voyelles
+- Elle double chaque lettre
+= L'IC ne dépend que des nombres d'occurrences de chaque lettre, que la transposition ne modifie pas.
+
+? La lettre de clé A dans Vigenère :
+- Décale de 1
++ Laisse la lettre du clair inchangée
+- Décale de 26, donc donne une erreur
+- Inverse la lettre
+= A = 0 : décalage nul. C'est pour ça qu'une clé AAAA n'est pas une clé.
 ```
 
 ## Pour viser 18+

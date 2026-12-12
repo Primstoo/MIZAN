@@ -59,6 +59,40 @@ Deux choses : numéroter les lettres (**A = 0, B = 1, …, Z = 25**) et prendre 
 </ol>
 ```
 
+## Niveau examen · casser un affine de bout en bout
+
+Voici l'exercice type, traité comme sur une copie à 20/20. **Sujet :** le texte suivant a été chiffré par un chiffrement affine. Retrouve la clé, puis déchiffre.
+
+`IZZIKECDLCFAVZIJIVZLIENCCZIZZCVXCDLCUPCVHAPZUILIHCPQC`
+
+**Étape 1 · Compter.** Les lettres les plus fréquentes du chiffré : C (10 fois), I (8 fois), Z (8 fois). En français, E puis A dominent.
+
+**Étape 2 · Première hypothèse : E → C et A → I.** Avec E = 4, A = 0, C = 2, I = 8 :
+
+| Équation | Ce qu'on en tire |
+|---|---|
+| A → I : k₁ × 0 + k₂ ≡ 8 (mod 26) | **k₂ = 8** directement (la lettre A donne toujours k₂) |
+| E → C : 4k₁ + 8 ≡ 2 (mod 26) | 4k₁ ≡ −6 ≡ 20 (mod 26) |
+| pgcd(4, 26) = 2 divise 20 | on divise tout par 2, **module compris** : 2k₁ ≡ 10 (mod 13) |
+| 2⁻¹ mod 13 = 7 | k₁ ≡ 7 × 10 = 70 ≡ 5 (mod 13) |
+| deux candidats modulo 26 : 5 et 18 | 18 est pair, pgcd(18, 26) = 2 : rejeté. **k₁ = 5** |
+
+**Étape 3 · Clé (5, 8).** pgcd(5, 26) = 1, la clé est valide. Inverse : 5 × 21 = 105 = 4 × 26 + 1, donc 5⁻¹ = 21. Déchiffrement : p = 21 × (c − 8) mod 26.
+
+**Étape 4 · Déchiffrer et vérifier.** I = 8 → 21 × 0 = 0 → A ; Z = 25 → 21 × 17 = 357 = 13 × 26 + 19 → T. Le texte entier donne `ATTAQUEZLEPONTAVANTLAUBEETATTENDEZLESRENFORTSALAFERME` : « attaquez le pont avant l'aube… ». Il a du sens, la clé est la bonne.
+
+> [!astuce] **Une égalité dans le comptage ?** Ici I et Z apparaissent autant de fois l'un que l'autre. Teste aussi Z = A : k₂ = 25, puis 4k₁ + 25 ≡ 2, donc 4k₁ ≡ 3 (mod 26). 4k₁ est pair et 3 est impair : **aucune solution**, l'hypothèse tombe en une ligne. Écris-le sur ta copie, ça montre que tu as raisonné.
+
+> [!retenir] Pour résoudre a·k₁ ≡ r (mod 26) : si pgcd(a, 26) = 1, multiplie par a⁻¹ ; si pgcd = 2 et r pair, divise tout par 2 et garde le candidat impair différent de 13 ; si pgcd = 2 et r impair, ou pgcd = 13 sans que 13 divise r, il n'y a pas de solution : change d'hypothèse.
+
+### Trois propriétés qui tombent en question de réflexion
+
+| Propriété | Démonstration en une ligne |
+|---|---|
+| Composer deux affines donne un affine | (k₁, k₂) puis (a, b) : a(k₁p + k₂) + b = (ak₁)p + (ak₂ + b). Aucune sécurité gagnée. |
+| Il y a 12 × 26 = 312 clés | 12 valeurs de k₁ premières avec 26, 26 valeurs de k₂ ; 311 si l'on retire l'identité (1, 0) |
+| Une lettre peut rester fixe | p fixe si k₁p + k₂ ≡ p, soit (k₁ − 1)p ≡ −k₂ (mod 26) : une équation du même type que ci-dessus |
+
 ## Ce qui tombe à l'examen
 
 **Ce qui est quasi sûr :** un calcul à la main en César ou en affine (chiffrer un mot, déchiffrer un mot), et souvent la question « pourquoi k₁ doit-il être premier avec 26 ? ». L'exercice qui rapporte le plus est le **cassage d'un affine** à partir des deux lettres les plus fréquentes (diapos 26-27, c'est un exercice type du prof).
@@ -198,6 +232,76 @@ reponse: B
 - Conclure qu'il n'y a pas de solution
 - Diviser seulement le membre de droite
 = 14 n'est pas inversible modulo 26. On obtient 7k₁ ≡ 10 (mod 13), puis deux candidats modulo 26.
+
+? Chiffre MAROC avec l'affine de clé (7, 3).
+- `MDROC`
+- `HDQZP`
++ `JDSXR`
+- `DNKBV`
+= M = 12 → 7 × 12 + 3 = 87 ≡ 9 → J ; A = 0 → 3 → D ; R = 17 → 122 ≡ 18 → S ; O = 14 → 101 ≡ 23 → X ; C = 2 → 17 → R.
+
+? Déchiffre RCS chiffré avec la clé (11, 5).
+- `ADK`
+- `GTS`
++ `UVN`
+- `IVN`
+= 11⁻¹ = 19. p = 19 × (c − 5) : R → 19 × 12 = 228 ≡ 20 → U ; C → 19 × (−3) = −57 ≡ 21 → V ; S → 19 × 13 = 247 ≡ 13 → N.
+
+? Que vaut 11⁻¹ modulo 26 ?
+- 15
+- 21
++ 19
+- 9
+= 11 × 19 = 209 = 8 × 26 + 1. Les paires à connaître : (3, 9), (5, 21), (7, 15), (11, 19), (17, 23).
+
+? On chiffre avec l'affine (3, 5), puis on rechiffre avec (5, 2). Quelle clé unique fait la même chose ?
++ `(15, 1)`
+- `(8, 7)`
+- `(15, 7)`
+- `(15, 25)`
+= 5(3p + 5) + 2 = 15p + 27 ≡ 15p + 1. Composer deux affines n'apporte aucune sécurité.
+
+? Quelles lettres restent inchangées par l'affine (3, 4) ?
+- Seulement L
++ L et Y
+- Seulement Y
+- A et N
+= 3p + 4 ≡ p donne 2p ≡ −4 ≡ 22 (mod 26), puis p ≡ 11 (mod 13) : p = 11 (L) ou p = 24 (Y).
+
+? Un affine envoie E sur R et T sur W. Quelle est sa clé ?
++ `(9, 7)`
+- `(3, 5)`
+- `(5, 1)`
+- `(17, 8)`
+= 4k₁ + k₂ ≡ 17 et 19k₁ + k₂ ≡ 22. Par soustraction : 15k₁ ≡ 5, et 15⁻¹ = 7, donc k₁ ≡ 35 ≡ 9, puis k₂ ≡ 17 − 36 ≡ 7.
+
+? 4k₁ ≡ 3 (mod 26) a combien de solutions ?
++ Zéro : 4k₁ est pair et 3 est impair
+- Une seule, k₁ = 7
+- Deux, comme pour 4k₁ ≡ 20
+- Treize
+= Une équation a·x ≡ r (mod 26) a des solutions seulement si pgcd(a, 26) divise r. Ici pgcd = 2 ne divise pas 3 : on change d'hypothèse.
+
+? Combien de clés affines valides existe-t-il, identité comprise ?
+- 676
+- 26
+- 650
++ 312
+= 12 valeurs possibles pour k₁ (les nombres premiers avec 26) et 26 pour k₂ : 12 × 26 = 312. 676 = 26 × 26 compterait les clés non inversibles.
+
+? On applique 9 fois de suite un César de décalage 3. Quel décalage unique donne le même résultat ?
+- 27
+- 3
+- 12
++ 1
+= 9 × 3 = 27 ≡ 1 (mod 26). Les César forment un groupe : composer ne renforce rien.
+
+? Après avoir trouvé une clé par les fréquences, que doit-on écrire pour avoir tous les points ?
+- Le nombre total de clés affines possibles
+- La table complète des fréquences du français
++ Un extrait déchiffré qui a du sens
+- La preuve que 26 n'est pas un nombre premier
+= La clé n'est qu'une hypothèse tant qu'on n'a pas montré un clair lisible. C'est la phrase que le correcteur cherche.
 ```
 
 ## Pour viser 18+

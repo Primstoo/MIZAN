@@ -45,6 +45,38 @@ Savoir ce qu'est une **permutation** : une façon de réordonner des positions.
 <p><b>Déchiffrer</b> : nombre de lignes = longueur du message ÷ longueur de la clé. On découpe le chiffré en morceaux de cette taille, on place le 1er morceau dans la colonne n°1, le 2e dans la colonne n°2…, puis on lit en lignes.</p>
 ```
 
+## Niveau examen · déchiffrer une transposition à clé, sans se perdre
+
+**Sujet type :** « Le message suivant a été chiffré par transposition complexe par colonnes avec la clé TOUMAI. Déchiffre-le. »
+
+`XCCVTEX AOEIUMX ESNEECX EEMTGDR LMMNNNB SNELTEE`
+
+```etapes Déchiffrer en 4 étapes
+Numéroter la clé :: Ordre alphabétique de T O U M A I : A = 1, I = 2, M = 3, O = 4, T = 5, U = 6. Dans l'ordre du mot : T5 O4 U6 M3 A1 I2.
+Compter les lignes :: 42 lettres ÷ 6 colonnes = 7 lignes. Chaque colonne contient 7 lettres.
+Remplir les colonnes dans l'ordre des numéros :: Le 1er bloc de 7 va sous A (n° 1), le 2e sous I (n° 2), le 3e sous M, le 4e sous O, le 5e sous T, le 6e sous U.
+Lire en lignes :: Puis retirer les X de remplissage à la fin.
+```
+
+La grille reconstituée :
+
+| T | O | U | M | A | I |
+|---|---|---|---|---|---|
+| 5 | 4 | 6 | 3 | 1 | 2 |
+| L | E | S | E | X | A |
+| M | E | N | S | C | O |
+| M | M | E | N | C | E |
+| N | T | L | E | V | I |
+| N | G | T | E | T | U |
+| N | D | E | C | E | M |
+| B | R | E | X | X | X |
+
+Lecture en lignes : LES EXAMENS COMMENCENT LE VINGT ET UN DECEMBRE, suivi des 3 X de remplissage.
+
+> [!piege] L'erreur classique : placer le 1er bloc sous la **1re lettre de la clé** (T) au lieu de la lettre **numéro 1** (A). Écris les numéros sous la clé avant de remplir : 30 secondes qui sauvent l'exercice.
+
+> [!astuce] **Reconnaître une transposition** : les fréquences du chiffré sont celles du français (beaucoup de E, de S, de N), mais le texte est illisible. **Trouver le nombre de colonnes sans la clé** : il divise la longueur du chiffré (si le message a été complété). Ici 42 = 6 × 7 : on essaie 6 colonnes, puis 7, et on cherche des morceaux de mots qui apparaissent en lisant les lignes.
+
 ## Ce qui tombe à l'examen
 
 **Probable :** chiffrer ou déchiffrer un message avec une transposition à clé (comme DELIVRANCE dans le cours), ou la transposition par permutation du TD 1. Et une question de reconnaissance : « Ce chiffré a les fréquences du français. Quel type de chiffrement ? »
@@ -171,6 +203,62 @@ reponse: 1
 - Seulement si la clé est longue
 - Seulement si on ajoute des X
 = Seul l'ordre change ; les lettres et leurs nombres d'apparitions sont les mêmes (au remplissage près).
+
+? Quelle numérotation donne la clé MAROC ?
+- 1 2 3 4 5
+- 3 1 4 5 2
++ 3 1 5 4 2
+- 4 1 2 5 3
+= Ordre alphabétique : A = 1, C = 2, M = 3, O = 4, R = 5. Dans l'ordre du mot M A R O C : 3 1 5 4 2.
+
+? Quelle numérotation donne la clé ALLER ?
++ 1 3 4 2 5
+- 1 3 3 2 4
+- 1 4 3 2 5
+- 1 2 3 4 5
+= A = 1, E = 2, puis les deux L : celui de gauche passe d'abord (3, puis 4), R = 5.
+
+? Chiffre BONJOUR avec la transposition simple à 3 colonnes (remplissage X).
+- `BOX JRX NUX`
+- `BON JOU RXX`
++ `BJR OOX NUX`
+- `RUO JNOB`
+= Grille B O N / J O U / R X X, lue par colonnes : BJR OOX NUX.
+
+? Chiffre ATTAQUE avec la clé CLE (remplissage X).
+- `AAE TQX TUX`
++ `AAE TUX TQX`
+- `TUX ATQE AX`
+- `ATT AQU EXX`
+= C1 L3 E2 : lignes ATT, AQU, EXX. Colonne 1 (sous C) : AAE, colonne 2 (sous E) : TUX, colonne 3 (sous L) : TQX.
+
+? Un chiffré de 35 lettres vient d'une transposition par colonnes complétée par des X. Combien de colonnes sont possibles ?
++ 5 ou 7
+- 6 ou 8
+- 4 ou 9
+- Seulement 35
+= Le nombre de colonnes divise la longueur : 35 = 5 × 7.
+
+? Quel test distingue une transposition d'une substitution ?
+- Le chiffré est plus long que le clair
+- Le chiffré ne contient aucune voyelle
+- Le chiffré ne contient que des lettres doubles
++ Les fréquences des lettres restent celles du français
+= Une transposition ne fait que déplacer les lettres : les E restent des E.
+
+? Pour déchiffrer une transposition à clé de 8 lettres d'un chiffré de 56 lettres, chaque colonne contient :
++ 7 lettres
+- 8 lettres
+- 6 lettres
+- 48 lettres
+= 56 ÷ 8 = 7 lignes, donc 7 lettres par colonne.
+
+? On applique deux transpositions successives avec deux clés différentes. On obtient :
++ Une transposition plus difficile à casser
+- Le texte clair, car elles s'annulent
+- Une substitution
+- Un Vigenère
+= La double transposition était utilisée pendant les guerres mondiales : elle mélange beaucoup plus les positions, mais reste une transposition.
 ```
 
 ## Pour viser 18+

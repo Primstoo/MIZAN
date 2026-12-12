@@ -57,6 +57,43 @@ La **division euclidienne** : écrire a = b × q + r avec un reste r plus petit 
 <p>Une fonction est <b>à sens unique</b> si calculer y = f(x) est facile mais retrouver x à partir de y est très difficile. Exemple : multiplier deux grands nombres premiers p × q = N est facile, mais <b>factoriser</b> N pour retrouver p et q est extrêmement long. Une fonction <b>à trappe</b> devient facile à inverser si l'on connaît un secret (la trappe). C'est le principe de RSA.</p>
 ```
 
+## Niveau examen · les trois calculs qui reviennent dans toute la partie 2
+
+**1. L'inverse modulaire par Euclide étendu, sur un vrai cas RSA.** Sujet : « p = 61, q = 53, e = 17. Calcule d. » On a φ(n) = 60 × 52 = 3120, et il faut 17⁻¹ mod 3120. Chaque ligne garde l'égalité 3120·u + 17·v = r ; la ligne suivante est l'avant-dernière moins q fois la dernière :
+
+| Ligne | 3120·u + 17·v = r | q |
+|---|---|---|
+| E0 | 3120·(1) + 17·(0) = 3120 |  |
+| E1 | 3120·(0) + 17·(1) = 17 |  |
+| E2 | 3120·(1) + 17·(-183) = 9 | 183 |
+| E3 | 3120·(-1) + 17·(184) = 8 | 1 |
+| E4 | 3120·(2) + 17·(-367) = 1 | 1 |
+
+La dernière ligne donne 17 × (-367) ≡ 1 (mod 3120), donc **d = 2753**. Vérification : 17 × 2753 = 46801 = 15 × 3120 + 1 ✓.
+
+> [!retenir] Les points d'un inverse se gagnent sur trois choses : le tableau complet, le **ramener entre 0 et n − 1** (−367 + 3120 = 2753) et la **vérification** finale. Sans vérification, une erreur de signe passe inaperçue.
+
+**2. L'exponentiation rapide, avec une double vérification.** Sujet : « Calcule 7⁴⁵ mod 23. » 45 en binaire : 101101 = 32 + 8 + 4 + 1. On élève au carré en réduisant à chaque étape :
+
+| Puissance | Valeur mod 23 | Utilisée (bit à 1) ? |
+|---|---|---|
+| 7^1 | 7 | oui |
+| 7^2 | 3 | non |
+| 7^4 | 9 | oui |
+| 7^8 | 12 | oui |
+| 7^16 | 6 | non |
+| 7^32 | 13 | oui |
+
+7⁴⁵ = 7³² × 7⁸ × 7⁴ × 7¹ ≡ 13 × 12 × 9 × 7. Pas à pas : 13 × 12 = 156 ≡ 18 ; × 9 = 162 ≡ 1 ; × 7 = 7 ≡ **7**.
+
+Contrôle par Fermat : 23 est premier, donc 7²² ≡ 1 et 45 = 2 × 22 + 1, d'où 7⁴⁵ ≡ 7¹ = **7** ✓. Les deux méthodes concordent.
+
+> [!astuce] **Avant toute exponentiation, réduis l'exposant modulo φ(n)** (ou p − 1 si n est premier). Ici 7⁴⁵ devient 7¹ en une ligne. Les exposants des exercices sont souvent choisis pour que ce raccourci marche.
+
+**3. Tester un générateur sans calculer toutes les puissances.** g est un générateur de Zp* si, pour chaque nombre premier q qui divise p − 1, g^((p−1)/q) ≢ 1. Pour p = 23 : p − 1 = 22 = 2 × 11. Pour g = 5 : 5¹¹ mod 23 = 22 et 5² mod 23 = 2, aucun ne vaut 1, donc **5 est un générateur**. Pour g = 2 : 2¹¹ mod 23 = 1, donc 2 n'en est pas un.
+
+> [!astuce] Ce test dépasse un peu les diapos (qui calculent toutes les puissances), mais il est exact et se rédige en deux lignes. Si tu l'utilises, cite la règle.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** un calcul d'inverse modulaire par **Euclide étendu** (souvent dans un exercice RSA), une **exponentiation modulaire** avec Fermat ou Euler, et un calcul de **φ(n)**. Ce chapitre est le socle de tout le TD 4 : chaque point perdu ici se perd deux fois.
@@ -197,6 +234,76 @@ reponse: 4
 - n − 1, quel que soit n
 - 2
 = Si pgcd(a, n) = 1, a^φ(n) ≡ 1. n − 1 ne marche que si n est premier (Fermat).
+
+? Que vaut 7⁻¹ modulo 40 ?
++ 23
+- 17
+- 33
+- 6
+= 7 × 23 = 161 = 4 × 40 + 1.
+
+? Que vaut 23⁻¹ modulo 120 ?
+- 37
+- 73
++ 47
+- 113
+= 23 × 47 = 1081 = 9 × 120 + 1. Euclide : 120 = 5 × 23 + 5, 23 = 4 × 5 + 3, 5 = 3 + 2, 3 = 2 + 1.
+
+? Que vaut φ(35) ?
+- 34
+- 35
++ 24
+- 12
+= 35 = 5 × 7, premiers entre eux : φ(35) = 4 × 6 = 24.
+
+? Que vaut φ(27) ?
+- 26
+- 9
++ 18
+- 24
+= 27 = 3³ : φ = 27 − 9 = 18.
+
+? Que vaut φ(100) ?
+- 50
+- 60
++ 40
+- 99
+= 100 = 2² × 5² : φ = (4 − 2)(25 − 5) = 2 × 20 = 40.
+
+? Que vaut 2¹⁰⁰ mod 11 ?
+- 2
+- 10
++ 1
+- 5
+= φ(11) = 10 et 100 = 10 × 10 : 2¹⁰⁰ ≡ (2¹⁰)¹⁰ ≡ 1.
+
+? Que vaut 3²⁰² mod 13 ?
+- 9
+- 1
++ 3
+- 12
+= 3³ = 27 ≡ 1 (mod 13) et 202 = 67 × 3 + 1, donc 3²⁰² ≡ 3¹ = 3. Réduire l'exposant modulo 12 (Fermat) marche aussi : 202 mod 12 = 10, et 3¹⁰ = (3³)³ × 3 ≡ 3.
+
+? Dans Z₁₁*, 2 est-il un générateur ?
++ Oui : ses puissances donnent les 10 éléments
+- Non : 2⁵ ≡ 1 mod 11
+- Non : 11 n'a pas de générateur
+- Oui, mais seulement si 11 divise 2
+= 10 = 2 × 5 : 2⁵ = 32 ≡ 10 et 2² = 4, aucun ne vaut 1, donc 2 est un générateur.
+
+? Combien d'éléments inversibles compte Z₂₆ ?
+- 13
+- 25
+- 26
++ 12
+= φ(26) = φ(2) × φ(13) = 12 : ce sont les 12 valeurs possibles de k₁ dans l'affine.
+
+? Pour calculer 3⁻¹ mod 40, quelle ligne du tableau d'Euclide étendu termine le calcul ?
+- 40·0 + 3·1 = 3
+- 40·1 + 3·13 = 1
+- 40·(−1) + 3·27 = 41
++ 40·1 + 3·(−13) = 1
+= On garde la ligne de reste 1 : 3 × (−13) ≡ 1, puis −13 + 40 = 27.
 ```
 
 ## Pour viser 18+

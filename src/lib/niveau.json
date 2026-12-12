@@ -320,6 +320,18 @@
    "e": "Seule la valeur publique A circule."
   },
   {
+   "n": "calculs-asym",
+   "q": "p = 61, q = 53. Que vaut φ(n) ?",
+   "o": [
+    "3233",
+    "3232",
+    "3114",
+    "3120"
+   ],
+   "a": 3,
+   "e": "φ(n) = (p − 1)(q − 1) = 60 × 52 = 3120. 3233 est n."
+  },
+  {
    "n": "tp2",
    "q": "Avec OpenSSL 3, pourquoi openssl enc -des-ecb peut-il échouer ?",
    "o": [
@@ -330,6 +342,18 @@
    ],
    "a": 1,
    "e": "Ajouter -provider legacy -provider default."
+  },
+  {
+   "n": "examen-blanc-2",
+   "q": "Distances de Kasiski 24, 36 et 60 : la longueur de clé divise :",
+   "o": [
+    "12",
+    "6",
+    "24",
+    "120"
+   ],
+   "a": 0,
+   "e": "pgcd(24, 36, 60) = 12. La clé peut faire 1, 2, 3, 4, 6 ou 12 lettres."
   },
   {
    "n": "bases",
@@ -354,30 +378,6 @@
    ],
    "a": 1,
    "e": "pgcd(13, 26) = 13, donc 13 n'a pas d'inverse modulo 26 et le déchiffrement est impossible."
-  },
-  {
-   "n": "vig",
-   "q": "Laquelle de ces conditions est obligatoire pour un masque jetable (Vernam) ?",
-   "o": [
-    "Clé courte et facile à retenir",
-    "Clé aléatoire, à usage unique",
-    "Clé égale au mot de passe",
-    "Clé publique de Bob"
-   ],
-   "a": 1,
-   "e": "Aléatoire, aussi longue que le message, jamais réutilisée : c'est ce qui le rend inconditionnellement sûr."
-  },
-  {
-   "n": "play",
-   "q": "Deux lettres sur la même ligne sont remplacées par :",
-   "o": [
-    "celles en dessous",
-    "celles à droite",
-    "les coins opposés",
-    "celles à gauche"
-   ],
-   "a": 1,
-   "e": "À droite au chiffrement, à gauche au déchiffrement."
   }
  ],
  "uml": [

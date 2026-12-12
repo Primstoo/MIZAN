@@ -43,6 +43,42 @@ Aucun calcul. Il faut seulement savoir repérer une **ligne** et une **colonne**
 <p>Mêmes règles, à l'envers : même ligne → à <b>gauche</b> ; même colonne → <b>au-dessus</b> ; rectangle → coins opposés (la règle ne change pas). On retire ensuite les X qui n'ont pas de sens.</p>
 ```
 
+## Niveau examen · un Playfair complet, chiffrement et déchiffrement
+
+**Sujet type :** « Chiffre LA BALLE EST DANS LE CAMP avec Playfair et la clé CRYPTOGRAPHIE (version du cours, sans W). Puis explique comment le destinataire déchiffre. »
+
+**Étape 1 · La grille.** CRYPTOGRAPHIE sans doublons donne C R Y P T O G A H I E, puis le reste de l'alphabet sans W :
+
+```html
+<table><tr><td>C</td><td>R</td><td>Y</td><td>P</td><td>T</td></tr><tr><td>O</td><td>G</td><td>A</td><td>H</td><td>I</td></tr><tr><td>E</td><td>B</td><td>D</td><td>F</td><td>J</td></tr><tr><td>K</td><td>L</td><td>M</td><td>N</td><td>Q</td></tr><tr><td>S</td><td>U</td><td>V</td><td>X</td><td>Z</td></tr></table>
+```
+
+**Étape 2 · Les paires.** LA BA LL… : deux L dans la même paire, on insère X → **LX**, et le second L repart avec E. À la fin, P est seul : on ajoute X. Paires : LA BA LX LE ES TD AN SL EC AM PX.
+
+**Étape 3 · Une ligne par paire, avec la règle.** Le correcteur veut voir la règle utilisée pour chaque paire :
+
+| Paire | Règle | Chiffré |
+|---|---|---|
+| LA | rectangle | MG |
+| BA | rectangle | DG |
+| LX | rectangle | NU |
+| LE | rectangle | KB |
+| ES | même colonne | KC |
+| TD | rectangle | YJ |
+| AN | rectangle | HM |
+| SL | rectangle | UK |
+| EC | même colonne | KO |
+| AM | même colonne | DV |
+| PX | même colonne | HP |
+
+Chiffré : **MG DG NU KB KC YJ HM UK KO DV HP**. Aucune paire de ce message ne tombe sur une même ligne ; exemple avec la même grille : GH, sur la ligne O G A H I, donne **AI**.
+
+**Étape 4 · Déchiffrer.** Même grille, règles **inversées** : même ligne → lettre de **gauche** ; même colonne → lettre **au-dessus** ; rectangle → **inchangé** (prendre le coin de sa ligne dans la colonne de l'autre lettre, comme au chiffrement). Puis on retire les X ajoutés : LA BA LX LE… → LA BALLE…
+
+> [!piege] Le rectangle est la seule règle **identique** dans les deux sens. Appliquée deux fois, elle redonne la paire de départ : il n'y a rien à « inverser ». On inverse seulement les déplacements (droite ↔ gauche, bas ↔ haut).
+
+> [!astuce] **Vérifie une paire au hasard** en la rechiffrant : MG doit redevenir LA au déchiffrement. Et un chiffré Playfair n'a **jamais** une paire de deux lettres identiques, ni de W : si tu en vois, il y a une erreur.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr si Playfair tombe :** construire la grille à partir d'une clé, puis chiffrer ou déchiffrer quelques digrammes. C'est long mais entièrement mécanique : c'est des points garantis si tu es rigoureux.
@@ -171,6 +207,69 @@ reponse: 625
 - BA
 - On ne peut pas savoir
 = Le rectangle est symétrique : chaque lettre garde sa ligne.
+
+? Avec la clé CRYPTOGRAPHIE, quelle est la première ligne de la grille ?
++ `CRYPT`
+- `CRYPO`
+- `CRYPP`
+- `ABCDE`
+= On écrit C, R, Y, P, T, puis O, G, A, H, I… La première ligne contient les 5 premières lettres sans doublon.
+
+? Avec la même grille, chiffre la paire GH.
+- `AG`
+- `HI`
+- `GA`
++ `AI`
+= G et H sont sur la ligne O G A H I : chacune prend sa voisine de droite, G → A et H → I.
+
+? Avec la même grille, chiffre la paire RU (même colonne).
++ `GR`
+- `UR`
+- `LB`
+- `BL`
+= Colonne R G B L U : R → G (en dessous), U → R (on revient en haut).
+
+? Comment découpe-t-on le mot BALLON pour Playfair ?
+- `BA LL ON`
++ `BA LX LO NX`
+- `BA LO NX`
+- `BA LX ON`
+= BA, puis LL → LX, puis le second L repart : LO, puis N seul → NX.
+
+? Au déchiffrement, une paire sur la même ligne se déchiffre en prenant :
+- La lettre à droite de chacune
+- La lettre au-dessus de chacune
++ La lettre à gauche de chacune
+- Les coins du rectangle
+= On défait le chiffrement : il allait à droite, on revient à gauche.
+
+? Combien de paires différentes Playfair peut-il chiffrer dans la version du cours ?
+- 26 × 26 = 676
++ 25 × 24 = 600 paires de lettres distinctes
+- 25 × 25 = 625 avec les doublons
+- 26 paires
+= Grille de 25 lettres, et une paire ne contient jamais deux lettres identiques grâce au X inséré.
+
+? Dans la version du cours, que devient la lettre W du message ?
+- Elle est fusionnée avec I
+- Elle est supprimée
++ Elle est remplacée par V
+- Elle devient X
+= Le prof retire W de la grille et le remplace par V. La version anglaise fusionne I et J.
+
+? Le chiffré contient la paire HH. Que peut-on dire ?
++ Il y a une erreur : Playfair ne produit pas de doublon
+- C'est normal pour la règle de la même ligne
+- C'est le signe d'un X inséré
+- C'est la règle du rectangle
+= Les trois règles envoient deux lettres distinctes sur deux lettres distinctes.
+
+? Pourquoi Playfair résiste mieux que César à l'analyse de fréquences ?
+- Sa clé contient plus de 26 lettres différentes
+- Il change de grille à chaque nouvelle lettre
+- Il applique un XOR bit à bit sur chaque lettre
++ Il chiffre par paires, donc il faut les bigrammes
+= Une même lettre change de chiffré selon sa voisine. Il faut un long texte et des statistiques de bigrammes.
 ```
 
 ## Pour viser 18+

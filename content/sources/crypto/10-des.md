@@ -54,6 +54,50 @@ Le **XOR**, et l'idée de permutation de bits. Une propriété sert partout : fa
 <div class="trap"><b>Il manque les S-boxes du MiniDES</b> dans le document du TD : sans elles, on ne peut pas aller jusqu'au chiffré final. Demande-les au prof ; les étapes calculables sont corrigées dans les exercices ci-dessous.</div>
 ```
 
+## Niveau examen · Feistel à la main, boîtes S et sous-clés
+
+**1. Deux tours de Feistel, puis le déchiffrement.** Sujet type, sur le modèle du TD 2 : bloc de 8 bits L₀R₀ = 1100 0101, sous-clés K₁ = 1011 et K₂ = 0110, fonction f(R, K) = (R ⊕ K) décalé circulairement d'une position à gauche. Chiffre, puis déchiffre pour vérifier.
+
+| Tour | f(R, K) | Nouvelle gauche | Nouvelle droite |
+|---|---|---|---|
+| Tour 1 (clé 1011) | 0101 ⊕ 1011 = 1110, rotation → 1101 | L = 0101 | R = 1100 ⊕ 1101 = 0001 |
+| Tour 2 (clé 0110) | 0001 ⊕ 0110 = 0111, rotation → 1110 | L = 0001 | R = 0101 ⊕ 1110 = 1011 |
+
+Chiffré (avec l'échange final comme dans DES) : **R₂L₂ = 1011 0001**.
+
+Déchiffrement : on remet le chiffré dans **le même algorithme**, avec les sous-clés dans l'ordre inverse (K₂ puis K₁).
+
+| Tour | f(R, K) | Nouvelle gauche | Nouvelle droite |
+|---|---|---|---|
+| Tour 1 (clé 0110) | 0001 ⊕ 0110 = 0111, rotation → 1110 | L = 0001 | R = 1011 ⊕ 1110 = 0101 |
+| Tour 2 (clé 1011) | 0101 ⊕ 1011 = 1110, rotation → 1101 | L = 0101 | R = 0001 ⊕ 1101 = 1100 |
+
+Après l'échange final, on obtient **1100 0101** : c'est bien L₀R₀. On n'a jamais eu besoin d'inverser f, et notre f n'a rien de particulier : n'importe quelle fonction aurait marché.
+
+> [!piege] Le piège n°1 est d'oublier l'échange final, ou de le faire à chaque tour en plus de la formule. Dans le TD 2, l'énoncé ne dit pas s'il y en a un : écris en une ligne la convention que tu prends (« C = L₂R₂, sans échange » ou « C = R₂L₂, avec échange »), puis tiens-la jusqu'au bout.
+
+**2. Lire la boîte S1.** Trois entrées, lues comme le prof (ligne = bits 1 et 6, colonne = bits 2 à 5) :
+
+| Entrée | Ligne | Colonne | S1 |
+|---|---|---|---|
+| 011011 | 01 = 1 | 1101 = 13 | 5 = 0101 |
+| 110101 | 11 = 3 | 1010 = 10 | 3 = 0011 |
+| 000000 | 00 = 0 | 0000 = 0 | 14 = 1110 |
+
+> [!astuce] Pour la ligne, cache mentalement les 4 bits du milieu : il ne reste que les deux bits des bords. Pour la colonne, cache les bords. Écris toujours le résultat sur 4 bits.
+
+**3. Les décalages des sous-clés.** Total cumulé des rotations à gauche de C et D après chaque tour (1 aux tours 1, 2, 9 et 16, sinon 2) :
+
+| Tour | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cumul | 1 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 28 |
+
+Au tour 16, le cumul vaut 28 : C₁₆ = C₀ et D₁₆ = D₀. C'est pour ça que le déchiffrement peut partir de k₁₆ **sans décalage**, puis tourner à droite.
+
+**4. Pourquoi 56 bits ne suffisent plus.** Il y a 2⁵⁶ ≈ 7,2 × 10¹⁶ clés. À un milliard de clés par seconde, on les essaie toutes en 2,3 ans environ, et en moitié moins en moyenne. Avec du matériel spécialisé et des milliers de puces en parallèle, on descend à quelques heures : c'est ce qui s'est passé en 1999 (22 h 15 min).
+
+> [!retenir] Phrase type pour une question ouverte : « DES n'est plus sûr à cause de la taille de sa clé, pas de sa structure : la recherche exhaustive sur 2⁵⁶ clés est faisable. On utilise 3DES, puis AES (clés de 128 à 256 bits). »
+
 ## Ce qui tombe à l'examen
 
 **Probable :** une question de cours sur la **structure de Feistel** (« pourquoi le déchiffrement marche-t-il même si f n'est pas inversible ? »), les **chiffres clés de DES**, et un calcul court : une ronde de Feistel sur quelques bits, ou la lecture d'une boîte S. Le TD 2 (exercices 5 et 6) en est le modèle.
@@ -203,6 +247,76 @@ reponse: 0001
 - Deux chiffrements DES s'annulent
 - Le DES ne se compose pas bien
 = Meet-in-the-middle : on chiffre d'un côté, on déchiffre de l'autre et on cherche une rencontre.
+
+? Que donne S1 pour l'entrée 011011 ?
+- `1110`
+- `1001`
+- `1100`
++ `0101`
+= Ligne 01 = 1, colonne 1101 = 13 : S1[1][13] = 5 = 0101.
+
+? Pour l'entrée 110101 d'une boîte S, quelle ligne et quelle colonne lit-on ?
++ Ligne 3, colonne 10
+- Ligne 3, colonne 5
+- Ligne 1, colonne 10
+- Ligne 2, colonne 13
+= Ligne = 1er et 6e bits : 11 = 3. Colonne = 1010 = 10.
+
+? Feistel : on connaît (Lᵢ, Rᵢ) et kᵢ. Comment retrouve-t-on Lᵢ₋₁ ?
++ Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ)
+- Lᵢ₋₁ = Lᵢ ⊕ f(Rᵢ, kᵢ)
+- Lᵢ₋₁ = f⁻¹(Rᵢ ⊕ kᵢ)
+- Lᵢ₋₁ = Rᵢ ⊕ kᵢ
+= Rᵢ₋₁ = Lᵢ, donc f(Rᵢ₋₁, kᵢ) = f(Lᵢ, kᵢ), et le XOR s'annule.
+
+? Après combien de positions cumulées C₁₆ revient-il à C₀ ?
+- 16
+- 32
+- 24
++ 28
+= 4 tours à 1 et 12 tours à 2 : 4 + 24 = 28, la taille de C.
+
+? Quel est le cumul des rotations après le tour 9 ?
+- 16
+- 17
+- 14
++ 15
+= 1 + 1 + 6 × 2 + 1 = 15.
+
+? Combien de bits sortent de l'ensemble des 8 boîtes S ?
+- 48
++ 32
+- 64
+- 56
+= 8 boîtes × 4 bits = 32 bits, la taille d'une moitié.
+
+? Pourquoi l'expansion E passe-t-elle R de 32 à 48 bits ?
+- Pour rendre f inversible au déchiffrement
+- Pour ajouter les 8 bits de parité de la clé
++ Pour faire le XOR avec une sous-clé de 48 bits
+- Pour doubler la taille du bloc chiffré
+= E(R) ⊕ kᵢ demande deux mots de même taille. Les boîtes S ramènent ensuite à 32 bits.
+
+? Quelle étape de DES est non linéaire ?
+- La permutation P
++ Les boîtes S
+- L'expansion E
+- Le XOR avec la sous-clé
+= P, E et le XOR sont linéaires : sans les boîtes S, DES se casserait par un système d'équations.
+
+? Combien de clés possibles teste une recherche exhaustive sur DES ?
++ 2⁵⁶
+- 2⁶⁴
+- 2⁴⁸
+- 2¹¹²
+= Les 8 bits de parité n'ajoutent rien : 56 bits utiles.
+
+? Pour déchiffrer DES, on utilise :
+- L'algorithme inverse, avec f⁻¹ à chaque tour
+- Le même algorithme, sous-clés de k₁ à k₁₆
+- Un algorithme distinct, avec les tables P⁻¹ et E⁻¹
++ Le même algorithme, sous-clés de k₁₆ à k₁
+= C'est tout l'intérêt de Feistel : un seul circuit pour les deux sens.
 ```
 
 ## Pour viser 18+

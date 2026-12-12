@@ -6,3 +6,4 @@
 
 date | question | notion | couverte | niveau entraîné | action
 ---|---|---|---|---|---
+2026-12-12 | approfondissement niveau examen | tous | oui | examen | sections « Niveau examen » (affine, Vigenère, Playfair, transposition, arithmétique, LFSR, modes, DES), chapitres Calculs à la main et Examen blanc n°2

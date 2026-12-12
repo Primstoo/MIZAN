@@ -1044,6 +1044,14 @@
    {
     "id": "entrainement",
     "t": "Bilan : failles, quiz, examen blanc"
+   },
+   {
+    "id": "calculs-asym",
+    "t": "Calculs à la main · RSA, Diffie-Hellman, ElGamal et GF(2⁴) au niveau examen"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · sujet complet, corrigé et barème"
    }
   ],
   "items": [
@@ -1136,6 +1144,18 @@
     "t": "TP2 · DES et AES avec OpenSSL",
     "imp": 4,
     "g": "tp2"
+   },
+   {
+    "id": "calculs-asym",
+    "t": "Calculs à la main · RSA, DH, ElGamal, GF(2⁴)",
+    "imp": 5,
+    "g": "calculs-asym"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2",
+    "imp": 4,
+    "g": "examen-blanc-2"
    }
   ]
  },

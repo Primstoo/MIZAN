@@ -47,6 +47,68 @@ Le **XOR bit à bit**, et l'idée qu'un chiffrement par blocs transforme un bloc
 <div class="trap"><b>Piège repéré dans le TD2 (mode CFB) :</b> un XOR de deux numéros peut dépasser 25 (ex. 15 ⊕ 19 = 28). Le corrigé de classe écrit 28 mod 26 = 2 (C), mais alors le déchiffrement ne redonne plus le message (on retrouve AN au lieu de AT). Signale-le sur ta copie et demande au prof quelle convention il veut ; en ECB, CBC et OFB, les valeurs de ce TD restent sous 26 et tout se déchiffre correctement.</div>
 ```
 
+## Niveau examen · les cinq modes sur le même message
+
+Sujet type : « Le chiffrement par blocs de 4 bits est E(x) = (5x + 3) mod 16. Chiffre le message m₀ m₁ m₂ = 7, 7, 2 avec IV = 4 dans les modes ECB, CBC, CFB, OFB et CTR (compteur T = 4). Déchiffre le résultat CBC. » On fait exprès de répéter le bloc 7 : c'est là qu'on voit la faiblesse d'ECB.
+
+> [!retenir] Avant tout calcul, écris le déchiffrement D(y) = 13(y − 3) mod 16, car 5 × 13 = 65 = 4 × 16 + 1, donc 13 est l'inverse de 5 modulo 16. Vérifie-le sur un point : E(7) = 38 mod 16 = 6, puis D(6) = 13 × 3 = 39 mod 16 = 7 ✓.
+
+**ECB.** Chaque bloc seul : E(7) = 6, E(7) = 6, E(2) = 13. Chiffré : **6, 6, 13**. Les deux 7 donnent deux 6 : l'attaquant voit que m₀ = m₁ sans rien casser.
+
+**CBC.** On XOR avec le chiffré précédent (IV pour le premier), puis on chiffre.
+
+| Bloc | Entrée de E | Sortie |
+|---|---|---|
+| m0 = 7 | 7 ⊕ 4 = 0111 ⊕ 0100 = 0011 = 3 | E(3) = 2 |
+| m1 = 7 | 7 ⊕ 2 = 0111 ⊕ 0010 = 0101 = 5 | E(5) = 12 |
+| m2 = 2 | 2 ⊕ 12 = 0010 ⊕ 1100 = 1110 = 14 | E(14) = 9 |
+
+Chiffré : **2, 12, 9**. Les deux 7 ne donnent plus le même chiffré.
+
+**CFB.** On chiffre le chiffré précédent, puis on XOR avec le clair.
+
+| Bloc | Masque | Chiffré |
+|---|---|---|
+| m0 = 7 | E(4) = 7 | 7 ⊕ 7 = 0111 ⊕ 0111 = 0000 = 0 |
+| m1 = 7 | E(0) = 3 | 7 ⊕ 3 = 0111 ⊕ 0011 = 0100 = 4 |
+| m2 = 2 | E(4) = 7 | 2 ⊕ 7 = 0010 ⊕ 0111 = 0101 = 5 |
+
+Chiffré : **0, 4, 5**.
+
+**OFB.** Le masque se fabrique tout seul à partir de l'IV, sans regarder le message.
+
+| Bloc | Masque | Chiffré |
+|---|---|---|
+| m0 = 7 | z0 = E(4) = 7 | 7 ⊕ 7 = 0111 ⊕ 0111 = 0000 = 0 |
+| m1 = 7 | z1 = E(7) = 6 | 7 ⊕ 6 = 0111 ⊕ 0110 = 0001 = 1 |
+| m2 = 2 | z2 = E(6) = 1 | 2 ⊕ 1 = 0010 ⊕ 0001 = 0011 = 3 |
+
+Chiffré : **0, 1, 3**.
+
+**CTR.** On chiffre le compteur T + 1 + i.
+
+| Bloc | Masque | Chiffré |
+|---|---|---|
+| m0 = 7 | E(4 + 1 + 0) = E(5) = 12 | 7 ⊕ 12 = 0111 ⊕ 1100 = 1011 = 11 |
+| m1 = 7 | E(4 + 1 + 1) = E(6) = 1 | 7 ⊕ 1 = 0111 ⊕ 0001 = 0110 = 6 |
+| m2 = 2 | E(4 + 1 + 2) = E(7) = 6 | 2 ⊕ 6 = 0010 ⊕ 0110 = 0100 = 4 |
+
+Chiffré : **11, 6, 4**.
+
+**Déchiffrement CBC** (mᵢ = D(cᵢ) ⊕ cᵢ₋₁) :
+
+| Bloc | D(cᵢ) | ⊕ chiffré précédent |
+|---|---|---|
+| c0 = 2 | D(2) = 3 | 3 ⊕ 4 = 7 |
+| c1 = 12 | D(12) = 5 | 5 ⊕ 2 = 7 |
+| c2 = 9 | D(9) = 14 | 14 ⊕ 12 = 2 |
+
+On retrouve 7, 7, 2 ✓. Fais toujours cette vérification si le temps le permet : une erreur de XOR saute aux yeux.
+
+> [!piege] Le XOR se fait **en binaire, bit à bit**, jamais en additionnant les nombres : 7 ⊕ 9 = 0111 ⊕ 1001 = 1110 = 14, alors que 7 + 9 = 16. Écris les 4 bits à chaque fois : c'est la ligne que le correcteur regarde.
+
+> [!astuce] En OFB, le masque ne dépend pas du message. Si on chiffre deux messages avec le même IV, on obtient le même masque, et c₁ ⊕ c₂ = m₁ ⊕ m₂. Il faut donc un IV neuf pour chaque message.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** écrire les formules de chiffrement **et** de déchiffrement des modes (ECB, CBC, CFB, OFB, CTR), puis les appliquer à la main sur un petit chiffrement par blocs (Hill dans le TD 2, ou une fonction jouet). Et une question de cours : « Pourquoi ne faut-il pas utiliser ECB ? ».
@@ -178,6 +240,76 @@ reponse: 00
 - Seulement CBC
 - Aucun
 = Dans ces trois modes, le message est XORé à une suite produite par E.
+
+? Avec E(x) = (5x + 3) mod 16 et IV = 9, que vaut c₀ en CBC pour m₀ = 2 ?
+- 13
++ 10
+- 0
+- 7
+= 2 ⊕ 9 = 0010 ⊕ 1001 = 1011 = 11, puis E(11) = 58 mod 16 = 10.
+
+? Même chiffre jouet, IV = 9 : que vaut c₀ en CFB pour m₀ = 2 ?
++ 2
+- 10
+- 0
+- 14
+= E(IV) = E(9) = 48 mod 16 = 0, puis 2 ⊕ 0 = 2. Le clair passe tel quel : un IV qui donne un masque nul est une très mauvaise idée.
+
+? Que vaut D(13) pour E(x) = (5x + 3) mod 16 ?
+- 8
+- 10
+- 5
++ 2
+= D(y) = 13(y − 3) = 13 × 10 = 130 mod 16 = 2. Vérification : E(2) = 13.
+
+? Quel est l'inverse de 5 modulo 16 ?
++ 13
+- 3
+- 11
+- 5
+= 5 × 13 = 65 = 4 × 16 + 1.
+
+? En CBC, un bit de c₁ est modifié pendant la transmission. Quels blocs clairs sont abîmés au déchiffrement ?
+- m₁ seulement, un seul bit
+- m₁ et tous les blocs suivants
+- m₂ en entier, m₁ intact
++ m₁ en entier et un bit de m₂
+= m₁ = D(c₁) ⊕ c₀ : D mélange tout le bloc. m₂ = D(c₂) ⊕ c₁ : le bit faux passe seulement par le XOR.
+
+? Quel mode permet de chiffrer tous les blocs en parallèle ?
++ CTR
+- CBC
+- CFB
+- OFB
+= Chaque masque E(T + 1 + i) ne dépend que du numéro du bloc.
+
+? En OFB, on peut calculer les masques zᵢ :
++ Avant de connaître le message
+- Après avoir reçu tous les chiffrés
+- Une fois que m₀ est connu
+- Après le chiffrement de c₀
+= zᵢ = E(zᵢ₋₁) part de l'IV : le message n'intervient pas.
+
+? Message 5, 5, 5 en ECB avec E(x) = (5x + 3) mod 16. Que voit l'attaquant ?
++ `12, 12, 12`
+- `12, 5, 12`
+- `12, 0, 3`
+- `5, 5, 5`
+= E(5) = 28 mod 16 = 12 trois fois : la répétition du clair est visible dans le chiffré.
+
+? Quels modes n'utilisent jamais D pour déchiffrer ?
+- ECB et CBC
+- CBC et CFB
+- OFB seulement
++ CFB, OFB et CTR
+= Le clair y est XORé à la sortie de E : on refait le même masque et on XOR.
+
+? 13 ⊕ 6 vaut :
+- 19
++ 11
+- 7
+- 3
+= 1101 ⊕ 0110 = 1011 = 11. 19 serait une addition.
 ```
 
 ## Pour viser 18+
