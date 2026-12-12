@@ -209,6 +209,113 @@ Exemple MDA du prof : accuracy OOB 90 % ; en permutant $X_1$ elle tombe à 65 % 
 
 Principaux hyperparamètres : `n_estimators` (100 par défaut), `max_depth`, `max_features`, `min_samples_split`, `min_samples_leaf`, `max_leaf_nodes`, `bootstrap`.
 
+## Niveau examen · calculer un gain complet et raisonner sur la forêt
+
+### Un gain d'information de bout en bout
+
+Un jeu de 14 jours, 9 « oui » et 5 « non » (jouer au tennis). La variable Vent sépare en Faible (8 jours : 6 oui, 2 non) et Fort (6 jours : 3 oui, 3 non).
+
+```etapes Calculer le gain de Vent
+Entropie du parent :: H = −(9/14) log₂(9/14) − (5/14) log₂(5/14) ≈ 0,940.
+Entropie de Faible :: 6 oui, 2 non : H ≈ 0,811.
+Entropie de Fort :: 3 oui, 3 non : H = 1, le maximum.
+Moyenne pondérée :: (8/14) × 0,811 + (6/14) × 1 ≈ 0,892.
+Gain :: 0,940 − 0,892 ≈ 0,048.
+```
+
+```python
+import numpy as np
+def H(*n):
+    p = np.array(n) / sum(n)
+    p = p[p > 0]
+    return -np.sum(p * np.log2(p))
+def gini(*n):
+    p = np.array(n) / sum(n)
+    return 1 - np.sum(p ** 2)
+parent = H(9, 5)
+enfants = 8 / 14 * H(6, 2) + 6 / 14 * H(3, 3)
+split = H(8, 6)
+print(round(parent, 3), round(H(6, 2), 3), round(enfants, 3), round(parent - enfants, 3))
+print(round(split, 3), round((parent - enfants) / split, 3))
+print(round(gini(9, 5), 3), round(gini(9, 5) - (8 / 14 * gini(6, 2) + 6 / 14 * gini(3, 3)), 3))
+```
+
+```sortie
+0.94 0.811 0.892 0.048
+0.985 0.049
+0.459 0.031
+```
+
+> [!astuce] **Les entropies à connaître sans calculatrice :** (1, 1) → 1 ; (1, 3) → 0,811 ; (1, 2) → 0,918 ; (1, 4) → 0,722 ; une classe seule → 0. Le Gini binaire maximal vaut **0,5**, l'entropie binaire maximale **1**.
+
+| Proportions | Entropie | Gini |
+|---|---|---|
+| 50 % / 50 % | 1 | 0,5 |
+| 75 % / 25 % | 0,811 | 0,375 |
+| 90 % / 10 % | 0,469 | 0,18 |
+| 100 % / 0 % | 0 | 0 |
+| trois classes à 1/3 | log₂ 3 ≈ 1,585 | 0,667 |
+
+> [!piege] Avec $K$ classes, l'entropie maximale vaut $\log_2 K$, pas 1. Trois classes équilibrées donnent 1,585 : une proposition « l'entropie est toujours entre 0 et 1 » est fausse en multiclasse.
+
+### Les hyperparamètres d'un arbre et le surapprentissage
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+X, y = make_classification(n_samples=400, n_features=8, flip_y=0.15, random_state=1)
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=1)
+for d in [1, 3, 5, None]:
+    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(Xtr, ytr)
+    print(d, t.get_depth(), t.get_n_leaves(), round(t.score(Xtr, ytr), 2), round(t.score(Xte, yte), 2))
+```
+
+```sortie
+1 1 2 0.89 0.85
+3 3 7 0.91 0.82
+5 5 15 0.93 0.82
+None 12 36 1.0 0.8
+```
+
+Sans limite (`max_depth=None`), l'arbre atteint 100 % sur le train mais perd sur le test : il a appris le bruit. Limiter `max_depth`, imposer `min_samples_leaf` ou élaguer (`ccp_alpha`) réduit la variance.
+
+| Hyperparamètre | Quand on l'augmente |
+|---|---|
+| `max_depth` | arbre plus complexe, risque de surapprentissage ↑ |
+| `min_samples_split`, `min_samples_leaf` | arbre plus simple, surapprentissage ↓ |
+| `ccp_alpha` (élagage) | plus de branches coupées, arbre plus simple |
+
+Un arbre binaire de profondeur $d$ a **au plus $2^d$ feuilles**.
+
+### Bootstrap, OOB et forêt : les chiffres
+
+La probabilité qu'une observation donnée ne soit **jamais** tirée en $n$ tirages avec remise vaut $(1 - 1/n)^n$, qui tend vers $e^{-1} \approx 0{,}368$.
+
+```python
+for n in [10, 100, 10000]:
+    print(n, round((1 - 1 / n) ** n, 4))
+rng = np.random.default_rng(0)
+ech = rng.integers(0, 1000, 1000)
+print(round(len(np.unique(ech)) / 1000, 3), round(np.exp(-1), 4))
+```
+
+```sortie
+10 0.3487
+100 0.366
+10000 0.3679
+0.622 0.3679
+```
+
+| Élément de la forêt | Rôle |
+|---|---|
+| bootstrap (tirage avec remise) | chaque arbre voit un échantillon différent |
+| `max_features` (sous-ensemble de variables à chaque nœud) | décorrèle les arbres : c'est ce qui distingue la forêt du simple bagging |
+| vote majoritaire (classification) ou moyenne (régression) | réduit la **variance** sans augmenter le biais |
+| `oob_score=True` | estime l'erreur sur les ~36,8 % d'observations non tirées par chaque arbre |
+
+> [!retenir] Une forêt réduit la **variance** des arbres profonds. Elle ne corrige pas un biais : une forêt d'arbres de profondeur 1 reste un modèle trop simple. Augmenter le nombre d'arbres ne provoque **pas** de surapprentissage, cela stabilise seulement le vote.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** entropie et Gini d'un nœud, un gain d'information, la différence ID3 / C4.5 / CART, et une question sur le bagging, le bootstrap et l'out-of-bag.
@@ -398,6 +505,97 @@ MDI vs MDA :: MDI : baisse d'impureté (rapide, biaisée). MDA : baisse du score
 - elles réduisent la variance par rapport à un arbre seul
 - elles nécessitent peu de normalisation
 = Une moyenne de feuilles ne peut pas dépasser les valeurs observées.
+
+? Que vaut l'entropie d'un nœud de 9 « oui » et 5 « non » (3 décimales) ?
+- 0,643
++ 0,940
+- 1,000
+- 0,459
+= −(9/14) log₂(9/14) − (5/14) log₂(5/14) ≈ 0,940. 0,459 est l'indice de Gini du même nœud.
+
+? Parent : 9 oui, 5 non. Enfants : 6 oui et 2 non ; 3 oui et 3 non. Que vaut le gain d'information (3 décimales) ?
++ 0,048
+- 0,094
+- 0,892
+- 0,151
+= 0,940 − [(8/14) × 0,811 + (6/14) × 1] = 0,940 − 0,892 ≈ 0,048.
+
+? Même séparation (8 et 6 exemples sur 14) : que vaut le SplitInfo (3 décimales) ?
+- 1,000
++ 0,985
+- 0,940
+- 0,571
+= SplitInfo = −(8/14) log₂(8/14) − (6/14) log₂(6/14) ≈ 0,985 : une séparation presque équilibrée est peu pénalisée.
+
+? Quelle est l'entropie maximale d'un nœud à 4 classes ?
+- 1
++ 2
+- 4
+- 0,75
+= Avec K classes équilibrées, H = log₂ K = log₂ 4 = 2. Le maximum 1 ne vaut qu'en binaire.
+
+? Que vaut l'indice de Gini d'un nœud de 3 classes équilibrées (3 décimales) ?
+- 0,500
++ 0,667
+- 1,585
+- 0,333
+= 1 − 3 × (1/3)² = 1 − 1/3 ≈ 0,667. 1,585 est l'entropie du même nœud.
+
+? Quel est le Gini d'un nœud à 75 % / 25 % ?
+- 0,811
+- 0,250
+- 0,500
++ 0,375
+= 1 − (0,75² + 0,25²) = 1 − 0,625 = 0,375. 0,811 est l'entropie du même nœud.
+
+? Pourquoi le gain d'information favorise-t-il une variable « identifiant » ?
+- Elle est toujours numérique, donc testée avec plus de seuils que les autres
+- Elle a la plus grande variance parmi toutes les variables du jeu
+- Elle est placée en première colonne, testée en premier par l'algorithme
++ Elle crée une feuille pure par exemple, donc l'entropie après séparation vaut 0
+= Gain maximal, mais aucune généralisation. Le gain ratio (C4.5) corrige cela en divisant par un SplitInfo très élevé.
+
+? Combien de feuilles peut avoir au plus un arbre binaire de profondeur 4 ?
+- 8
++ 16
+- 4
+- 15
+= Chaque niveau double le nombre de nœuds au maximum : 2⁴ = 16 feuilles.
+
+? Un arbre sans limite de profondeur obtient 100 % sur le train et 75 % sur le test. Quel réglage aide le plus ?
+- Augmenter `max_depth` pour que l'arbre capte plus de détails
++ Réduire `max_depth` ou augmenter `min_samples_leaf`
+- Évaluer le modèle sur le train, plus représentatif
+- Standardiser les variables avant d'entraîner l'arbre
+= L'écart train/test signale une variance élevée : on simplifie l'arbre. La standardisation ne change rien pour un arbre.
+
+? Quelle proportion approximative des observations n'apparaît pas dans un échantillon bootstrap de grande taille ?
+- 63,2 %
+- 50,0 %
++ 36,8 %
+- 10,0 %
+= (1 − 1/n)ⁿ tend vers e⁻¹ ≈ 0,368 : ce sont les observations out-of-bag. 63,2 % est la part des observations distinctes tirées.
+
+? Qu'est-ce qui distingue une forêt aléatoire du simple bagging d'arbres ?
+- Les arbres sont entraînés sur tout le train, sans bootstrap
+- Les arbres sont tous limités à une profondeur de 1 (souches)
+- La prédiction finale est celle du meilleur arbre de la forêt
++ À chaque nœud, seul un sous-ensemble aléatoire de variables est considéré
+= Le tirage des variables (`max_features`) décorrèle les arbres, ce qui rend le vote plus efficace.
+
+? Que se passe-t-il quand on passe de 100 à 1 000 arbres dans une forêt aléatoire ?
+- Le modèle surapprend fortement, comme un arbre trop profond
+- Le biais augmente, car chaque arbre voit moins de données
++ Les prédictions se stabilisent, sans surapprentissage supplémentaire
+- L'erreur OOB devient forcément nulle avec autant d'arbres
+= Ajouter des arbres réduit la variance du vote ; au-delà d'un certain nombre, le gain devient négligeable, mais le modèle ne se dégrade pas.
+
+? Une forêt aléatoire réduit surtout :
+- Le biais des arbres trop simples
++ La variance des arbres profonds
+- Le temps de calcul par rapport à un seul arbre
+- Le nombre de variables du jeu de données
+= La moyenne de modèles peu corrélés réduit la variance. Une forêt de souches (profondeur 1) garde un biais élevé.
 ```
 
 ## Pour viser 18+

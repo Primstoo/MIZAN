@@ -968,7 +968,7 @@
     "semestre": "S5",
     "etablissement": "FSABM",
     "fichier": "machine-learning.html",
-    "resume": "Les 7 séances du Pr Madani : cycle d'un projet ML, maths de l'apprentissage, régression, classification, arbres et forêts, clustering. 9 chapitres, TP corrigés et examen blanc QCM.",
+    "resume": "Les 7 séances du Pr Madani : cycle d'un projet ML, maths de l'apprentissage, régression, classification, arbres et forêts, clustering. 11 chapitres, TP corrigés, un chapitre de calculs à la main et deux examens blancs QCM.",
     "cles": [
       "ml_scores",
       "ml_scores_etat",
@@ -976,7 +976,7 @@
     ],
     "cle": "ml_scores",
     "format": "score10",
-    "chapitres": 9,
+    "chapitres": 11,
     "annexes": []
   },
   {

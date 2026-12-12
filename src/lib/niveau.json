@@ -1068,15 +1068,16 @@
    "e": "Rater une attaque = faux négatif ; le rappel $TP/(TP + FN)$ les pénalise."
   },
   {
-   "n": "ml-fondements",
-   "q": "Selon le cours, qu'est-ce qui n'est pas écrit à la main en Machine Learning ?",
+   "n": "calculs-examen",
+   "q": "200 connexions, 30 attaques. Le modèle en signale 25, dont 20 vraies. Que vaut le rappel (3 décimales) ?",
    "o": [
-    "les paramètres du modèle",
-    "le code de prétraitement des données",
-    "l'algorithme d'apprentissage"
+    "0,800",
+    "0,925",
+    "0,667",
+    "0,727"
    ],
-   "a": 0,
-   "e": "L'algorithme est bien programmé. Ce sont les paramètres, appris à partir des exemples, qui ne sont pas fixés à la main."
+   "a": 2,
+   "e": "20 / 30 ≈ 0,667. 0,800 est la précision, 0,925 l'accuracy, 0,727 le F1."
   }
  ],
  "prog-c": [

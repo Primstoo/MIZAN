@@ -198,6 +198,146 @@ Point X (4,5 ; 4,5) :: Le plus proche est E à $\approx 2{,}91 > 1{,}5$. Voisina
 
 Limite de DBSCAN : un seul couple ($\varepsilon$, MinPts) convient mal à des groupes de **densités très différentes**, et il marche moins bien en grande dimension.
 
+## Niveau examen · dérouler chaque algorithme à la main
+
+### Trois distances sur le même couple de points
+
+Pour $A = (1, 2)$ et $B = (4, 6)$ :
+
+```python
+import numpy as np
+from scipy.spatial.distance import euclidean, cityblock, chebyshev, cosine
+A, B = np.array([1, 2]), np.array([4, 6])
+print(euclidean(A, B), cityblock(A, B), chebyshev(A, B), round(1 - cosine(A, B), 4))
+```
+
+```sortie
+5.0 7 4 0.9923
+```
+
+| Distance | Formule | Ici |
+|---|---|---|
+| euclidienne | $\sqrt{\sum (a_j - b_j)^2}$ | $\sqrt{9 + 16} = 5$ |
+| Manhattan | $\sum \lvert a_j - b_j \rvert$ | $3 + 4 = 7$ |
+| Chebyshev | $\max \lvert a_j - b_j \rvert$ | 4 |
+| similarité cosinus | $\frac{A \cdot B}{\lVert A \rVert \lVert B \rVert}$ | $\frac{16}{\sqrt 5 \sqrt{52}} \approx 0{,}9923$ |
+
+> [!astuce] Pour tout couple de points : Chebyshev ≤ euclidienne ≤ Manhattan. Si une réponse de QCM viole cet ordre, elle est fausse.
+
+### Une exécution complète de K-Means
+
+Six points en 1D : 1, 2, 3, 10, 11, 20, avec $K = 2$ et les centroïdes de départ 1 et 2.
+
+```etapes K-Means à la main
+Itération 1, affectation :: 1 va à 1 ; 2, 3, 10, 11, 20 vont à 2 (plus proches de 2).
+Itération 1, recentrage :: μ₁ = 1 ; μ₂ = (2 + 3 + 10 + 11 + 20)/5 = 9,2.
+Itération 2, affectation :: frontière au milieu (1 + 9,2)/2 = 5,1 : {1, 2, 3} et {10, 11, 20}.
+Itération 2, recentrage :: μ₁ = 2 ; μ₂ = 41/3 ≈ 13,67.
+Itération 3 :: la frontière (2 + 13,67)/2 ≈ 7,83 ne change aucune affectation : l'algorithme s'arrête.
+```
+
+```python
+x = np.array([1, 2, 3, 10, 11, 20], dtype=float)
+mu = np.array([1.0, 2.0])
+for it in range(1, 5):
+    lab = np.argmin(np.abs(x[:, None] - mu[None, :]), axis=1)
+    nouveau = np.array([x[lab == k].mean() for k in range(2)])
+    inertie = sum(((x[lab == k] - nouveau[k]) ** 2).sum() for k in range(2))
+    print(it, lab, np.round(nouveau, 2), round(inertie, 2))
+    if np.allclose(nouveau, mu):
+        break
+    mu = nouveau
+```
+
+```sortie
+1 [0 1 1 1 1 1] [1.  9.2] 210.8
+2 [0 0 0 1 1 1] [ 2.   13.67] 62.67
+3 [0 0 0 1 1 1] [ 2.   13.67] 62.67
+```
+
+> [!piege] Le point 20 tire le centroïde du second groupe vers le haut : K-Means utilise la **moyenne**, donc il est sensible aux valeurs extrêmes. K-Medoids (centre = un vrai point) résiste mieux.
+
+### Une silhouette calculée de bout en bout
+
+```python
+from sklearn.metrics import silhouette_samples, silhouette_score
+X = x.reshape(-1, 1)
+lab = np.array([0, 0, 0, 1, 1, 1])
+a = np.mean([abs(3 - 1), abs(3 - 2)])
+b = np.mean([abs(3 - 10), abs(3 - 11), abs(3 - 20)])
+print(a, round(b, 3), round((b - a) / max(a, b), 4))
+print(np.round(silhouette_samples(X, lab), 3))
+print(round(silhouette_score(X, lab), 3))
+```
+
+```sortie
+1.5 10.667 0.8594
+[0.882 0.914 0.859 0.312 0.444 0.472]
+0.647
+```
+
+Pour le point 3 : $a = 1{,}5$ (distance moyenne aux autres membres de son groupe, **lui-même exclu**), $b \approx 10{,}667$, donc $s \approx 0{,}859$. La plus faible silhouette n'est pas celle de 20 mais celle de 10 (0,312) : il est à 5,5 en moyenne de son propre groupe et à 8 seulement de l'autre. C'est le point le plus « hésitant ».
+
+> [!attention] Dans $a(i)$, on divise par $n_k - 1$ (on n'inclut pas le point lui-même). Diviser par $n_k$ est l'erreur la plus fréquente sur la copie.
+
+### Single, Complete, Average sur un même couple de groupes
+
+Groupes $G_1 = \{1, 2\}$ et $G_2 = \{6, 9\}$ en 1D. Les quatre distances croisées valent 5, 8, 4 et 7.
+
+| Linkage | Règle | Ici |
+|---|---|---|
+| Single | plus petite distance | 4 |
+| Complete | plus grande distance | 8 |
+| Average | moyenne des distances croisées | (5 + 8 + 4 + 7)/4 = 6 |
+| Centroïde | distance entre les moyennes | \|1,5 − 7,5\| = 6 |
+
+```python
+from scipy.cluster.hierarchy import linkage
+pts = np.array([[1], [2], [6], [9]], dtype=float)
+for m in ["single", "complete", "average"]:
+    print(m, linkage(pts, method=m)[-1, 2])
+```
+
+```sortie
+single 4.0
+complete 8.0
+average 6.0
+```
+
+Single fait des « chaînes » (effet de chaînage), Complete fait des groupes compacts mais sensibles aux points isolés, Ward fait des groupes de tailles proches.
+
+### DBSCAN : classer chaque point
+
+Points 1D : 1, 2, 3, 4, 8, 9, 20 avec $\varepsilon = 1{,}5$ et MinPts = 3 (le point compte dans son propre voisinage).
+
+```python
+from sklearn.cluster import DBSCAN
+x = np.array([1, 2, 3, 4, 8, 9, 20], dtype=float).reshape(-1, 1)
+db = DBSCAN(eps=1.5, min_samples=3).fit(x)
+voisins = [int((np.abs(x - v) <= 1.5).sum()) for v in x.ravel()]
+coeur = np.zeros(len(x), dtype=bool)
+coeur[db.core_sample_indices_] = True
+print(voisins)
+print(db.labels_)
+print(coeur)
+```
+
+```sortie
+[2, 3, 3, 2, 2, 2, 1]
+[ 0  0  0  0 -1 -1 -1]
+[False  True  True False False False False]
+```
+
+| Point | Voisins (lui compris) | Type |
+|---|---|---|
+| 1 | 2 | frontière (voisin du cœur 2) |
+| 2, 3 | 3 | cœur |
+| 4 | 2 | frontière |
+| 8, 9 | 2 | bruit : aucun cœur dans leur voisinage |
+| 20 | 1 | bruit |
+
+> [!piege] 8 et 9 sont proches l'un de l'autre, mais aucun n'est cœur : ils sont du **bruit** (étiquette −1). Un groupe DBSCAN contient toujours au moins un point cœur.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** une itération de K-Means à la main (affectation puis recentrage), une silhouette, la méthode du coude, les linkages de la CAH et les trois types de points de DBSCAN.
@@ -395,6 +535,104 @@ Choisir ε :: Graphe des k-distances (k = MinPts) : ε = ordonnée du coude.
 - on obtient plus de points de bruit
 + des groupes distincts risquent de fusionner
 = Un rayon trop grand relie tout ; trop petit, tout devient bruit.
+
+? Distance de Manhattan entre (1, 2) et (4, 6) ?
+- 5
+- 4
++ 7
+- 25
+= |1 − 4| + |2 − 6| = 3 + 4 = 7. 5 est la distance euclidienne, 4 celle de Chebyshev.
+
+? Pour deux points quelconques, quel ordre est toujours vrai ?
+- Manhattan ≤ euclidienne ≤ Chebyshev
++ Chebyshev ≤ euclidienne ≤ Manhattan
+- euclidienne ≤ Chebyshev ≤ Manhattan
+- Chebyshev ≤ Manhattan ≤ euclidienne
+= Le maximum des écarts est plus petit que la racine de la somme des carrés, elle-même plus petite que la somme des écarts.
+
+? Points 1, 2, 3, 10, 11, 20 ; K = 2 ; centroïdes de départ 1 et 2. Que vaut le second centroïde après le premier recentrage ?
+- 11,4
+- 13,67
++ 9,2
+- 7,83
+= Seul 1 est plus proche de 1 ; les cinq autres vont au centroïde 2, dont la moyenne est 46/5 = 9,2.
+
+? Même exemple : quels sont les centroïdes finaux ?
+- 1 et 9,2
+- 3 et 13,67
+- 2 et 10,5
++ 2 et 13,67
+= À l'itération 2 les groupes deviennent {1, 2, 3} et {10, 11, 20}, de moyennes 2 et 41/3 ≈ 13,67 ; ensuite plus rien ne bouge.
+
+? Inertie finale de ce K-Means (2 décimales) ?
+- 2,00
+- 60,67
++ 62,67
+- 31,33
+= Groupe 1 : 1 + 0 + 1 = 2. Groupe 2 : 3,67² + 2,67² + 6,33² ≈ 60,67. Total ≈ 62,67.
+
+? Point 3 dans le groupe {1, 2, 3}, l'autre groupe étant {10, 11, 20}. Que vaut a(3) ?
+- 1,0
+- 2,0
++ 1,5
+- 10,667
+= Moyenne des distances aux autres membres du groupe, sans le point lui-même : (2 + 1)/2 = 1,5. Diviser par 3 donne 1,0, l'erreur classique.
+
+? Même point : que vaut sa silhouette (3 décimales) ?
+- 0,141
+- 0,600
+- 1,000
++ 0,859
+= b = (7 + 8 + 17)/3 ≈ 10,667 ; s = (10,667 − 1,5)/10,667 ≈ 0,859.
+
+? Pourquoi K-Means est-il sensible aux valeurs extrêmes ?
+- Il utilise la distance de Manhattan
+- Il fixe le nombre de groupes à l'avance
+- Il standardise les données automatiquement
++ Chaque centroïde est une moyenne, qu'un point lointain déplace
+= La moyenne n'est pas robuste. K-Medoids, dont le centre est un vrai point, résiste mieux.
+
+? Groupes {1, 2} et {6, 9} : distance en lien Single ?
+- 8
++ 4
+- 6
+- 5
+= La plus petite distance croisée : |2 − 6| = 4. Complete donnerait 8 et Average 6.
+
+? Mêmes groupes : distance en lien Average ?
+- 4
+- 8
++ 6
+- 5
+= (5 + 8 + 4 + 7)/4 = 6 : moyenne des quatre distances croisées.
+
+? Quel linkage produit l'effet de chaînage (longs groupes étirés) ?
+- Complete
+- Ward
+- Average
++ Single
+= Il suffit d'une paire de points proches pour fusionner deux groupes, d'où des chaînes.
+
+? DBSCAN, ε = 1,5, MinPts = 3, points 1, 2, 3, 4, 8, 9, 20. Quel est le type du point 8 ?
+- Cœur
++ Bruit
+- Frontière
+- Centroïde
+= Son voisinage {8, 9} a 2 points (< 3), donc il n'est pas cœur, et aucun cœur n'est à moins de 1,5 : c'est du bruit (−1).
+
+? Même exemple : combien de groupes DBSCAN trouve-t-il ?
+- 2
++ 1
+- 3
+- 0
+= Un seul groupe {1, 2, 3, 4} autour des cœurs 2 et 3 ; 8, 9 et 20 sont du bruit.
+
+? Dans DBSCAN de scikit-learn, `min_samples` compte-t-il le point lui-même ?
+- Non, seuls les autres points comptent
++ Oui, le point fait partie de son propre voisinage
+- Seulement si le point est un cœur
+- Seulement en dimension 1
+= La documentation précise que le point est inclus. C'est la convention du cours : N_ε(p) contient p.
 ```
 
 ## Pour viser 18+

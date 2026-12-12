@@ -215,6 +215,100 @@ eps = 0.02 : 0 cluster(s), 250 point(s) de bruit
 | `eps = 0.8` puis `0.02` ? | 0,8 : un seul cluster (les lunes fusionnent). 0,02 : tout devient bruit. |
 | Les « x » noirs ? | Points de bruit (−1). Utile pour repérer des fraudes, mais un point de bruit n'est pas forcément une fraude. |
 
+## Niveau examen · les questions de TP posées sur papier
+
+Le Pr Madani a annoncé un examen surtout en QCM qui exige de « maîtriser les notions de cours et les TP ». Les questions de TP portent presque toujours sur **ce qu'affiche une ligne de code** ou **ce qu'il ne fallait pas faire**. Voici les cas qui reviennent.
+
+### fit, transform, fit_transform : qui apprend quoi
+
+```python
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+tr = np.array([[1.0], [2.0], [3.0]])
+te = np.array([[10.0]])
+sc = StandardScaler().fit(tr)
+print(round(sc.mean_[0], 2), np.round(sc.transform(te).ravel(), 3))
+sc2 = StandardScaler().fit(te)
+print(sc2.transform(te).ravel())
+```
+
+```sortie
+2.0 [9.798]
+[0.]
+```
+
+| Appel | Sur le train | Sur le test |
+|---|---|---|
+| `fit` | oui : apprend μ et σ | jamais |
+| `transform` | oui, après `fit` | oui, avec les μ et σ du train |
+| `fit_transform` | oui (raccourci) | **jamais** : c'est une fuite |
+
+Refitter sur le test donne ici 0 : le point test est « centré sur lui-même » et toute information sur sa position est perdue.
+
+### Pipeline et GridSearchCV : les noms et ce qui est renvoyé
+
+```python
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import GridSearchCV
+from sklearn.datasets import make_classification
+Xc, yc = make_classification(n_samples=200, random_state=0)
+p1 = make_pipeline(StandardScaler(), KNeighborsClassifier())
+print(list(p1.named_steps))
+gs = GridSearchCV(p1, {"kneighborsclassifier__n_neighbors": [3, 5, 7]}, cv=5).fit(Xc, yc)
+print(gs.best_params_, type(gs.best_estimator_).__name__, gs.refit)
+```
+
+```sortie
+['standardscaler', 'kneighborsclassifier']
+{'kneighborsclassifier__n_neighbors': 7} Pipeline True
+```
+
+- `make_pipeline` nomme chaque étape d'après sa classe **en minuscules**. `Pipeline([...])` utilise les noms que tu donnes.
+- La grille s'écrit `etape__parametre`, avec **deux** tirets bas.
+- Par défaut `refit=True` : après la recherche, le meilleur modèle est réentraîné sur **tout** le train, et `gs.predict` l'utilise.
+- `best_score_` est la moyenne de validation croisée, **pas** un score de test.
+
+### La forêt n'extrapole pas
+
+```python
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
+xr = np.arange(0, 10, dtype=float).reshape(-1, 1)
+yr = 3 * xr.ravel() + 1
+rf = RandomForestRegressor(n_estimators=50, random_state=0).fit(xr, yr)
+lr = LinearRegression().fit(xr, yr)
+print(np.round(rf.predict([[20.0]]), 1), np.round(lr.predict([[20.0]]), 1), yr.max())
+```
+
+```sortie
+[26.7] [61.] 28.0
+```
+
+La forêt prédit une moyenne de cibles vues : jamais au-dessus de 28, le maximum du train. La régression linéaire prolonge la droite : 61.
+
+### K-Means contre DBSCAN sur des lunes
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.cluster import KMeans, DBSCAN
+from sklearn.metrics import adjusted_rand_score
+Xm, ym = make_moons(n_samples=250, noise=0.08, random_state=42)
+km = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(Xm)
+db = DBSCAN(eps=0.2, min_samples=5).fit_predict(Xm)
+print(round(adjusted_rand_score(ym, km), 2), round(adjusted_rand_score(ym, db), 2))
+```
+
+```sortie
+0.24 1.0
+```
+
+K-Means coupe les lunes par une droite (groupes convexes) ; DBSCAN suit la densité et retrouve les deux formes. L'indice de Rand ajusté (1 = accord parfait avec les vraies étiquettes) le chiffre.
+
+> [!attention] **Version de scikit-learn.** Depuis la version 1.4, `KMeans` a `n_init="auto"` par défaut (1 seule initialisation avec K-Means++). Les anciens TP écrivent `n_init=10` pour éviter un avertissement ; les résultats peuvent différer légèrement selon la version.
+
+> [!prof] Ce qui coûte des points dans un compte rendu de TP : standardiser avant le `train_test_split`, choisir un hyperparamètre sur le test, annoncer `best_score_` comme score final, oublier `stratify=y` sur des classes déséquilibrées, ne pas fixer `random_state`.
+
 ## Ce qui tombe à l'examen
 
 Le prof a annoncé que l'examen porte sur **le cours et les TP**. Les QCM tirés des TP testent surtout trois choses : l'ordre des appels scikit-learn, la fuite de données, et l'effet d'un hyperparamètre.
@@ -334,6 +428,97 @@ DBSCAN sur les lunes :: eps = 0,2 : 2 clusters ; 0,8 : 1 cluster ; 0,02 : tout e
 - elle ne fonctionne qu'avec la méthode de Ward
 - elle exige de connaître $K$ à l'avance
 = La mémoire et le temps explosent ; K-Means reste linéaire en $n$.
+
+? Quel enchaînement est correct pour standardiser ?
+- `fit_transform` sur le train et sur le test
+- `fit` sur le test, puis `transform` sur le train
++ `fit_transform` sur le train, puis `transform` sur le test
+- `fit_transform` sur toutes les données avant la séparation
+= μ et σ ne doivent être appris que sur le train ; le test est transformé avec ces mêmes valeurs.
+
+? Scaler appris sur [1, 2, 3]. Que donne `transform` sur la valeur 10 (2 décimales) ?
+- 8,00
+- 0,00
+- 12,25
++ 9,80
+= μ = 2, σ = √(2/3) ≈ 0,816 (ddof = 0) : (10 − 2)/0,816 ≈ 9,80. 8,00 vient de σ = 1 (ddof = 1, comme `np.std(ddof=1)`).
+
+? Quels noms d'étapes crée `make_pipeline(StandardScaler(), LogisticRegression())` ?
+- `scaler` et `modele`
+- `step0` et `step1`
+- `standard_scaler` et `logistic_regression`
++ `standardscaler` et `logisticregression`
+= make_pipeline met le nom de la classe en minuscules. Avec `Pipeline([...])`, ce sont les noms que tu choisis.
+
+? Dans une grille de GridSearchCV sur un Pipeline dont l'étape s'appelle `modele`, comment écrire le nombre de voisins ?
+- `modele.n_neighbors`
++ `modele__n_neighbors`
+- `modele_n_neighbors`
+- `n_neighbors`
+= Nom de l'étape, deux tirets bas, nom du paramètre.
+
+? Que représente `gs.best_score_` ?
+- Le score sur l'ensemble de test
+- Le score sur tout le train sans validation croisée
++ Le score moyen de validation croisée du meilleur réglage
+- Le meilleur score obtenu sur un seul fold
+= C'est une moyenne sur les folds. Le score de test se calcule à part, une seule fois, avec `gs.score(X_test, y_test)`.
+
+? Avec `refit=True` (le défaut), que fait GridSearchCV après la recherche ?
+- Il garde le modèle du dernier fold
++ Il réentraîne le meilleur réglage sur tout le train
+- Il réentraîne sur le train et le test réunis
+- Il ne réentraîne rien
+= `best_estimator_` est ce modèle réentraîné, utilisé par `gs.predict`.
+
+? Forêt aléatoire de régression entraînée sur y = 3x + 1 pour x de 0 à 9. Que prédit-elle environ pour x = 20 ?
+- 61, comme la droite
+- 0, car x est hors du train
++ Une valeur proche de 28, le maximum vu
+- Une erreur, car x est hors de l'intervalle
+= Chaque feuille prédit une moyenne de cibles vues : la forêt n'extrapole pas.
+
+? Sur `make_moons`, quel algorithme retrouve le mieux les deux formes ?
++ DBSCAN, car il suit la densité
+- K-Means, car il connaît K = 2
+- La CAH avec Ward, car elle minimise l'inertie
+- Aucun algorithme de clustering n'en est capable
+= K-Means et Ward cherchent des groupes compacts et convexes ; les lunes ne le sont pas.
+
+? Quelle est la valeur par défaut de `n_init` de KMeans depuis scikit-learn 1.4 ?
++ `"auto"`
+- `10`
+- `1`
+- `None`
+= Avec l'initialisation K-Means++ (défaut), "auto" lance une seule initialisation.
+
+? Spam : 30 % de spams. Pourquoi `stratify=y` dans `train_test_split` ?
+- Pour rééquilibrer le train à 50 % de spams et 50 % de non-spams
++ Pour garder environ 30 % de spams dans le train et dans le test
+- Pour mélanger les colonnes avant de séparer les lignes
+- Pour standardiser les variables pendant la séparation
+= La stratification conserve les proportions de classes ; elle ne rééquilibre rien.
+
+? Quelle importance de variable est la plus fiable mais la plus lente ?
++ L'importance par permutation
+- `feature_importances_` (MDI)
+- Le coefficient de corrélation avec la cible
+- Le nombre de nœuds où la variable apparaît
+= La MDI est calculée sur le train et favorise les variables à beaucoup de valeurs ; la permutation mesure la baisse réelle de score.
+
+? Dans le TP 4, l'inertie de K-Means vaut 278 pour K = 4 et 251 pour K = 5 sur 4 blobs. Quel K retenir ?
++ 4, là où la baisse s'effondre
+- 7, l'inertie la plus faible
+- 5, car l'inertie baisse encore
+- 1, l'inertie la plus forte
+= De 1 841 à 278 la baisse est énorme, de 278 à 251 elle devient faible : c'est le coude.
+
+? Quelle erreur rend le score de test trop optimiste ?
++ Choisir l'hyperparamètre qui maximise le score de test
+- Fixer `random_state` pour rendre la séparation reproductible
+- Utiliser `stratify=y` pour conserver les proportions de classes
+- Standardiser dans un Pipeline réglé par validation croisée
+= Le test sert alors à choisir : il n'est plus une mesure indépendante. On choisit par validation croisée sur le train.
 ```
 
 ## Pour viser 18+

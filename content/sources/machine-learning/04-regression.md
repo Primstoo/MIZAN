@@ -196,6 +196,102 @@ Ce que ce résultat montre :
 
 > [!attention] Sur les diapos, le code de l'atelier a des erreurs de copie : la parenthèse `})` qui ferme le `DataFrame` manque, et la ligne `r2 = r2_score(...)` a perdu son nom de variable. Le commentaire parle de « k€ » et de `Prix_kEUR` alors que tout le cours est en kDH. Le code ci-dessus est corrigé.
 
+## Niveau examen · les propriétés qui font gagner du temps
+
+Quatre propriétés des moindres carrés (MCO) permettent de vérifier un calcul ou de répondre à un QCM sans tout refaire.
+
+| Propriété | Conséquence au QCM |
+|---|---|
+| la droite passe par $(\bar x, \bar y)$ | $\hat y(\bar x) = \bar y$ : contrôle immédiat de $b$ |
+| la somme des résidus vaut 0 (avec une ordonnée $b$) | une proposition « résidus tous positifs » est fausse |
+| en régression simple, $R^2 = r^2$ | si $r = -0{,}9$, alors $R^2 = 0{,}81$ |
+| $w = r \cdot \sigma_y / \sigma_x$ | la pente a le **signe** de la corrélation |
+
+```python
+import numpy as np
+x = np.array([1.0, 2, 3, 4, 5]); y = np.array([2.0, 3, 5, 6, 9])
+w = np.sum((x - x.mean()) * (y - y.mean())) / np.sum((x - x.mean()) ** 2)
+b = y.mean() - w * x.mean()
+yh = w * x + b
+r = np.corrcoef(x, y)[0, 1]
+r2 = 1 - np.sum((y - yh) ** 2) / np.sum((y - y.mean()) ** 2)
+print(round(w, 4), round(b, 4), round(w * x.mean() + b, 4), y.mean())
+print(round(np.sum(y - yh), 10) + 0.0, round(r2, 4), round(r ** 2, 4), round(r * y.std() / x.std(), 4))
+```
+
+```sortie
+1.7 -0.1 5.0 5.0
+0.0 0.9633 0.9633 1.7
+```
+
+### Interpréter un coefficient de régression multiple
+
+Pour $\hat{\text{prix}} = 9{,}2 \times \text{surface} - 15 \times \text{distance} + 120$ (prix en kDH, surface en m², distance au centre en km) : **à distance égale**, un m² de plus ajoute 9,2 kDH au prix prédit ; **à surface égale**, un km de plus le retire de 15 kDH.
+
+> [!piege] Un coefficient multiple se lit « toutes choses égales par ailleurs ». Il peut même changer de signe par rapport à la régression simple, si la variable est corrélée à une autre variable du modèle.
+
+> [!astuce] Comparer la taille de deux coefficients n'a de sens que si les variables sont **à la même échelle**. Pour savoir quelle variable « compte le plus », standardise d'abord X, ou compare les coefficients standardisés.
+
+### Le $R^2$ ajusté
+
+Ajouter une variable ne fait **jamais baisser** le $R^2$ sur le train, même si la variable est du pur bruit. Le $R^2$ ajusté pénalise le nombre $p$ de variables :
+
+$$R^2_{aj} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}$$
+
+```python
+from sklearn.linear_model import LinearRegression
+rng = np.random.default_rng(1)
+n = 30
+X1 = rng.normal(size=(n, 1)); yy = 2 * X1[:, 0] + rng.normal(size=n)
+X2 = np.hstack([X1, rng.normal(size=(n, 5))])
+for X in [X1, X2]:
+    r2 = LinearRegression().fit(X, yy).score(X, yy)
+    p = X.shape[1]
+    print(p, round(r2, 4), round(1 - (1 - r2) * (n - 1) / (n - p - 1), 4))
+```
+
+```sortie
+1 0.7444 0.7353
+6 0.793 0.739
+```
+
+Les 5 variables de bruit font monter le $R^2$ mais baisser le $R^2$ ajusté : il signale qu'elles n'apportent rien.
+
+### Les variables catégorielles et le piège des indicatrices
+
+Une variable « ville » à 3 modalités (Béni Mellal, Casablanca, Rabat) devient 3 colonnes 0/1 par encodage one-hot. Avec une ordonnée $b$, on en garde **2** (`drop="first"`) : la troisième se déduit des deux autres (elles somment à 1), ce qui rendrait $X^T X$ non inversible (colinéarité parfaite).
+
+```python
+import pandas as pd
+v = pd.DataFrame({"ville": ["BM", "Casa", "Rabat", "BM"]})
+print(pd.get_dummies(v, dtype=int).shape[1], pd.get_dummies(v, drop_first=True, dtype=int).columns.tolist())
+```
+
+```sortie
+3 ['ville_Casa', 'ville_Rabat']
+```
+
+### Polynomial : combien de colonnes ?
+
+`PolynomialFeatures(degree=d)` sur $p$ variables crée **toutes** les combinaisons de degré au plus $d$, interactions comprises.
+
+```python
+from sklearn.preprocessing import PolynomialFeatures
+for p, d in [(1, 3), (2, 2), (3, 2), (2, 3)]:
+    print(p, d, PolynomialFeatures(degree=d).fit_transform(np.ones((1, p))).shape[1])
+```
+
+```sortie
+1 3 4
+2 2 6
+3 2 10
+2 3 10
+```
+
+Avec 2 variables et le degré 2 : $1, x_1, x_2, x_1^2, x_1x_2, x_2^2$, soit 6 colonnes (le 1 est la colonne de biais, retirable avec `include_bias=False`).
+
+> [!attention] Un polynôme de haut degré colle aux points d'entraînement et **explose** en dehors de l'intervalle observé (extrapolation). Une régression ne doit jamais servir à prédire loin des valeurs de x vues à l'entraînement.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** calculer $w$ et $b$ par les MCO sur 3 ou 4 points, interpréter la pente dans l'unité du problème, lire un $R^2$, et reconnaître quand passer au polynôme ou à Ridge/Lasso.
@@ -360,6 +456,97 @@ alpha en scikit-learn :: Force de régularisation de Ridge et Lasso (λ dans le 
 + pour que la pénalité traite toutes les variables à la même échelle
 - parce que ces modèles n'acceptent que des valeurs entre 0 et 1
 = La pénalité porte sur la taille des coefficients, qui dépend de l'unité de chaque variable.
+
+? x = 1, 2, 3, 4, 5 et y = 2, 3, 5, 6, 9. Que vaut la pente $w$ des moindres carrés ?
++ 1,7
+- 1,5
+- 1,0
+- 5,0
+= Écarts de x : −2, −1, 0, 1, 2 ; écarts de y : −3, −2, 0, 1, 4. Somme des produits 17, somme des carrés 10 : w = 1,7.
+
+? Mêmes données (x = 1 à 5, y = 2, 3, 5, 6, 9) : que vaut l'ordonnée à l'origine $b$ ?
+- 0,1
+- 5,0
++ -0,1
+- 1,7
+= b = ȳ − w x̄ = 5 − 1,7 × 3 = −0,1.
+
+? Mêmes données : que vaut la somme des résidus $\sum (y_i - \hat y_i)$ ?
+- 1,7
+- 0,9
++ 0,0
+- Elle dépend de l'ordre des points
+= Avec une ordonnée b, les MCO rendent la somme des résidus nulle : la droite passe « au milieu » des points.
+
+? En régression linéaire simple, la corrélation entre x et y vaut $r = -0{,}9$. Que vaut le $R^2$ sur le train ?
+- -0,90
+- -0,81
+- 0,90
++ 0,81
+= En régression simple, R² = r². Le signe de r se retrouve dans la pente, pas dans le R².
+
+? On ajoute 5 variables de pur bruit à une régression. Que fait le $R^2$ calculé sur le train ?
+- Il baisse forcément
+- Il devient négatif
++ Il augmente ou reste égal
+- Il ne change jamais
+= Les MCO peuvent toujours mettre un coefficient 0 sur la nouvelle variable : l'ajustement ne peut pas être pire. D'où le R² ajusté.
+
+? $R^2 = 0{,}8$, $n = 21$ observations, $p = 4$ variables. Que vaut le $R^2$ ajusté ?
+- 0,80
+- 0,84
++ 0,75
+- 0,60
+= 1 − 0,2 × 20 / 16 = 1 − 0,25 = 0,75. Le R² ajusté est toujours inférieur ou égal au R².
+
+? Dans $\hat{\text{prix}} = 9{,}2\,\text{surface} - 15\,\text{distance} + 120$, comment lire le coefficient −15 ?
++ À surface égale, chaque km de plus réduit le prix prédit de 15 kDH
+- Le prix baisse de 15 % par km
+- La distance est la variable la plus importante
+- Le prix d'un logement à distance nulle vaut −15
+= Un coefficient de régression multiple se lit toutes choses égales par ailleurs. Sa taille dépend de l'unité, pas de l'importance.
+
+? Une variable « ville » a 3 modalités. Combien de colonnes indicatrices garder dans une régression avec ordonnée à l'origine ?
++ 2
+- 3
+- 1
+- 6
+= Les 3 indicatrices somment à 1, comme la colonne de l'ordonnée : il faut en retirer une pour éviter la colinéarité parfaite.
+
+? Combien de colonnes crée `PolynomialFeatures(degree=2)` sur 2 variables, colonne de biais comprise ?
+- 4
++ 6
+- 5
+- 3
+= 1, x₁, x₂, x₁², x₁x₂, x₂² : 6 colonnes. On oublie souvent le terme d'interaction x₁x₂.
+
+? Combien de colonnes crée `PolynomialFeatures(degree=3)` sur une seule variable, biais compris ?
+- 3
+- 9
+- 8
++ 4
+= 1, x, x², x³ : 4 colonnes.
+
+? Sur le test, un modèle de régression obtient $R^2 = -0{,}3$. Que signifie ce résultat ?
+- Un calcul impossible, donc un bug
++ Le modèle prédit moins bien que la moyenne des y
+- Une corrélation négative entre x et y
+- Un modèle parfait, mais décroissant
+= R² = 1 − SSres / SStot devient négatif quand SSres dépasse SStot, c'est-à-dire quand le modèle fait pire que prédire ȳ partout.
+
+? Une régression polynomiale de degré 9 est ajustée sur des surfaces de 40 à 120 m². Pourquoi éviter de l'utiliser pour 300 m² ?
+- scikit-learn refuse toute valeur supérieure au maximum vu à l'entraînement
+- Le R² du modèle devient automatiquement nul hors de l'intervalle
+- Les coefficients du polynôme changent à chaque nouvelle prédiction
++ Un polynôme de haut degré extrapole de façon instable hors de l'intervalle observé
+= Les termes x⁹ dominent loin des données et la courbe part vers des valeurs absurdes.
+
+? Quelle formule donne la pente des MCO en régression simple ?
+- $w = \dfrac{\bar y}{\bar x}$
+- $w = \dfrac{\sum (x_i - \bar x)^2}{\sum (x_i - \bar x)(y_i - \bar y)}$
+- $w = \dfrac{\sum (y_i - \bar y)^2}{\sum (x_i - \bar x)^2}$
++ $w = \dfrac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}$
+= La pente vaut Cov(x, y) / Var(x) ; les facteurs 1/n se simplifient.
 ```
 
 ## Pour viser 18+

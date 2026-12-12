@@ -1766,6 +1766,18 @@
     "t": "Révision express et examen blanc QCM",
     "imp": 5,
     "g": "cours"
+   },
+   {
+    "id": "calculs-examen",
+    "t": "Les calculs à la main de l'examen · méthode, vérification, pièges",
+    "imp": 5,
+    "g": "cours"
+   },
+   {
+    "id": "examen-blanc-2",
+    "t": "Examen blanc n°2 · 40 QCM au format annoncé",
+    "imp": 5,
+    "g": "cours"
    }
   ]
  },

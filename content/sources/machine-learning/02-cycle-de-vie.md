@@ -241,6 +241,100 @@ print(accuracy_score(y_test, y_pred), precision_score(y_test, y_pred), recall_sc
 - En production, le prétraitement doit appliquer **exactement** les mêmes transformations qu'à l'entraînement.
 - Le **data drift** : la distribution des données réelles s'éloigne de celle de l'entraînement (nouveaux comportements, capteurs modifiés). On surveille, puis on réentraîne.
 
+## Niveau examen · calculer sans se tromper et repérer la fuite
+
+### Une matrice de confusion complète, calculée à la main
+
+Un détecteur d'intrusions est testé sur 1 000 connexions, dont 50 attaques (la classe positive). Il signale 60 connexions, dont 40 vraies attaques.
+
+| | prédit attaque | prédit normal | total |
+|---|---|---|---|
+| **vraie attaque** | TP = 40 | FN = 10 | 50 |
+| **vraie connexion normale** | FP = 20 | TN = 930 | 950 |
+| **total** | 60 | 940 | 1 000 |
+
+```python
+import numpy as np
+from sklearn.metrics import precision_score, recall_score, f1_score, accuracy_score
+y = np.array([1] * 50 + [0] * 950)
+p = np.array([1] * 40 + [0] * 10 + [1] * 20 + [0] * 930)
+print(round(precision_score(y, p), 4), round(recall_score(y, p), 4), round(f1_score(y, p), 4))
+print(round(accuracy_score(y, p), 4), round(930 / 950, 4))
+```
+
+```sortie
+0.6667 0.8 0.7273
+0.97 0.9789
+```
+
+Précision $40/60 \approx 0{,}667$, rappel $40/50 = 0{,}8$, F1 $= 2 \times 0{,}667 \times 0{,}8 / (0{,}667 + 0{,}8) \approx 0{,}727$, accuracy $970/1000 = 0{,}97$, spécificité $930/950 \approx 0{,}979$.
+
+> [!piege] L'accuracy de 97 % paraît excellente, mais le modèle « tout est normal » obtiendrait 95 % sans détecter une seule attaque. Sur des classes déséquilibrées, compare toujours au **modèle naïf** (la classe majoritaire).
+
+> [!astuce] **Vérifie un F1 en 5 secondes :** il est toujours compris entre la précision et le rappel, et plus proche du plus petit. Si tu trouves un F1 au-dessus des deux, recommence.
+
+### La validation croisée en chiffres
+
+Avec $K$ plis sur $n$ exemples, chaque exemple est **exactement une fois** dans le pli de validation, et chaque modèle s'entraîne sur $(K-1)/K$ des données.
+
+```python
+from sklearn.model_selection import KFold, StratifiedKFold
+X = np.arange(20).reshape(10, 2)
+vus = []
+for tr, va in KFold(n_splits=5).split(X):
+    vus += va.tolist()
+print(len(tr), len(va), sorted(vus) == list(range(10)))
+yb = np.array([0] * 8 + [1] * 2)
+print([int(yb[va].sum()) for _, va in StratifiedKFold(n_splits=2).split(X, yb)])
+```
+
+```sortie
+8 2 True
+[1, 1]
+```
+
+Le score final est la **moyenne** des $K$ scores. `StratifiedKFold` garde la même proportion de chaque classe dans chaque pli : indispensable quand une classe est rare.
+
+### La fuite de données, démontrée
+
+La fuite apparaît quand une information du test sert à préparer l'entraînement. Le cas classique : normaliser **avant** de découper.
+
+```python
+from sklearn.preprocessing import StandardScaler
+tr = np.array([[1.0], [2.0], [3.0]])
+te = np.array([[10.0]])
+bon = StandardScaler().fit(tr)
+mauvais = StandardScaler().fit(np.vstack([tr, te]))
+print(bon.mean_[0], round(bon.transform(te)[0, 0], 3))
+print(mauvais.mean_[0], round(mauvais.transform(te)[0, 0], 3))
+```
+
+```sortie
+2.0 9.798
+4.0 1.697
+```
+
+Avec la fuite, la moyenne du scaler (4) connaît déjà la valeur de test (10) : le point de test paraît beaucoup moins extrême (z ≈ 1,7 au lieu de 9,8). Le score mesuré devient optimiste et ne reflète plus la réalité.
+
+| Standardisation (`StandardScaler`) | Normalisation min-max (`MinMaxScaler`) |
+|---|---|
+| $z = (x - \mu) / \sigma$ | $x' = (x - \min) / (\max - \min)$ |
+| moyenne 0, écart-type 1, valeurs non bornées | valeurs entre 0 et 1 sur le train |
+| moins sensible aux outliers que min-max, mais **pas robuste** (μ et σ en dépendent) | très sensible : un seul outlier écrase toutes les autres valeurs |
+
+> [!attention] Une diapositive de la séance 2 présente la standardisation comme « robuste aux outliers ». C'est inexact : la moyenne et l'écart-type sont eux-mêmes tirés par les outliers. Le scaler robuste est `RobustScaler` (médiane et IQR). Au QCM, si la question oppose standardisation et min-max, la standardisation est **moins sensible**, pas robuste.
+
+`StandardScaler` divise par l'écart-type **de population** (divisé par $n$) :
+
+```python
+s = StandardScaler().fit(np.array([[2.0], [4.0], [6.0]]))
+print(s.mean_[0], round(s.scale_[0], 4), round(np.std([2, 4, 6]), 4), round(np.std([2, 4, 6], ddof=1), 4))
+```
+
+```sortie
+4.0 1.633 1.633 2.0
+```
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** un calcul de métriques sur une matrice de confusion (précision, rappel, F1, accuracy, spécificité), une question sur la fuite de données, et « train, validation ou test ? ».
@@ -413,6 +507,104 @@ Data drift :: La distribution des données réelles change après le déploiemen
 - une fuite de données pendant l'entraînement
 + des données réelles qui changent après déploiement
 = Les données réelles s'éloignent de celles de l'entraînement : il faut surveiller et réentraîner.
+
+? TP = 40, FP = 20, FN = 10, TN = 930. Quelle est la précision (arrondie à 3 décimales) ?
+- 0,800
++ 0,667
+- 0,970
+- 0,727
+= Précision = TP / (TP + FP) = 40 / 60. 0,800 est le rappel, 0,727 le F1, 0,970 l'accuracy.
+
+? Même matrice (TP = 40, FP = 20, FN = 10, TN = 930) : que vaut le F1 (3 décimales) ?
+- 0,733
+- 0,667
+- 0,800
++ 0,727
+= F1 = 2PR / (P + R) avec P = 0,667 et R = 0,8. La moyenne arithmétique (0,733) n'est pas le F1.
+
+? Même matrice : que vaut la spécificité (3 décimales) ?
+- 0,970
++ 0,979
+- 0,800
+- 0,989
+= Spécificité = TN / (TN + FP) = 930 / 950, le « rappel » de la classe négative.
+
+? Sur 1 000 connexions dont 50 attaques, quelle accuracy obtient le modèle qui répond toujours « normal » ?
+- 0,05
++ 0,95
+- 0,50
+- 0,00
+= Il a raison sur les 950 connexions normales. Une accuracy de 0,95 peut donc cacher un rappel nul.
+
+? En validation croisée à 5 plis sur 100 exemples, combien d'exemples sert chaque modèle pour s'entraîner ?
+- 20
+- 100
+- 500
++ 80
+= Chaque modèle s'entraîne sur 4 plis de 20, soit 80 exemples, et se valide sur le 5e.
+
+? En validation croisée K-fold, combien de fois chaque exemple est-il dans le pli de validation ?
+- K fois
+- K − 1 fois
+- Au hasard, de zéro à K fois
++ Exactement une fois
+= Les plis forment une partition des données : chaque exemple est validé une fois et sert à l'entraînement K − 1 fois.
+
+? Pourquoi utiliser `StratifiedKFold` plutôt que `KFold` sur des données à 5 % de positifs ?
+- Pour mélanger aléatoirement l'ordre des colonnes avant chaque pli
++ Pour garder la même proportion de positifs dans chaque pli
+- Pour doubler le nombre de plis sans allonger le calcul
+- Pour retirer les positifs du pli de validation
+= Sans stratification, un pli peut ne contenir aucun positif, et ses métriques n'ont plus de sens.
+
+? On standardise toute la base avec `StandardScaler`, puis on découpe en train et test. Quel est le problème ?
+- L'ordre n'a pas d'importance, le résultat est le même
++ Une fuite de données : les statistiques du test ont servi à préparer l'entraînement
+- Le modèle ne peut plus converger après la standardisation
+- Les valeurs deviennent toutes positives et perdent leur signe
+= La moyenne et l'écart-type doivent être calculés sur le train seul, puis appliqués au test (`fit` sur le train, `transform` sur les deux).
+
+? Train = 1, 2, 3 et test = 10. Que vaut la valeur de test transformée par un `StandardScaler` ajusté sur le train seul (3 décimales) ?
+- 8,000
+- 1,697
+- 7,000
++ 9,798
+= μ = 2, σ (divisé par n) = 0,816 : z = (10 − 2) / 0,816 ≈ 9,798. 1,697 est la valeur obtenue avec la fuite.
+
+? Quel écart-type utilise `StandardScaler` pour les valeurs 2, 4, 6 ?
++ 1,6330, l'écart-type divisé par n
+- 2,0000, l'écart-type divisé par n − 1
+- 4,0000, la moyenne
+- 2,6667, la variance divisée par n
+= Le scaler utilise l'écart-type de population, comme `np.std` par défaut.
+
+? Quel scaler est réellement robuste aux valeurs aberrantes ?
+- `StandardScaler`, qui utilise la moyenne et l'écart-type
+- `MinMaxScaler`, qui utilise le min et le max
+- `Normalizer`, qui ramène chaque ligne à une norme de 1
++ `RobustScaler`, qui utilise la médiane et l'écart interquartile
+= La médiane et l'IQR bougent peu quand on ajoute une valeur extrême, contrairement à la moyenne, à l'écart-type, au min et au max.
+
+? Valeurs du train : 0, 5, 10, 100. Que devient 10 après `MinMaxScaler` (ajusté sur ce train) ?
+- 0,50
+- 1,00
++ 0,10
+- 0,10 puis arrondi à 0
+= (10 − 0) / (100 − 0) = 0,10 : la valeur aberrante 100 écrase les trois autres valeurs près de 0.
+
+? À quoi sert l'ensemble de validation, distinct du test ?
+- À entraîner le modèle final
++ À choisir les hyperparamètres sans toucher au test
+- À remplacer les valeurs manquantes
+- À mesurer la performance finale publiée
+= Le test n'est utilisé qu'une fois, à la fin. Régler les hyperparamètres sur le test le transformerait en ensemble de validation et rendrait la mesure finale optimiste.
+
+? Pour un détecteur de tumeurs, quelle métrique faut-il surveiller en priorité ?
++ Le rappel, car une tumeur manquée (FN) coûte le plus cher
+- La précision, car les fausses alertes sont graves
+- L'accuracy, qui résume tout
+- La spécificité, car la plupart des patients sont sains
+= Quand le coût d'un faux négatif domine, on maximise le rappel, quitte à accepter plus de faux positifs.
 ```
 
 ## Pour viser 18+

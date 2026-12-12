@@ -237,6 +237,105 @@ L'AUC est **invariante au seuil** et **invariante à l'échelle** des scores (el
 | Frontière | linéaire | quelconque (non linéaire) |
 | Coût | rapide à prédire | lent à prédire sur de gros jeux |
 
+## Niveau examen · frontière, cotes, perte logistique et voisins
+
+### La frontière de décision se calcule
+
+Avec le seuil 0,5, la régression logistique prédit 1 quand $\sigma(z) \ge 0{,}5$, c'est-à-dire quand $z \ge 0$. Pour $z = wx + b$, la frontière est donc le point $x^* = -b/w$.
+
+```python
+import numpy as np
+w, b = 0.8, -3.0
+sig = lambda z: 1 / (1 + np.exp(-z))
+print(-b / w, round(sig(w * 3.75 + b), 3), round(sig(w * 5 + b), 3), round(sig(w * 2 + b), 3))
+```
+
+```sortie
+3.75 0.5 0.731 0.198
+```
+
+Pour $z = 0{,}8x - 3$ : la frontière est à $x = 3{,}75$. Au-dessus, la classe prédite est 1.
+
+> [!astuce] Changer le seuil revient à déplacer la frontière : prédire 1 dès que $\sigma(z) \ge 0{,}8$, c'est exiger $z \ge \ln(0{,}8/0{,}2) = \ln 4 \approx 1{,}386$.
+
+### Ce que veut dire un coefficient : les cotes
+
+La cote (odds) d'un événement de probabilité $p$ vaut $p / (1 - p)$. La régression logistique modélise son logarithme : $\ln\frac{p}{1-p} = wx + b$. Donc **augmenter x de 1 multiplie la cote par $e^w$**.
+
+```python
+p = lambda x: sig(0.8 * x - 3)
+cote = lambda x: p(x) / (1 - p(x))
+print(round(cote(5) / cote(4), 4), round(np.exp(0.8), 4))
+```
+
+```sortie
+2.2255 2.2255
+```
+
+> [!piege] « Augmenter x de 1 augmente la probabilité de 0,8 » est faux : la probabilité ne varie pas linéairement. C'est la **log-cote** qui augmente de $w$, la cote qui est multipliée par $e^w$.
+
+### La perte logistique (entropie croisée binaire)
+
+Pour une observation : $L = -[y\ln p + (1-y)\ln(1-p)]$. Elle punit très fort une **erreur sûre d'elle**.
+
+```python
+from sklearn.metrics import log_loss
+for y, pr in [(1, 0.9), (1, 0.5), (1, 0.1), (0, 0.1)]:
+    print(y, pr, round(-(y * np.log(pr) + (1 - y) * np.log(1 - pr)), 4))
+print(round(log_loss([1, 1, 0], [0.9, 0.5, 0.1]), 4))
+```
+
+```sortie
+1 0.9 0.1054
+1 0.5 0.6931
+1 0.1 2.3026
+0 0.1 0.1054
+0.3013
+```
+
+Prédire 0,1 pour un vrai 1 coûte 2,30, soit 22 fois plus que prédire 0,9. C'est pour cela qu'on ne minimise pas la MSE en classification : la perte logistique est convexe pour ce modèle et pénalise davantage les erreurs confiantes.
+
+### KNN : l'échelle décide des voisins
+
+```python
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+X = np.array([[1.0, 1000], [2.0, 1100], [8.0, 1050], [9.0, 1150]])
+y = np.array([0, 0, 1, 1])
+q = np.array([[8.5, 1010]])
+print(KNeighborsClassifier(n_neighbors=1).fit(X, y).predict(q))
+s = StandardScaler().fit(X)
+print(KNeighborsClassifier(n_neighbors=1).fit(s.transform(X), y).predict(s.transform(q)))
+print(np.round(np.sqrt(((X - q) ** 2).sum(axis=1)), 1).tolist())
+```
+
+```sortie
+[0]
+[1]
+[12.5, 90.2, 40.0, 140.0]
+```
+
+Sans mise à l'échelle, la 2e variable (autour de 1 000) écrase la 1re : le plus proche voisin brut est le point $(1, 1000)$, de classe 0, alors que la requête, de première coordonnée $8{,}5$, ressemble clairement aux points de classe 1. Après standardisation, KNN prédit 1.
+
+> [!retenir] KNN, K-Means, SVM et toute méthode fondée sur une **distance** exigent des variables à la même échelle. Les arbres de décision, eux, n'en ont pas besoin.
+
+> [!astuce] Pour éviter les égalités en classification binaire, choisis un **K impair**. Petit K : frontière irrégulière, variance élevée. Grand K : frontière lisse, biais élevé. K = n prédit toujours la classe majoritaire.
+
+### Macro ou weighted : un exemple qui sépare les deux
+
+```python
+from sklearn.metrics import f1_score
+yt = [0] * 8 + [1] * 2
+yp = [0] * 8 + [0, 1]
+print(round(f1_score(yt, yp, average="macro"), 4), round(f1_score(yt, yp, average="weighted"), 4), round(f1_score(yt, yp, average=None)[1], 4))
+```
+
+```sortie
+0.8039 0.8863 0.6667
+```
+
+Le F1 de la classe rare vaut 0,667, celui de la classe 0 vaut 0,941. **Macro** fait la moyenne simple (chaque classe compte autant) : 0,804. **Weighted** pondère par l'effectif : 0,886, plus flatteur car la classe majoritaire domine.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** une sigmoïde à calculer, une prédiction KNN à faire à la main (distances puis vote), une question sur le seuil et la courbe ROC, et le choix de métrique selon le coût des erreurs.
@@ -447,6 +546,97 @@ AUC :: Probabilité qu'un positif ait un score plus haut qu'un négatif. 0,5 = h
 - le seuil de décision optimal vaut 0,85
 + un positif a 85 % de chances d'être devant un négatif
 = C'est l'interprétation probabiliste de l'AUC.
+
+? Avec $z = 0{,}8x - 3$ et le seuil 0,5, à partir de quelle valeur de $x$ la classe prédite devient-elle 1 ?
++ 3,75
+- 3,00
+- 0,80
+- 5,00
+= σ(z) ≥ 0,5 équivaut à z ≥ 0, soit 0,8x ≥ 3, donc x ≥ 3,75.
+
+? Dans une régression logistique, le coefficient de x vaut $w = 0{,}8$. Par combien la cote $p/(1-p)$ est-elle multipliée quand x augmente de 1 ?
+- 0,80
+- 1,80
+- 0,69
++ 2,23
+= La log-cote augmente de w, donc la cote est multipliée par e^0,8 ≈ 2,23.
+
+? Quelle est la perte logistique d'une observation de vraie classe 1 prédite avec la probabilité 0,1 (2 décimales) ?
++ 2,30
+- 0,11
+- 0,90
+- 0,10
+= L = −ln(0,1) ≈ 2,30. Une erreur sûre d'elle coûte très cher ; −ln(0,9) ≈ 0,11 serait la perte d'une bonne prédiction.
+
+? Pour quelle prédiction la perte logistique d'un vrai 1 est-elle égale à $\ln 2 \approx 0{,}693$ ?
+- p = 0,9
++ p = 0,5
+- p = 0,1
+- p = 0,7
+= −ln(0,5) = ln 2 : c'est la perte d'un modèle qui hésite complètement.
+
+? Pourquoi faut-il standardiser les variables avant un KNN ?
+- KNN ne fonctionne qu'avec des valeurs entre 0 et 1
+- Pour que l'arbre construit par KNN soit équilibré
++ Une variable de grande amplitude domine sinon le calcul des distances
+- Pour rendre la frontière linéaire
+= Une différence de 100 sur une variable en milliers écrase une différence de 7 sur une variable en unités.
+
+? Points $(1, 1000)$ classe 0, $(2, 1100)$ classe 0, $(8, 1050)$ classe 1, $(9, 1150)$ classe 1. Sans mise à l'échelle, que prédit un 1-NN pour $(8{,}5 ; 1010)$ ?
+- La classe 1
+- Une égalité impossible à trancher
+- Une erreur, les échelles diffèrent
++ La classe 0
+= Distance à (1, 1000) ≈ 12,5, à (8, 1050) ≈ 40 : la 2e variable décide seule. Après standardisation, le 1-NN prédit 1.
+
+? Quel modèle n'a pas besoin de mise à l'échelle des variables ?
+- KNN
++ Un arbre de décision
+- K-Means
+- Un SVM à noyau gaussien
+= Un arbre compare une variable à un seuil, sans calculer de distance entre variables : changer l'unité ne change pas ses découpes.
+
+? Que prédit un KNN avec K égal au nombre total d'exemples d'entraînement ?
+- La classe du point le plus proche
++ Toujours la classe majoritaire
+- Une classe au hasard
+- Une erreur, K est trop grand
+= Tous les points votent pour chaque requête : le vote ne dépend plus de la position. Biais maximal.
+
+? Classes réelles : huit 0 et deux 1. Le modèle trouve un seul des deux 1, sans fausse alerte. Que vaut le F1 macro (3 décimales) ?
+- 0,886
++ 0,804
+- 0,667
+- 0,900
+= F1 classe 0 ≈ 0,941, F1 classe 1 ≈ 0,667 : moyenne simple 0,804. 0,886 est le F1 weighted, 0,900 l'accuracy.
+
+? Pourquoi le F1 weighted est-il souvent plus élevé que le F1 macro sur des classes déséquilibrées ?
++ Il pondère chaque classe par son effectif, donc la classe majoritaire pèse plus
+- Il ignore les faux positifs de la classe majoritaire
+- Il ne calcule le F1 que sur la classe positive du problème
+- Il utilise un seuil de décision plus bas que le F1 macro
+= La classe majoritaire, souvent bien prédite, domine la moyenne pondérée. Macro donne le même poids à chaque classe.
+
+? Pour prédire 1 dès que $\sigma(z) \ge 0{,}8$, à partir de quelle valeur de $z$ faut-il prédire 1 (3 décimales) ?
+- 0,800
+- 0,000
+- 0,223
++ 1,386
+= σ(z) = 0,8 équivaut à z = ln(0,8 / 0,2) = ln 4 ≈ 1,386.
+
+? Scores : positifs 0,9 et 0,4 ; négatifs 0,6 et 0,2. Que vaut l'AUC ?
+- 0,50
++ 0,75
+- 1,00
+- 0,67
+= Sur les 4 paires (positif, négatif), 3 sont bien ordonnées (seule 0,4 < 0,6 est inversée) : AUC = 3/4.
+
+? On multiplie tous les scores d'un classifieur par 10. Que devient l'AUC ?
+- Elle est multipliée par 10
++ Elle ne change pas
+- Elle devient 1
+- Elle tombe à 0,5
+= L'AUC ne dépend que de l'ordre des scores, qu'une multiplication par un nombre positif ne change pas.
 ```
 
 ## Pour viser 18+

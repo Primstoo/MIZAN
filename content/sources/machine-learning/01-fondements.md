@@ -134,6 +134,58 @@ y_pred = model.predict(X_test)   # prédire sur des données inédites
 
 > [!piege] Choisir l'algorithme en premier. Le prof le répète : un projet ML commence par **comprendre le problème et les données**, pas par le choix d'un algorithme.
 
+## Niveau examen · les distinctions qui piègent
+
+Au QCM, les questions de définitions ne se ratent pas par ignorance, mais parce qu'un mot de l'énoncé change la réponse. Voici les cas limites à savoir trancher en quelques secondes.
+
+| Énoncé | Type de problème | Le mot qui décide |
+|---|---|---|
+| prédire le prix d'un appartement en kDH | régression supervisée | un **nombre** continu |
+| prédire si un client va résilier | classification binaire | deux **classes** |
+| prédire la note de 1 à 5 étoiles d'un avis | classification multiclasse (souvent) | une valeur entre deux n'a pas de sens |
+| regrouper des clients sans étiquette | clustering (non supervisé) | **pas de cible** |
+| repérer des connexions anormales sans exemples d'attaques | détection d'anomalies (non supervisé) | pas d'étiquettes « attaque » |
+| un robot apprend à marcher en tombant | apprentissage par renforcement | **récompense** après une **action** |
+| réduire 50 colonnes à 2 pour les dessiner | réduction de dimension (non supervisé) | pas de cible, on transforme X |
+
+> [!piege] « Les données sont des nombres » ne veut pas dire régression. Le type de problème se lit sur la **cible y**, jamais sur les caractéristiques X.
+
+### Mitchell : identifier E, T et P dans un énoncé
+
+Pour un filtre anti-spam : **T** = classer chaque e-mail en spam ou non ; **P** = le pourcentage d'e-mails bien classés (ou le rappel sur les spams) ; **E** = la base d'e-mails déjà étiquetés par les utilisateurs.
+
+```etapes Retrouver E, T, P dans n'importe quel énoncé
+T, la tâche :: Le verbe de l'énoncé : classer, prédire, regrouper, jouer.
+P, la performance :: Le chiffre qu'on veut voir monter : accuracy, erreur, score, gain.
+E, l'expérience :: Les données ou les essais dont le programme se sert pour progresser.
+Vérifier :: Phrase complète : « plus il voit d'E, meilleur est P sur T ».
+```
+
+> [!astuce] Si une proposition de QCM met « les règles écrites par le programmeur » à la place de E, elle décrit la programmation classique, pas le Machine Learning : c'est le distracteur favori.
+
+### Apprendre, ce n'est pas mémoriser
+
+Un modèle qui récite parfaitement ses exemples d'entraînement mais se trompe sur des exemples nouveaux n'a rien appris d'utile : c'est le **surapprentissage**. Le but est la **généralisation**, mesurée sur des données que le modèle n'a jamais vues.
+
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+X, y = make_classification(n_samples=300, n_features=10, flip_y=0.2, random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0)
+arbre = DecisionTreeClassifier(random_state=0).fit(Xtr, ytr)
+print(round(arbre.score(Xtr, ytr), 2), round(arbre.score(Xte, yte), 2))
+```
+
+```sortie
+1.0 0.69
+```
+
+Score de 1 sur l'entraînement, nettement moins sur le test : l'arbre a appris par cœur, bruit compris (`flip_y=0.2` inverse au hasard 20 % des étiquettes).
+
+> [!retenir] Le score sur les données d'entraînement **ne mesure pas** la qualité d'un modèle. Seul le score sur des données jamais vues (validation, test) mesure la généralisation.
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Le Pr Madani a annoncé un examen composé **d'au moins 90 % de QCM**. Ce chapitre fournit les questions « faciles » du sujet : une erreur ici coûte autant qu'une erreur sur un calcul d'entropie. Aucun sujet passé n'a encore été vu sur ToumaiLearn.
@@ -269,6 +321,90 @@ fit() et predict() :: fit apprend les paramètres sur le train ; predict appliqu
 - `predict()`
 - `score()`
 = `fit()` entraîne ; `predict()` applique le modèle appris.
+
+? Un modèle doit prédire la consommation électrique (en kWh) d'un bâtiment à partir de la température. De quel type de problème s'agit-il ?
+- Classification supervisée
+- Clustering
++ Régression supervisée
+- Apprentissage par renforcement
+= La cible est un nombre continu et les données contiennent cette cible : régression supervisée.
+
+? On veut regrouper des étudiants selon leurs notes, sans aucune étiquette de groupe. Quel paradigme ?
+- Apprentissage supervisé
+- Apprentissage par renforcement
+- Programmation classique par règles
++ Apprentissage non supervisé
+= Aucune cible n'est fournie : on cherche une structure dans X seul.
+
+? Un programme de jeu d'échecs améliore sa stratégie en jouant contre lui-même et reçoit +1 en cas de victoire. Quel paradigme ?
+- Apprentissage supervisé
+- Clustering
+- Régression
++ Apprentissage par renforcement
+= Un agent agit, reçoit une récompense et ajuste sa stratégie : c'est la définition du renforcement.
+
+? Dans un filtre anti-spam vu selon Mitchell, que représente E ?
+- Le pourcentage d'e-mails bien classés
+- Le fait de classer chaque e-mail
++ Les e-mails déjà étiquetés spam ou non spam
+- Les règles écrites par le programmeur
+= E est l'expérience : les données dont le programme apprend. Le pourcentage est P, la classification est T.
+
+? Pour prédire la note d'un avis de 1 à 5 étoiles, on choisit souvent :
+- Une régression, car la note est un nombre
++ Une classification multiclasse, car une valeur entre deux n'a pas de sens
+- Un clustering, car il y a 5 groupes
+- Un apprentissage par renforcement, car l'avis est une récompense
+= Le type de problème dépend de la cible : 3,7 étoiles ne correspond à aucun avis réel. Une régression reste possible, mais la lecture habituelle est la classification.
+
+? Qu'est-ce qui distingue le Machine Learning de la programmation classique ?
+- Le Machine Learning n'utilise pas d'ordinateur classique
+- La programmation classique ne traite pas de données
++ Les règles sont apprises à partir des données au lieu d'être écrites à la main
+- Le Machine Learning donne un résultat exact garanti
+= En programmation classique : données + règles → réponses. En ML : données + réponses → règles (le modèle).
+
+? Quelle relation est correcte ?
+- IA ⊂ Machine Learning ⊂ Deep Learning
+- Machine Learning ⊂ Deep Learning ⊂ IA
++ Deep Learning ⊂ Machine Learning ⊂ IA
+- Deep Learning et Machine Learning sont disjoints
+= Le Deep Learning est une famille de méthodes de ML (réseaux de neurones profonds), le ML une branche de l'IA.
+
+? Dans un tableau de données, une ligne représente :
+- Une caractéristique
+- La cible
++ Une observation (un exemple)
+- Un modèle
+= Lignes = observations, colonnes = caractéristiques (features), et une colonne particulière peut être la cible.
+
+? Un arbre de décision obtient 1,00 sur ses données d'entraînement et 0,69 sur le test. Que conclure ?
+- Le modèle est excellent, car il est parfait sur l'entraînement
+- Il y a sous-apprentissage : le modèle est trop simple
++ Il y a surapprentissage : le modèle a mémorisé l'entraînement
+- Le test est mal construit, il faut l'ignorer
+= Un grand écart entre le score d'entraînement et celui du test est la signature du surapprentissage (variance élevée).
+
+? Détecter des transactions bancaires anormales sans disposer d'exemples étiquetés de fraude relève :
+- De la classification supervisée binaire
++ Du non supervisé (détection d'anomalies)
+- De la régression
+- Du renforcement
+= Sans étiquettes « fraude », on ne peut pas faire de supervisé : on cherche les points qui s'écartent des autres.
+
+? Dans la définition de Mitchell, quelle condition dit que le programme apprend ?
++ Sa performance P sur la tâche T s'améliore avec l'expérience E
+- Il atteint une performance de 100 % sur T
+- Il traite plus de données en moins de temps
+- Il n'a plus besoin de données après l'entraînement
+= Apprendre, c'est progresser avec l'expérience, pas être parfait.
+
+? Quel élément d'un problème supervisé sert à vérifier les prédictions ?
+- Les caractéristiques X
++ La cible y
+- L'indice des lignes
+- Le nombre de colonnes
+= La cible est la réponse connue : on compare les prédictions à y pour mesurer l'erreur.
 ```
 
 ## Pour viser 18+

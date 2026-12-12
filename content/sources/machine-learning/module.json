@@ -6,16 +6,16 @@
   "fichier": "machine-learning.html",
   "cle": "ml_scores",
   "maths": true,
-  "resume": "Les 7 séances du Pr Madani : cycle d'un projet ML, maths de l'apprentissage, régression, classification, arbres et forêts, clustering. 9 chapitres, TP corrigés et examen blanc QCM.",
+  "resume": "Les 7 séances du Pr Madani : cycle d'un projet ML, maths de l'apprentissage, régression, classification, arbres et forêts, clustering. 11 chapitres, TP corrigés, un chapitre de calculs à la main et deux examens blancs QCM.",
   "conventions": "Cours de Machine Learning du Pr Y. Madani, licence MIACSD S5, FSA Béni Mellal, A.U. 2026-2027. Notations du prof : X (n × p) les caractéristiques, y la cible, ŷ la prédiction, f_θ le modèle, J(θ) la fonction objectif, η ou α le taux d'apprentissage, λ ou α la force de régularisation. Python 3 et scikit-learn. Exemples du prof : logements à Béni Mellal en kDH, détection d'attaques réseau, spam. L'examen sera surtout un QCM (au moins 90 %) : insiste sur les définitions, les pièges et les petits calculs (métriques, entropie, Gini, distances, K-Means).",
-  "intro": "Ce module suit **les 7 séances du Pr Y. Madani** (octobre–novembre 2026), son rappel mathématique sur la régression linéaire et les **TP/TD 1 à 4**.\n\n**L'examen** : le prof a annoncé un examen entre la 3e et la 4e semaine de décembre, **au moins 90 % de QCM**, sur les notions du cours et des TP. Ce module est donc construit autour des QCM : plus de 130 questions corrigées et expliquées, plus un examen blanc.\n\n**Chaque chapitre a trois temps**\n\n1. **Avant de commencer** : le prérequis et une question pour le vérifier.\n2. **Comment l'aborder** : l'état d'esprit, et le piège où presque tout le monde tombe.\n3. **Les idées, illustrées** : un schéma, une phrase, un exemple chiffré.\n\nTermine chaque chapitre par son QCM : **8/10 = chapitre maîtrisé**. En dessous, relis les encadrés « Piège ».\n\n**Ce qui est sûr** : tout vient des diapositives des séances et des fiches de TP ; les calculs ont été refaits et le code exécuté. Les quelques erreurs trouvées dans les diapos sont signalées dans des encadrés « Attention ».\n**À vérifier** : la date exacte et le barème de l'examen.",
+  "intro": "Ce module suit **les 7 séances du Pr Y. Madani** (octobre–novembre 2026), son rappel mathématique sur la régression linéaire et les **TP/TD 1 à 4**.\n\n**L'examen** : le prof a annoncé un examen entre la 3e et la 4e semaine de décembre, **au moins 90 % de QCM**, sur les notions du cours et des TP. Ce module est donc construit autour des QCM : plus de 330 questions corrigées et expliquées, dont chaque calcul et chaque sortie de code a été vérifié en exécutant Python, un chapitre dédié aux calculs à la main et deux examens blancs.\n\n**Niveau examen** : chaque chapitre a une section « Niveau examen » qui pousse chaque notion jusqu'aux questions les plus dures probables (calculs complets, démonstrations courtes, pièges des propositions).\n\n**Chaque chapitre a trois temps**\n\n1. **Avant de commencer** : le prérequis et une question pour le vérifier.\n2. **Comment l'aborder** : l'état d'esprit, et le piège où presque tout le monde tombe.\n3. **Les idées, illustrées** : un schéma, une phrase, un exemple chiffré.\n\nTermine chaque chapitre par son QCM : **8/10 = chapitre maîtrisé**. En dessous, relis les encadrés « Piège ».\n\n**Ce qui est sûr** : tout vient des diapositives des séances et des fiches de TP ; les calculs ont été refaits et le code exécuté. Les quelques erreurs trouvées dans les diapos sont signalées dans des encadrés « Attention ».\n**À vérifier** : la date exacte et le barème de l'examen.",
   "examen": {
-    "source": "annonce du Pr Madani en séance (au moins 90 % de QCM), cours et TP/TD 1 à 4 ; aucun sujet d'examen vu",
+    "source": "annonce du Pr Madani en séance du 18/11/2026 (au moins 90 % de QCM, maîtriser les notions de cours et les TP), cours et TP/TD 1 à 4 ; aucun sujet d'examen vu",
     "duree": "non connue",
     "documents": "non autorisés (supposé)",
     "repartition": {
-      "cours": 60,
-      "exercices": 40
+      "qcm": 90,
+      "exercices": 10
     },
     "types": [
       "QCM de définitions : paradigmes, train / validation / test, fuite de données",
@@ -25,7 +25,8 @@
       "sigmoïde, softmax, KNN à la main, seuil et ROC / AUC",
       "entropie, Gini, gain d'information, bootstrap et OOB",
       "K-Means à la main, silhouette, coude, linkages de la CAH, DBSCAN",
-      "lecture de code scikit-learn (fit, transform, Pipeline)"
+      "lecture de code scikit-learn (fit, transform, Pipeline)",
+      "calculs à la main chronométrés : matrice de confusion, MCO, gradient, softmax, KNN"
     ],
     "pieges": [
       "inverser précision et rappel",
@@ -47,6 +48,8 @@
     "06-arbres-forets.md",
     "07-clustering.md",
     "08-tp-corriges.md",
-    "09-revision.md"
+    "09-revision.md",
+    "10-calculs-examen.md",
+    "11-examen-blanc-2.md"
   ]
 }

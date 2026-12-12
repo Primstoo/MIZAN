@@ -194,6 +194,115 @@ Exemple du prof avec $w_1 = 2,\ w_2 = -3$ : L1 $= 2 + 3 = 5$, L2 $= 4 + 9 = 13$.
 
 > [!retenir] La régularisation **modifie la fonction objectif**. Ce n'est pas un algorithme d'optimisation : on minimise ensuite $J_{reg}$ avec une méthode (formule fermée, descente de gradient…).
 
+## Niveau examen · le gradient du modèle linéaire, pas à pas
+
+L'exemple $J(w) = (w-3)^2$ du cours apprend le mécanisme. À l'examen, la question peut porter sur le vrai cas : un modèle $\hat y = wx + b$ et une MSE sur quelques points.
+
+### Les dérivées à connaître par cœur
+
+Avec $J(w, b) = \frac{1}{n}\sum_{i=1}^n (y_i - (wx_i + b))^2$ :
+
+$$\frac{\partial J}{\partial w} = -\frac{2}{n}\sum_{i=1}^n x_i\,(y_i - \hat y_i), \qquad \frac{\partial J}{\partial b} = -\frac{2}{n}\sum_{i=1}^n (y_i - \hat y_i)$$
+
+> [!piege] Le signe « moins » vient de la dérivée de $-(wx_i + b)$. L'oublier fait **monter** au lieu de descendre : $w$ s'éloigne de la solution à chaque pas.
+
+> [!prof] Certains supports écrivent $J = \frac{1}{2n}\sum(\dots)^2$ : le 2 de la dérivée disparaît alors. Les deux conventions ont le **même minimum** ; seule la taille du pas change. Applique celle de l'énoncé.
+
+```etapes Une itération sur x = (1, 2, 3), y = (2, 4, 6), départ w = 0, b = 0, η = 0,1
+Prédire :: ŷ = (0, 0, 0), donc les résidus y − ŷ valent (2, 4, 6).
+Gradient en w :: −(2/3) × (1 × 2 + 2 × 4 + 3 × 6) = −(2/3) × 28 ≈ −18,67.
+Gradient en b :: −(2/3) × (2 + 4 + 6) = −8.
+Mettre à jour :: w = 0 − 0,1 × (−18,67) ≈ 1,867 ; b = 0 − 0,1 × (−8) = 0,8.
+Contrôler :: La vraie solution est w = 2, b = 0 : w s'en approche déjà.
+```
+
+```python
+import numpy as np
+x = np.array([1.0, 2.0, 3.0]); y = np.array([2.0, 4.0, 6.0])
+w, b, eta = 0.0, 0.0, 0.1
+for k in range(3):
+    r = y - (w * x + b)
+    gw, gb = -2 * np.mean(x * r), -2 * np.mean(r)
+    w, b = w - eta * gw, b - eta * gb
+    print(k + 1, round(w, 4), round(b, 4), round(np.mean((y - (w * x + b)) ** 2), 4))
+```
+
+```sortie
+1 1.8667 0.8 0.2963
+2 1.6711 0.6933 0.0734
+3 1.7007 0.6862 0.0674
+```
+
+La MSE chute dès la première itération, puis $w$ et $b$ oscillent un peu autour de la solution avant de s'y stabiliser.
+
+### Trop grand pas : la divergence en chiffres
+
+Pour $J(w) = (w-3)^2$, la mise à jour s'écrit $w_{k+1} - 3 = (1 - 2\eta)(w_k - 3)$. L'écart au minimum est multiplié par $1 - 2\eta$ à chaque pas :
+
+| η | facteur 1 − 2η | comportement |
+|---|---|---|
+| 0,1 | 0,8 | convergence lente et régulière |
+| 0,5 | 0 | minimum atteint en **un** pas |
+| 0,9 | −0,8 | oscillation autour de 3, mais convergence |
+| 1 | −1 | oscillation sans fin entre deux valeurs |
+| 1,1 | −1,2 | divergence |
+
+```python
+for eta in [0.1, 0.5, 0.9, 1.0, 1.1]:
+    w = 0.0
+    for _ in range(5):
+        w = w - eta * 2 * (w - 3)
+    print(eta, round(w, 4))
+```
+
+```sortie
+0.1 2.017
+0.5 3.0
+0.9 3.983
+1.0 6.0
+1.1 10.465
+```
+
+> [!astuce] Pour une parabole $J(w) = a(w - c)^2$, la descente converge si et seulement si $0 < \eta < 1/a$. Avec $a = 1$ : $\eta < 1$. Ce calcul répond à toute question « pour quel η l'algorithme diverge-t-il ? ».
+
+### MAE, MSE, RMSE : les ordres de grandeur
+
+```python
+e = np.array([1.0, -2.0, 3.0, 0.0])
+mae, mse = np.mean(np.abs(e)), np.mean(e ** 2)
+print(mae, mse, round(np.sqrt(mse), 4))
+e2 = np.array([1.0, -2.0, 3.0, 20.0])
+print(np.mean(np.abs(e2)), np.mean(e2 ** 2), round(np.sqrt(np.mean(e2 ** 2)), 4))
+```
+
+```sortie
+1.5 3.5 1.8708
+6.5 103.5 10.1735
+```
+
+Une seule grosse erreur (20) multiplie la MAE par 4,3 mais la MSE par **29** : c'est le sens de « la MSE est sensible aux outliers ». On a toujours MAE ≤ RMSE, avec égalité seulement si toutes les erreurs ont la même valeur absolue.
+
+### L1 et L2 : l'effet sur les coefficients
+
+```python
+from sklearn.linear_model import Lasso, Ridge, LinearRegression
+rng = np.random.default_rng(0)
+X = rng.normal(size=(100, 5))
+y = 3 * X[:, 0] + 2 * X[:, 1] + rng.normal(scale=0.5, size=100)
+for m in [LinearRegression(), Ridge(alpha=10), Lasso(alpha=0.3)]:
+    print(type(m).__name__, (np.round(m.fit(X, y).coef_, 2) + 0.0).tolist())
+```
+
+```sortie
+LinearRegression [2.97, 2.04, 0.03, 0.02, 0.02]
+Ridge [2.64, 1.87, 0.04, -0.04, 0.02]
+Lasso [2.61, 1.76, 0.0, 0.0, 0.0]
+```
+
+Seules les deux premières variables comptent vraiment. Ridge **réduit** tous les coefficients sans en annuler ; Lasso met **exactement 0** sur les trois variables inutiles : il fait de la sélection de variables.
+
+> [!retenir] Dans scikit-learn, le coefficient de régularisation $\lambda$ du cours s'appelle `alpha`. Quand `alpha` augmente : coefficients plus petits, biais en hausse, variance en baisse.
+
 ## Ce qui tombe à l'examen
 
 **Quasi sûr :** MAE / MSE / RMSE sur 3 ou 4 erreurs, une ou deux itérations de descente de gradient, le rôle de $\eta$, biais ou variance, L1 ou L2.
@@ -361,6 +470,97 @@ Choisir λ :: Sur la validation ou par validation croisée, jamais sur le train 
 - une méthode de séparation des données
 - un algorithme d'optimisation
 = Elle ajoute $\lambda R(\theta)$ à $J$ ; on minimise ensuite avec un optimiseur.
+
+? Erreurs : 1, −2, 3, 0. Que vaut la MAE ?
+- 0,50
+- 3,50
++ 1,50
+- 1,87
+= (1 + 2 + 3 + 0) / 4 = 1,5. 0,5 est la moyenne des erreurs signées, 3,5 la MSE, 1,87 la RMSE.
+
+? Mêmes erreurs (1, −2, 3, 0) : que vaut la RMSE (2 décimales) ?
+- 1,50
+- 3,50
+- 1,22
++ 1,87
+= MSE = (1 + 4 + 9 + 0) / 4 = 3,5, RMSE = √3,5 ≈ 1,87, bien au-dessus de la MAE (1,5).
+
+? On remplace l'erreur 0 par 20 dans la série 1, −2, 3, 0. Par combien la MSE est-elle multipliée (arrondi à l'entier) ?
+- 4
++ 30
+- 20
+- 2
+= MSE passe de 3,5 à 103,5 : environ 29 fois plus. La MAE, elle, passe seulement de 1,5 à 6,5.
+
+? $J(w) = (w-3)^2$, $\eta = 0{,}5$, $w_0 = 0$. Que vaut $w_1$ ?
++ 3,0
+- 0,6
+- 1,5
+- 6,0
+= J'(0) = −6, donc w₁ = 0 − 0,5 × (−6) = 3 : avec η = 0,5, le minimum est atteint en un pas.
+
+? $J(w) = (w-3)^2$ et $w_0 = 0$. Pour quelle valeur de $\eta$ la descente de gradient diverge-t-elle ?
+- 0,1
+- 0,5
+- 0,9
++ 1,1
+= L'écart au minimum est multiplié par 1 − 2η. Pour η = 1,1, ce facteur vaut −1,2 : l'écart grandit à chaque pas.
+
+? $J(w) = (w-3)^2$, $\eta = 1$, $w_0 = 0$. Que valent $w_1$ et $w_2$ ?
+- $w_1 = 3$ et $w_2 = 3$
++ $w_1 = 6$ et $w_2 = 0$
+- $w_1 = 6$ et $w_2 = 12$
+- $w_1 = 0{,}6$ et $w_2 = 1{,}08$
+= Facteur 1 − 2η = −1 : w oscille entre 6 et 0 sans jamais approcher 3.
+
+? Pour $J(w,b) = \frac{1}{n}\sum (y_i - wx_i - b)^2$, quelle est la dérivée par rapport à $b$ ?
+- $\frac{2}{n}\sum x_i(y_i - \hat y_i)$
++ $-\frac{2}{n}\sum (y_i - \hat y_i)$
+- $-\frac{2}{n}\sum x_i(y_i - \hat y_i)$
+- $\frac{1}{n}\sum (y_i - \hat y_i)^2$
+= La dérivée de $(y_i - wx_i - b)^2$ par rapport à $b$ vaut $-2(y_i - \hat y_i)$. Le facteur $x_i$ n'apparaît que dans la dérivée en $w$.
+
+? x = (1, 2, 3), y = (2, 4, 6), départ w = 0, b = 0, η = 0,1, MSE. Que vaut $w$ après une itération (3 décimales) ?
+- 2,800
++ 1,867
+- 0,800
+- 1,400
+= Gradient en w : −(2/3) × 28 ≈ −18,67 ; w = 0 − 0,1 × (−18,67) ≈ 1,867. 0,800 est la nouvelle valeur de b.
+
+? Quel effet a la régularisation L1 (Lasso) sur les coefficients des variables inutiles ?
+- Elle les réduit sans jamais les annuler
+- Elle les rend tous égaux
+- Elle les double pour compenser
++ Elle les met à exactement 0
+= La pénalité |w| crée des solutions où des coefficients sont exactement nuls : Lasso sélectionne les variables. Ridge (L2) ne fait que les réduire.
+
+? Dans `Ridge(alpha=...)`, que se passe-t-il quand `alpha` augmente fortement ?
++ Les coefficients diminuent, le biais augmente et la variance baisse
+- Les coefficients augmentent et le modèle surapprend
+- Le modèle devient non linéaire
+- Rien, alpha ne sert qu'à l'affichage
+= `alpha` est le λ du cours : plus il est grand, plus la pénalité pousse les coefficients vers 0.
+
+? Un modèle a une erreur de 18 % sur le train et 19 % sur le test, alors qu'un expert humain fait 2 %. Diagnostic ?
+- Variance élevée (surapprentissage)
++ Biais élevé (sous-apprentissage)
+- Fuite de données
+- Modèle parfait
+= Train et test sont tous les deux mauvais et proches l'un de l'autre : le modèle est trop simple.
+
+? Un modèle a 1 % d'erreur sur le train et 15 % sur le test. Quelle action est la plus adaptée ?
++ Régulariser ou ajouter des données d'entraînement
+- Ajouter des variables et réduire la régularisation
+- Augmenter le degré du polynôme
+- Supprimer l'ensemble de test
+= Grand écart entre train et test : variance élevée. On simplifie le modèle (régularisation) ou on lui donne plus d'exemples.
+
+? Pour $J(w) = 2(w - 1)^2$, en dessous de quelle valeur faut-il prendre $\eta$ pour que la descente converge ?
+- 1,0
++ 0,5
+- 2,0
+- 0,1
+= La mise à jour multiplie l'écart par 1 − 4η, qui doit rester entre −1 et 1 : 0 < η < 0,5, soit η < 1/a avec a = 2.
 ```
 
 ## Pour viser 18+
