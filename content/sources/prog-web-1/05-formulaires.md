@@ -161,6 +161,80 @@ plusieurs options à la fois *input type="checkbox"
 
 > [!attention] La diapo écrit `enctype="multipart/formdata"` (le tiret a disparu à l'extraction ou dans la diapo). La valeur exacte est **`multipart/form-data`**. Sans elle, le fichier n'est pas transmis.
 
+## Niveau examen · prédire exactement ce que le formulaire envoie
+
+Le prof peut demander : « Quelle URL est produite quand on clique sur Envoyer ? » Il faut savoir **quels champs partent, et sous quelle forme**.
+
+```markup
+<form action="inscription.php" method="get">
+  <label for="nom">Nom :</label>
+  <input type="text" id="nom" name="nom" value="Ali Ben">
+  <input type="text" value="oublié">                       <!-- pas de name -->
+  <input type="radio" name="niveau" value="L2"> L2
+  <input type="radio" name="niveau" value="L3" checked> L3
+  <input type="checkbox" name="langue" value="fr" checked> Français
+  <input type="checkbox" name="langue" value="en" checked> Anglais
+  <input type="checkbox" name="langue" value="es"> Espagnol
+  <select name="ville">
+    <option>Fès</option>
+    <option value="bm" selected>Béni Mellal</option>
+  </select>
+  <input type="text" name="code" value="X1" disabled>
+  <input type="text" name="annee" value="2025" readonly>
+  <textarea name="msg">Bonjour !</textarea>
+  <input type="submit" value="Envoyer">
+</form>
+```
+
+Avec `method="get"`, le navigateur va à :
+
+`inscription.php?nom=Ali+Ben&niveau=L3&langue=fr&langue=en&ville=bm&annee=2025&msg=Bonjour+%21`
+
+(chaîne obtenue en soumettant ce formulaire dans un navigateur simulé)
+
+```etapes Lire la chaîne envoyée
+Ali Ben :: devient `nom=Ali+Ben` : l'espace est codé `+`
+le champ sans name :: n'est **pas** envoyé du tout
+radio :: une seule valeur, celle cochée : `niveau=L3`
+checkbox :: une paire **par case cochée**, même nom répété : `langue=fr&langue=en` ; la case non cochée n'envoie rien
+select :: envoie le `value` de l'option choisie (`bm`), pas son texte
+disabled :: **pas envoyé** ; readonly : envoyé (`annee=2025`)
+textarea :: envoie son texte, `!` codé `%21`
+le bouton submit sans name :: n'envoie rien
+```
+
+> [!retenir] Pas de `name`, pas d'envoi. C'est l'erreur qui fait « disparaître » un champ côté serveur, et la première chose que le correcteur regarde.
+
+Sans `value` : une option envoie son **texte**, une case cochée envoie `on`. Le formulaire `<select name="ville"><option>Fès</option><option>Rabat</option></select><input type="checkbox" name="cgu" checked>` envoie `ville=F%C3%A8s&cgu=on` (le `è` est codé en UTF-8).
+
+**GET ou POST ?**
+
+| | GET | POST |
+|---|---|---|
+| où sont les données | dans l'URL, après `?` | dans le corps de la requête |
+| visibles, en favori, dans l'historique | oui | non |
+| taille | limitée | pas de limite pratique |
+| usage | recherche, filtre | connexion, inscription, envoi de fichier |
+
+> [!piege] POST **n'est pas chiffré** : les données sont seulement hors de l'URL. Ce qui protège un mot de passe, c'est **https**. De même, `type="password"` masque l'écran, il ne chiffre rien. Et l'envoi de fichier exige `method="post"` **et** `enctype="multipart/form-data"`.
+
+**Les attributs de contrôle à connaître.**
+
+| Attribut | Effet |
+|---|---|
+| `required` | refuse l'envoi si le champ est vide |
+| `placeholder` | texte gris d'exemple, **pas** envoyé |
+| `value` | valeur réelle, envoyée |
+| `min`, `max`, `step` | bornes d'un `type="number"` ou `date` |
+| `maxlength` | nombre maximum de caractères |
+| `label for="x"` + `id="x"` | cliquer sur le texte active le champ |
+
+```exercice Paires envoyées
+? Un formulaire a : un text name="a" rempli, un text sans name, 4 checkbox name="c" dont 3 cochées, un champ disabled avec name. Combien de paires nom=valeur part-il ?
+reponse: 4
+= a : 1 ; sans name : 0 ; 3 cases cochées : 3 ; disabled : 0. Total 4.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le formulaire est la question HTML la plus lourde : 4 points sur 20 dans l'examen blanc, et les exercices 1 et 2 du TD en sont. Le correcteur regarde surtout ce qui fait marcher l'envoi.
@@ -270,6 +344,69 @@ Regrouper des options d'un select ? :: optgroup label="..."
 - `multipart/formdata`
 + `multipart/form-data`
 = Avec le tiret : la version des diapos est fautive.
+
+? Avec method="get", les données du formulaire sont :
++ ajoutées à l'URL après ?
+- dans le corps de la requête
+- chiffrées
+- stockées dans un cookie
+= C'est pourquoi on les voit dans la barre d'adresse.
+
+? Un champ sans attribut name :
+- est envoyé sous le nom de son id
++ n'est pas envoyé
+- est envoyé vide
+- bloque le formulaire
+= Le name donne la clé de la paire.
+
+? Deux cases checkbox name="langue" cochées (fr et en) envoient :
+- `langue=fr,en`
+- `langue=en`
++ `langue=fr&langue=en`
+- `langue[]=fr en`
+= Une paire par case cochée.
+
+? Pour que des boutons radio s'excluent :
+- ils ont le même id
+- ils ont le même value
+- ils sont dans un fieldset
++ ils ont le même name
+= Le name forme le groupe.
+
+? Un champ disabled :
++ n'est pas envoyé
+- est envoyé mais non modifiable
+- est obligatoire
+- est masqué
+= readonly, lui, est envoyé.
+
+? Une option sans attribut value envoie :
+- une chaîne vide
++ son texte
+- son numéro
+- on
+= Avec value, c'est le value qui part.
+
+? L'espace dans « Ali Ben » est envoyé sous la forme :
+- _
+- %
++ +
+- rien
+= Codage des formulaires : espace devient +.
+
+? type="password" :
+- chiffre la donnée envoyée
+- impose method="post"
+- interdit le copier-coller
++ masque la saisie à l'écran
+= La protection vient de https.
+
+? Envoyer un fichier demande :
++ post et enctype="multipart/form-data"
+- get avec un champ type="file"
+- post sans autre attribut
+- un champ textarea en plus
+= Sans enctype, seul le nom du fichier part.
 ```
 
 ## Pour viser 18+

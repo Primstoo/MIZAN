@@ -148,6 +148,66 @@ HTML5 donne des **noms** aux grandes zones de la page. Le code devient lisible d
 
 > [!attention] Une diapo dit que les grandes zones sont « l'entête header, la navigation, la zone principale **aside**, le pied de page ». C'est une erreur : `aside` est le contenu **secondaire**. La zone principale est `<main>` (vue au TP 2) ou une `section`.
 
+## Niveau examen · trouver les erreurs d'un code HTML
+
+Question fréquente : « Corrige ce code » ou « Quelles erreurs contient ce document ? ». Le navigateur **ne signale rien** : il répare à sa façon, et le résultat n'est pas toujours ce que tu crois.
+
+**1. Le squelette minimal sans faute.**
+
+```markup
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Mes notes</h1>
+</body>
+</html>
+```
+
+```etapes Les 6 vérifications d'un correcteur
+DOCTYPE :: `<!DOCTYPE html>` en toute première ligne, sans balise de fermeture
+head :: `meta charset`, `title`, `link` sont dans `<head>`, jamais dans `<body>`
+body :: tout ce qui s'affiche est dans `<body>`, un seul `<body>`
+fermeture :: chaque balise ouverte est fermée, sauf les balises vides (`br`, `img`, `input`, `meta`, `link`, `hr`)
+imbrication :: on ferme dans l'ordre inverse de l'ouverture
+attributs :: valeurs entre guillemets, `id` unique dans la page
+```
+
+**2. Ce que le navigateur fait d'un code faux.** Résultats obtenus avec un analyseur HTML5 conforme :
+
+| Code écrit | Ce que le navigateur construit |
+|---|---|
+| `<p>Texte <div>bloc</div> fin</p>` | `<p>Texte </p><div>bloc</div> fin<p></p>` |
+| `<p><strong>gras <em>gras italique</strong> italique ?</em></p>` | `<p><strong>gras <em>gras italique</em></strong><em> italique ?</em></p>` |
+| `<ul>Fruits<li>pomme</li></ul>` | `<ul>Fruits<li>pomme</li></ul>` |
+
+> [!piege] Un `<p>` ne peut contenir **aucun bloc** (`div`, `ul`, `table`, `h1`, autre `p`) : le navigateur le ferme juste avant, et ton style sur le paragraphe ne touche plus le `div`. Une liste ne contient que des `<li>` : ici le navigateur garde « Fruits » tel quel, mais le code est invalide (le validateur du W3C le refuse) ; le texte doit aller dans un titre au-dessus de la liste.
+
+**3. Balises sémantiques : laquelle choisir.**
+
+| Balise | Pour | Exemple |
+|---|---|---|
+| `header` | l'en-tête de la page ou d'une section | logo, titre du site |
+| `nav` | le menu principal | liens vers les rubriques |
+| `main` | le contenu principal, **un seul** par page | |
+| `section` | une partie thématique avec un titre | « Nos formations » |
+| `article` | un contenu qui a du sens seul | un billet, une actualité |
+| `aside` | un contenu annexe | encadré, publicité |
+| `footer` | le pied de page | contact, copyright |
+
+> [!astuce] Test de l'`article` : « Pourrais-je le publier seul ailleurs ? » Si oui, `article`. Sinon, `section`. Et `div` n'a **aucun sens** : on le garde pour la mise en page.
+
+```exercice Balises vides
+? Parmi br, p, img, input, li, meta, combien de balises n'ont pas de balise fermante ?
+reponse: 4
+= br, img, input et meta sont vides : 4. p et li se ferment (</p>, </li>).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. La structure revient partout : chaque question HTML de l'examen blanc commence par un squelette juste, et le TD 3 (page CV) se note sur le découpage en zones.
@@ -250,6 +310,69 @@ Syntaxe d'un commentaire HTML ? :: <!-- commentaire -->
 + `lang`
 - `language`
 = `<html lang="fr">`. `charset` est un attribut de `<meta>`.
+
+? `<!DOCTYPE html>` se place :
++ en toute première ligne
+- dans le head
+- après la balise html
+- en fin de document
+= Il annonce HTML5 avant toute balise.
+
+? La balise `<title>` se place dans :
+- body
++ head
+- header
+- footer
+= header est une zone visible de la page, head ne s'affiche pas.
+
+? `<meta charset="UTF-8">` sert à :
+- relier la feuille CSS
+- donner le titre de l'onglet
++ afficher correctement les accents
+- rendre la page responsive
+= Sans le bon encodage, « é » s'affiche mal.
+
+? `<p>Texte <div>bloc</div> fin</p>` : le div se retrouve
+- dans le paragraphe
+- supprimé
+- transformé en span
++ hors du paragraphe
+= Le navigateur ferme le p avant le bloc.
+
+? Parmi ces balises, laquelle est vide (sans fermeture) ?
++ `<img>`
+- `<p>`
+- `<li>`
+- `<td>`
+= img, br, input, meta, link, hr n'ont pas de contenu.
+
+? Un attribut id doit être :
+- unique dans la balise
++ unique dans la page
+- identique sur tous les paragraphes
+- écrit en majuscules
+= Une class, elle, peut se répéter.
+
+? Le contenu principal de la page va dans :
+- section
+- aside
++ main
+- nav
+= Un seul main par page.
+
+? Un billet de blog qui a du sens seul :
+- aside
+- div
+- nav
++ article
+= Il pourrait être publié ailleurs tel quel.
+
+? `<b><i>texte</b></i>` est faux car :
++ les balises se croisent
+- b ne peut pas contenir i
+- i doit précéder b
+- il manque un attribut
+= On ferme dans l'ordre inverse : `</i></b>`.
 ```
 
 ## Pour viser 18+

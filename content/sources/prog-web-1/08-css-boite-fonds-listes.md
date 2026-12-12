@@ -134,6 +134,52 @@ input[type=submit]:hover {
 
 > [!attention] `transition`, `transform`, `box-shadow` et `border-radius` apparaissent dans le TD et le TP 2 mais **ne sont pas expliqués dans les diapos**. Pour que la transition joue aussi au retour, on la place plutôt sur l'état normal (`input[type=submit] { transition: all 3s; }`).
 
+## Niveau examen · calculer la taille d'une boîte
+
+**1. La largeur affichée.** Règle : `width: 300px; padding: 20px; border: 5px solid; margin: 10px;`
+
+| | `box-sizing: content-box` (par défaut) | `box-sizing: border-box` |
+|---|---|---|
+| `width` désigne | le **contenu** seul | contenu + padding + bordure |
+| largeur visible (bordure comprise) | 300 + 2 × 20 + 2 × 5 = **350 px** | **300 px** |
+| place occupée (marges comprises) | 350 + 2 × 10 = **370 px** | 300 + 2 × 10 = **320 px** |
+| largeur du contenu | 300 px | 300 − 2 × 20 − 2 × 5 = **250 px** |
+
+> [!retenir] Content-box : on **ajoute** padding et bordures à `width`. Border-box : on les **retire** de `width`. La marge est toujours **en dehors**, dans les deux cas. Et chaque valeur compte **deux fois** (gauche et droite).
+
+**2. Les raccourcis à 1, 2, 3 ou 4 valeurs.** Sens des aiguilles d'une montre, en partant du haut : **TRouBLe** (Top, Right, Bottom, Left).
+
+| `margin:` | haut | droite | bas | gauche |
+|---|---|---|---|---|
+| `10px` | 10px | 10px | 10px | 10px |
+| `10px 20px` | 10px | 20px | 10px | 20px |
+| `10px 20px 30px` | 10px | 20px | 30px | 20px |
+| `10px 20px 30px 40px` | 10px | 20px | 30px | 40px |
+
+> [!astuce] Une valeur manquante copie **celle d'en face** : la gauche copie la droite, le bas copie le haut.
+
+**3. Les marges verticales fusionnent.** Un paragraphe avec `margin-bottom: 30px` suivi d'un autre avec `margin-top: 20px` : l'écart est **30 px** (la plus grande), pas 50 px. Les marges horizontales, elles, s'additionnent.
+
+**4. Centrer un bloc.** `width: 600px; margin: 0 auto;` centre horizontalement un élément **bloc** de largeur fixée. Ça ne marche pas sans `width` (il prend déjà toute la place), ni sur un élément `inline`.
+
+**5. `display` : trois comportements.**
+
+| Valeur | Retour à la ligne | `width` et `height` | Exemples par défaut |
+|---|---|---|---|
+| `block` | oui, prend toute la largeur | respectés | `div`, `p`, `h1`, `li` |
+| `inline` | non, suit le texte | **ignorés** | `span`, `a`, `strong` |
+| `inline-block` | non | respectés | utile pour un menu horizontal |
+
+> [!piege] Mettre `width: 200px` sur un lien `<a>` ne fait rien : il est `inline`. Il faut `display: inline-block` (ou `block`). C'est la clé du menu horizontal du TP 2, avec `list-style-type: none` pour retirer les puces.
+
+**6. Le raccourci `background`.** `background: #eee url(fond.png) no-repeat center top;` = couleur, image, répétition, position. La couleur s'affiche là où l'image manque ou est transparente.
+
+```exercice Boîte content-box
+? width: 200px; padding: 15px; border: 2px solid; margin: 10px; en content-box. Quelle largeur visible en px, bordure comprise (sans les marges) ?
+reponse: 234
+= 200 + 2 × 15 + 2 × 2 = 234 px. Les marges ne font pas partie de la boîte visible.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le modèle de boîte tombe en calcul (« quelle largeur occupe la boîte ? », 1,5 point dans l'examen blanc) et dans les consignes du TP 2 (padding, margin, border des sections).
@@ -235,6 +281,69 @@ Ombre portée ? :: box-shadow: x y flou couleur; ex. 0 4px 8px rgba(0,0,0,0.1)
 + une image ronde
 - une image deux fois plus petite
 = Bonus du TP 2.
+
+? width 300px, padding 20px, border 5px, en content-box : largeur visible
++ 350px
+- 300px
+- 325px
+- 370px
+= 300 + 40 + 10 ; la marge n'est pas visible.
+
+? Même boîte en border-box : largeur visible
+- 350px
++ 300px
+- 250px
+- 260px
+= width inclut déjà padding et bordure.
+
+? En border-box, width 300px, padding 20px, border 5px : le contenu mesure
+- 300px
+- 275px
++ 250px
+- 260px
+= 300 − 40 − 10.
+
+? margin: 10px 20px; donne une marge gauche de
+- 10px
+- 0
+- 30px
++ 20px
+= La 2e valeur règle droite et gauche.
+
+? margin: 10px 20px 30px; donne une marge gauche de
++ 20px
+- 30px
+- 10px
+- 0
+= La gauche copie la droite.
+
+? margin-bottom 30px suivi de margin-top 20px : l'écart vertical est
+- 50px
++ 30px
+- 20px
+- 10px
+= Les marges verticales fusionnent : on garde la plus grande.
+
+? margin: 0 auto; centre un bloc à condition :
+- qu'il soit inline
+- qu'il ait un padding
++ qu'il ait une largeur fixée
+- qu'il soit en position absolue
+= Sans width, il occupe déjà toute la ligne.
+
+? `width: 200px` sur un `<a>` sans autre règle :
+- fixe sa largeur
+- le met à la ligne
+- le centre
++ n'a aucun effet
+= Un élément inline ignore width.
+
+? Retirer les puces d'une liste :
++ list-style-type: none
+- display: none
+- text-decoration: none
+- bullet: none
+= display: none cacherait toute la liste.
 ```
 
 ## Pour viser 18+

@@ -694,7 +694,7 @@
     "semestre": "S3",
     "etablissement": "FSABM",
     "fichier": "prog-web-1.html",
-    "resume": "Généralités du web (HTTP, client-serveur, URL), HTML5 (structure, texte, liens, tableaux, médias, formulaires) et CSS3 (sélecteurs, cascade, polices, couleurs, modèle de boîte), avec le TD et les TP 1-2 corrigés.",
+    "resume": "Généralités du web (HTTP, client-serveur, URL), HTML5 (structure, texte, liens, tableaux, médias, formulaires) et CSS3 (sélecteurs, cascade, polices, couleurs, modèle de boîte), avec le TD et les TP 1-2 corrigés et deux examens blancs.",
     "cles": [
       "prog-web-1_scores",
       "prog-web-1_scores_etat",
@@ -702,7 +702,7 @@
     ],
     "cle": "prog-web-1_scores",
     "format": "score10",
-    "chapitres": 10,
+    "chapitres": 11,
     "annexes": []
   },
   {

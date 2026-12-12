@@ -151,6 +151,58 @@ pre { white-space: pre; }
 
 > [!attention] Le cours cite `text-decoration: blink` : cette valeur est **ignorée** par les navigateurs actuels. Il écrit aussi `heigh: 100px` (lire **`height`**).
 
+## Niveau examen · nth-child, couleurs et unités sans hésiter
+
+**1. `nth-child` : compter depuis 1, tous les enfants confondus.** Sur une liste de 5 `li` (a, b, c, d, e) :
+
+| Sélecteur | Formule | Visés |
+|---|---|---|
+| `li:nth-child(odd)` | 2n + 1 : rangs 1, 3, 5 | a, c, e |
+| `li:nth-child(even)` | 2n : rangs 2, 4 | b, d |
+| `li:nth-child(3n)` | rangs 3, 6, … | c |
+| `li:nth-child(n+3)` | à partir du rang 3 | c, d, e |
+
+> [!astuce] Pour trouver les rangs d'une formule `an + b`, remplace n par 0, 1, 2, … et garde les résultats ≥ 1. `n + 3` donne 3, 4, 5… ; `-n + 3` donne 3, 2, 1 (les trois premiers).
+
+**2. `first-child` ou `first-of-type` : le piège du titre.** Dans `<div><h2>T</h2><p>1</p><p>2</p></div>` :
+
+| Sélecteur | Visé | Pourquoi |
+|---|---|---|
+| `p:first-child` | **aucun** | le premier enfant du div est le `h2`, pas un `p` |
+| `p:first-of-type` | 1 | le premier `p` parmi les `p` |
+| `p:last-child` | 2 | le dernier enfant est bien un `p` |
+
+**3. L'ordre des états d'un lien : LoVe HAte.** `a:link`, `a:visited`, `a:hover`, `a:active`. Ces règles ont la même spécificité, donc la dernière gagne : si `:hover` est écrit **avant** `:visited`, un lien déjà visité ne change plus au survol.
+
+**4. Couleurs : convertir en 20 secondes.**
+
+| Écriture | Équivalent | Méthode |
+|---|---|---|
+| `#f80` | `#ff8800` = rgb(255,136,0) | chaque chiffre est doublé ; ff = 255, 88 = 8 × 16 + 8 = 136 |
+| `#1E90FF` | rgb(30,144,255) | 1E = 16 + 14 = 30, 90 = 144, FF = 255 |
+| `rgba(0, 0, 0, 0.5)` | noir à moitié transparent | le 4e nombre va de 0 (invisible) à 1 (opaque) |
+| `#000` et `#fff` | noir et blanc | 0 partout ou 255 partout |
+
+**5. Les unités relatives : em se multiplie, rem non.**
+
+```css
+html   { font-size: 16px; }
+.boite { font-size: 20px; }
+.boite p      { font-size: 1.5em; }   /* 1.5 × 20 = 30px */
+.boite p span { font-size: 1.5em; }   /* 1.5 × 30 = 45px */
+.boite p b    { font-size: 1.5rem; }  /* 1.5 × 16 = 24px, la racine */
+```
+
+> [!piege] `em` se calcule sur la taille du **parent** : imbriqués, les `em` se multiplient. `rem` part toujours de la racine (`html`). `%` sur `font-size` se comporte comme `em` (150 % = 1.5em).
+
+**6. Le raccourci `font` : un ordre imposé.** `font: italic bold 14px/1.5 Arial, sans-serif;` = style, graisse, **taille/interligne**, **famille**. La taille et la famille sont **obligatoires** ; sans elles, toute la déclaration est ignorée.
+
+```exercice Unité em
+? Le parent a font-size: 12px. L'enfant a font-size: 2em, et le petit-enfant font-size: 1.5em. Quelle taille en px pour le petit-enfant ?
+reponse: 36
+= 2 × 12 = 24 px pour l'enfant, puis 1.5 × 24 = 36 px.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Ce chapitre fournit les consignes du TD 2 : polices de secours, couleurs en hexadécimal, `:hover`, tailles en pt. Il tombe aussi en questions courtes sur les unités.
@@ -252,6 +304,69 @@ em vs px ? :: em est relatif à la taille de police du parent ; px est absolu.
 + la taille et la famille
 - la variante
 = `font: 24pt Arial;` est valide ; `font: italic bold;` ne l'est pas.
+
+? li:nth-child(odd) sur 5 éléments vise les rangs :
++ 1, 3, 5
+- 2, 4
+- 0, 2, 4
+- 1 et 5
+= odd = impair, en comptant depuis 1.
+
+? li:nth-child(n+3) vise :
+- seulement le 3e
++ à partir du 3e
+- les 3 premiers
+- un sur trois
+= n prend 0, 1, 2… donc rangs 3, 4, 5…
+
+? Dans `<div><h2>T</h2><p>1</p></div>`, `p:first-child` vise :
+- le paragraphe 1
+- le h2
++ aucun élément
+- tout le div
+= Le premier enfant est le h2.
+
+? L'ordre conseillé des états d'un lien :
+- hover, link, active, visited
+- active, hover, visited, link
+- visited, link, active, hover
++ link, visited, hover, active
+= Moyen mnémotechnique : LoVe HAte.
+
+? #f80 équivaut à :
++ #ff8800
+- #f08000
+- #ff0800
+- #f8f8f8
+= Chaque chiffre est doublé.
+
+? En rgb, la valeur hexadécimale 1E vaut :
+- 14
++ 30
+- 21
+- 116
+= 1 × 16 + 14.
+
+? Dans rgba(0, 0, 0, 0.5), le 0.5 règle :
+- la luminosité
+- le rouge
++ l'opacité
+- l'épaisseur
+= 0 transparent, 1 opaque.
+
+? Parent à 20px, enfant à 1.5em : l'enfant mesure
+- 21.5px
+- 24px
+- 1.5px
++ 30px
+= em multiplie la taille du parent.
+
+? Dans le raccourci font, les deux valeurs obligatoires :
++ la taille et la famille
+- le style et la graisse
+- la graisse et la taille
+- l'interligne et la famille
+= Sans elles, la déclaration est ignorée.
 ```
 
 ## Pour viser 18+

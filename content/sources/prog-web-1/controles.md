@@ -11,3 +11,4 @@ TD | Ex 2 : Inscription EVAX VACCIN et style.css | sélecteurs, polices, boîte 
 TD | Ex 3 : page CV | structure, texte et liens | oui | appliquer | corrigé et exercices sur la structure et les zones sémantiques
 TP 1 | Structure et style du portfolio | structure, CSS externe | oui | appliquer | étapes détaillées (chap. TD)
 TP 2 | Sémantique, médias, boîte, menu | sémantique, boîte | oui | appliquer | calculs de boîte sur les règles du TP
+2026-12-12 · approfondissement | Examen blanc n°2 : URL et codes HTTP, formulaire de stage (chaîne envoyée vérifiée), tableau à rowspan et colspan, consignes CSS, boîte et spécificité | generalites-web, formulaires, tableaux-images-medias, css-boite-fonds-listes, css-bases-selecteurs | oui | analyser | 20 QCM, barème supposé, formulaire soumis et grille du tableau calculées

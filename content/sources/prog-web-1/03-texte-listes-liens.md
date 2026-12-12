@@ -150,6 +150,66 @@ Le « # » :: Il dit au navigateur de **rester sur la même page** et de défile
 
 > [!prof] Un lien `mailto:` ne marche que si un logiciel de messagerie est installé sur l'ordinateur.
 
+## Niveau examen · chemins de liens et listes imbriquées
+
+**1. Résoudre un chemin relatif.** La page courante est `http://site.ma/cours/web/tp1.html`. Le dossier courant est donc `/cours/web/`.
+
+| `href` écrit | Adresse obtenue |
+|---|---|
+| `tp2.html` | `http://site.ma/cours/web/tp2.html` |
+| `images/logo.png` | `http://site.ma/cours/web/images/logo.png` |
+| `../pdf/td1.pdf` | `http://site.ma/cours/pdf/td1.pdf` |
+| `../../index.html` | `http://site.ma/index.html` |
+| `/contact.html` | `http://site.ma/contact.html` |
+| `#exo3` | `http://site.ma/cours/web/tp1.html#exo3` |
+
+```etapes Méthode pour un chemin relatif
+Partir du dossier :: celui de la page courante, pas la page elle-même
+.. :: remonte d'un dossier à chaque fois
+/ au début :: repart de la racine du site
+# seul :: reste sur la même page, à l'élément qui a cet id
+```
+
+> [!piege] `../` se compte depuis le **dossier** de la page. Depuis `/cours/web/tp1.html`, un seul `../` mène à `/cours/`, pas à la racine.
+
+**2. Les liens spéciaux.**
+
+| Lien | Effet |
+|---|---|
+| `<a href="cours.pdf" target="_blank">` | ouvre dans un nouvel onglet |
+| `<a href="mailto:scol@fsbm.ma">` | ouvre la messagerie |
+| `<a href="tel:+212523000000">` | lance un appel sur téléphone |
+| `<a href="#exo3">` + `<h2 id="exo3">` | saute à l'exercice 3 de la page |
+| `<a href="cours.pdf" download>` | télécharge au lieu d'ouvrir |
+
+**3. Listes imbriquées : la sous-liste va dans le li.**
+
+```markup
+<ol type="A" start="3">
+    <li>HTML
+        <ul>
+            <li>formulaires</li>
+            <li>tableaux</li>
+        </ul>
+    </li>
+    <li>CSS</li>
+</ol>
+```
+
+Cette liste est numérotée **C, D** (`type="A"` lettres majuscules, `start="3"` la troisième lettre). `type` accepte `1`, `A`, `a`, `I`, `i` ; `reversed` compte à rebours.
+
+> [!piege] Mettre le `<ul>` **entre** deux `<li>` (directement dans l'`<ol>`) est invalide. La sous-liste appartient à l'élément qu'elle détaille, donc elle va **avant** son `</li>`.
+
+**4. Les entités : écrire ce que HTML réserve.** Le code `a &lt;b&gt; &amp; c&nbsp;d &copy;` s'affiche `a <b> & c d ©`. Le `&nbsp;` est un espace **insécable** : le navigateur ne coupe pas la ligne à cet endroit, et ne le fusionne pas avec les espaces voisins.
+
+> [!retenir] `strong` et `em` donnent du **sens** (important, accentué), lus par les lecteurs d'écran ; `b` et `i` ne changent que l'**apparence**. À l'examen, préfère `strong` et `em`.
+
+```exercice Liste numérotée
+? Avec `<ol type="1" start="5">` et quatre `<li>`, quel numéro porte le dernier élément ?
+reponse: 8
+= 5, 6, 7, 8 : le dernier porte 8.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Ce chapitre tombe sous deux formes : écrire un bout de page (texte mis en valeur, liste, liens comme au TP 1) et expliquer la différence entre bloc et en ligne.
@@ -253,6 +313,69 @@ Lien vers une adresse mail ? :: href="mailto:adresse@exemple.ma"
 + ouvrir la messagerie pour écrire à une adresse
 - télécharger un fichier joint depuis le serveur
 = Il faut un logiciel de messagerie installé.
+
+? Depuis http://site.ma/cours/web/tp1.html, href="../pdf/td1.pdf" mène à :
++ http://site.ma/cours/pdf/td1.pdf
+- http://site.ma/pdf/td1.pdf
+- http://site.ma/cours/web/pdf/td1.pdf
+- http://site.ma/web/pdf/td1.pdf
+= Un seul .. remonte de /cours/web/ à /cours/.
+
+? href="/contact.html" (avec un / au début) part :
+- du dossier courant
++ de la racine du site
+- du dossier parent
+- du disque de l'ordinateur
+= Le / initial désigne la racine.
+
+? Ouvrir un lien dans un nouvel onglet :
+- target="_new"
+- rel="onglet"
++ target="_blank"
+- href="_blank"
+= _blank est la valeur standard.
+
+? `<a href="#exo3">` conduit à l'élément qui a :
+- class="exo3"
+- name="#exo3"
+- title="exo3"
++ id="exo3"
+= L'ancre vise un id de la même page.
+
+? Une sous-liste se place :
++ dans le li qu'elle détaille
+- entre deux li
+- après la fin de la liste
+- dans un p
+= Une ol ou ul ne contient directement que des li.
+
+? `<ol type="A" start="3">` commence par :
+- A
++ C
+- 3
+- III
+= start donne le rang, type la forme.
+
+? Pour afficher le signe `<` dans une page :
+- `&gt;`
+- `\<`
++ `&lt;`
+- `<lt>`
+= `&gt;` donne `>`.
+
+? `&nbsp;` est :
+- un saut de ligne
+- une tabulation
+- un espace qui disparaît
++ un espace insécable
+= La ligne ne sera pas coupée à cet endroit.
+
+? La balise qui marque un texte important, avec un sens :
++ strong
+- b
+- big
+- font
+= b ne change que l'apparence.
 ```
 
 ## Pour viser 18+

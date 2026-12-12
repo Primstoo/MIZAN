@@ -138,6 +138,71 @@ input[type=text] { border: 1px solid red; }  /* utilisé dans le TD */
 
 > [!piege] `div p` (avec **espace**) = les `p` **dans** un `div`. `div, p` (avec **virgule**) = les `div` **et** les `p`. Une virgule de plus change tout.
 
+## Niveau examen · qui gagne quand deux règles se contredisent
+
+La question « Quelle couleur aura ce texte ? » se règle en **trois tests, dans cet ordre**. On passe au test suivant seulement en cas d'égalité.
+
+```etapes L'ordre de priorité
+1. !important :: une déclaration marquée `!important` bat toutes les autres
+2. Style en ligne :: `style="…"` dans la balise bat toute feuille de style
+3. Spécificité :: le sélecteur le plus précis gagne (calcul ci-dessous)
+4. Ordre :: à spécificité égale, la règle écrite **en dernier** gagne
+```
+
+**Calculer la spécificité : trois compteurs (a, b, c).**
+
+- a = nombre d'**id** (`#`) ;
+- b = nombre de **classes**, d'**attributs** `[…]` et de **pseudo-classes** `:hover` ;
+- c = nombre de **balises** et de pseudo-éléments `::before`.
+
+On compare a d'abord, puis b, puis c, **comme des chiffres qui ne débordent jamais** : (0, 11, 0) perd contre (1, 0, 0).
+
+| Sélecteur | a (id) | b (classe…) | c (balise) | Spécificité |
+|---|---|---|---|---|
+| `p` | 0 | 0 | 1 | (0, 0, 1) |
+| `p.note` | 0 | 1 | 1 | (0, 1, 1) |
+| `#intro` | 1 | 0 | 0 | (1, 0, 0) |
+| `div p` | 0 | 0 | 2 | (0, 0, 2) |
+| `ul li.actif` | 0 | 1 | 2 | (0, 1, 2) |
+| `#menu a:hover` | 1 | 1 | 1 | (1, 1, 1) |
+| `a[href]` | 0 | 1 | 1 | (0, 1, 1) |
+| `nav > ul > li` | 0 | 0 | 3 | (0, 0, 3) |
+| `*` | 0 | 0 | 0 | (0, 0, 0) |
+
+> [!astuce] Le `*` et les combinateurs (espace, `>`, `+`, `~`) **ne comptent pas**. Et la spécificité ne dépend pas de l'ordre des fichiers : un sélecteur plus précis dans le premier fichier bat un sélecteur moins précis du second.
+
+**Exercice type.** Pour `<div id="zone"><p class="note">Bonjour</p></div>` :
+
+```css
+p        { color: red; }      /* (0, 0, 1) */
+.note    { color: green; }    /* (0, 1, 0) */
+div p    { color: orange; }   /* (0, 0, 2) */
+#zone p  { color: blue; }     /* (1, 0, 1) */
+```
+
+Le texte est **blue** : `#zone p` a un id, les autres n'en ont pas. `div p` (0, 0, 2) perd contre `.note` (0, 1, 0) : une classe vaut plus que n'importe quel nombre de balises.
+
+Égalité : `p.note { color: green; }` puis `div .note { color: purple; }` ont tous deux (0, 1, 1). Le dernier écrit gagne : **purple**.
+
+**Combinateurs : qui est visé exactement.** Sur `<div><p>1</p><span><p>2</p></span></div><p>3</p><h2>t</h2><p>4</p><p>5</p>` :
+
+| Sélecteur | Sens | Paragraphes visés |
+|---|---|---|
+| `div p` | descendant, à n'importe quelle profondeur | 1, 2 |
+| `div > p` | enfant direct seulement | 1 |
+| `h2 + p` | le frère qui suit **immédiatement** | 4 |
+| `h2 ~ p` | tous les frères qui suivent | 4, 5 |
+
+(listes obtenues en appliquant chaque sélecteur dans un navigateur simulé)
+
+> [!piege] Écrire `div, p` (avec virgule) au lieu de `div p` change tout : la virgule **groupe** deux règles indépendantes (tous les div **et** tous les p), l'espace cherche des p **dans** un div.
+
+```exercice Spécificité
+? Quelle est la valeur de b dans la spécificité de nav ul li.actif a:hover ?
+reponse: 2
+= Une classe (.actif) et une pseudo-classe (:hover) : b = 2. La spécificité complète est (0, 2, 4).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le CSS se note comme au TD 2 : un tableau de consignes à traduire en règles. Et une question de priorité (« quelle couleur s'affiche ? ») tombe presque sûrement.
@@ -233,6 +298,69 @@ Commentaire CSS ? :: /* commentaire */
 + `*`
 - `#`
 = `* { }` vise tous les éléments.
+
+? La spécificité de #menu a:hover est :
++ (1, 1, 1)
+- (1, 0, 2)
+- (0, 2, 1)
+- (1, 1, 0)
+= Un id, une pseudo-classe, une balise.
+
+? Quelle règle gagne : .note (0, 1, 0) ou div p (0, 0, 2) ?
+- div p
++ .note
+- la dernière écrite
+- un mélange des deux couleurs
+= On compare b avant c.
+
+? Deux règles de même spécificité se contredisent :
+- la première écrite gagne
+- la plus courte gagne
++ la dernière écrite gagne
+- la plus longue gagne
+= C'est la cascade.
+
+? Un style en ligne (style="…") face à un sélecteur #id :
+- l'id gagne
+- le plus récent gagne
+- ils s'annulent
++ le style en ligne gagne
+= Seul !important passe devant.
+
+? Dans la spécificité, le sélecteur * compte :
++ 0
+- 1 en c
+- 1 en b
+- 1 en a
+= L'universel n'ajoute rien.
+
+? div > p vise :
+- tous les p contenus dans un div
++ les p enfants directs d'un div
+- les p qui suivent un div
+- les div et les p
+= Le chevron limite à un niveau.
+
+? h2 + p vise :
+- tous les p après un h2
+- les p contenus dans un h2
++ le p qui suit immédiatement un h2
+- les h2 et les p
+= ~ vise tous les frères suivants.
+
+? a[href] a la spécificité :
+- (0, 0, 2)
+- (1, 0, 1)
+- (0, 0, 1)
++ (0, 1, 1)
+= Un sélecteur d'attribut compte comme une classe.
+
+? div, p { color: red; } colore :
++ tous les div et tous les p
+- les p situés dans un div
+- le premier p de chaque div
+- rien, la virgule est une erreur
+= La virgule groupe deux sélecteurs.
 ```
 
 ## Pour viser 18+

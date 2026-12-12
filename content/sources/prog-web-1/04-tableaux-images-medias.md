@@ -133,6 +133,88 @@ Vérifie :: Chaque rangée doit « totaliser » le même nombre de colonnes, en 
 
 > [!attention] Le cours cite aussi l'attribut `mediagroup` (synchroniser deux vidéos, par exemple une interprétation en langue des signes). Il a été **retiré** de la norme HTML et n'est supporté par aucun navigateur actuel. Les autres contenus embarqués cités (`canvas`, `iframe`, `object`, `map`/`area`) ne sont pas détaillés dans le cours.
 
+## Niveau examen · construire un tableau fusionné sans erreur
+
+C'est l'exercice HTML le plus noté. On te donne un tableau dessiné, tu écris le code. La méthode : **compter les cases réellement écrites dans chaque rangée**.
+
+**1. Un emploi du temps type examen.**
+
+```markup
+<table border="1">
+  <tr><th rowspan="2">Jour</th><th colspan="2">Matin</th><th rowspan="2">Après-midi</th></tr>
+  <tr><th>8 h 30</th><th>10 h 30</th></tr>
+  <tr><td>Lundi</td><td colspan="2">Programmation Web (cours)</td><td>TP Web</td></tr>
+  <tr><td>Mardi</td><td>Analyse</td><td rowspan="2">Algèbre</td><td>libre</td></tr>
+  <tr><td>Mercredi</td><td>Anglais</td><td>TD Web</td></tr>
+</table>
+```
+
+```html
+<table border="1" style="border-collapse:collapse;margin:8px 0">
+  <tr><th rowspan="2">Jour</th><th colspan="2">Matin</th><th rowspan="2">Après-midi</th></tr>
+  <tr><th>8 h 30</th><th>10 h 30</th></tr>
+  <tr><td>Lundi</td><td colspan="2">Programmation Web (cours)</td><td>TP Web</td></tr>
+  <tr><td>Mardi</td><td>Analyse</td><td rowspan="2">Algèbre</td><td>libre</td></tr>
+  <tr><td>Mercredi</td><td>Anglais</td><td>TD Web</td></tr>
+</table>
+```
+
+La grille calculée case par case (une cellule fusionnée occupe plusieurs cases) :
+
+| | col 1 | col 2 | col 3 | col 4 |
+|---|---|---|---|---|
+| rangée 1 | Jour | Matin | Matin | Après-midi |
+| rangée 2 | Jour | 8 h 30 | 10 h 30 | Après-midi |
+| rangée 3 | Lundi | Programmation Web (cours) | Programmation Web (cours) | TP Web |
+| rangée 4 | Mardi | Analyse | Algèbre | libre |
+| rangée 5 | Mercredi | Anglais | Algèbre | TD Web |
+
+```etapes Méthode de vérification (2 minutes, qui sauvent des points)
+Compter les colonnes :: ici 4 (Jour, 8 h 30, 10 h 30, Après-midi)
+Pour chaque tr :: somme des colspan des cellules écrites + cases déjà prises par un rowspan venu d'au-dessus
+Résultat :: chaque rangée doit faire exactement 4
+Corriger :: une cellule couverte par un rowspan ne s'écrit **pas** dans la rangée suivante
+```
+
+Vérification de la rangée 5 (Mercredi) : 3 cellules écrites + 1 case prise par « Algèbre » (rowspan 2 de la rangée 4) = 4. ✔
+
+**2. L'erreur classique : réécrire la cellule déjà couverte.**
+
+```markup
+<table border="1">
+  <tr><td rowspan="2">A</td><td>B</td><td>C</td></tr>
+  <tr><td>D</td><td>E</td><td>F</td></tr>
+</table>
+```
+
+La deuxième rangée occupe alors 4 cases au lieu de 3 : « A » descend sur la case 1, et D, E, F sont repoussés à droite. Le tableau a une colonne qui dépasse. Il fallait n'écrire que deux cellules dans la rangée 2 (par exemple `<td>E</td><td>F</td>`), ou retirer le rowspan.
+
+**3. Structurer et rendre accessible.**
+
+| Élément | Rôle |
+|---|---|
+| `caption` | titre du tableau, juste après `<table>` |
+| `thead`, `tbody`, `tfoot` | en-tête, corps et pied (le pied pour les totaux) |
+| `th` | cellule d'en-tête, en gras et centrée par défaut |
+| `scope="col"` ou `scope="row"` | dit si le `th` titre une colonne ou une ligne |
+
+> [!attention] L'attribut `border="1"` est **obsolète** en HTML5 (il marche encore). La bonne pratique : `table, td, th { border: 1px solid black; border-collapse: collapse; }` en CSS. Écris les deux si le prof utilise `border` dans ses supports, en précisant que le CSS est la méthode moderne.
+
+**4. Images et médias : les attributs qui rapportent.**
+
+| Code | Point clé |
+|---|---|
+| `<img src="logo.png" alt="Logo de la faculté">` | `alt` est **obligatoire** : texte affiché si l'image manque, lu par les lecteurs d'écran |
+| `<img src="a.jpg" width="200">` | une seule dimension : l'autre suit les proportions |
+| `<video controls width="400"><source src="v.mp4" type="video/mp4"></video>` | sans `controls`, pas de bouton lecture |
+| `<audio controls autoplay muted>` | les navigateurs bloquent `autoplay` avec le son |
+
+```exercice Compter les td
+? Un tableau a 3 colonnes. La rangée 1 contient une cellule avec rowspan="3". Combien de td écris-tu dans la rangée 3 ?
+reponse: 2
+= La rangée 3 a déjà une case prise par le rowspan : il reste 3 − 1 = 2 cellules à écrire.
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Le tableau est l'exercice le plus probable : l'examen blanc demande un emploi du temps avec `colspan` et `rowspan`, et le TD 1 met tout un formulaire dans un tableau.
@@ -232,6 +314,69 @@ table sert-il à la mise en page ? :: Non : il présente des données. La mise e
 + présenter des données en lignes et colonnes
 - créer des formulaires
 = La mise en page passe par le CSS.
+
+? colspan="2" fait qu'une cellule :
++ occupe deux colonnes
+- occupe deux rangées
+- a une bordure de 2 px
+- est la deuxième colonne
+= rowspan fusionne verticalement.
+
+? Une cellule rowspan="2" dans la rangée 1. Dans la rangée 2 :
+- on la réécrit vide
++ on n'écrit pas cette case
+- on la réécrit avec le même texte
+- on ajoute colspan="2"
+= Sinon la rangée 2 a une case de trop.
+
+? Un tableau de 4 colonnes. Une rangée contient une cellule colspan="3". Combien d'autres cellules dans cette rangée ?
+- 3
+- 2
++ 1
+- 0
+= 3 + 1 = 4.
+
+? Le titre d'un tableau s'écrit avec :
+- th
+- title
+- thead
++ caption
+= caption se place juste après `<table>`.
+
+? Les totaux d'un tableau vont logiquement dans :
++ tfoot
+- thead
+- caption
+- th
+= Le pied du tableau.
+
+? L'attribut alt d'une image sert à :
+- afficher une bulle au survol
++ donner un texte de remplacement
+- fixer la largeur
+- lier l'image à une page
+= Il est lu si l'image manque ou par un lecteur d'écran.
+
+? `<img src="a.jpg" width="200">` sans height :
+- déforme l'image
+- donne une hauteur de 200
++ garde les proportions
+- n'affiche rien
+= La hauteur est calculée automatiquement.
+
+? Sans l'attribut controls, une vidéo :
+- ne se charge pas
+- se lance seule
+- est en plein écran
++ n'a pas de boutons de lecture
+= controls affiche lecture, volume et barre de temps.
+
+? En HTML5, la bonne façon de mettre des bordures à un tableau :
++ le CSS border
+- l'attribut border seul
+- la balise frame
+- l'attribut cellspacing
+= border reste accepté mais il est obsolète.
 ```
 
 ## Pour viser 18+

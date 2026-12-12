@@ -128,6 +128,61 @@ Les étapes d'un projet de site selon le cours : **spécification des besoins** 
 
 > [!attention] Les **notes de cours manuscrites** fournies ajoutent quelques définitions d'informatique d'entreprise : **intranet** (réseau interne à l'entreprise, sur un LAN), **extranet** (accessible à des acteurs externes avec droits d'accès : clients, fournisseurs), **ERP** (progiciel de gestion intégré : SAP, Odoo, Sage), **CRM** (gestion de la relation client), **SI** (système d'information). On ne sait pas si elles tombent à l'examen.
 
+## Niveau examen · découper une URL et lire un échange HTTP
+
+**1. L'URL complète, morceau par morceau.** Question type : « Donne le protocole, le nom de domaine, le port, le chemin, les paramètres et l'ancre de l'URL suivante. »
+
+`https://www.fsbm.ac.ma:8443/etudiants/notes.php?annee=2025&filiere=SMI#s3`
+
+| Morceau | Valeur | Rôle |
+|---|---|---|
+| protocole (schéma) | `https` | la langue de l'échange (HTTP chiffré) |
+| nom de domaine (hôte) | `www.fsbm.ac.ma` | le serveur, traduit en adresse IP par le DNS |
+| port | `8443` | la « porte » du serveur ; sans le préciser : 80 en http, 443 en https |
+| chemin | `/etudiants/notes.php` | la ressource demandée sur le serveur |
+| paramètres (query) | `annee=2025&filiere=SMI` | après `?`, des paires `nom=valeur` séparées par `&` |
+| ancre (fragment) | `s3` | après `#`, une position dans la page ; **jamais envoyée au serveur** |
+
+> [!retenir] Ordre fixe : `protocole://domaine:port/chemin?paramètres#ancre`. Le `?` ouvre les paramètres, le `&` les sépare, le `#` arrive en dernier.
+
+**2. Ce qui se passe quand tu tapes l'URL.**
+
+```etapes Du clavier à l'affichage
+DNS :: le navigateur demande l'adresse IP de www.fsbm.ac.ma
+Connexion :: il ouvre une connexion vers cette IP, sur le port 8443
+Requête :: il envoie GET /etudiants/notes.php?annee=2025&filiere=SMI HTTP/1.1, avec l'en-tête Host
+Traitement :: le serveur exécute notes.php (page dynamique) et fabrique du HTML
+Réponse :: HTTP/1.1 200 OK, des en-têtes (Content-Type: text/html), une ligne vide, puis le HTML
+Affichage :: le navigateur lit le HTML, demande les CSS et images, puis dessine la page
+```
+
+**3. Les codes de réponse : la famille suffit souvent.**
+
+| Famille | Sens | Codes à connaître |
+|---|---|---|
+| 2xx | succès | 200 OK |
+| 3xx | redirection | 301 déplacé définitivement, 304 pas modifié (utilise ta copie en cache) |
+| 4xx | erreur **du client** | 400 requête mal formée, 403 interdit, 404 introuvable |
+| 5xx | erreur **du serveur** | 500 erreur interne, 503 service indisponible |
+
+> [!astuce] Le premier chiffre dit **qui** a un problème : 4 = toi (mauvaise adresse, pas le droit), 5 = le serveur (son programme a planté).
+
+**4. Statique ou dynamique : qui exécute quoi.**
+
+| | Page statique | Page dynamique |
+|---|---|---|
+| fichier sur le serveur | `.html` tel quel | `.php` (ou autre) exécuté |
+| même contenu pour tous | oui | non (selon l'utilisateur, la base de données) |
+| exécuté où | rien n'est exécuté sur le serveur | **côté serveur** (PHP) |
+
+> [!piege] JavaScript s'exécute **dans le navigateur** (côté client), PHP **sur le serveur**. Le visiteur ne voit jamais le code PHP : il reçoit seulement le HTML produit. Et HTML n'est **pas** un langage de programmation : c'est un langage de **balisage** (il décrit, il ne calcule pas).
+
+```exercice Port par défaut
+? Quel port le navigateur utilise-t-il pour https://www.fsbm.ac.ma/index.html, où aucun port n'est écrit ?
+reponse: 443
+= Sans port explicite, https utilise 443 (http utiliserait 80).
+```
+
 ## Ce qui tombe à l'examen
 
 > [!prof] Aucune annale de Web 1 n'a été fournie et le format de l'examen n'est pas public. Ce qui suit vient du TD, des TP 1 et 2 et de l'examen blanc du chapitre 10 : vérifie le format auprès du Pr Falih. Les généralités tombent en **questions de cours** : définitions courtes, différences à expliquer, structure d'une requête ou d'une réponse HTTP.
@@ -222,6 +277,69 @@ Le serveur web le plus répandu selon le cours ? :: Apache (gratuit, Windows/Uni
 - un SGBD
 + un serveur web
 = Apache est un serveur HTTP ; Chrome est un navigateur ; MySQL est un SGBD.
+
+? Dans une URL, la partie après # :
++ n'est pas envoyée au serveur
+- contient les paramètres
+- désigne le port
+- est le nom du fichier
+= C'est une ancre, traitée par le navigateur seul.
+
+? Le port utilisé par défaut en http :
+- 443
++ 80
+- 8080
+- 21
+= 443 est celui de https.
+
+? Dans `?annee=2025&filiere=SMI`, le caractère `&` sert à :
+- ouvrir les paramètres
+- annoncer l'ancre
++ séparer deux paramètres
+- séparer le domaine du chemin
+= Le `?` ouvre la liste, le `&` sépare les paires.
+
+? Qui traduit www.fsbm.ac.ma en adresse IP ?
+- le serveur web
+- HTTP
+- le navigateur, de mémoire
++ le DNS
+= La résolution DNS a lieu avant la requête HTTP.
+
+? Le code 404 signifie :
++ ressource introuvable
+- erreur interne du serveur
+- accès interdit
+- page déplacée
+= Famille 4xx : erreur côté client.
+
+? Le code 500 signifie :
+- une adresse mal tapée
++ une erreur dans le serveur
+- une page en cache
+- une redirection
+= Famille 5xx : le problème est côté serveur.
+
+? Un fichier PHP est exécuté :
+- dans le navigateur
+- par le DNS
++ sur le serveur
+- à la fois sur le client et le serveur
+= Le navigateur ne reçoit que le HTML produit.
+
+? HTML est :
+- un langage de programmation
+- un protocole
+- un serveur web
++ un langage de balisage
+= Il décrit la structure, il ne fait pas de calcul.
+
+? La première ligne d'une réponse HTTP réussie :
++ HTTP/1.1 200 OK
+- GET / HTTP/1.1
+- Host: www.fsbm.ac.ma
+- Content-Type: text/html
+= GET est la ligne de la requête, Host un en-tête de requête.
 ```
 
 ## Pour viser 18+
